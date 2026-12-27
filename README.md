@@ -1,36 +1,37 @@
-# 寫了兩遍的我
+# 我也想知道
 
-**I, Written Twice · IWT**　／　繁體中文視覺小說　／　Ren’Py 8　／　前期製作
+**I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.6-study
 
-**接手開發**　先讀 [最新交接](HANDOFF.md) 和 [開發規則](AGENTS.md)。每次更新版本都要同步修訂交接檔，並執行 `python3 tools/verify.py`。
+> 我想當那個開頭的人。
+>
+> 不過，如果哪天剛好被我撞見了。
+>
+> 我也很樂意搬張椅子坐到旁邊，當那第二個點頭的人。
 
-> 「這一回，總該算是我自己挑的了吧？」
+國立高等工業預科學院的教務終端請「我」填報預計去向。我刪掉「按期升學」，敲進三個禁用字元。機器立刻給了我一個比指導教授誠實得多的回答。
 
-一封寄給母親的家書裡，有人把「好」塗掉，重新寫了一遍。多年後，一名大學生為了弄清自己究竟喜歡走在街道的哪一側，折回原處，又過了一次馬路。
+距離鎖門還有十分鐘。我想往舊校舍去。
 
-[讀開場](writing/opening.md) · [主角與融合](docs/protagonist.md) · [學院與姊妹](docs/world-and-cast.md) · [美術圖錄](art/README.md) · [製作說明](docs/development.md)
+[讀 04-B 開場](writing/opening.md) · [主角 01](docs/protagonist.md) · [學院與人物](docs/world-and-cast.md) · [片名與創作](docs/creative.md) · [點線面](docs/interface.md)
 
-![雨後的架空大學](art/concept/campus.png)
+![雨後的寄宿學院](art/concept/campus.png)
 
-## 從這裡開始
+## 讀劇本與試演
 
-將完整專案放在 Ren’Py Launcher 的專案目錄，選 **IWT**。目前提供三個獨立入口。
+將完整倉庫放入 Ren’Py Launcher 的專案目錄，選擇 **IWT**。主選單可在「點線面」與「純字色」間切換。
 
-1. **開場獨白**　〈關於偏執狂，以及其他一些無關緊要的事情〉試寫稿 01。每段點擊或按空白鍵前進，右下角可回目錄。
-2. **頁邊**　主角的同學與她的妹妹在教室裡談一本書。七句試演，測試兩人同場、頭像和整句顯色。台詞僅供試演。
-3. **姊妹**　點選兩側按鈕，各自切換八種立繪與灰階頭像。兩人共有 64 種同場組合。原三格和〈頁邊〉演出順序保持不變。
+1. **開場獨白**　從中央教務終端 04-B 讀到第一章扉頁。點擊或按空白鍵前進。欣喜與好奇各有一次顯色演出。
+2. **頁邊**　姊妹在教室裡談一本書。第七句的琥珀色細線會在「空白」兩字下方斷開。
+3. **姊妹**　獨立切換每人八張立繪與灰階頭像。共 64 種同場組合。
 
-也可以在電腦上直接開啟 [web/index.html](web/index.html) 查看五個離線原型。GitHub 檔案頁顯示 HTML 原始碼，請下載完整倉庫後開啟。獨白原文可直接在 GitHub 閱讀。
+想先看顯色效果，可以直接下載 [21 秒無聲短片](art/point-line-plane.mp4)。也可下載完整倉庫，在瀏覽器開啟 [web/index.html](web/index.html)，選 [0.6 點線面](web/06.html)。網頁提供兩段開場節選與完整〈頁邊〉，支援橫直式排版及同句比較。GitHub 的網頁檔案頁會顯示原始碼。
 
-## 創作檔案
+## 創作與製作
 
-- [創作核心與命名](docs/creative.md) · [原始靈感與融合素材](writing/source-notes.md)
-- [五個方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
-- [開場全文](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
-- [四版原型](renpy/) · [原始圖錄與選定角色](art/README.md)
+- [作者的 04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
+- [三份靈感與融合素材](writing/source-notes.md) · [五個早期方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
+- [0.5 舊開場](writing/drafts/opening-05.md) · [四版歷史試作](renpy/) · [美術圖錄](art/README.md)
 
-《寫了兩遍的我》是本次整理採用的工作標題。原開場篇名、早期《留燈》試作和 Fusion 人格關鍵字均保留。場景的正式順序、分支和結局尚未確定。
+開場保留作者的字句和演出提示。現階段為讀稿與介面試作，完整場景、聲音、人物事件、分支及結局仍待製作。〈頁邊〉與開場互相獨立。
 
-## 驗證範圍
-
-原始資料、劇本同步、圖片尺寸、十六格立繪與頭像位置、歷版檔案及引用可透過 `python3 tools/verify.py` 檢查。此版未在 Ren’Py 引擎實機測試，未附引擎或安裝檔。專案含內部草稿與作者提供的參考文字。GitHub 版隨附可直接使用的字型子集。完整原檔已分兩份保留，見[還原方式](vendor/noto/README.md)及 [Noto 授權](game/fonts/Noto-OFL.txt)。
+接手請先讀 [最新交接](HANDOFF.md)、[開發規則](AGENTS.md) 與 [製作說明](docs/development.md)。每次更新都要同步交接，在根目錄執行 `python3 tools/verify.py`。完整字型見 [還原方式](vendor/noto/README.md) 與 [Noto 授權](game/fonts/Noto-OFL.txt)。

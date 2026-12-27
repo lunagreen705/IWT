@@ -91,3 +91,6 @@ screen lamp_say(who, what):
                 outlines []
                 line_spacing 1
                 language "unicode"
+            if iwt_geometry and lamp_step == 7 and actor == "sister":
+                # 原點為對話窗左上，換算圖集的全螢幕座標。
+                add DynamicDisplayable(iwt_ink_frame, "margin") pos (360, 52)

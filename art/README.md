@@ -1,10 +1,10 @@
 # 美術圖錄
 
-共 18 張不同的 PNG 原稿及作者指定角色時提供的兩張 WebP。主專案與早期版本共用的相同位元組由 Git 去重。每版仍可獨立執行。
+保留 18 張不同的舊版 PNG 與作者指定角色時提供的兩張 WebP。新增彩窗試景、三張透明動畫圖集與一張無色扉頁窗紋。主專案與早期版本共用的相同位元組由 Git 去重。每版仍可獨立執行。
 
 ## 確認的姊妹形象
 
-| 姊姊 · 主角的大學同學 | 妹妹 · 同學的妹妹 |
+| 姊姊 · 主角的學院同學 | 妹妹 · 同學的妹妹 |
 | --- | --- |
 | ![姊姊](../game/art/scarf.png) | ![妹妹](../game/art/book.png) |
 | [指定圖二](reference/classmate.webp) | [指定圖一](reference/sister.webp) |
@@ -27,6 +27,14 @@
 | ![講堂](concept/lecture-hall.png) | ![宿舍](concept/dormitory.png) |
 | [陰雨教室](../game/art/classroom.png) | [宿舍雨窗](../renpy/Lamplight/game/art/dormitory.png) |
 | ![教室](../game/art/classroom.png) | ![窗景](../renpy/Lamplight/game/art/dormitory.png) |
+
+## 0.6 顯色與窗紋
+
+[點線面試演](../web/06.html) · [無聲短片](point-line-plane.mp4) · [演出與重建](../docs/interface.md)
+
+- [好奇](../game/art/ink/seek.png)、[欣喜](../game/art/ink/rise.png)、[頁邊](../game/art/ink/margin.png) 使用透明序列圖，文字由引擎排版。
+- [第一章無色窗紋](../game/art/ink/clear-window.png) 為扉頁試作。01 初期的玻璃保持透明。
+- [教室彩窗](concept/classroom-glass.png) 僅供網頁〈頁邊〉切換試看，未指定為 01 的精神層配色。
 
 ## 早期風格探索
 
