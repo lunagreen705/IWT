@@ -1,11 +1,13 @@
 """Offline consistency checks. For engine-specific syntax use the Ren'Py launcher."""
 from pathlib import Path
 from hashlib import sha256
+import argparse
 import ast
 import json
 import re
 import struct
 import textwrap
+from check_handoff import verify_handoff
 from fonts import NAME, FULL, FONTDIRS, original
 from build_opening import ROOT, TARGET, passages, render
 
@@ -19,7 +21,11 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def check_project():
+def check_project(base=None):
+    try:
+        verify_handoff(ROOT, base)
+    except (FileNotFoundError, ValueError) as exc:
+        raise SystemExit(f"FAIL {exc}") from None
     check(TARGET.read_bytes() == render().encode("utf-8"), "opening.rpy")
     chunks = passages()
     check(chunks and max(map(len, chunks)) <= 110, "opening length")
@@ -75,4 +81,6 @@ def check_project():
 
 
 if __name__ == "__main__":
-    check_project()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", help="升版前的 Git 提交，用來比對交接摘要")
+    check_project(parser.parse_args().base)
