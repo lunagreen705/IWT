@@ -1,0 +1,30 @@
+# 美術圖錄
+
+共 14 張不同的 PNG 原稿及作者指定角色時提供的兩張 WebP。主專案與早期版本共用的相同位元組由 Git 去重。每版仍可獨立執行。
+
+## 確認的姊妹形象
+
+| 姊姊 · 主角的大學同學 | 妹妹 · 同學的妹妹 |
+| --- | --- |
+| ![姊姊](../game/art/scarf.png) | ![妹妹](../game/art/book.png) |
+| [指定圖二](reference/classmate.webp) | [指定圖一](reference/sister.webp) |
+
+## 場景
+
+| [校園](concept/campus.png) | [圖書館](concept/library.png) |
+| --- | --- |
+| ![校園](concept/campus.png) | ![圖書館](concept/library.png) |
+| [講堂](concept/lecture-hall.png) | [宿舍](concept/dormitory.png) |
+| ![講堂](concept/lecture-hall.png) | ![宿舍](concept/dormitory.png) |
+| [陰雨教室](../game/art/classroom.png) | [宿舍雨窗](../renpy/Lamplight/game/art/dormitory.png) |
+| ![教室](../game/art/classroom.png) | ![窗景](../renpy/Lamplight/game/art/dormitory.png) |
+
+## 早期風格探索
+
+[像素抱書](../renpy/LamplightCast/game/art/O.png) · [教室裡的藍髮讀者](design/reader-in-class.png) · [六表情表](../renpy/Lamplight/game/art/expressions.png)
+
+| A 回眸 | B 挑眉 | C 銀杏 |
+| --- | --- | --- |
+| ![回眸](../renpy/LamplightCast/game/art/A.png) | ![挑眉](../renpy/LamplightCast/game/art/B.png) | ![銀杏](../renpy/LamplightCast/game/art/C.png) |
+
+0.2 的 A、B、C 為較成熟的造型草稿。0.3 的 A 圍巾與 B 抱書在 0.4 已拆為姊妹兩角。這些代號與主角性格比例無關。

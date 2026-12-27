@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.otf binary
+*.jpg binary
+*.txt -text
+
+*.part[0-9] binary

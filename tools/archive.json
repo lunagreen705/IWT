@@ -1,0 +1,58 @@
+{
+  "RenPy-留燈-姊妹同場.zip": {
+    "archive_sha256": "2b5f799529268cb58e327ac4d68fd73d30bfc1cc6757b03c3da43435bda78bcc",
+    "files": {
+      "LamplightSisters/game/art/book.png": "aceaa170d941cc7946598a2491cc4ce54d7f06e0016ae6877e514b5f130a5d1b",
+      "LamplightSisters/game/art/classroom.png": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "LamplightSisters/game/art/scarf.png": "b33bd6c351edb6d4f08a20ef43f2d2b95f030b4fdcd2890a2de4d2a41b9fb5fd",
+      "LamplightSisters/game/fonts/Noto-OFL.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "LamplightSisters/game/fonts/NotoSansMonoCJKtc-Regular.otf": "b0447098f8d73b91235083f3d8ff5f7c79e9ad0f98020d8eb391514318ba5b9b",
+      "LamplightSisters/game/lamp_ui.rpy": "85e9ba373aaf53b122a586b2bb5b4ae6aca2e45cfc342e1121b2bbdffbf21065",
+      "LamplightSisters/game/script.rpy": "1712c76da5366c2a48b1d37dfd449f92b6fa98d6e01b64b44b83547b4186a8ba",
+      "LamplightSisters/閱讀說明.txt": "07f582a91533a4bfacc8e4a9df4b4f45b0642892bde11d16e7b68ebd7321f094"
+    }
+  },
+  "RenPy-留燈-立繪試選.zip": {
+    "archive_sha256": "cc44e4ebe0831f8b24aff7b0689153633391b1216f2a3a38c608534e91cfe4da",
+    "files": {
+      "LamplightCast/game/art/A.png": "30eb0dbb8cb2489be2d1ce99572b6d7d8f91a3074e0b0210a09bfd501e7c4411",
+      "LamplightCast/game/art/B.png": "d1582e729aad5eab73ce6f4aaddfd41f4f7399103646ca9807ef9dc7d0933407",
+      "LamplightCast/game/art/C.png": "65339f22d470629a76296624fcdbfdabc06f2b5e1902ba11a9871e2f12e10020",
+      "LamplightCast/game/art/O.png": "dfeefc7da1680c6d4f720818bd65ca32d2a8e0e14d6e0a341614565fd9ecc783",
+      "LamplightCast/game/art/classroom.png": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "LamplightCast/game/art/dormitory.png": "ac994d553fe930b17717afda1620d00ad4beab68393c71d69d3c0e7d1c55804a",
+      "LamplightCast/game/fonts/Noto-OFL.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "LamplightCast/game/fonts/NotoSansMonoCJKtc-Regular.otf": "b0447098f8d73b91235083f3d8ff5f7c79e9ad0f98020d8eb391514318ba5b9b",
+      "LamplightCast/game/lamp_ui.rpy": "a79c6b55785e981ea281fbb7f734962dd70a32ed8ebb40e0d18d1fdf83401144",
+      "LamplightCast/game/script.rpy": "0c7f1434975c57ceebd127b5a87fcee043a851085f03e645264891ccf1736d96",
+      "LamplightCast/閱讀說明.txt": "ea3a8d4b9a8ae30f8bcc0a203eb56e121c8c0bddcba5e6add3a26452c3fb3896"
+    }
+  },
+  "RenPy-留燈-表情試演.zip": {
+    "archive_sha256": "60d1e0c1bd0a719173932b05eac92270ef75f6dea5a2d06def596c3bb8816b14",
+    "files": {
+      "LamplightExpression/game/art/book.png": "aceaa170d941cc7946598a2491cc4ce54d7f06e0016ae6877e514b5f130a5d1b",
+      "LamplightExpression/game/art/classroom.png": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "LamplightExpression/game/art/dormitory.png": "ac994d553fe930b17717afda1620d00ad4beab68393c71d69d3c0e7d1c55804a",
+      "LamplightExpression/game/art/scarf.png": "b33bd6c351edb6d4f08a20ef43f2d2b95f030b4fdcd2890a2de4d2a41b9fb5fd",
+      "LamplightExpression/game/fonts/Noto-OFL.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "LamplightExpression/game/fonts/NotoSansMonoCJKtc-Regular.otf": "b0447098f8d73b91235083f3d8ff5f7c79e9ad0f98020d8eb391514318ba5b9b",
+      "LamplightExpression/game/lamp_ui.rpy": "43db77161ca59fd7ff2e8518566463faa8cee9ccfb4756d3caa8221e50505b55",
+      "LamplightExpression/game/script.rpy": "ee65dac8ccab44dfa5dffa325e9b472abe1f993a2154013be2c0ccc5d55df26d",
+      "LamplightExpression/閱讀說明.txt": "dae9582218cbc34065c0249049f84ce263a668dfc268f4121038956251863fe4"
+    }
+  },
+  "RenPy-留燈-對話演出試作.zip": {
+    "archive_sha256": "43fa5235541b58bddfd8d8affc146a526670b5d0f0ee0579bf8c66cc43279b06",
+    "files": {
+      "Lamplight/game/art/classroom.png": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "Lamplight/game/art/dormitory.png": "ac994d553fe930b17717afda1620d00ad4beab68393c71d69d3c0e7d1c55804a",
+      "Lamplight/game/art/expressions.png": "bc3c7e88d31916517277c99cc14b7080848aa224f87eb05ac936ae9688849bfa",
+      "Lamplight/game/fonts/Noto-OFL.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+      "Lamplight/game/fonts/NotoSansMonoCJKtc-Regular.otf": "b0447098f8d73b91235083f3d8ff5f7c79e9ad0f98020d8eb391514318ba5b9b",
+      "Lamplight/game/lamp_ui.rpy": "448b1b7364e6297032ade767e167ce61bc33b5e43cdbc520b0c5bcfa695a9ddd",
+      "Lamplight/game/script.rpy": "5cb6bf5b52683805c04cbd90416997541594d68c3960d3d3d3d7a013751d3605",
+      "Lamplight/閱讀說明.txt": "e3236a303ad2a5cf5f3304e2d71387bb6b164e646d34c97aa06d40ce50125290"
+    }
+  }
+}

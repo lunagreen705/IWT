@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IWT · 表情試演</title>
+<link rel="stylesheet" href="base.css">
+<nav><a href="index.html">← 試演目錄</a><span>IWT　／　表情試演</span></nav>
+<section id="lamplight-expressions" lang="zh-Hant" aria-label="留燈，在同一句台詞上比較立繪">
+  <div class="lp-game">
+    <div class="lp-pick" role="group" aria-label="選擇角色立繪">
+      <button class="lp-opt-a cursor-interaction" type="button" aria-pressed="true">A 圍巾</button>
+      <button class="lp-opt-b cursor-interaction" type="button" aria-pressed="false">B 抱書</button>
+      <button class="lp-size cursor-interaction" type="button" aria-pressed="false" aria-label="顯示完整立繪">全貌</button>
+    </div>
+    <button type="button" class="lp-stage cursor-interaction" aria-label="顯示整句或繼續">
+      <span class="lp-scene">
+        <img class="lp-class" alt="昏暗的空教室，只有講桌上的檯燈還亮著" src="../game/art/classroom.png">
+        <img class="lp-dorm" hidden alt="從宿舍望出去，對面教室有一扇窗亮著" src="../renpy/Lamplight/game/art/dormitory.png">
+        <span class="lp-person">
+          <img class="lp-a" alt="繫圍巾的同學歪著頭望過來" src="../game/art/scarf.png">
+          <img class="lp-b" hidden alt="抱著書的同學愣了一下" src="../game/art/book.png">
+        </span>
+      </span>
+      <span class="lp-console">
+        <span class="lp-box"><span class="lp-face"><img alt=""></span></span>
+        <span class="lp-main">
+          <span class="lp-head"><span class="lp-name">同學</span><span class="lp-bar"></span><span class="lp-ct">01 / 06</span></span>
+          <span class="lp-speech" aria-hidden="true"><span class="lp-chevron">&gt;</span><span class="lp-type"><span class="lp-words">等一下。講桌上那盞燈，能不能別關？</span><span class="lp-caret"></span></span></span>
+        </span>
+      </span>
+    </button>
+    <div class="lp-tools">
+      <button type="button" class="lp-prev cursor-interaction" disabled>上一句</button>
+      <button type="button" class="lp-replay cursor-interaction">重播</button>
+      <button type="button" class="lp-tempo cursor-interaction" aria-label="字速，標準">字速 ×1</button>
+      <button type="button" class="lp-next cursor-interaction">下一句</button>
+    </div>
+    <div class="lp-reader" aria-live="polite" aria-atomic="true"></div>
+    <div class="lp-reader lp-choice" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+<style>
+#lamplight-expressions {width:100%;container-type:inline-size}
+#lamplight-expressions .lp-game{background:#080909;color:#f9faf9; font-family:"SFMono-Regular","Consolas","Noto Sans Mono CJK TC","PingFang TC","Microsoft JhengHei",monospace;font-weight:400;line-height:1.5;color-scheme:dark;isolation:isolate}
+#lamplight-expressions .lp-game *{box-sizing:border-box}
+#lamplight-expressions .lp-game [hidden]{display:none!important}
+#lamplight-expressions .lp-game button{appearance:none;-webkit-appearance:none;font:inherit;letter-spacing:inherit;border:0;border-radius:0;margin:0;padding:0;text-align:inherit;background:transparent;color:inherit;touch-action:manipulation}
+#lamplight-expressions .lp-game .lp-stage{display:block;position:relative;width:100%;user-select:none;-webkit-user-select:none}
+#lamplight-expressions .lp-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#535556;border-bottom:1px solid #777}
+#lamplight-expressions .lp-game .lp-pick button{color:#e3e4e4;background:#121314;min-height:44px;font-size:clamp(13px,2.2cqw,17px);text-align:center;white-space:nowrap}
+#lamplight-expressions .lp-game .lp-pick button[aria-pressed="true"]{background:#e9eae8;color:#080a0a}
+#lamplight-expressions .lp-scene{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:2.02;background:#1b1d1e}
+#lamplight-expressions .lp-class,#lamplight-expressions .lp-dorm{position:absolute;inset:0;display:block;object-fit:cover;object-position:50% 40%;width:100%;height:100%}
+#lamplight-expressions .lp-person{display:block;position:absolute;top:2%;left:49%;height:137%;aspect-ratio:1/2;overflow:hidden;transform:translateX(-50%);filter:drop-shadow(0 0 .9px #e6e2dba8)}
+#lamplight-expressions .lp-person img{display:block;position:absolute;top:0;left:0;width:300%;height:100%;max-width:none;max-height:none}
+#lamplight-expressions .lp-scene[data-room="1"] .lp-person{left:29%}
+#lamplight-expressions .lp-scene[data-full="yes"] .lp-person{height:98%}
+#lamplight-expressions .lp-console{display:grid;grid-template-columns:clamp(68px,15cqw,146px) minmax(0,1fr);gap:clamp(12px,2.9cqw,32px);padding:clamp(11px,2.15cqw,22px) 3.2cqw;border-top:3px double #ddd;position:relative;background:#060707;text-align:left}
+#lamplight-expressions .lp-box{width:100%;aspect-ratio:1;align-self:start;padding:3px;display:block;border:1px solid #bdbebf;background:#0c0c0c}
+#lamplight-expressions .lp-face{display:block;width:100%;height:100%;aspect-ratio:1;position:relative;overflow:hidden;background:#151515}
+#lamplight-expressions .lp-face img{position:absolute;height:auto;max-width:none;max-height:none;display:block;filter:grayscale(1) contrast(1.08) brightness(.94)}
+#lamplight-expressions .lp-face::after{position:absolute;content:"";inset:0;background:repeating-linear-gradient(transparent 0px,transparent 2px,#0002 2px,#0002 3px);pointer-events:none}
+#lamplight-expressions .lp-main{display:block;min-width:0}
+#lamplight-expressions .lp-head {display:flex;align-items:center;gap:1em;font-size:clamp(12px,1.88cqw,17px);letter-spacing:.07em;color:#e1e2e2;line-height:1.45;font-variant-numeric:tabular-nums}
+#lamplight-expressions .lp-name{background:#e6e6e5;color:#101112;font-weight:500;letter-spacing:.14em;padding:.06em .55em .06em .69em}
+#lamplight-expressions .lp-bar{flex:1;height:1px;background:#686b6b}
+#lamplight-expressions .lp-speech{display:flex;align-items:flex-start;gap:.55em;font-size:clamp(16px,2.75cqw,26px);line-height:1.7;letter-spacing:.035em;margin-top:clamp(9px,1.65cqw,18px);min-height:3.4em;text-align:left}
+#lamplight-expressions .lp-type{overflow-wrap:anywhere;line-break:strict;word-break:normal;min-width:0}
+#lamplight-expressions .lp-chevron{color:#a4a7a8;flex-shrink:0}
+#lamplight-expressions .lp-caret{display:inline-block;vertical-align:-.03em;margin-left:.23em;background:#eee;width:.53em;height:.88em}
+#lamplight-expressions .lp-caret[data-done="yes"]{height:.15em;width:.6em}
+#lamplight-expressions .lp-tools{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.15fr;border-top:1px solid #505354;gap:1px;background:#444646}
+#lamplight-expressions .lp-game .lp-tools button{display:block;text-align:center;min-height:44px;background:#101213;color:#dddfdf;font-size:clamp(13px,1.92cqw,17px);font-weight:400;white-space:nowrap}
+#lamplight-expressions .lp-game .lp-tools button:disabled{color:#838687}
+#lamplight-expressions .lp-game .lp-tools .lp-next{background:#e5e6e5;color:#080909}
+#lamplight-expressions .lp-game .lp-tools button:active{background:#333738;color:white}
+#lamplight-expressions .lp-reader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@container (max-width:540px){
+  #lamplight-expressions .lp-scene{aspect-ratio:1.24}
+  #lamplight-expressions .lp-class{object-position:80% 50%}
+  #lamplight-expressions .lp-dorm{object-position:26% 50%}
+  #lamplight-expressions .lp-scene[data-room="1"] .lp-person{left:32%}
+  #lamplight-expressions .lp-console{grid-template-columns:clamp(64px,19cqw,86px) minmax(0,1fr)}
+}
+@container (max-width:381px){
+  #lamplight-expressions .lp-speech{min-height:5.1em}
+}
+</style>
+<script>
+(()=>{
+ const panel=document.getElementById("lamplight-expressions");
+ const el=sel=>panel.querySelector(sel);
+ const lines=[
+  {face:0,loc:0,s:"等一下。講桌上那盞燈，能不能別關？"},
+  {face:0,loc:1,s:"從我宿舍的床上，剛好能看見這扇窗。"},
+  {face:0,loc:1,s:"去年冬天，我常常讀到半夜。每次抬頭，那盞燈都還亮著。"},
+  {face:1,loc:1,s:"我一直以為，有人在陪我熬夜。",color:"#ffca80"},
+  {face:0,loc:0,s:"後來才知道，教授只是老忘了關燈。"},
+  {face:2,loc:0,s:"……今天，就當我也忘了吧。"}
+ ];
+ const words=el('.lp-words'),face=el('.lp-face img'),next=el('.lp-next'),prev=el('.lp-prev'),speed=el('.lp-tempo'),caret=el('.lp-caret');
+ const scene=el('.lp-scene'),size=el('.lp-size');
+ const portraits={a:[[74,39,355],[596,37,355],[1114,41,355]],b:[[54,57,397],[583,58,397],[1109,59,397]]};
+ const desc={a:['繫著圍巾，微微歪頭看著你','拉高圍巾，偷偷看向旁邊','放下圍巾，露出一點狡黠的笑意'],b:['抱著書，睜大眼睛','縮起肩，將書往上拉','抱著書，瞇起眼睛笑了']};
+ let full=false,selected='a',n=0;
+ function choose(id){
+   selected=id;
+   for(const key of Object.keys(portraits)){
+     el('.lp-'+key).hidden=key!==id;
+     el('.lp-opt-'+key).setAttribute('aria-pressed',String(key===id));
+   }
+   const pose=lines[n].face;
+   const img=el('.lp-'+id),[x,y,d]=portraits[id][pose];
+   img.style.left=(-100*pose)+'%';
+   img.alt=desc[id][pose];
+   if(face.src!==img.src) face.src=img.src;
+   face.style.width=153600/d+'%';
+   face.style.left=-100*x/d+'%';
+   face.style.top=-100*y/d+'%';
+   el('.lp-choice').textContent=img.alt;
+ }
+ Object.keys(portraits).forEach(key=>el('.lp-opt-'+key).addEventListener('click',()=>choose(key)));
+ size.addEventListener('click',()=>{
+   full=!full;
+   scene.dataset.full=full?'yes':'no';
+   size.setAttribute('aria-pressed',String(full));
+ });
+ choose('a');
+ const pace=[74,37,110], labels=['×1','×2','慢'], names=['標準','快速','慢速'];
+ let rate=0,timer=0,index=0,letters=[],running=false,started=false;
+ function finish(){
+   clearTimeout(timer);timer=0;running=false;
+   words.textContent=lines[n].s;caret.dataset.done='yes';
+   next.textContent=n===lines.length-1?'從頭讀':'下一句';
+   el('.lp-stage').setAttribute('aria-label',next.textContent);
+   el('.lp-reader').textContent='同學，'+lines[n].s;
+ }
+ function step(){
+   if(!running)return;
+   const glyph=letters[index++];
+   words.textContent+=glyph;
+   if(index>=letters.length){finish();return}
+   const weight='，、'.includes(glyph)?2.2:'。……？'.includes(glyph)?3.3:1;
+   timer=setTimeout(step,Math.round(pace[rate]*weight));
+ }
+ function play(){
+   clearTimeout(timer);started=true;
+   const cue=lines[n];
+   choose(selected);
+   el('.lp-class').hidden=cue.loc!==0;
+   el('.lp-dorm').hidden=cue.loc!==1;
+   el('.lp-ct').textContent=String(n+1).padStart(2,'0')+' / '+String(lines.length).padStart(2,'0');
+   scene.dataset.room=String(cue.loc);
+   words.style.color=cue.color||'#ffffff';
+   words.textContent='';caret.dataset.done='no';
+   el('.lp-reader').textContent='';
+   next.textContent='顯示整句';prev.disabled=n===0;
+   el('.lp-stage').setAttribute('aria-label','顯示整句');
+   letters=Array.from(cue.s);index=0;running=true;step();
+ }
+ function forward(){if(running){finish();return}n=(n+1)%lines.length;play()}
+ next.addEventListener('click',forward);
+ el('.lp-stage').addEventListener('click',forward);
+ prev.addEventListener('click',()=>{if(n>0){n--;play()}});
+ el('.lp-replay').addEventListener('click',play);
+ speed.addEventListener('click',()=>{
+   rate=(rate+1)%pace.length;
+   speed.textContent='字速 '+labels[rate];
+   speed.setAttribute('aria-label','字速，'+names[rate]);
+ });
+ if(typeof IntersectionObserver==='function'){
+   const obs=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.isIntersecting)){obs.disconnect();if(!started)play()}
+   },{threshold:.1});obs.observe(panel);
+ }else{play()}
+})();
+</script>
+
+</html>

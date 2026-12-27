@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IWT · 校園美術方向</title>
+<link rel="stylesheet" href="base.css">
+<nav><a href="index.html">← 試演目錄</a><span>IWT　／　校園美術方向</span></nav>
+<div id="novel-study-ash" lang="zh-Hant">
+  <div class="novel-screen" aria-label="黑白終端機對話試演">
+    <div class="ash-frame">
+      <div class="ash-shot">
+        <div class="ash-ground">
+          <img alt="講堂，成排的木桌朝著同一塊黑板" src="../art/concept/lecture-hall.png">
+          <img alt="圖書館，古老的書架旁設有氣送筒和檢索機" src="../art/concept/library.png" hidden>
+          <img alt="庭院，兩棟不同時代的建築以連廊和管線相接" src="../art/concept/campus.png" hidden>
+          <img alt="宿舍，一床疊好，一床攤開了書和被子" src="../art/concept/dormitory.png" hidden>
+        </div>
+        <div class="ash-grain"></div>
+        <img class="ash-student" src="../renpy/LamplightCast/game/art/O.png" alt="抱書的短髮大學生，復古像素與歐洲漫畫風格的試畫">
+      </div>
+    </div>
+    <div class="ash-text">
+      <div class="ash-top"><span class="ash-name">同學</span><span class="ash-dash"></span><span class="ash-count">01 / 04</span></div>
+      <div aria-live="polite" aria-atomic="true" class="ash-line"><span class="ash-terminal" aria-hidden="true">&gt;</span><div class="ash-body">我沒有在<em>等你</em>。我在看書。</div></div>
+    </div>
+  </div>
+  <div class="ash-row">
+    <div class="viz-row">
+      <button class="btn" type="button" data-move="-1">上一句</button>
+      <button class="btn" type="button" data-move="0">重播演出</button>
+      <button class="btn btn-primary" type="button" data-move="1">下一句</button>
+    </div>
+    <label class="form-check"><input class="form-check-input" type="checkbox" checked><span class="form-check-label">立繪</span></label>
+  </div>
+  <div class="ash-options">
+    <label class="form-label">概念美術 · 校園印象
+      <select class="form-select" name="setting">
+        <option>講堂的秩序</option><option>書庫的傳承</option><option>管線的規模</option><option>宿舍的私密感</option>
+      </select>
+    </label>
+    <label class="form-label">背景美術 · 光與質感
+      <select class="form-select" name="light">
+        <option>暖色手繪</option><option>冷灰暮色</option><option>黑白網點</option><option>褪色舊照片</option>
+      </select>
+    </label>
+    <label class="form-label">視覺演出 · 對話節奏
+      <select class="form-select" name="effect">
+        <option>固定鏡頭</option><option selected>停半拍再說</option><option>緩慢推近</option><option>訊號短暫錯位</option>
+      </select>
+    </label>
+    <label class="form-label">系統文字 · 顏色的含義
+      <select class="form-select" name="ink">
+        <option>純白對照</option><option>每人一色</option><option>隨情緒變色</option><option selected>真心話才顯色</option>
+      </select>
+    </label>
+  </div>
+  <div class="ash-caption text-small" aria-live="polite"></div>
+</div>
+<style>
+#novel-study-ash {display:grid;gap:calc(.75 * var(--font-size-base));min-width:0}
+#novel-study-ash .novel-screen {color-scheme:dark; background:#090a0b;color:#f3f3ee;overflow:hidden;container-type:inline-size;font-family:"SFMono-Regular","Consolas","Noto Sans Mono CJK TC","PingFang TC",monospace}
+#novel-study-ash .ash-frame {position:relative;aspect-ratio:2.31;overflow:hidden}
+#novel-study-ash .ash-shot, #novel-study-ash .ash-ground, #novel-study-ash .ash-grain {position:absolute;inset:0;overflow:hidden}
+#novel-study-ash .ash-shot {transform-origin:53% 32%}
+#novel-study-ash .ash-ground {background:#283a4e}
+#novel-study-ash .ash-ground img {width:100%; height:100%;object-fit:cover;object-position:50% 33%;display:block}
+#novel-study-ash [hidden]{display:none!important}
+#novel-study-ash .ash-ground[data-variant-light="1"] img {filter:saturate(.38) brightness(.87) contrast(1.03);mix-blend-mode:luminosity}
+#novel-study-ash .ash-ground[data-variant-light="2"] img {filter:grayscale(1) contrast(1.34) brightness(1.15)}
+#novel-study-ash .ash-ground[data-variant-light="2"] + .ash-grain {background:radial-gradient(circle, #08090a85 .69px,transparent .9px) 0 0 / 3px 3px;mix-blend-mode:multiply}
+#novel-study-ash .ash-ground[data-variant-light="3"] img {filter:sepia(.88) saturate(.68) contrast(.78) brightness(1.12)}
+#novel-study-ash .ash-ground[data-variant-light="3"] + .ash-grain {background:radial-gradient(ellipse at center, #d59b5911 10%, #411e0772 105%)}
+#novel-study-ash .ash-student {position:absolute;top:3.8%;left:52%;height:146%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain}
+#novel-study-ash .ash-text {padding:clamp(11px,2cqw,22px) 4.2cqw clamp(14px,3.1cqw,30px);border-top:2px solid #e3e3e3;box-shadow:inset 0 3px #090a0b,inset 0 4px #8f8f8f}
+#novel-study-ash .ash-top {display:flex;align-items:center;gap:12px;font-size:clamp(12px,1.78cqw,16px);letter-spacing:.07em;line-height:1.5;font-variant-numeric:tabular-nums}
+#novel-study-ash .ash-name {padding:.04em .68em;background:#f0f0ee;color:#0b0c0d;font-weight:500}
+#novel-study-ash .ash-dash {height:1px;background:#727272;flex:auto}
+#novel-study-ash .ash-line {margin-top:clamp(8px,1.95cqw,18px);display:flex;gap:.7em;font-weight:400;letter-spacing:.045em;font-size:clamp(15px,2.72cqw,25px);line-height:1.6}
+#novel-study-ash .ash-terminal {letter-spacing:0}
+#novel-study-ash .ash-body {line-break:strict}
+#novel-study-ash .ash-body em {font-style:normal;color:var(--mark,#ffbc72);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+#novel-study-ash .ash-body .ash-end:after {content:"";margin-left:.16em;display:inline-block;width:.55em;height:.92em;vertical-align:-.08em;background:#eee}
+#novel-study-ash .ash-body .ash-end {white-space:nowrap}
+#novel-study-ash .ash-row {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35em}
+#novel-study-ash .ash-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--font-size-base) * .65) var(--font-size-base)}
+#novel-study-ash .ash-caption {color:var(--muted-foreground);min-height:1.45em}
+@container (max-width:510px){
+#novel-study-ash .ash-frame {aspect-ratio:1.78}
+#novel-study-ash .ash-line {min-height:3.2em}
+#novel-study-ash .ash-student{height:136%}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('novel-study-ash');
+const find=q=>root.querySelector(q);
+const all=q=>Array.from(root.querySelectorAll(q));
+const room=find('.ash-ground'), screens=all('.ash-ground img'), shot=find('.ash-shot'), person=find('.ash-student'), body=find('.ash-body'), card=find('.ash-caption');
+const [world,light,motion,accent]=all('select');
+const lines=[
+ ['同學','我沒有在','等你','。我在看書。','掩飾','#f7a8bd'],
+ ['我','可是你一整個下午，','都沒翻頁','。','好奇','#a3e5c1'],
+ ['同學','那你呢？','你怎麼知道','我沒翻頁？','意外','#ffe383'],
+ ['我','……我的書，','也','還在第一頁。','難為情','#ffada3']
+];
+let current=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function show(play){
+ const [speaker,head,core,tail,mood,tint]=lines[current];
+ const mode=accent.selectedIndex, fx=motion.selectedIndex;
+ const personColor=speaker==='同學'?'#ffbd7c':'#9ad7ff';
+ for (const a of shot.getAnimations()) a.cancel();
+ shot.style.transform='';
+ screens.forEach((im,k)=>im.hidden=k!==world.selectedIndex);
+ room.dataset.variantLight=String(light.selectedIndex);
+ person.hidden=!find('input').checked;
+ find('.ash-name').textContent=speaker;
+ find('.ash-count').textContent='0'+(current+1)+' / 04';
+ body.replaceChildren(document.createTextNode(head));
+ const rest=document.createElement('span');
+ const key=document.createElement(mode===0?'span':'em');
+ key.textContent=core;
+ const middle=document.createTextNode(tail.slice(0,-1));
+ const end=document.createElement('span');
+ end.className='ash-end';
+ end.textContent=tail.slice(-1);
+ rest.append(key,middle,end);body.append(rest);
+ body.style.color=mode===1?personColor:'#f3f3ee';
+ body.style.setProperty('--mark',mode===2?tint:personColor);
+ key.style.textDecoration=mode===1?'none':'';
+ card.textContent=['純白對照，僅用語句和停頓表達語氣。','人物色固定，同學是琥珀色，「我」是淡藍色。','此刻的語氣是「'+mood+'」，情緒改變時，字色也跟著變。','「'+core+'」洩露了心意。底線標出關鍵詞，顏色跟著說話者。'][mode];
+ if(fx===2)shot.style.transform='scale(1.115)';
+ if(!play||reduce.matches||!shot.animate)return;
+ if(fx===1)rest.animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:690,fill:'none'});
+ if(fx===2)shot.animate([{transform:'scale(1)'},{transform:'scale(1.115)'}],{duration:1900,easing:'cubic-bezier(.25,.1,.3,1)'});
+ if(fx===3){
+   const slice=shot.cloneNode(true);
+   slice.setAttribute('aria-hidden','true');
+   shot.parentElement.appendChild(slice);
+   slice.style.clipPath='inset(21% 0 63% 0)';
+   const anim=slice.animate([
+    {clipPath:'inset(22% 0 67% 0)',transform:'translateX(1.7%)'},
+    {clipPath:'inset(39% 0 54% 0)',transform:'translateX(-2%)'},
+    {clipPath:'inset(60% 0 27% 0)',transform:'translateX(1%)'},
+    {clipPath:'inset(63% 0 35% 0)',transform:'none'}
+   ],{duration:590,easing:'steps(4,end)'});
+   anim.onfinish=anim.oncancel=()=>slice.remove();
+ }
+}
+function refresh(play=true){
+ for(const copy of all('.ash-shot[aria-hidden]'))copy.remove();
+ show(play);
+}
+all('[data-move]').forEach(b=>b.addEventListener('click',()=>{current=(current+lines.length+Number(b.dataset.move))%lines.length;refresh()}));
+all('select, input').forEach(field=>field.addEventListener('change',()=>refresh(field===motion)));
+show(false);
+})();
+</script>
+
+</html>
