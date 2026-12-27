@@ -1,7 +1,7 @@
 # I, Written Twice ｜ 寫了兩遍的我
 # 閱讀與演出校對用。歷版試作在 renpy/，保留各自的儲存空間。
 define config.name = "I, Written Twice"
-define config.version = "0.4-study"
+define config.version = "0.5-study"
 define config.screen_width = 1280
 define config.screen_height = 720
 define config.save_directory = "IWT-Reading-Study-01"
@@ -28,6 +28,8 @@ label start:
         call iwt_opening
     elif _return == "duo":
         call margins
+    elif _return == "expressions":
+        call screen iwt_expressions
     else:
         $ renpy.quit()
     jump start
@@ -42,7 +44,7 @@ screen iwt_index():
         text "I, WRITTEN TWICE   /   IWT" font lamp_font size 21 color "#c1c4c1"
         text "寫了兩遍的我" font lamp_font size 55 color "#ffffff"
         null height 25
-        for caption, result in (("01   開場獨白　／　試寫稿 01", "read"), ("02   頁邊　　　／　姊妹同場試演", "duo"), ("00   離開", "exit")):
+        for caption, result in (("01   開場獨白　／　試寫稿 01", "read"), ("02   頁邊　　　／　姊妹同場試演", "duo"), ("03   姊妹　　　／　八種表情", "expressions"), ("00   離開", "exit")):
             textbutton caption:
                 xsize 700
                 padding (18, 12)

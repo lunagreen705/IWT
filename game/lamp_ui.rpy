@@ -1,21 +1,39 @@
 define lamp_font = "fonts/NotoSansMonoCJKtc-Regular.otf"
 
 init python:
-    # 每張原稿各有三格。座標為頭像的左上角和正方形邊長。
+    # 每個圖集為 (檔名, 每格寬, 各格的頭像方框)。方框座標相對該格左上角。
     lamp_art = {
-        "sister": ("art/book.png", ((54, 57, 397), (583, 58, 397), (1109, 59, 397))),
-        "classmate": ("art/scarf.png", ((74, 39, 355), (596, 37, 355), (1114, 41, 355))),
+        "sister": (
+            ("art/book.png",       512, ((54, 57, 397), (71, 58, 397), (85, 59, 397))),
+            ("art/book_04_06.png", 512, ((58, 56, 397), (58, 57, 397), (58, 65, 397))),
+            ("art/book_07_08.png", 627, ((78, 70, 486), (78, 72, 486))),
+        ),
+        "classmate": (
+            ("art/scarf.png",       512, ((74, 39, 355), (84, 37, 355), (90, 41, 355))),
+            ("art/scarf_04_06.png", 512, ((74, 39, 355), (74, 39, 355), (74, 39, 355))),
+            ("art/scarf_07_08.png", 627, ((92, 47, 435), (92, 47, 435))),
+        ),
     }
+    lamp_expressions = ("平常", "遮掩", "微笑", "疑惑", "不滿", "難過", "驚訝", "沉思")
+
+    def lamp_frame(key, pose):
+        if 0 <= pose < len(lamp_expressions):
+            for source, width, crops in lamp_art[key]:
+                if pose < len(crops):
+                    x, y, side = crops[pose]
+                    left = width * pose
+                    return (source, (left, 0, width, width * 2), (left + x, y, side, side))
+                pose -= len(crops)
+        raise IndexError("Invalid IWT expression")
 
     def lamp_portrait(key, pose):
-        source, coords = lamp_art[key]
-        x, y, side = coords[pose]
-        tile = Transform(source, crop=(x, y, side, side))
+        source, body, face = lamp_frame(key, pose)
+        tile = Transform(source, crop=face)
         return Transform(tile, xysize=(134, 134), matrixcolor=SaturationMatrix(0.0))
 
     def lamp_actor(key, pose):
-        source = lamp_art[key][0]
-        tile = Transform(source, crop=(512 * pose, 0, 512, 1024))
+        source, body, face = lamp_frame(key, pose)
+        tile = Transform(source, crop=body)
         return Transform(tile, xysize=(350, 700) if key == "classmate" else (307, 614))
 
 screen lamp_sisters():

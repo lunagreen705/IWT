@@ -5,7 +5,6 @@ import argparse
 import ast
 import json
 import re
-import struct
 import textwrap
 from check_handoff import verify_handoff
 from fonts import NAME, FULL, FONTDIRS, original
@@ -53,13 +52,8 @@ def check_project(base=None):
                 ast.parse(ln.strip()[2:])
     ui = (game / "lamp_ui.rpy").read_text(encoding="utf-8")
     block = textwrap.dedent(ui.split("init python:")[1].split("screen lamp_sisters")[0])
-    data = ast.literal_eval(ast.parse(block).body[0].value)
-    for key, art in (("classmate", "art/scarf.png"), ("sister", "art/book.png")):
-        filename, crops = data[key]
-        check(filename == art and len(crops) == 3, key)
-        for index, (x, y, side) in enumerate(crops):
-            check(index * 512 <= x and x + side <= (index + 1) * 512 and 0 <= y <= 1024 - side, key)
-        check(struct.unpack(">II", (game / art).read_bytes()[16:24]) == (1536, 1024), art)
+    from check_expressions import check_expressions
+    check_expressions(game, block)
     web = (ROOT / "web/04.html").read_text(encoding="utf-8")
     cues = json.loads(re.search(r"const lines=(\[.*?\]);", web, re.S)[1])
     script = (game / "script.rpy").read_text(encoding="utf-8")
