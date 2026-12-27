@@ -72,7 +72,9 @@ function iwtClassroom(canvas,make,art,cues,mobile){
   const [nx,ny,nw,nh,ns]=big?[305,T+48,170,78,47]:[208,T+24,94,36,24];
   rect(nx,ny,nw,nh,'#e6e6e5');
   text(cue.name,nx+nw/2,ny+nh/2+Math.round(ns*.38),ns,'#080808','center');
-  rect(nx+nw+20,ny+nh/2,big?476:795,big?2:1,'#777');
+  const gap=cue.code?(big?207:116):0;
+  if(cue.code)text(cue.code,nx+nw+20,ny+nh/2+(big?14:8),big?40:22,'#bbb');
+  rect(nx+nw+20+gap,ny+nh/2,(big?476:795)-gap,big?2:1,'#777');
   text(('0'+(n+1)).slice(-2)+' / 07',big?1230:1222,ny+nh/2+(big?16:8),big?43:23,'#e1e1e1','right');
 
 

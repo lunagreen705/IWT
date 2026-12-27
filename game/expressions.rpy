@@ -10,7 +10,7 @@ screen iwt_expressions():
     add lamp_actor("classmate", older) xpos 436 xanchor 0.5 ypos 8
     add lamp_actor("sister", younger) xpos 836 xanchor 0.5 ypos 79
 
-    for x0, heading, actor_id, current, target in ((0, "姊姊", "classmate", older, "older"), (1040, "妹妹", "sister", younger, "younger")):
+    for x0, heading, actor_id, current, target in ((0, "02  維拉", "classmate", older, "older"), (1040, "03  米拉", "sister", younger, "younger")):
         fixed:
             xpos x0
             xysize (240, 720)

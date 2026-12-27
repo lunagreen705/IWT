@@ -1,7 +1,7 @@
 # I Wonder, Too ｜ 我也想知道
 # 閱讀與演出校對用。歷版試作在 renpy/，保留各自的儲存空間。
 define config.name = "我也想知道 ／ I Wonder, Too"
-define config.version = "0.6-study"
+define config.version = "0.7-study"
 define config.screen_width = 1280
 define config.screen_height = 720
 define config.save_directory = "IWT-Reading-Study-01"
@@ -11,10 +11,19 @@ default classmate_pose = 0
 default sister_pose = 0
 
 define iwt_voice = Character(None, screen="iwt_read")
-define classmate_name = "同學"
-define sister_name = "妹妹"
-define classmate = Character(classmate_name, screen="lamp_say")
-define sister = Character(sister_name, screen="lamp_say")
+define classmate_name = "維拉"
+define sister_name = "米拉"
+
+transform iwt_stein_blink:
+    alpha 1.0
+    linear 0.75 alpha 0.24
+    linear 0.75 alpha 1.0
+    repeat
+
+# 文字顯示完畢才交給引擎顯示翻頁游標。
+define iwt_stein_turn = ConditionSwitch("iwt_host == 2", At(Transform(Solid("#60db9f"), xysize=(43, 4)), iwt_stein_blink), "iwt_host == 3", Transform(Solid("#ee3f50"), xysize=(20, 20)), "True", Null())
+define classmate = Character(classmate_name, screen="lamp_say", ctc=iwt_stein_turn)
+define sister = Character(sister_name, screen="lamp_say", ctc=iwt_stein_turn)
 image lamp classroom = Transform("art/classroom.png", xysize=(1280, 720))
 image iwt dark = Solid("#080909")
 
@@ -41,6 +50,7 @@ screen iwt_index():
     modal True
     add "art/classroom.png" xysize (1280, 720)
     add Solid("#050606cc")
+    use iwt_stein_selector
     vbox:
         pos (110, 98)
         spacing 14

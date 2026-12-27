@@ -36,10 +36,11 @@ function iwtRender(canvas,make,art,sections,mobile){
    if(done&&!quiet&&t%1.26>1.02)return;const h=done?Math.max(4,z*.108):z*.83;
    strip(Math.round(x+z*.08),Math.round(y+2-h),Math.round(z*.51),Math.round(h),c)
  }
- function write(s,n,x,y,z,dy,width,c,t,quiet){
+ function write(s,n,x,y,z,dy,width,c,t,quiet,turn){
     let endX=x,endY=y;
     for(let j=0;j<n;j+=width){let r=s.slice(j,Math.min(n,j+width));endY=y+Math.floor(j/width)*dy;txt(r,x,endY,z,c);endX=x+r.length*z}
-    caret(endX,endY,z,c,n>=s.length,t,quiet)
+    if(turn && n===s.length)turn(endX,endY,z,t,quiet);
+    else caret(endX,endY,z,c,n>=s.length,t,quiet)
  }
  function count(cue,t,fx){
    if(fx&&cue.form==='seek'){
@@ -252,7 +253,7 @@ function iwtRender(canvas,make,art,sections,mobile){
      let x=mobile?364:246,y=mobile?1111:643;
      txt('>',mobile?305:208,y,z,'#aaa');
      if(fx)margin(cue,t,x,y,z);
-     write(cue.s,n,x,y,z,mobile?88:48,mobile?15:29,tc,t,quiet);
+     write(cue.s,n,x,y,z,mobile?88:48,mobile?15:29,tc,t,quiet,opts.turn);
    }else{
      monoHeader(index,cues.length);
      if(fx&&cue.form==='seek')seek(cue,n,t,quiet);

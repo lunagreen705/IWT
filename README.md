@@ -1,6 +1,6 @@
 # 我也想知道
 
-**I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.6-study
+**I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.7-study
 
 > 我想當那個開頭的人。
 >
@@ -12,19 +12,27 @@
 
 距離鎖門還有十分鐘。我想往舊校舍去。
 
-[讀 04-B 開場](writing/opening.md) · [主角 01](docs/protagonist.md) · [學院與人物](docs/world-and-cast.md) · [片名與創作](docs/creative.md) · [點線面](docs/interface.md)
+[讀 04-B 開場](writing/opening.md) · [主角 01](docs/protagonist.md) · [史坦因姊妹與三組關係](docs/stein.md) · [學院與人物](docs/world-and-cast.md) · [片名與創作](docs/creative.md) · [點線面](docs/interface.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
+
+## 史坦因姊妹　／　0.7
+
+[看 28 秒主場短片](art/stein.mp4) · [開啟網頁試演](web/07.html) · [介面規格](docs/interface.md)
+
+在〈頁邊〉裡，維拉把圍巾拉高，米拉把書抱高。說話的人換了，主場仍可以留在同一個人身上。
+
+下載完整倉庫後用瀏覽器開啟 [web/index.html](web/index.html)，選「史坦因姊妹」。按 **2** 或 **3** 切換維拉的水平線與米拉的雙層方框，按 **G** 比較彩窗草圖。按 **1** 看 01 的獨白，切換綠線留下前後。試演從第六句起，按 **Home** 從第一句讀。GitHub 的 HTML 檔案頁只顯示原始碼。
 
 ## 讀劇本與試演
 
 將完整倉庫放入 Ren’Py Launcher 的專案目錄，選擇 **IWT**。主選單可在「點線面」與「純字色」間切換。
 
 1. **開場獨白**　從中央教務終端 04-B 讀到第一章扉頁。點擊或按空白鍵前進。欣喜與好奇各有一次顯色演出。
-2. **頁邊**　姊妹在教室裡談一本書。第七句的琥珀色細線會在「空白」兩字下方斷開。
+2. **頁邊**　可先在主選單右側選原版、維拉或米拉主場，再讀姊妹在教室裡談一本書的七句對話。第七句的琥珀色細線會在「空白」兩字下方斷開。
 3. **姊妹**　獨立切換每人八張立繪與灰階頭像。共 64 種同場組合。
 
-想先看顯色效果，可以直接下載 [21 秒無聲短片](art/point-line-plane.mp4)。也可下載完整倉庫，在瀏覽器開啟 [web/index.html](web/index.html)，選 [0.6 點線面](web/06.html)。網頁提供兩段開場節選與完整〈頁邊〉，支援橫直式排版及同句比較。GitHub 的網頁檔案頁會顯示原始碼。
+想看 0.6 的情緒顯色，可以直接下載 [21 秒無聲短片](art/point-line-plane.mp4)。也可下載完整倉庫，在瀏覽器開啟 [web/index.html](web/index.html)，選 [0.6 點線面](web/06.html)。網頁提供兩段開場節選與完整〈頁邊〉，支援橫直式排版及同句比較。
 
 ## 創作與製作
 

@@ -4,7 +4,7 @@
 
 ## 確認的姊妹形象
 
-| 姊姊 · 主角的學院同學 | 妹妹 · 同學的妹妹 |
+| 02 維拉・史坦因 · 姊姊 | 03 米拉・史坦因 · 妹妹 |
 | --- | --- |
 | ![姊姊](../game/art/scarf.png) | ![妹妹](../game/art/book.png) |
 | [指定圖二](reference/classmate.webp) | [指定圖一](reference/sister.webp) |
@@ -27,6 +27,10 @@
 | ![講堂](concept/lecture-hall.png) | ![宿舍](concept/dormitory.png) |
 | [陰雨教室](../game/art/classroom.png) | [宿舍雨窗](../renpy/Lamplight/game/art/dormitory.png) |
 | ![教室](../game/art/classroom.png) | ![窗景](../renpy/Lamplight/game/art/dormitory.png) |
+
+## 0.7 史坦因姊妹
+
+[主場試演](../web/07.html) 共用上方兩組立繪與陰雨教室。[人物設定](../docs/stein.md) 收錄服裝、物件、哥德彩窗與三組關係。維拉的綠色水平線和米拉的雙層紅框屬於介面層。〈頁邊〉的琥珀色屬於那一句話。[演出規格](../docs/interface.md) 另列 01 留痕及手動微震的使用條件。
 
 ## 0.6 顯色與窗紋
 

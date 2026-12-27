@@ -8,6 +8,7 @@ import re
 import textwrap
 from check_handoff import verify_handoff
 from check_ink import check_ink
+from check_stein import check_stein
 from fonts import NAME, FULL, FONTDIRS, original
 from build_opening import ROOT, TARGET, passages, render
 
@@ -67,6 +68,7 @@ def check_project(base=None):
             expected = "{color=" + cue["color"].upper() + "}" + expected + "{/color}"
         check(text == expected, i)
     check_ink(check, cues)
+    check_stein(check)
     for doc in [*ROOT.rglob("*.md"), *ROOT.glob("web/*.html")]:
         src = doc.read_text(encoding="utf-8")
         for match in re.findall(r'(?:\]\(|src="|href=")([^)"]+)(?:\)|")', src):
