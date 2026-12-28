@@ -72,10 +72,12 @@ def render():
     stage_ids = dict(zip(LOCATIONS, ("op01_terminal", "op02_room", "op03_corridor", "op04_window", "op05_return")))
     page = 0
     used = []
+    index = {}
     for kind, data in events():
         if kind == "scene":
             body.extend(["", '    $ iwt_location = "' + data + '"'])
-            body.append(f'    $ iwt_enter("{stage_ids[data]}")')
+            location, stage = data, stage_ids[data]
+            body.append(f'    $ iwt_enter("{stage}")')
         elif kind == "direction":
             body.append("    # " + data)
         else:
@@ -84,7 +86,9 @@ def render():
             motif = "terminal" if kind == "terminal" else highlights.get(data[0])
             page += 1
             if kind == "terminal" and "錯誤代碼 09" in data[0]:
+                stage = "op01_error09"
                 body.append('    $ iwt_enter("op01_error09")')
+            index[page] = (location, stage, motif, data[0][:30])
             body.append(f'    $ save_name = "開場 {page:02d} ／ " + iwt_location')
             if motif:
                 body.append(f'    $ iwt_motif = "{motif}"')
@@ -97,9 +101,13 @@ def render():
     if used != ["terminal", "terminal", "rise", "seek"]:
         raise ValueError("請同步 04-B 終端與 web/ink/cues.js 的兩句顯色台詞")
     body += ["    $ iwt_enter(None)", "    $ iwt_page = 0", "    $ iwt_timepoint('扉頁')",
+             "    $ iwt_remember('opening', 'window_card')",
              "    $ preferences.afm_enable = False", "    $ renpy.stop_skipping()", "label iwt_resume_chapter:", '    $ save_name = "第一章 ／ 扉頁"',
              "    scene iwt dark", "    if not persistent.iwt_reduced:", "        with fade",
              "    call screen iwt_chapter_one", '    if _return == "day":', "        jump iwt_day", "    return", ""]
+    body.extend(["# 僅供排演台取用。台詞仍只從 04-B 生成。", "init python:", "    iwt_page_index = {"])
+    body.extend(f"        {n}: {entry!r}," for n, entry in index.items())
+    body.extend(["    }", ""])
     return "\n".join(body)
 
 

@@ -66,3 +66,4 @@ init python:
     def iwt_enter(event):
         store.iwt_event = event
         iwt_audio(event)
+        iwt_remember_event(event)

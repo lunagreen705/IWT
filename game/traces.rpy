@@ -1,14 +1,30 @@
 # 試玩只驗證維拉的口氣。詞句取自 docs/play.md，選項去向不從文字推論。
 init python:
-    def iwt_stay_line(traces):
-        if "vera" in traces:
-            return "我知道很晚了。再一分鐘就好。"
-        return "等一下。我還想看下一頁。"
+    # 只記遇到的痕跡。多個痕跡並存時，由編劇為該句明確指定口氣。
+    iwt_stay_lines = {
+        "nora": "等一下。我還想看下一頁。",
+        "vera": "我知道很晚了。再一分鐘就好。",
+        "mila": "你也想知道下一頁寫了什麼吧？",
+        "laurent": "如果您不趕時間，請容我再查一筆。",
+        "gideon": "數字對不上。查完再走。",
+        "aurelia": "還差一筆。我們一起看完吧。",
+    }
+
+    def iwt_learn(traces, name):
+        if name not in iwt_stay_lines or name == "nora":
+            raise ValueError("未知的留痕：" + name)
+        return traces if name in traces else traces + (name,)
+
+    def iwt_stay_line(traces, voice=None):
+        if voice is None:
+            voice = traces[0] if len(traces) == 1 else "nora"
+        return iwt_stay_lines[voice if voice in traces else "nora"]
 
 screen iwt_trial_header(title, code):
     use iwt_panel(title, code)
     use iwt_storage_keys
     text "獨立試段    /    舊翼索引" style "iwt_note" pos (66, 662)
+    textbutton "本局線索" style "iwt_small" pos (661,652) action ShowMenu("iwt_notebook")
     textbutton "回退" style "iwt_small" pos (851, 652) action Rollback()
     textbutton "選單" style "iwt_small" pos (1041, 652) action ShowMenu("iwt_pause")
     key "game_menu" action ShowMenu("iwt_pause")
@@ -42,7 +58,7 @@ screen iwt_night():
     vbox:
         pos (86, 424)
         spacing 12
-        textbutton iwt_stay_line(iwt_traces) style "iwt_option" action Return("stay")
+        textbutton iwt_stay_line(iwt_traces, "vera") style "iwt_option" action Return("stay")
         textbutton "先把圖紙收起來。" style "iwt_option" action Return("leave")
     if "vera" in iwt_traces:
         add Solid("#39b87e") pos (64, 637) xysize (1152, 4)
@@ -77,7 +93,7 @@ screen iwt_timing():
     key "game_menu" action Hide("iwt_timing")
 
 label iwt_day:
-    $ iwt_phase = "白天"
+    $ iwt_arrive("day")
     $ save_name = "白天 ／ 借閱索引"
     call screen iwt_desk
     if _return != "stay":
@@ -86,25 +102,26 @@ label iwt_day:
 label iwt_resume_vera:
     call screen iwt_desk(heard=True)
     $ iwt_voice.add_history("adv", "維拉", "再一分鐘就好。")
-    $ iwt_traces = ("vera",)
+    $ iwt_traces = iwt_learn(iwt_traces, "vera")
 label iwt_take_index:
-    $ iwt_clues = ("W-17",)
+    $ iwt_clues = iwt_record(iwt_clues, "W-17")
     jump iwt_lookup
 
 label iwt_night:
-    $ iwt_phase = "深夜"
+    $ iwt_arrive("night")
     $ save_name = "深夜 ／ 舊翼"
     call screen iwt_night
     if _return != "stay":
         jump iwt_finish
-    $ iwt_voice.add_history("adv", "諾拉", iwt_stay_line(iwt_traces))
+    $ iwt_voice.add_history("adv", "諾拉", iwt_stay_line(iwt_traces, "vera"))
     $ save_name = "深夜 ／ 圖紙對照"
 label iwt_resume_overlay:
     call screen iwt_overlay
-    $ iwt_clues += ("window",)
+    $ iwt_clues = iwt_record(iwt_clues, "window")
 label iwt_finish:
     $ iwt_timepoint("試玩結束")
     $ save_name = "試玩結束"
 label iwt_resume_end:
     call screen iwt_trial_end("window" in iwt_clues)
+    $ iwt_finish_trial()
     return

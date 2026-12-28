@@ -10,7 +10,7 @@ testcase silent_wiring:
     pause 0.25
     click "返回"
     assert screen "iwt_read" timeout 3.0
-    pause 0.15
+    move pos (582, 395)
     advance until eval (iwt_event == "op02_room") timeout 10.0
     assert eval (renpy.music.get_playing("iwt_room") == "audio/amb/amb_boiler.ogg") timeout 2.0
     click "選單"
@@ -27,3 +27,15 @@ testcase silent_wiring:
     assert eval (renpy.music.get_playing("iwt_detail") == "audio/sfx/sfx_capsule.ogg" and renpy.music.get_playing("sound") == "audio/sfx/sfx_bell.ogg") timeout 2.0
     advance until screen "iwt_chapter_one" timeout 10.0
     assert eval (not any(renpy.music.is_playing(c) for c in ("sound", "music", "iwt_room", "iwt_detail"))) timeout 2.0
+    click "回主選單"
+    click "回顧"
+    click id "review_music"
+    assert eval ("bgm_old_wing" in iwt_collection("bgm_"))
+    click "播放"
+    assert eval (renpy.music.get_playing("music") == "audio/bgm/bgm_old_wing.ogg") timeout 3.0
+    click "停止"
+    assert eval (not renpy.music.is_playing("music")) timeout 3.0
+    click "播放"
+    click "返回"
+    assert screen "main_menu" timeout 4.0
+    assert eval (not renpy.music.is_playing("music")) timeout 3.0

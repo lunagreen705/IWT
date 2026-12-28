@@ -17,6 +17,28 @@ def table(filename, key):
 
 
 def check_runtime(check):
+    profiles = table("cast.rpy", "iwt_profiles")
+    lines = table("traces.rpy", "iwt_stay_lines")
+    cast = (ROOT / "docs/world-and-cast.md").read_text(encoding="utf-8")
+    play = (ROOT / "docs/play.md").read_text(encoding="utf-8")
+    check([row[0] for row in profiles] == list(lines) and len(lines) == 6, "cast and voice codes")
+    for actor, name, code, colour, _, _, _ in profiles:
+        check(name in cast and code in cast and lines[actor] in play, "cast " + code)
+        check(re.fullmatch(r"#[0-9a-f]{6}", colour), "cast colour")
+    from cue_sheet import cue_rows
+    cuesheet = list(cue_rows())
+    check([n for n, _, _, start, *_ in cuesheet if start] == [1, 8, 20, 38, 54, 68], "cue anchors")
+    check([r[0] for r in cuesheet if r[5]] == [20, 21, 22, 38, 54, 55, 68, 70], "camera cuts")
+    check(len(cuesheet) == 72 and all(not row[8] or row[3] for row in cuesheet), "repeat-free cue sheet")
+    schedule = table("inquiry.rpy", "iwt_schedule")
+    evidence = table("inquiry.rpy", "iwt_evidence")
+    check([node[0] for node in schedule.values()] == ["白天", "黃昏", "深夜"], "schedule")
+    check([node[4] for node in schedule.values()] == [(), ("W-17",), ("W-17", "revisions")], "clue gates")
+    for area, locations in table("inquiry.rpy", "iwt_places"):
+        check(area in cast and all(place in cast for place in locations), "location " + area)
+    nodes = (ROOT / "game/traces.rpy").read_text(encoding="utf-8") + (ROOT / "game/search.rpy").read_text(encoding="utf-8")
+    for phase, location, name, label, required in schedule.values():
+        check(set(required) <= set(evidence) and f"label {label}:" in nodes, label)
     menu = (ROOT / "game/menu.rpy").read_text(encoding="utf-8")
     title = menu.split("screen main_menu():", 1)[1].split("screen iwt_studies():", 1)[0]
     for text in ("我也想知道", "I WONDER, TOO", "寫了兩遍的我", "I WRITE TWICE"):

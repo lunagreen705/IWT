@@ -33,3 +33,17 @@ testcase iwt_camera:
     advance until screen "iwt_chapter_one" timeout 8.0
     click "回主選單"
     assert screen "main_menu" timeout 4.0
+
+testcase iwt_cut_preview:
+    click "獨立試演"
+    click "排演台"
+    click id "anchor_54"
+    click "試鏡底圖"
+    assert eval (renpy.get_screen_variable("live",screen="iwt_rehearse") == iwt_studies_art["bg_arch"])
+    click "下一頁"
+    assert eval (renpy.get_screen_variable("live",screen="iwt_rehearse") == iwt_studies_art["cg_clear_window"])
+    screenshot "cue_art"
+    click "回目錄"
+    click "返回"
+    assert screen "main_menu" timeout 3.0
+    assert eval (not persistent.iwt_seen)

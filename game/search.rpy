@@ -1,11 +1,9 @@
 # W-17 僅為獨立試段的測試圖號，與開場填報無關。
 init python:
     def iwt_match(query, clues):
-        import unicodedata
-        key = unicodedata.normalize("NFKC", query).strip().upper().replace(" ", "")
-        if not key:
+        if not query.strip():
             return "請輸入圖號。"
-        if key in ("W17", "W-17") and "W-17" in clues:
+        if "W-17" in iwt_lookup_ids(query, clues):
             return ""
         return "查無圖號。請核對借閱索引，再試一次。"
 
@@ -14,7 +12,7 @@ screen iwt_search(problem):
     use iwt_trial_header("黃昏    /    圖紙檢索", "ARCHIVE    /    04-B")
     default query = ""
     text "中央教務終端" size 39 pos (86, 130)
-    text "請輸入借閱索引上的圖號。" pos (87, 234)
+    text "請輸入索引上的圖號或圖名。" pos (87, 234)
     add Solid("#283034") pos (86, 304) xysize (618, 73)
     text ">" pos (110, 316) size 32
     input:
@@ -37,6 +35,7 @@ screen iwt_search(problem):
     text "舊翼西側立面圖" pos (821, 222)
     text "W-17" size 44 pos (821, 286)
     textbutton "帶入圖號" style "iwt_small" pos (821, 393) action SetScreenVariable("query", "W-17")
+    textbutton "帶入圖名" style "iwt_small" pos (1009, 393) action SetScreenVariable("query", "舊翼西側立面圖")
 
 screen iwt_sheet_result():
     use iwt_trial_header("黃昏    /    檢索結果", "MATCHES    /    02")
@@ -100,7 +99,7 @@ screen iwt_overlay():
     text (hint or ("點選只有原圖才有的窗。" if view == "both" else "切換兩個版本，再按「疊圖」比對窗格。")) pos (83, 552) size 22
 
 label iwt_lookup:
-    $ iwt_phase = "黃昏"
+    $ iwt_arrive("lookup")
     $ save_name = "黃昏 ／ 圖紙檢索"
     $ iwt_problem = ""
     label .retry:
@@ -112,5 +111,5 @@ label iwt_lookup:
     $ iwt_timepoint("成功查圖")
 label iwt_resume_result:
     call screen iwt_sheet_result
-    $ iwt_clues += ("revisions",)
+    $ iwt_clues = iwt_record(iwt_clues, "revisions")
     jump iwt_night

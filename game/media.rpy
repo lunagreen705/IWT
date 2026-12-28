@@ -2,7 +2,7 @@
 init python:
     def iwt_media(asset, preview=False):
         path = iwt_catalog.get(asset)
-        if preview and iwt_mode == "demo":
+        if preview and (iwt_mode == "demo" or main_menu):
             path = iwt_studies_art.get(asset, path)
         if path and renpy.loadable(path):
             return path

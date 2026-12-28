@@ -14,7 +14,7 @@ from check_assets import check_ogg
 from fonts import NAME
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "archive audio catalog expressions ink lamp_ui media menu opening reading script search stage state stein traces".split()
+MODULES = "archive audio cast catalog expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein traces".split()
 
 
 def resources():
@@ -140,7 +140,7 @@ def main():
             archive, = packages.glob("*-pc.zip")
             check_package(archive, assets)
         # Never package the test scripts, original candidate art, logs or fixtures.
-        add_tests(project, "engine_tests")
+        add_tests(project, "engine_tests", "review_tests")
         test(project)
         add_tests(project, "resume_tests")
         test(project, "iwt_reopen")
@@ -148,13 +148,15 @@ def main():
         controls = root / "controls"
         stage(controls, assets)
         env["RENPY_PATH_TO_SAVES"] = str(root / "controls-saves")
-        add_tests(controls, "display_tests", "reader_tests")
+        add_tests(controls, "cast_tests", "cue_tests", "display_tests", "inquiry_tests", "reader_tests")
         test(controls)
         previews = mappings(ROOT)[1]
         camera = root / "camera"
         stage(camera, assets | {"game/" + path for path in previews.values()})
         env["RENPY_PATH_TO_SAVES"] = str(root / "camera-saves")
-        add_tests(camera, "camera_tests")
+        (camera / "art").mkdir()
+        shutil.copyfile(ROOT / "art/dos-cast.svg", camera / "art/dos-cast.svg")
+        add_tests(camera, "camera_tests", "cast_tests")
         test(camera)
 
         sizing = root / "resize"
@@ -180,7 +182,7 @@ def main():
             desktop, binary = unpack(archive, root)
             env["RENPY_PATH_TO_SAVES"] = str(root / "pc-saves")
             run(".", "lint", "--error-code", binary=binary, directory=desktop)
-            add_tests(desktop, "engine_tests")
+            add_tests(desktop, "engine_tests", "review_tests")
             test(".", binary=binary, directory=desktop)
             add_tests(desktop, "resume_tests")
             test(".", "iwt_reopen", binary=binary, directory=desktop)

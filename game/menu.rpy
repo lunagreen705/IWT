@@ -73,7 +73,7 @@ screen main_menu():
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
     add iwt_card() pos (735, 105)
-    text "FIG. 01    /    透明" style "iwt_note" xcenter 935 ypos 576
+    textbutton "回顧" style "iwt_small" xcenter 935 ypos 559 action ShowMenu("iwt_memories")
     text "國立高等工業預科學院    /    檔案檢索與系統編目科" style "iwt_note" pos (65, 662)
     text ("IWT    " + config.version) style "iwt_note" xanchor 1.0 pos (1215, 662)
 
@@ -92,6 +92,9 @@ screen iwt_studies():
     if iwt_preview_available():
         textbutton "05     八鏡試看    /    04-B" style "iwt_option" pos (84, 551) action Start("iwt_camera_study")
     use iwt_stein_selector
+    textbutton "學院與時段" style "iwt_small" xsize 214 pos (741,118) action ShowMenu("iwt_dispatch")
+    textbutton "04-B 排演台" style "iwt_small" xsize 214 pos (969,118) action ShowMenu("iwt_rehearse")
+    textbutton "六人主場與口氣" style "iwt_small" xsize 251 pos (880, 555) action ShowMenu("iwt_cast")
     use iwt_back
 
 screen iwt_pause():
