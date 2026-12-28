@@ -44,6 +44,8 @@
 
 ## 創作與製作
 
+[學院三區](docs/world-and-cast.md#學院三區) · [一日玩法與 15 分鐘試玩規劃](docs/play.md)
+
 - [諾拉的第一人稱](docs/protagonist.md) · [史坦因姊妹的對戲](docs/stein.md) · [六人框線、游標與彩窗對照圖](art/dos-cast.svg)
 - [作者的 04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
 - [三份靈感與融合素材](writing/source-notes.md) · [五個早期方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
