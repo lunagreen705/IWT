@@ -13,6 +13,7 @@
   for(const [id,name] of Object.entries(C.CAST))add('cast:'+id,'cast',id,name);
   for(const s of script.scenes){
    add('scene:'+s.id,'scene',s.id,s.title);
+   const adapter=L.interaction(p,s.id);if(adapter){add('interaction_title:'+s.id,'interaction_title',s.id+' / '+adapter.kind,adapter.title);if(adapter.prompt)add('interaction_prompt:'+s.id,'interaction_prompt',s.id+' / '+adapter.kind,adapter.prompt);}
    s.lines.forEach((l,i)=>add('line:'+s.id+':'+i,'line',s.id+' / '+(i+1)+' / '+l.speaker,l.text));
    s.choices.forEach((c,i)=>{
     const context=s.id+' / 選項 '+(i+1)+' → '+c.target;
@@ -49,12 +50,14 @@
   copy.localization={sourceLanguage:table.sourceLanguage,targetLanguage:table.targetLanguage,missing:v.missing.length,castNames:Object.fromEntries(Object.keys(C.CAST).map(id=>[id,value('cast:'+id)]))};
   for(const s of script.scenes){
    s.title=value('scene:'+s.id);
+   const adapter=L.interaction(copy,s.id);if(adapter){adapter.title=value('interaction_title:'+s.id);if(adapter.prompt)adapter.prompt=value('interaction_prompt:'+s.id);}
    s.lines.forEach((l,i)=>l.text=value('line:'+s.id+':'+i));
    s.choices.forEach((c,i)=>{c.text=value('choice:'+s.id+':'+i);for(const t of L.choiceRule(copy,s.id,i)?.tones||[])t.text=value('tone:'+s.id+':'+i+':'+t.actor);});
   }
   for(const cue of copy.direction.cues)cue.anchor=L.lineAnchor(copy,cue.scene,cue.line);
   for(const rule of copy.lineRules)rule.anchor=L.lineAnchor(copy,rule.scene,rule.index);
   for(const rule of copy.choiceRules)rule.anchor=L.choiceAnchor(copy,rule.scene,rule.index);
+  for(const r of copy.interactions||[])for(const e of r.entries)e.anchor=L.choiceAnchor(copy,r.scene,e.index);
   const checked=L.validate(copy);if(checked.errors.length)throw Error(checked.errors.join('\n'));
   return copy;
  }

@@ -1,4 +1,4 @@
-# IWT Editor 0.16｜離線劇本與遊戲製作工作台
+# IWT Editor 0.17｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -229,5 +229,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 角色代碼沿用 narrator/nora/vera/mila/laurent/gideon/aurelia；不分支的場次可用 `@next scene_id`。正文若以 @ 開頭，加上一個 @ 即可保留；缺少結尾、未知角色、重複場次、無效跳轉或選項後追加台詞會阻擋匯入。輸入格式只處理稿件，不執行任意腳本。實際 04-B 72 頁結構手稿往返比對，Node 及 Chromium 匯入／預覽／拒絕／匯出通過；正式原稿未改。
 
 `node tools/test_manuscript.cjs`、`python tools/test_manuscript_browser.py`（Chromium/Playwright）。
+
+## B34｜劇本驅動的專屬互動
+
+在「劇情條件與留痕」選定有選項的場次，於「劇情互動樣式」切換一般分支、DOS 命令、檔案檢索、時段／地點。只更動呈現，沿用原選項、條件、效果、台詞語氣及路徑；不新增必跑日程或自動生成謎題。面板標題最多 60 字、提示最多 400 字，任務資訊由作者提供。
+
+- DOS 為純本機虛構擬態，非真實電腦終端。每個可用選項可設定最多八種 ASCII 命令代碼，不執行任意指令；條件不成立的選項即使輸入正確代碼也不觸發，未知命令不改旗標。始終可展開選項文字作閱讀替代，避免解謎阻礙劇本。
+- 檔案及時段選項使用獨立標題／提示與原選項，長提示及長選項可捲動。圖紙或證物圖像仍需核准接入，不會憑空補造。改選項後核對錨點；只有未改動的同索引原文／去向保留命令，其他需重新確認。
+- Node 驗證、路線、改名／翻譯及條件命中；Chromium 作者配置、無效命令、有效命令、回退與直接文字選擇；Ren’Py 專屬三種呈現、命令匹配、條件、效果、回退 16 項通過。邏輯-only RPY 保留原選項分支，完整互動呈現需隔離原生排演。
+- 本版維持正式原型原主線及正式玩法檔不變，屬作者可配置的演出適配層。
+
+`node tools/test_interaction.cjs`、`python tools/test_interaction_browser.py`（Chromium/Playwright）、`python tools/test_interaction_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

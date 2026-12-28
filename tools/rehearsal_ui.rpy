@@ -42,11 +42,11 @@ style iwt_rehearsal_scroll:
     hover_thumb Solid("#f4e6b2")
     unscrollable "hide"
 
-screen iwt_rehearsal_header(title):
+screen iwt_rehearsal_header(title, title_size=38):
     add Solid("#101511")
     text ("IWT EDITOR / " + iwt_ui_title()) font iwt_directed_font size 18 color "#b9b7a5" pos (85, 42)
     add Solid("#c1b58e") pos (85, 76) xysize (1110, 1)
-    text title substitute False font iwt_directed_font size 38 color "#e9e3d5" pos (85, 100)
+    text title substitute False font iwt_directed_font size title_size color "#e9e3d5" pos (85, 100)
 
 screen main_menu():
     tag menu

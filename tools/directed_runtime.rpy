@@ -428,25 +428,70 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
     key "K_F9" action FileLoad(1,confirm=False)
     key "game_menu" action ShowMenu("iwt_rehearsal_pause")
 
-screen choice(items):
-    $ top = 180 if len(items)>4 else 310
-    viewport:
-        id "ed_choice_scroll"
-        pos (90,top)
-        xysize (1060,690-top)
-        mousewheel True
-        draggable True
-        arrowkeys True
-        vbox:
-            spacing 12
-            for item in items:
-                textbutton item.caption action item.action style "iwt_rehearsal_button" text_size 27 xsize 1040 text_xmaximum 1000
-    vbar:
-        style "iwt_rehearsal_scroll"
-        pos (1160,top)
-        xysize (20,690-top)
-        value YScrollValue("ed_choice_scroll")
-        unscrollable "hide"
+init python:
+    def iwt_directed_command_action(items, adapter, query):
+        import re
+        key=str(query).strip()
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,32}",key):return None
+        key=key.lower()
+        row=next((e for e in adapter["entries"] if any(a.strip().lower()==key for a in e["aliases"])),None)
+        if row is None:return None
+        item=next((item for item in items if item.kwargs.get("iwt_index")==row["index"] and item.action and item.action.get_sensitive()),None)
+        return item.action if item else None
+
+screen choice(items, iwt_interaction=None):
+    default ed_command = ""
+    default ed_notice = ""
+    default ed_alternatives = False
+    if iwt_interaction:
+        $ kind = iwt_interaction["kind"]
+        use iwt_rehearsal_header(iwt_ui_literal(iwt_interaction["title"]),max(18,min(38,int(1080/max(1,len(iwt_interaction["title"]))))))
+        text ("DOS / QUERY" if kind=="terminal" else "DOS / FILE INDEX" if kind=="investigation" else "DOS / ACADEMY SCHEDULE") pos (85,155) font iwt_directed_font size 20 color "#c4b48b"
+        viewport:
+            id "ed_interaction_prompt_scroll"
+            pos (85,190)
+            xysize (1080,104)
+            mousewheel True
+            draggable True
+            text iwt_ui_literal(iwt_interaction["prompt"]) substitute False font iwt_directed_font size 22 color "#e9e3d5" xmaximum 1050
+        vbar:
+            style "iwt_rehearsal_scroll"
+            pos (1175,190)
+            xysize (20,104)
+            value YScrollValue("ed_interaction_prompt_scroll")
+        if kind == "terminal":
+            $ command_action = iwt_directed_command_action(items,iwt_interaction,ed_command)
+            add Solid("#050805") pos (85,306) xysize (800,58)
+            text ">" pos (100,317) font iwt_directed_font size 28 color "#8ed6a5"
+            input id "ed_terminal_input" value ScreenVariableInputValue("ed_command") pos (145,317) font iwt_directed_font size 26 color "#b2e6c0" length 40 allow "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ._-"
+            textbutton "執行" id "ed_terminal_execute" pos (905,306) style "iwt_rehearsal_button" action (command_action if command_action is not None else SetScreenVariable("ed_notice","查無命令或目前不可用。"))
+            key "K_RETURN" action (command_action if command_action is not None else SetScreenVariable("ed_notice","查無命令或目前不可用。"))
+            text ed_notice substitute False pos (85,372) font iwt_directed_font size 19 color "#d2a47d"
+            textbutton ("隱藏替代文字" if ed_alternatives else "顯示可選文字") id "ed_terminal_alternatives" pos (850,370) style "iwt_rehearsal_small" action ToggleScreenVariable("ed_alternatives")
+            $ top = 425
+        else:
+            $ top = 310
+    else:
+        $ kind = ""
+        $ top = 180 if len(items)>4 else 310
+    if kind != "terminal" or ed_alternatives:
+        viewport:
+            id "ed_choice_scroll"
+            pos (90,top)
+            xysize (1060,690-top)
+            mousewheel True
+            draggable True
+            arrowkeys True
+            vbox:
+                spacing 12
+                for item in items:
+                    textbutton item.caption action item.action style "iwt_rehearsal_button" text_size 27 xsize 1040 text_xmaximum 1000
+        vbar:
+            style "iwt_rehearsal_scroll"
+            pos (1160,top)
+            xysize (20,690-top)
+            value YScrollValue("ed_choice_scroll")
+            unscrollable "hide"
 
 label after_load:
     $ iwt_directed_restore()

@@ -6,6 +6,25 @@
  const script=p=>p.direction.script;const scene=(p,id)=>script(p).scenes.find(s=>s.id===id);const lineAnchor=(p,id,index)=>T.anchor(script(p),id,index);const choiceAnchor=(p,id,index)=>{const c=scene(p,id)?.choices[index];return c?{text:c.text,target:c.target}:null;};
  const lineRule=(p,id,index)=>p.lineRules.find(r=>r.scene===id&&r.index===index);const choiceRule=(p,id,index)=>p.choiceRules.find(r=>r.scene===id&&r.index===index);
  const same=(a,b,keys)=>!!a&&!!b&&keys.every(k=>a[k]===b[k]);
+ const INTERACTION_KINDS=['terminal','investigation','schedule'];
+ const interaction=(p,id)=>(p.interactions||[]).find(r=>r.scene===id);
+ const commandKey=value=>typeof value==='string'&&/^[A-Za-z0-9._-]{1,32}$/.test(value.trim())?value.trim().toLowerCase():'';
+ function newInteraction(p,id,kind='terminal'){const s=scene(p,id);if(!s||!s.choices.length||!INTERACTION_KINDS.includes(kind))throw Error('互動需要既有選項及有效類型');return {scene:id,kind,title:{terminal:'DOS 終端',investigation:'檔案檢索',schedule:'時段與地點'}[kind],prompt:'',entries:s.choices.map((c,index)=>({index,anchor:choiceAnchor(p,id,index),aliases:[]}))};}
+ function interactionErrors(p){
+  const errors=[],list=p.interactions;if(list===undefined)return errors;
+  if(!Array.isArray(list)||list.length>1000)return ['互動配置格式無效'];
+  const used=new Set();for(const r of list){
+   if(!r||typeof r.scene!=='string'||used.has(r.scene)||!INTERACTION_KINDS.includes(r.kind)||typeof r.title!=='string'||!r.title.trim()||r.title.length>60||/[\u0000-\u001f]/.test(r.title)||typeof r.prompt!=='string'||r.prompt.length>400||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(r.prompt)||!Array.isArray(r.entries)){errors.push('互動配置重複或格式錯誤');continue;}
+   used.add(r.scene);const s=scene(p,r.scene);if(!s||!s.choices.length||r.entries.length!==s.choices.length){errors.push(r.scene+'｜互動選項數目已更動，需重新核對');continue;}
+   const indices=new Set(),aliases=new Set();
+   for(const e of r.entries){if(!e||!int(e.index)||e.index<0||indices.has(e.index)||!same(e.anchor,choiceAnchor(p,r.scene,e.index),['text','target'])||!Array.isArray(e.aliases)||e.aliases.length>8){errors.push(r.scene+'｜互動選項錨點已更動或格式無效');continue;}indices.add(e.index);
+    for(const a of e.aliases){const k=commandKey(a);if(!k||aliases.has(k)||r.kind!=='terminal')errors.push(r.scene+'｜命令無效或重複：'+a);else aliases.add(k);}
+   }
+   if(r.kind==='terminal'&&!aliases.size)errors.push(r.scene+'｜DOS 至少需要一個明確命令');
+  }return errors;
+ }
+ function matchCommand(config,available,query){const key=commandKey(query);if(!key||config?.kind!=='terminal')return null;const row=config.entries.find(e=>e.aliases.some(a=>commandKey(a)===key));return row?available.find(c=>c.index===row.index)||null:null;}
+
  function validate(p,catalog=[]){const errors=[],warnings=[];if(!p||p.kind!==KIND||p.schema!==SCHEMA||!p.direction||!Array.isArray(p.flags)||!Array.isArray(p.lineRules)||!Array.isArray(p.choiceRules)||p.flags.length>40||p.lineRules.length>10000||p.choiceRules.length>10000)return {errors:['劇情邏輯格式不支援'],warnings:[]};
   try{T.parse(JSON.stringify(p.direction));}catch(e){return {errors:['時間軸格式無效：'+e.message],warnings:[]};}
   if(p.localization!==undefined){const m=p.localization,lang=/^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,3}$/;if(!m||typeof m.sourceLanguage!=='string'||!lang.test(m.sourceLanguage)||typeof m.targetLanguage!=='string'||!lang.test(m.targetLanguage)||!int(m.missing)||m.missing<0||!m.castNames||Object.keys(m.castNames).length!==Object.keys(S.CAST).length||Object.keys(S.CAST).some(id=>typeof m.castNames[id]!=='string'||!m.castNames[id].trim()||/[\u0000-\u001f]/.test(m.castNames[id])||m.castNames[id].length>30000))errors.push('本地化顯示名稱格式無效');}
@@ -30,11 +49,12 @@
    const seen=new Set();for(const r of rules){if(!r||typeof r.scene!=='string'||!int(r.index)||r.index<0){errors.push(`${type}規則錨點無效`);continue;}const key=`${r.scene}:${r.index}`;if(seen.has(key))errors.push(`${key}｜重複${type}規則`);seen.add(key);const where=`${type} ${key}`;if(!same(r.anchor,anchor(p,r.scene,r.index),keys))errors.push(`${where}｜文本／去向已更動，需重新綁定`);effects(r.effects,where);
    if(type==='選項'){conditions(r.when,where);if(!Array.isArray(r.tones)||r.tones.length>5)errors.push(`${where}｜口氣版本無效`);else{const used=new Set();for(const v of r.tones){if(!v||!ACTORS.includes(v.actor)||used.has(v.actor)||typeof v.text!=='string'||!v.text.trim()||/[\u0000-\u001f]/.test(v.text))errors.push(`${where}｜口氣版本格式錯誤`);else used.add(v.actor);}}}
    }
-  }return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
+  }errors.push(...interactionErrors(p));return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
  }
  function parse(text){const p=JSON.parse(text);if(!p||p.kind!==KIND||p.schema!==SCHEMA||!Array.isArray(p.flags)||!Array.isArray(p.lineRules)||!Array.isArray(p.choiceRules))throw Error('劇情邏輯格式不支援');T.parse(JSON.stringify(p.direction));
   for(const f of p.flags)if(!f||typeof f.id!=='string'||typeof f.title!=='string'||!['bool','int'].includes(f.type))throw Error('旗標格式不支援');
   for(const r of [...p.lineRules,...p.choiceRules])if(!r||typeof r.scene!=='string'||!int(r.index)||!r.anchor||typeof r.anchor.text!=='string'||!Array.isArray(r.effects)||r.effects.some(e=>!e||!['trace','set','add'].includes(e.kind)))throw Error('規則格式不支援');
+  if(p.interactions!==undefined&&(!Array.isArray(p.interactions)||p.interactions.some(r=>!r||typeof r.scene!=='string'||!Array.isArray(r.entries)||r.entries.some(e=>!e||!Array.isArray(e.aliases)||!e.anchor))))throw Error('互動配置格式錯誤');
   for(const r of p.choiceRules)if(!Array.isArray(r.when)||!Array.isArray(r.tones)||r.when.some(c=>!c||!['flag','trace'].includes(c.kind))||r.tones.some(t=>!t||typeof t.text!=='string'||typeof t.actor!=='string'))throw Error('選項規則格式錯誤');return p;
  }
  function initial(p){return {flags:Object.fromEntries(p.flags.map(f=>[f.id,f.initial])),traces:[]};}
@@ -61,9 +81,9 @@
   for(const s of script(p).scenes){out.push(`label iwt_logic_scene_${s.id}:`);for(const [i,l] of s.lines.entries()){out.push(...effectLines(p,lineRule(p,s.id,i)?.effects||[],'    '));if(directed)out.push(`    $ iwt_directed_enter(${py(s.id)}, ${i})`);out.push('    '+(l.speaker==='narrator'&&!directed?'':`iwt_logic_${l.speaker} `)+q(l.text));if(directed)out.push('    $ iwt_directed_leave()');}
    if(s.choices.length){const rules=s.choices.map((c,i)=>choiceRule(p,s.id,i));const cond=rules.map(r=>predicate(r?.when||[]));out.push(`    if not (${cond.map(x=>`(${x})`).join(' or ')}):`,'        "草稿檢查：沒有可用選項。"');if(directed)out.push('        $ iwt_directed_shutdown()');out.push('        return');
     for(const [i,c] of s.choices.entries())out.push(`    $ iwt_logic_choice_${i} = iwt_logic_tone(${py(c.text)}, ${py(rules[i]?.tones||[])}, iwt_logic_traces)`);
-    out.push('    menu:');for(const [i,c] of s.choices.entries()){out.push(`        "[iwt_logic_choice_${i}!q]" if ${cond[i]}:`);out.push(...effectLines(p,rules[i]?.effects||[],'            '));out.push(`            jump iwt_logic_scene_${c.target}`);}}
+    const adapter=directed?interaction(p,s.id):null;out.push(adapter?`    menu (iwt_interaction=${py(adapter)}):`:'    menu:');for(const [i,c] of s.choices.entries()){out.push(`        "[iwt_logic_choice_${i}!q]"${adapter?` (iwt_index=${i})`:''} if ${cond[i]}:`);out.push(...effectLines(p,rules[i]?.effects||[],'            '));out.push(`            jump iwt_logic_scene_${c.target}`);}}
    else if(s.next)out.push(`    jump iwt_logic_scene_${s.next}`);else{if(directed)out.push('    $ iwt_directed_shutdown()');out.push('    return');}out.push('');}
   return out.join('\n');
  }
- return {KIND,SCHEMA,ACTORS,OPS,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,lineAnchor,choiceAnchor,lineRule,choiceRule,script,scene};
+ return {KIND,SCHEMA,ACTORS,OPS,INTERACTION_KINDS,interaction,newInteraction,matchCommand,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,lineAnchor,choiceAnchor,lineRule,choiceRule,script,scene};
 });

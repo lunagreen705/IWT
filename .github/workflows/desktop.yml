@@ -35,6 +35,7 @@ jobs:
           node tools/benchmark_editor.cjs
           python tools/test_alpha_cache.py --real-source .
       - name: 下載及核對 SDK（Windows）
+        id: sdk_windows
         if: matrix.platform == 'windows'
         shell: pwsh
         run: |
@@ -44,6 +45,7 @@ jobs:
           if ((Get-FileHash -Path $archive -Algorithm SHA256).Hash -ne "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406") { throw "SDK verification failed" }
           tar.exe -xf $archive -C $env:RUNNER_TEMP
       - name: 下載及核對 SDK（Linux）
+        id: sdk_linux
         if: matrix.platform == 'linux'
         shell: bash
         run: |
@@ -62,8 +64,24 @@ jobs:
         shell: bash
         run: |
           set -e
-          xvfb-run -a -s "-screen 0 1920x1080x24" python tools/test_engine.py "$RUNNER_TEMP/renpy-8.6.2-sdk" --pc "$RUNNER_TEMP/out" --audio
+          # SDL fullscreen needs a real EWMH window manager, not a bare Xvfb server.
+          if ! command -v openbox >/dev/null || ! command -v xprop >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y openbox x11-utils
+          fi
+          xvfb-run -a -s "-screen 0 1920x1080x24" bash -eu -c '
+            openbox --sm-disable >"$RUNNER_TEMP/iwt-wm.log" 2>&1 &
+            wm=$!
+            trap "kill $wm 2>/dev/null || true" EXIT
+            for n in {1..40}; do
+              if xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q "window id"; then break; fi
+              sleep .25
+            done
+            xprop -root _NET_SUPPORTING_WM_CHECK | grep -q "window id"
+            python tools/test_engine.py "$RUNNER_TEMP/renpy-8.6.2-sdk" --pc "$RUNNER_TEMP/out" --audio
+          ' 
       - name: 原生隔離編輯器與私人排演包（雙平台）
+        if: ${{ !cancelled() && (steps.sdk_windows.outcome == 'success' || steps.sdk_linux.outcome == 'success') }}
         shell: bash
         env:
           RENPY_RENDERER: ${{ matrix.platform == 'windows' && 'angle2' || 'gl2' }}
@@ -75,6 +93,7 @@ jobs:
           python tools/test_directed_opening.py "$sdk"
           python tools/test_rehearsal_ui.py "$sdk"
           python tools/test_localization_engine.py "$sdk"
+          python tools/test_interaction_engine.py "$sdk"
           python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
           python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
       - name: 保存私有驗收包（非正式發行）
