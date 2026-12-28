@@ -35,17 +35,19 @@ function colour(g, rect) {
 
 (async () => {
   const all = await read('five');
-  for (const key of Object.keys(regions)) {
-    const single = await read('night_' + key);
+  async function checkNight(name, people) {
+    const night = await read(name);
     for (const [owner, pair] of Object.entries(regions)) {
       for (const rect of pair) {
-        const count = colour(single, rect);
+        const count = colour(night, rect);
         const total = colour(all, rect);
         assert(total > 60, 'Missing trace in five.png ' + owner);
-        assert(owner === key ? count === total : count === 0, key + ' / ' + owner + ' / ' + rect);
+        assert.equal(count, people.includes(owner) ? total : 0, name + ' / ' + owner + ' / ' + rect);
       }
     }
   }
+  for (const key of Object.keys(regions)) await checkNight('night_' + key, [key]);
+  await checkNight('sheets/pair/night_mila_laurent', ['mila', 'laurent']);
   // Repeating Mila changes the sentence, not the window. All panes survive to morning.
   for (const name of ['five_mila', 'notebook']) {
     const scene = await read(name);
@@ -58,4 +60,18 @@ function colour(g, rect) {
     assert.equal(colour(overlay, edge), colour(all, edge), name + ' edge clipped by overlay');
   }
   console.log('OK five individual DOS traces, separate panes, combined window, next morning and overlay');
+
+  // A lone file must leave exactly the same workbench as two missing files.
+  for (const mode of ['old', 'new', 'both']) {
+    async function workbench(folder) {
+      const g = await read('sheets/' + folder + '/sheet_' + mode);
+      return Buffer.from(g.getImageData(83, 210, 1114, 300).data);
+    }
+    const lines = await workbench('neither');
+    for (const folder of ['old-only', 'new-only']) {
+      assert(lines.equals(await workbench(folder)), folder + ' / ' + mode + ' mixed plates');
+    }
+    assert(!lines.equals(await workbench('pair')), mode + ' never loaded the pair');
+  }
+  console.log('OK Mila + Laurent traces and W-17 full workbench in all three views');
 })().catch(e => { console.error(e); process.exitCode = 1; });

@@ -12,6 +12,7 @@ from build_catalog import mappings, verify_catalog
 from check_runtime import table
 from check_assets import check_ogg
 from fonts import NAME
+from sheet_fixture import sheet_png
 
 # Only these game modules and resource folders belong in the prototype.
 MODULES = "archive audio cast catalog expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein trace_art traces".split()
@@ -55,7 +56,7 @@ def check_package(path, assets):
 def stage_audio(root, assets):
     # Use separate copies even when the production sound files exist.
     project = root / "audio-test"
-    stage(project, assets)
+    stage(project, assets | {"game/" + path for path in mappings(ROOT)[1].values()})
     blank = root / "silence.ogg"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
                     "anullsrc=r=48000:cl=stereo", "-t", "5", "-c:a", "libvorbis", blank],
@@ -72,6 +73,23 @@ def stage_audio(root, assets):
     (project / "game/fixture.rpy").write_text("init python:\n    iwt_catalog.update(" + repr(test_media) + ")\n", encoding="utf-8")
     shutil.copyfile(ROOT / "tools/audio_tests.rpy", project / "game/audio_tests.rpy")
     return project
+
+
+def stage_sheets(project, assets, present):
+    # Register both paths even for missing files, so iwt_media must check
+    # loadability. Never let a future approved plate fill a deliberate gap.
+    paths = {key: f"art/sheets/{key}.png" for key in ("sheet_w17_old", "sheet_w17_new")}
+    stage(project, assets - {"game/" + path for path in paths.values()})
+    game = project / "game"
+    for key, available in zip(paths, present):
+        if available:
+            path = game / paths[key]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(sheet_png(revised=key == "sheet_w17_new"))
+    (game / "fixture.rpy").write_text(
+        f"init python:\n    iwt_catalog.update({paths!r})\n    iwt_sheet_expected = {present!r}\n",
+        encoding="utf-8")
+    add_tests(project, "sheet_tests", "sheet_pixels")
 
 
 def add_tests(project, *names):
@@ -171,10 +189,21 @@ def main():
         if args.audio:
             env["RENPY_PATH_TO_SAVES"] = str(root / "audio-saves")
             test(stage_audio(root, assets))
+        sheets = {
+            "pair": (True, True), "old-only": (True, False),
+            "new-only": (False, True), "neither": (False, False),
+        }
+        for name, present in sheets.items():
+            folder = root / "sheets" / name
+            stage_sheets(folder, assets, present)
+            env["RENPY_PATH_TO_SAVES"] = str(folder / "saves")
+            test(folder)
         if args.screens:
             shutil.copytree(project / "tests/screenshots", args.screens)
             for other in (controls, camera):
                 shutil.copytree(other / "tests/screenshots", args.screens / other.name)
+            for name in sheets:
+                shutil.copytree(root / "sheets" / name / "tests/screenshots", args.screens / "sheets" / name)
             for filename in ("preferences.png", "iwt_overlay.png"):
                 shutil.copyfile(sizing / filename, args.screens / filename)
         if args.pc:
