@@ -60,7 +60,6 @@ screen main_menu():
     use iwt_panel("中央教務終端", "N.WEISS    /    01")
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
-    text "寫了兩遍的我    /    I WRITE TWICE" size 20 color "#a9b2b6" pos (84, 239)
     vbox:
         pos (84, 298)
         spacing 10

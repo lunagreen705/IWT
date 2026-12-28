@@ -41,8 +41,8 @@ def check_runtime(check):
         check(set(required) <= set(evidence) and f"label {label}:" in nodes, label)
     menu = (ROOT / "game/menu.rpy").read_text(encoding="utf-8")
     title = menu.split("screen main_menu():", 1)[1].split("screen iwt_studies():", 1)[0]
-    for text in ("我也想知道", "I WONDER, TOO", "寫了兩遍的我", "I WRITE TWICE"):
-        check(text in title, "title " + text)
+    title_lines = re.findall(r'^    text "([^"]+)" size \d+ ', title, re.M)
+    check(title_lines == ["我也想知道", "I WONDER, TOO"], "single bilingual title")
     opening = TARGET.read_text(encoding="utf-8")
     markers = re.findall(r'\$ save_name = "開場 (\d+) ／ ', opening)
     pages = len(re.findall(r"^    iwt_voice ", opening, re.M))

@@ -1,10 +1,6 @@
 # 我也想知道
 
-**I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.11-study
-
-另一個片名是《寫了兩遍的我》 **I Write Twice**，兩個名字都簡寫為 **IWT**。
-
-[雙組交接與當前任務](HANDOFF.md#雙組並行任務) · [技術規格與開場事件](docs/engineering.md) · [視聽素材清單](docs/assets.csv)
+**I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8.6.2　／　0.11-study
 
 > 我想當那個開頭的人。
 >
@@ -16,69 +12,59 @@
 
 距離鎖門還有十分鐘。我想往舊校舍去。
 
-[讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md) · [片名與創作](docs/creative.md)
+[讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
-## 0.11 桌面試玩
+## 目前進度
 
-解壓桌面包，在 Windows 開啟 `IWT.exe`，在 Linux 執行 `./IWT.sh`。從原始碼啟動時，把完整倉庫放進 Ren’Py Launcher 的專案目錄，選擇 **IWT**。[建置與測試](docs/development.md#011-五人留痕)
+**0.11-study 是可玩、靜音的原型，不是正式第一章或發行版。** 下個里程碑為 0.12 視聽試玩版；[HANDOFF](HANDOFF.md) 為當前進度與 A／B 組任務的唯一交接入口。
 
-**先試五人留痕**　選「獨立試演 → 留痕／借閱卡背面」。點「倒過來的問號」，跟著米拉蓋住答案。再按「翻看借閱卡」，試著跟洛朗翻過懷錶。回到圖紙旁，諾拉開口用了「您」，框角那抹紅卻還在。兩種收尾都能選「翌晨／翻開筆記」。[玩法](docs/play.md#借閱卡背面) · [五人窗格與框線](docs/interface.md#諾拉的五人留痕)
+| 已可用 | 仍待製作或驗收 |
+| --- | --- |
+| 04-B 72 頁、六事件、八鏡獨立試看、第一章扉頁 | 正式開場背景接入、正式第一章、初遇與結局 |
+| 白天索引、黃昏檢索、W-17 深夜七格比對、五人留痕與翌晨筆記 | 真人 15 分鐘初讀與指定重玩；完整學院事件 |
+| 兩平台桌面存讀、閱讀工具、六人主場比較、回顧與排演 | 最新取景的完整建包、實機螢幕、中文輸入法 |
+| 姊妹各八表情、拉遠取景（維拉 84%、米拉 79%）、諾拉三姿候選稿 | 01 諾拉與 04～06 正式立繪、差分、CG 選稿 |
+| B16 聲道逐頁、讀檔與快轉回測；B17 測試圖成對／缺件回測 | 正式音效與混音、W-17 正式圖紙校樣、授權核對 |
 
-想存進度，從「新遊戲」走到 W-17 深夜再翻卡片。只讀回想就放回去，口氣維持原狀。這一幕以最近主動模仿的人決定措辭，五種顏色可以共存。回想和筆記供試玩，第一章的相遇次序與染色時機仍由作者決定。
+素材清單目前 62 項：34 項在其用途內完成、1 項待審、4 項需修正、23 項尚未製作；11 項核准引擎素材實際隨遊戲打包。[素材清單](docs/assets.csv)區分參考、候選與正式接入。
 
-1. **從頭讀**　選「新遊戲」，從 04-B 讀到第一章扉頁，再選「進入試玩」。點擊或按空白鍵翻頁。用「選單」或 Esc 暫停。主線有手動、快速和自動三頁，各六格。可用 F5 快存、F9 快讀。0.8 的手動進度可直接從讀取頁開啟，建議另存新格。
-2. **直接查圖**　選「獨立試演 → 檢索／圖紙對照」。白天多留一會兒，或直接去機房。輸入索引上的圖號，也可按「帶入圖號」。夜裡試著切換兩版圖紙，看看諾拉說話的口氣有沒有變。
-3. **閱讀工具**　L 查看最近 200 句，A 切換自動翻頁，Tab 快轉已讀，H 隱藏介面，PageUp 回退。試玩結束後可查本局各階段累計時間。
-4. **調整閱讀**　到「系統設定」調字速、點線面或純字色、減少動態和三路音量。此版為靜音試作，部分場景暫用黑底與透明窗紋。
+前次完整 SDK 驗收：Linux 854 項、Windows 513 項；兩平台解壓版各 161 項。這是 B16/B17 基準，不代表後續所有變更都已重跑。最新的逐次驗收見[製作與版本說明](docs/development.md#本輪桌面驗收)。2026-12-28 移除早期工作樹後，[GitHub 交接與全倉庫檢查](https://github.com/lunagreen705/IWT/actions/runs/52326024660)通過。
 
-「獨立試演」另有開場獨白、〈頁邊〉和姊妹八種表情。可先在試演目錄選原版、維拉或米拉主場，再讀〈頁邊〉的七句對話。試演不寫入遊戲進度。原始碼版收齊六張候選背景時另顯示「八鏡試看」，供對照第 54／55 與 68／70 頁。候選圖不隨 PC 包發行。
+## 如何試玩
 
-### 進度與試演
+- 原始碼：使用 Ren’Py 8.6.2 Launcher，把完整倉庫放在專案目錄，啟動 **IWT**。候選背景供獨立「八鏡試看」，不隨 PC 包發行。
+- 若已取得另交的桌面試玩 ZIP，Windows 以 `IWT.exe`、Linux 以 `./IWT.sh` 啟動。已有桌面包不等同當前 Git 提交，建置方式見[製作說明](docs/development.md)。
+- **新遊戲**：從 04-B 到第一章扉頁，選進入試玩；手動、快速、自動存檔各六格。
+- **直接查圖**：獨立試演 → 檢索／圖紙對照。白天等維拉或先去機房，黃昏可輸入圖號、圖名或帶入索引。深夜選留下或收圖；疊圖後點出原圖獨有窗格。
+- **五人留痕**：獨立試演 → 留痕／借閱卡背面。先模仿米拉再模仿洛朗，諾拉的「留下」語氣轉為敬語，兩色同時留在框線；只讀回想不改語氣。兩路都可翻開翌晨筆記。
+- **其他獨立試演**：開場獨白、〈頁邊〉、八種表情、學院與時段、04-B 排演台、六人主場與口氣，以及原始碼專用八鏡。獨立試演不寫主線進度。
 
-- **回顧**　在主選單重讀已走完的開場、圖紙試段，查看扉頁與試玩收尾。未接入正式配樂時，音樂頁會顯示提示。
-- **六人主場與口氣**　從「獨立試演」進入，按 1～6 切換主場，T 看轉折，R 重設。再選「口氣試句」，比較同一個「留下」選項。六窗試稿限原始碼版。桌面版用現有無色窗示意主場色。
-- **學院與時段**　查閱三區，直接試走白天、黃昏或深夜。黃昏可輸入圖號或圖名。「本局線索」只記錄目前取得的資料。
-- **04-B 排演台**　跳到六個事件起點，逐頁檢視換鏡與聲音需求。能從任一頁試讀，不會解鎖回顧內容。[0.9 驗收基準](https://github.com/lunagreen705/IWT/tree/e8d3e73c3a56e099aeba7d4d7cd0135ca9cbb95d)
+| 操作 | 用途 |
+| --- | --- |
+| 點擊／空白鍵 | 完成本句或前進 |
+| L、A、Tab、H | 閱讀紀錄、自動翻頁、快轉已讀、隱藏介面 |
+| PageUp、Esc | 回退、暫停 |
+| F5、F9 | 主線快速存讀 |
+| 系統設定 | 字速、純字色或點線面、減少動態、三路音量 |
 
-## 美術圖錄　／　頁邊
+## 美術與試演
 
-[兩版姊妹 CG 與道具樣張](docs/art-direction.md) · [14 張背景與分鏡](docs/backgrounds.md) · [角色立繪與歷版圖錄](art/README.md)
+- [美術圖錄](art/README.md)：姊妹各八表情、[諾拉三姿候選稿](art/design/nora-01.png)、[兩版〈頁邊〉CG](docs/art-direction.md#頁邊第五句)、道具與[14 張背景](docs/backgrounds.md)。候選稿不代表已正式採用。
+- [互動網頁目錄](web/index.html)：下載完整倉庫後在瀏覽器開啟。可看[美術圖錄](web/art.html)、[原教室姊妹試演](web/07.html)、[新教室](web/07-bg01.html)、[六人彩窗](web/cast.html)、[顯色](web/06.html)。GitHub HTML 檔案頁只顯示原始碼。
+- [0.7 歷史無聲短片](art/stein.mp4)、[0.6 顯色短片](art/point-line-plane.mp4)是保存的演出研究，不代表最新取景或配樂。
 
-> 「妳把書倒過來看。」
+## 製作入口
 
-![〈頁邊〉第五句紙墨試作。米拉指向頁邊，卻在看姊姊。](art/cg/margin-02.png)
+| 目的 | 文件 |
+| --- | --- |
+| 現在在做什麼 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) |
+| 玩法、世界、人物 | [玩法](docs/play.md) · [學院與六人](docs/world-and-cast.md) · [關係](docs/relationships.md) |
+| 創作原稿 | [主角](docs/protagonist.md) · [片名與創作](docs/creative.md) · [04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) |
+| 美術與聲音 | [美術規格](docs/art-direction.md) · [背景](docs/backgrounds.md) · [介面](docs/interface.md) · [音樂](docs/music-direction.md) · [聲音](docs/sound-direction.md) · [素材清單](docs/assets.csv) |
+| 工程及回測 | [模組](docs/engineering.md) · [驗收](docs/development.md) · [開發規則](AGENTS.md) |
 
-道具畫風已定，姊妹 CG 和學院背景供審圖。將完整倉庫解壓後開啟 [web/art.html](web/art.html)，可切換兩稿、對照對話框與翻看場景。另有[放學後的製圖教室試演](web/07-bg01.html)。桌面版維持上方的試玩流程。
+提交前執行 `python3 tools/verify.py` 和 `python3 tools/verify.py --base HEAD`；更新對應文件與 HANDOFF。正式建包另依[引擎回測](docs/development.md#b16-與-b17-同版回測)。[字型保存與授權](vendor/noto/README.md)保留現行及還原來源。
 
-## 六人主場與彩窗
-
-![六人彩窗、DOS 框線與翻頁游標](art/dos-cast.svg)
-
-下載完整倉庫並解壓，用瀏覽器開啟 [web/cast.html](web/cast.html)。點彩窗或按 **1～6** 切換主場，**T** 試看轉折，**R** 重設。洛朗告辭時才出現倒數，基甸說中真相時折線會驟然停住。奧蕾莉亞的覆寫仍是提案。GitHub 的 HTML 檔案頁只顯示原始碼。
-
-## 史坦因姊妹　／　0.7
-
-[看 28 秒主場短片](art/stein.mp4) · [開啟網頁試演](web/07.html) · [介面規格](docs/interface.md)
-
-在〈頁邊〉裡，維拉把圍巾拉高，米拉把書抱高。說話的人換了，主場仍可以留在同一個人身上。
-
-在[試演目錄](web/index.html)選「史坦因姊妹」。按 **2** 或 **3** 切換維拉的水平線與米拉的雙層方框，按 **G** 比較彩窗草圖。按 **1** 看 01 的獨白，切換綠線留下前後。試演從第六句起，按 **Home** 從第一句讀。
-
-## 點線面　／　0.6
-
-想看 0.6 的情緒顯色，可以直接下載 [21 秒無聲短片](art/point-line-plane.mp4)。也可下載完整倉庫，在瀏覽器開啟 [web/index.html](web/index.html)，選 [0.6 點線面](web/06.html)。網頁提供兩段開場節選與完整〈頁邊〉，支援橫直式排版及同句比較。
-
-## 創作與製作
-
-[學院三區](docs/world-and-cast.md#學院三區) · [一日玩法與 15 分鐘試玩規劃](docs/play.md)
-
-- [諾拉的第一人稱](docs/protagonist.md) · [史坦因姊妹的對戲](docs/stein.md) · [六人框線、游標與彩窗對照圖](art/dos-cast.svg)
-- [作者的 04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
-- [三份靈感與融合素材](writing/source-notes.md) · [五個早期方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
-- [0.5 舊開場](writing/drafts/opening-05.md) · [0.1～0.4 歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy) · [美術圖錄](art/README.md)
-
-開場保留作者的字句和演出提示。圖紙對照是獨立玩法試段，正式第一章、人物初遇、完整場景、聲音與結局仍待製作。〈頁邊〉與開場互相獨立。
-
-接手請讀[開發規則](AGENTS.md)與[製作說明](docs/development.md)。同版小改也要更新 [HANDOFF.md](HANDOFF.md)。提交前執行 `python3 tools/verify.py` 和 `python3 tools/verify.py --base HEAD`。完整字型見 [還原方式](vendor/noto/README.md) 與 [Noto 授權](game/fonts/Noto-OFL.txt)。
+[創作舊稿](writing/drafts/)仍保存，不自動取代正式原稿。0.1～0.4 舊遊戲與早期網頁已移出現行工作樹，需時可從[固定 Git 快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)復原。〈頁邊〉與開場互相獨立；正式劇情、初遇及結局由作者決定。
