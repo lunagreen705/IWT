@@ -32,6 +32,10 @@
 
 前次完整 SDK 驗收：Linux 854 項、Windows 513 項；兩平台解壓版各 161 項。這是 B16/B17 基準，不代表後續所有變更都已重跑。最新的逐次驗收見[製作與版本說明](docs/development.md#本輪桌面驗收)。2026-12-28 移除早期工作樹後，[GitHub 交接與全倉庫檢查](https://github.com/lunagreen705/IWT/actions/runs/52326024660)通過。
 
+## B 組｜離線製作工具
+
+[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [IWT Editor 0.1](editor/README.md)。下載完整倉庫後開啟 `editor/index.html`，可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。
+
 ## 如何試玩
 
 - 原始碼：使用 Ren’Py 8.6.2 Launcher，把完整倉庫放在專案目錄，啟動 **IWT**。候選背景供獨立「八鏡試看」，不隨 PC 包發行。

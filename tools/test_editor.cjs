@@ -1,0 +1,27 @@
+/* Node built-ins only. Run from any directory: node tools/test_editor.cjs */
+const assert = require('node:assert/strict');
+const C = require('../editor/core.js');
+const draft=C.fresh();
+assert(C.validate(draft).errors.length>0);
+assert.deepEqual(C.parse(JSON.stringify(draft)),draft,'unfinished draft can be reopened');
+draft.scenes[0].lines[0].text='測試「原稿」 [文字] {字色} \\ "引號"\n第二行';
+draft.scenes[0].choices=[{text:'留下',target:'stay'},{text:'離開',target:'leave'}];
+draft.scenes.push({id:'stay',title:'留下',lines:[{speaker:'vera',text:'測試句。'}],choices:[],next:''},{id:'leave',title:'離開',lines:[{speaker:'nora',text:'測試句。'}],choices:[],next:''});
+assert.deepEqual(C.validate(draft),{errors:[],warnings:[]});
+const script=C.compile(draft);
+assert(script.includes('label iwt_editor_entry:'));
+assert(!script.includes('\nlabel start:'));
+assert(script.includes('[[文字] {{字色} \\\\ \\"引號\\"\\n第二行'));
+assert(script.includes('    menu:\n        "留下":\n            jump iwt_ed_scene_stay'));
+assert(script.includes('iwt_ed_vera "測試句。"'));
+assert.equal(C.compile(C.parse(JSON.stringify(draft))),script);
+const copy=()=>JSON.parse(JSON.stringify(draft));
+let p=copy();p.scenes[0].choices[0].target='typo';assert(C.validate(p).errors.some(x=>x.includes('typo')));assert.throws(()=>C.compile(p));
+assert.doesNotThrow(()=>C.parse(JSON.stringify(p)),'draft with broken target can be reopened');
+p=copy();p.scenes[0].next='stay';assert(C.validate(p).errors.some(x=>x.includes('同時')));
+p=copy();p.scenes[0].choices=[];p.scenes[0].next='stay';p.scenes[1].next='start';const warnings=C.validate(p).warnings;assert(warnings.some(x=>x.includes('無法抵達：leave')));assert(warnings.some(x=>x.includes('無法走到收尾')));
+p=copy();p.scenes[1].id='start';assert(C.validate(p).errors.some(x=>x.includes('重複')));assert.throws(()=>C.parse(JSON.stringify(p)));
+p=copy();p.scenes[1].lines[0].speaker='unknown';assert(C.validate(p).errors.length);assert.throws(()=>C.parse(JSON.stringify(p)));
+p=copy();p.schema=99;assert.throws(()=>C.parse(JSON.stringify(p)));
+p=copy();p.scenes[0].lines[0].text='\u0000bad';assert(C.validate(p).errors.length);
+console.log('OK IWT Editor: blank draft, round trip, compile, escaping, branches, invalid links, cycles, unreachable routes, schema and controls.');

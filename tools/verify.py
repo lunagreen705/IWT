@@ -5,6 +5,7 @@ import argparse
 import ast
 import json
 import re
+import shutil
 import subprocess
 import textwrap
 from check_handoff import verify_handoff
@@ -88,6 +89,10 @@ def check_project(base=None):
         for match in re.findall(r'(?:\]\(|src="|href=")([^)"]+)(?:\)|")', src):
             if "://" not in match:
                 check((doc.parent / match.split("#")[0]).exists(), str(doc) + " / " + match)
+    if shutil.which("node"):
+        subprocess.run(["node", str(ROOT / "tools/test_editor.cjs")], cwd=ROOT, check=True)
+    else:
+        print("SKIP IWT Editor Node regression: Node not installed")
     print("Sister expression thumbnails, local links, asset references OK")
     print("Distinct PNG files:", len({digest(p) for p in ROOT.rglob("*.png")}))
 
