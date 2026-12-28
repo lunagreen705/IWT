@@ -1,4 +1,4 @@
-# IWT Editor 0.18｜離線劇本與遊戲製作工作台
+# IWT Editor 0.19｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -250,5 +250,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 證物文字可納入 B30 譯表，素材 ID 不會變。Node、Chromium 唯讀檢視和原生 40 項（缺候選、私下預覽、核准同畫布、不同尺寸）均通過；測試為技術用 PNG，並非 A 組正式兩張圖紙。
 
 `node tools/test_evidence.cjs`、`python tools/test_evidence_browser.py`（Chromium／Playwright）、`python tools/test_evidence_engine.py <RenPy SDK 目錄>`。
+
+## B36｜原彩窗染色演出
+
+時間軸可加入「彩窗」 cue，安排顯示／隱藏、位置、原比例縮放和透明度，完整保持 400×460 彩窗在舞台範圍內。原卡使用清單中 `window_card`（原 400×460 透明 PNG），與正式 `IwtGlass` 的五人留痕圖形同位置疊合。原生隔離排演讀取當時真實留痕，下一句、存讀和回退按狀態更新；cue 不創造新的留痕。
+
+- 瀏覽器從唯讀素材目錄預覽原卡，勾選五人的「彩窗試看留痕」可比較各種樣式，但不會寫回劇情或演出 JSON。若原卡缺件、非透明或錯尺寸，不生成替代彩窗。
+- `tools/build_glass_geometry.py` 按原 `game/trace_art.rpy` 的 `IwtGlass` 錄製繪製操作並產生 `editor/glass-geometry.js`，含來源摘要；32 種留痕組合及取得順序與原始操作一致。此為原幾何的程式化預覽，不繪製新素材。
+- 原卡 Git blob `bea26e42cdbb4a73da65a165451c2ecad06d318e` 已用 Chromium 實際像素與 Ren’Py 原生顯示、兩人染色、隱藏、讀回／回退確認；未核准時不複製、不顯示。
+- 正式遊戲／原留痕機制本身未改，正式何時顯色由總監劇本決定。
+
+`python tools/build_glass_geometry.py --check`、`node tools/test_glass.cjs`、`python tools/test_glass_browser.py`（Chromium/Playwright）、`python tools/test_glass_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

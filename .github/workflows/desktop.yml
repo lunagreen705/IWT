@@ -100,6 +100,7 @@ jobs:
           "${runner[@]}" python tools/test_localization_engine.py "$sdk"
           "${runner[@]}" python tools/test_interaction_engine.py "$sdk"
           "${runner[@]}" python tools/test_evidence_engine.py "$sdk"
+          "${runner[@]}" python tools/test_glass_engine.py "$sdk"
           "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
           "${runner[@]}" python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
       - name: 保存私有驗收包（非正式發行）

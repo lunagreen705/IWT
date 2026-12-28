@@ -4,6 +4,7 @@ default iwt_directed_fired = ()
 default iwt_directed_comp = ""
 default iwt_directed_opacity = 1.0
 default iwt_directed_camera = (640.0, 360.0, 1.0)
+default iwt_directed_glass = None
 default iwt_directed_effect = {"mode": "off", "intensity": 0.0}
 default iwt_directed_motions = {}
 default iwt_directed_actor_lights = {}
@@ -113,6 +114,24 @@ init python:
     def iwt_directed_media_path(asset):
         path = iwt_directed_media.get(asset)
         return path if path and renpy.loadable(path) else None
+
+    def iwt_directed_draw_glass():
+        data = iwt_directed_glass
+        if not data or not data["show"]:
+            renpy.hide("iwt_directed_glass_panel")
+            return
+        card = iwt_directed_media_path("window_card")
+        try:
+            intact = card and renpy.image_size(card)==(400,460)
+        except Exception:
+            intact = False
+        if not intact:
+            renpy.hide("iwt_directed_glass_panel")
+            return
+        # Original geometry and original transparent leaded-window card, same
+        # 800x920 -> 400x460 arrangement as production iwt_trace_window.
+        composite = LiveComposite((400,460),(0,0),Transform(IwtGlass(iwt_logic_traces),zoom=.5),(0,0),card)
+        renpy.show("iwt_directed_glass_panel",what=Transform(composite,zoom=data["scale"],alpha=data["opacity"],pos=(data["x"],data["y"]),xanchor=0,yanchor=0),zorder=12)
 
     def iwt_directed_blink_frame(st, at, base, closed, interval, duration):
         if persistent.iwt_directed_reduced:
@@ -246,6 +265,9 @@ init python:
                 lights = dict(iwt_directed_actor_lights); lights[d["actor"]] = dict(d)
                 store.iwt_directed_actor_lights = lights
             iwt_directed_draw()
+        elif kind == "glass":
+            store.iwt_directed_glass = dict(d)
+            iwt_directed_draw_glass()
         elif kind == "effect":
             store.iwt_directed_effect = dict(d)
             iwt_directed_draw_fx()
@@ -292,6 +314,7 @@ init python:
         for cue in iwt_directed_current():
             if cue["at"] == 0 or iwt_directed_restored:
                 iwt_directed_fire(cue["id"], restore=iwt_directed_restored)
+        iwt_directed_draw_glass()
 
     def iwt_directed_leave():
         # Fast readers do not wait for delayed cues. Carry forward persistent state,
@@ -318,12 +341,15 @@ init python:
                 iwt_directed_fire(cue["id"], restore=True)
         iwt_directed_draw()
         iwt_directed_draw_fx()
+        iwt_directed_draw_glass()
 
     def iwt_directed_reset():
         store.iwt_directed_page, store.iwt_directed_fired = None, ()
         store.iwt_directed_comp, store.iwt_directed_opacity = "", 1.0
         store.iwt_directed_camera = (640., 360., 1.)
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
+        store.iwt_directed_glass = None
+        iwt_directed_draw_glass()
         store.iwt_directed_motions, store.iwt_directed_actor_lights, store.iwt_directed_scene_light = {}, {}, None
         iwt_directed_draw_fx()
         store.iwt_directed_loops = {}
@@ -340,6 +366,8 @@ init python:
         store.iwt_directed_page = None
         renpy.hide("iwt_directed_stage")
         renpy.hide("iwt_directed_fx")
+        store.iwt_directed_glass = None
+        iwt_directed_draw_glass()
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
 
     def iwt_directed_panel_height(what, portrait, large):
@@ -573,7 +601,7 @@ screen iwt_directed_debug():
     key "K_F3" action Hide("iwt_directed_debug")
     frame:
         pos (14, 14)
-        xysize (660, 480)
+        xysize (660, 520)
         background Solid("#101510ef")
         padding (18, 14)
         vbox:

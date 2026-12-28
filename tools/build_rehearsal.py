@@ -128,6 +128,7 @@ def build(source, story_file, output, preview_assets=False):
     for interaction in story.get('interactions',[]):
         for evidence in interaction.get('evidence',[]):used.add(evidence['asset'])
     for cue in direction['cues']:
+        if cue['type']=='glass' and cue['data']['show']:used.add('window_card')
         if cue['type']=='audio' and cue['data']['action']=='play':used.add(cue['data']['asset'])
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='iwt-rehearsal-',dir=output.parent) as tmp:
@@ -145,6 +146,11 @@ def build(source, story_file, output, preview_assets=False):
             path=confined(source,r['路徑'])
             if not path or path.suffix.lower() not in allowed:
                 warnings.append(f'{asset}: 缺檔／不支援，靜音或替代底色');continue
+            if asset=='window_card':
+                try:
+                    w,h,alpha=decode_png_alpha(path)
+                    if (w,h)!=(400,460) or alpha is None or min(alpha)==255:raise ValueError('需原 400×460 透明彩窗 PNG')
+                except ValueError as exc:warnings.append(f'{asset}: {exc}，不顯示彩窗');continue
             if asset in sprites:
                 try:metrics[(asset,None)]=alpha_cache.bounds(path)
                 except ValueError as exc:warnings.append(f'{asset}: {exc}，略過立繪');continue
@@ -196,7 +202,7 @@ def build(source, story_file, output, preview_assets=False):
         shutil.copyfile(ROOT/'tools/directed_runtime.rpy',game/'directed_runtime.rpy')
         shutil.copyfile(ROOT/'tools/rehearsal_ui.rpy',game/'rehearsal_ui.rpy')
         fingerprint=hashlib.sha256(raw).hexdigest()[:16]
-        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.18-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
+        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.19-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
         report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'asset_copies':copied,'warnings':warnings,'localization':story.get('localization',{}).get('targetLanguage')}
         (project/'rehearsal-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if output.exists():raise FileExistsError('輸出已存在，未覆寫')
