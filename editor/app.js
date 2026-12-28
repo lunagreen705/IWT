@@ -66,4 +66,7 @@
   $('save').onclick=()=>{download('IWT-editor-draft.json','application/json',JSON.stringify(project,null,2)+'\n');dirty=false;};
   $('export').onclick=()=>{const v=updateCheck();if(v.errors.length)return;if(v.warnings.length&&!confirm('仍有路徑警告，確認匯出供審核？'))return;download('iwt_editor_draft.rpy','text/plain;charset=utf-8',C.compile(project));};
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
+
+ window.IWTWorkspaceBridge?.register({load:data=>{project=C.parse(JSON.stringify(data));selected=project.entry;preview=null;dirty=false;render();},get:()=>project,saved:()=>{dirty=false;}});
 })();
+

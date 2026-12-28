@@ -73,4 +73,7 @@
  $('opening').onclick=()=>{if(dirty&&!confirm('目前時間軸未儲存，確定載入 04-B 排演副本？'))return;if(!window.IWTOpeningReference){alert('04-B 排演副本不存在，請先執行生成工具。');return;}newProject(T.clone(window.IWTOpeningReference));};
  $('save-project').onclick=()=>{download('IWT-direction-draft.json',JSON.stringify(project,null,2)+'\n');dirty=false;};$('play').onclick=playback;$('stop').onclick=stop;$('reduced').onchange=()=>{stop();render();};
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
+
+ window.IWTWorkspaceBridge?.register({load:data=>newProject(T.parse(JSON.stringify(data))),get:()=>project,saved:()=>{dirty=false;}});
 })();
+

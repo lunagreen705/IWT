@@ -162,14 +162,14 @@ testcase iwt_opening:
     click "回主選單"
     assert screen "main_menu" timeout 5.0
 
-testcase iwt_original:
+# Historical 原版 menu was deliberately removed from the active warehouse.
+# Exercise the current independent opening instead; the sister-expression
+# screen already has a separate iwt_sisters regression above.
+testcase iwt_study_navigation:
+    assert screen "main_menu" timeout 5.0
     click "獨立試演"
-    click "原版"
-    click "姊妹同場"
-    assert screen "lamp_say" timeout 3.0
-    assert eval (iwt_host == 0)
-    advance until screen "main_menu" timeout 10.0
-    click "獨立試演"
+    assert screen "iwt_studies" timeout 3.0
+    assert not text "原版"
     click "開場獨白"
     assert screen "iwt_read" timeout 3.0
     assert eval (iwt_mode == "demo")
@@ -282,3 +282,4 @@ testcase iwt_layers:
     assert eval (not iwt_traces and not iwt_clues and iwt_current_card is None)
     run MainMenu(confirm=False, save=False)
     assert screen "main_menu" timeout 3.0
+

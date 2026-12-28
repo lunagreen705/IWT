@@ -35,4 +35,7 @@
  $('new').onclick=()=>{if(!dirty||confirm('丟棄尚未儲存的邏輯草稿？'))newProject(L.fresh());};$('load-direction').onclick=()=>$('direction-file').click();$('direction-file').onchange=()=>read($('direction-file'),text=>{project.direction=T.parse(text);selected=L.script(project).scenes[0].id;line=choice=0;edited();});$('load-story').onclick=()=>{if(!dirty||confirm('載入其他邏輯草稿？'))$('story-file').click();};$('story-file').onchange=()=>read($('story-file'),text=>newProject(L.parse(text)));
  $('save-story').onclick=()=>{dl('IWT-story-logic.json',JSON.stringify(project,null,2)+'\n');dirty=false;};$('export-rpy').onclick=()=>{const result=scan();if(result.errors.length||result.dead.length){alert('請修正條件及無選項死路。');return;}if((result.truncated||result.cycles.length||result.unreachable.length||project.direction.cues.length)&&!confirm('輸出只包含經驗證的邏輯試演；音畫 cue 不會編入，路線警告需另行核對。繼續？'))return;try{dl('iwt_logic_draft.rpy',L.compile(project),'text/plain;charset=utf-8');}catch(e){alert(e.message);}};
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
+
+ window.IWTWorkspaceBridge?.register({load:data=>newProject(L.parse(JSON.stringify(data))),get:()=>project,saved:()=>{dirty=false;}});
 })();
+

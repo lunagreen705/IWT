@@ -30,4 +30,7 @@ $('table-file').onchange=()=>file($('table-file'),raw=>{const proposed=T.parse(r
 $('save-table').onclick=()=>{if(!table)return;download('IWT-'+table.targetLanguage+'-translation.json',table);dirty=false;status('翻譯表已另存。');};
 $('export').onclick=()=>{try{const copy=T.apply(source,table,{allowFallback:$('fallback').checked});download('IWT-'+table.targetLanguage+'-story-logic.json',copy);status('已另存譯文排演副本；作者原稿未動。');}catch(e){status(e.message);}};
 ['query','unfinished'].forEach(id=>$(id).addEventListener('input',()=>{page=0;render();}));$('fallback').onchange=controls;$('prev').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
+
+ window.IWTWorkspaceBridge?.register({load:data=>{source=L.parse(JSON.stringify(data.source));table=data.table?T.parse(JSON.stringify(data.table)):null;dirty=false;page=0;if(table)$('language').value=table.targetLanguage;render();},get:()=>({table}),saved:()=>{dirty=false;}});
 })();
+

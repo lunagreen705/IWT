@@ -1,4 +1,4 @@
-# IWT Editor 0.14｜離線劇本與遊戲製作工作台
+# IWT Editor 0.15｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -184,5 +184,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_alpha_cache.py --real-source .` 驗證真實核准圖與圖集裁切、LRU 上限；`python tools/test_rehearsal_visual.py <SDK> [--screens 新目錄]` 驗長文、大字、實際捲動範圍與長選項。
 - `python tools/test_rehearsal_package.py <SDK> --pc 新目錄` 將 04-B 作者原稿的演出副本建為私人包，排除候選、開發資料及 RPY 源碼，解壓後以原生執行檔重跑 Lint 與頁次驗收。候選音畫不補造，未核准即缺件提示。
 - `qa/windows-study` 分支觸發雙平台原型／隔離排演 QA。工作流通過後，GitHub Actions 提供限期私人驗收 ZIP（不是正式發布）；正式角色、CG、聲音、總監批准及實機真人仍待完成。
+
+## B32｜統一工作區
+
+開啟 `editor/workspace.html` 或 `python tools/studio.py --open workspace`。可載入現有劇情邏輯 JSON、真正 04-B 排演副本或全新工作區，從工作區視窗切換劇本、角色、素材構圖、時間軸、條件留痕、分支節點和翻譯校對。每個工具收到同一份資料的對應部分；完成後按「將目前工具資料帶回工作區」。未帶回的修改不會改到共同資料，切換前會提示。
+
+- 一份 `IWT-workspace.json` 保存劇情邏輯（唯一劇本文字／方向資料）、角色規格、構圖草稿，以及各目標語系翻譯表。刻意不將真正圖片、聲音或素材審核資料複製到工作區。資料夾仍可在相應工具唯讀載入。
+- 構圖草稿以新 ID 加入時間軸，不覆寫既有構圖，不自動增加事件。劇本變更時保留原條件及 cue 錨點，失效連結在檢查中顯示，必須作者確認後才在相應工具重新綁定。
+- 「匯出可建置劇情」沿用原生排演 builder，阻擋資料錯誤、無選項死路及達路線探索上限；工作區本身不會覆寫正式遊戲。待翻譯資料仍可保存並顯示過期提醒。
+- Node 與 Chromium 已測跨工具資料流、不可靜默重綁、既有構圖不覆寫、多個譯表及工作區／建置出口往返、無外部請求。各工具維持可獨立運作。跨不同作品共用模式可沿用此合約，另一遊戲的專屬資料不會被自動合併。
+
+`node tools/test_workspace.cjs`、`python tools/test_workspace_browser.py`（Chromium/Playwright）。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
