@@ -112,7 +112,22 @@ def main():
 
         def run(*params, binary=exe, directory=root):
             print("IWT | start", binary, *params, flush=True)
-            subprocess.run([binary, *params], cwd=directory, env=env, check=True, timeout=300)
+            process = subprocess.run([binary, *params], cwd=directory, env=env, timeout=300)
+            # The GUI launchers on Windows write the test report only to log.txt.
+            report = directory / params[0] / "log.txt"
+            is_test = len(params) > 1 and params[1] == "test"
+            if report.is_file() and (is_test or process.returncode or os.name == "nt"):
+                rows = report.read_text(encoding="utf-8", errors="replace").splitlines()
+                if process.returncode:
+                    print("\n".join(rows[-100:]), flush=True)
+                elif os.name == "nt":
+                    print("\n".join(row for row in rows if row.startswith((
+                        "[rpytest] Assertions", "[rpytest] Status", "IWT | physical", "IWT | display"))), flush=True)
+                if is_test and not process.returncode and not any("[rpytest] Status: PASSED" in row for row in rows):
+                    raise RuntimeError("Ren’Py 測試未產生通過紀錄")
+            elif is_test:
+                raise RuntimeError("缺少 Ren’Py 測試紀錄")
+            process.check_returncode()
 
         def test(folder, *cases, **kwargs):
             run(folder, "test", *cases, "--nopersist", "--report-detailed", **kwargs)

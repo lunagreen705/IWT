@@ -42,7 +42,7 @@ testcase iwt_navigation:
     click "返回"
     click "選單"
     click "讀取進度"
-    pause 0.1
+    pause 0.3
     click id "slot_1"
     click "確認"
     assert screen "iwt_read" timeout 3.0
@@ -68,9 +68,11 @@ testcase iwt_green:
     assert screen "iwt_search" timeout 3.0
     pause 0.25
     type "bad"
+    pause 0.2
     keysym "K_RETURN"
     assert eval iwt_problem.startswith("查無") timeout 3.0
     click "帶入圖號"
+    pause 0.2
     screenshot "search"
     click "檢索"
     click "調出兩版圖紙"
@@ -145,7 +147,7 @@ testcase iwt_opening:
     # Let the input field take focus after rollback before dispatching keyboard events.
     pause 0.25
     type "w17"
-    pause 0.15
+    pause 0.3
     keysym "K_RETURN"
     assert screen "iwt_sheet_result" timeout 3.0
     click "調出兩版圖紙"
