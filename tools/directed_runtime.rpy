@@ -35,10 +35,13 @@ init python:
         bg = iwt_directed_media_path(comp.get("background"))
         if bg:
             layers.append(Transform(bg, xysize=(1280, 720), alpha=iwt_directed_opacity))
-        for asset, x, y, w, h in comp.get("slots", []):
+        for entry in comp.get("slots", []):
+            asset, x, y, w, h = entry[:5]
+            crop = entry[5] if len(entry) > 5 else None
             path = iwt_directed_media_path(asset)
             if path:
-                layers.append(Transform(path, xpos=x, ypos=y, xysize=(w, h)))
+                art = Transform(path, crop=crop) if crop else path
+                layers.append(Transform(art, xpos=x, ypos=y, xysize=(w, h)))
         frame = Fixed(*layers, xysize=(1280, 720))
         x, y, zoom = iwt_directed_camera
         if old_camera and duration and not persistent.iwt_directed_reduced:
@@ -47,6 +50,17 @@ init python:
         else:
             frame = Transform(frame, xpos=0.5, ypos=0.5, xanchor=x/1280., yanchor=y/720., zoom=zoom)
         renpy.show("iwt_directed_stage", what=frame)
+
+    def iwt_directed_portrait(actor):
+        spec = iwt_directed_compositions.get(iwt_directed_comp, {}).get("portraits", {}).get(actor)
+        if not spec:
+            return None
+        asset, crop = spec
+        path = iwt_directed_media_path(asset)
+        if not path:
+            return None
+        art = Transform(path, crop=crop) if crop else path
+        return Transform(art, xysize=(134, 134), fit="contain", matrixcolor=SaturationMatrix(0.0))
 
     def iwt_directed_note(cue, disposition):
         store.iwt_directed_log = (iwt_directed_log + ((cue, disposition),))[-256:]
@@ -165,6 +179,7 @@ init python:
     iwt_directed_codes = {"nora": "N.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
 
 screen iwt_directed_say(who, what, actor_key="narrator"):
+    $ portrait = iwt_directed_portrait(actor_key)
     # Scope each timer to the current native say interaction and saved cue ID.
     for cue in iwt_directed_current():
         if cue["at"] > 0 and cue["id"] not in iwt_directed_fired:
@@ -184,11 +199,15 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
             yanchor 0
             xysize (1280, 188)
             add Solid("#e1e1e1") pos (0, 0) xysize (1280, 2)
+            if portrait:
+                add Solid("#e1e1e1") pos (36, 24) xysize (142, 142)
+                add Solid("#080808") pos (37, 25) xysize (140, 140)
+                add portrait pos (40, 28)
             if who:
-                text who id "who" font iwt_directed_font size 24 color "#e1e1e1" pos (75, 22)
-            text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos (275, 26)
-            text ">" font iwt_directed_font size 32 color "#a1a9a6" pos (76, 68)
-            text what id "what" font iwt_directed_font size 31 color "#ffffff" xmaximum 1080 pos (110, 66) language "unicode"
+                text who id "who" font iwt_directed_font size 24 color "#e1e1e1" pos ((208 if portrait else 75), 22)
+            text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos ((400 if portrait else 275), 26)
+            text ">" font iwt_directed_font size 32 color "#a1a9a6" pos ((208 if portrait else 76), 68)
+            text what id "what" font iwt_directed_font size 31 color "#ffffff" xmaximum (970 if portrait else 1080) pos ((246 if portrait else 110), 66) language "unicode"
     if iwt_logic_traces:
         add IwtTraceFrame(iwt_logic_traces)
     key "K_F3" action ToggleScreen("iwt_directed_debug")

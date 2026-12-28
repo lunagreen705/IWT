@@ -18,23 +18,28 @@ def paeth(a,b,c):
     return a if pa<=pb and pa<=pc else b if pb<=pc else c
 
 
-def alpha_bounds(path, threshold=24):
-    """PNG 8-bit straight RGBA, non-interlaced. Same bounds and foot-anchor rule as B19."""
+def alpha_bounds(path, threshold=24, crop=None):
+    """PNG 8-bit direct RGBA or opaque RGB, non-interlaced; optionally clip to source crop."""
     data=Path(path).read_bytes()
     if data[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('不是 PNG')
-    offset=8;chunks=[];w=h=0
+    offset=8;chunks=[];w=h=0;color=None;transparent=False
     while offset+12<=len(data):
         n=struct.unpack_from('>I',data,offset)[0];typ=data[offset+4:offset+8];chunk=data[offset+8:offset+8+n];offset+=n+12
         if len(chunk)!=n:raise ValueError('PNG 截斷')
         if typ==b'IHDR':
             w,h,depth,color,compression,filtering,interlace=struct.unpack('>IIBBBBB',chunk)
-            if (depth,color,compression,filtering,interlace)!=(8,6,0,0,0) or w<1 or h<1 or w*h>16_000_000:raise ValueError('需要非交錯 8-bit RGBA PNG')
+            if depth!=8 or color not in (2,6) or (compression,filtering,interlace)!=(0,0,0) or w<1 or h<1 or w*h>16_000_000:raise ValueError('需要非交錯 8-bit RGBA 或 RGB PNG')
         elif typ==b'IDAT':chunks.append(chunk)
+        elif typ==b'tRNS':transparent=True
         elif typ==b'IEND':break
     if not w or not h or not chunks:raise ValueError('PNG 沒有圖像資料')
-    step=w*4+1;expected=h*step;dec=zlib.decompressobj();raw=dec.decompress(b''.join(chunks),expected+1)
+    if color==2 and transparent:raise ValueError('RGB tRNS 裁切尚不支援，請用 RGBA PNG')
+    crop=crop or {'x':0,'y':0,'w':w,'h':h};cx,cy,cw,ch=(crop[k] for k in ('x','y','w','h'))
+    if not all(isinstance(v,int) and not isinstance(v,bool) for v in (cx,cy,cw,ch)) or min(cx,cy)<0 or min(cw,ch)<1 or cx+cw>w or cy+ch>h:raise ValueError('裁切超出原始像素')
+    step=w*(4 if color==6 else 3)+1;expected=h*step;dec=zlib.decompressobj();raw=dec.decompress(b''.join(chunks),expected+1)
     if len(raw)!=expected or not dec.eof or dec.unconsumed_tail:raise ValueError('PNG 資料大小不符')
-    prev=bytearray(w);left=w;right=-1;top=h;bottom=-1;rows=[]
+    if color==2:return dict(w=cw,h=ch,left=0,top=0,right=cw,bottom=ch,anchorX=cw/2,anchorY=ch)
+    prev=bytearray(w);left=cw;right=-1;top=ch;bottom=-1;rows=[]
     for y in range(h):
         start=y*step;kind=raw[start];row=bytearray(raw[start+4:start+step:4]);a=0
         if kind not in (0,1,2,3,4):raise ValueError('不支援 PNG 濾波')
@@ -43,22 +48,23 @@ def alpha_bounds(path, threshold=24):
                 b=prev[x];c=prev[x-1] if x else 0
                 add=a if kind==1 else b if kind==2 else (a+b)//2 if kind==3 else paeth(a,b,c)
                 a=row[x]=(row[x]+add)&255
-        lo=w;hi=-1
-        for x,alpha in enumerate(row):
-            if alpha>=threshold:lo=min(lo,x);hi=x
-        rows.append((lo,hi))
-        if hi>=0:left=min(left,lo);right=max(right,hi);top=min(top,y);bottom=y
+        if cy<=y<cy+ch:
+            lo=cw;hi=-1
+            for x,alpha in enumerate(row[cx:cx+cw]):
+                if alpha>=threshold:lo=min(lo,x);hi=x
+            rows.append((lo,hi))
+            if hi>=0:left=min(left,lo);right=max(right,hi);top=min(top,y-cy);bottom=y-cy
         prev=row
     if right<0:raise ValueError('立繪沒有可見像素')
     # JS Math.round for a nonnegative value = floor(v+0.5).
     band=max(1,int((bottom-top+1)*.02+.5));lowest=[r for r in rows[max(top,bottom-band+1):bottom+1] if r[1]>=0]
     ax=(min(r[0] for r in lowest)+max(r[1] for r in lowest)+1)/2
-    return dict(w=w,h=h,left=left,top=top,right=right+1,bottom=bottom+1,anchorX=ax,anchorY=bottom+1)
+    return dict(w=cw,h=ch,left=left,top=top,right=right+1,bottom=bottom+1,anchorX=ax,anchorY=bottom+1)
 
 
 def rect(slot, m):
     scale=slot['height']/(m['bottom']-m['top'])
-    return [slot['asset'],round(slot['x']-(m['anchorX']+slot['offsetX'])*scale),round(slot['feet']-(m['anchorY']+slot['offsetY'])*scale),max(1,round(m['w']*scale)),max(1,round(m['h']*scale))]
+    return [slot['asset'],round(slot['x']-(m['anchorX']+slot['offsetX'])*scale),round(slot['feet']-(m['anchorY']+slot['offsetY'])*scale),max(1,round(m['w']*scale)),max(1,round(m['h']*scale)),tuple(slot['crop'][k] for k in ('x','y','w','h')) if slot.get('crop') else None]
 
 
 def confined(root, rel):
@@ -81,7 +87,9 @@ def build(source, story_file, output, preview_assets=False):
     for comp in direction['compositions']:
         layout=comp['layout']
         if layout['background']:used.add(layout['background'])
-        for s in layout['slots']:used.add(s['asset']);sprites.add(s['asset'])
+        for s in layout['slots']:
+            used.add(s['asset']);sprites.add(s['asset'])
+            if s.get('portrait'):used.add(s['portrait']['asset'])
     for cue in direction['cues']:
         if cue['type']=='audio' and cue['data']['action']=='play':used.add(cue['data']['asset'])
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -89,7 +97,7 @@ def build(source, story_file, output, preview_assets=False):
         project=Path(tmp)/'project';game=project/'game';game.mkdir(parents=True);media_dir=game/'editor_media';media_dir.mkdir()
         # Node validates all IDs, typed conditions, asset categories, page anchors and bounded routes.
         subprocess.run(['node',str(ROOT/'tools/compile_directed.cjs'),str(story_file),str(catalog_file),str(game/'draft.rpy')],check=True)
-        media={};metrics={};copied=[]
+        media={};metrics={};paths={};copied=[]
         allowed={'.png','.webp','.jpg','.jpeg','.svg','.ogg','.oga','.wav','.mp3','.m4a','.flac'}
         for asset in sorted(used):
             r=catalog.get(asset)
@@ -101,11 +109,24 @@ def build(source, story_file, output, preview_assets=False):
             if not path or path.suffix.lower() not in allowed:
                 warnings.append(f'{asset}: 缺檔／不支援，靜音或替代底色');continue
             if asset in sprites:
-                try:metrics[asset]=alpha_bounds(path)
+                try:metrics[(asset,None)]=alpha_bounds(path)
                 except ValueError as exc:warnings.append(f'{asset}: {exc}，略過立繪');continue
             dest=media_dir/(asset+path.suffix.lower());shutil.copyfile(path,dest)
-            media[asset]=dest.relative_to(game).as_posix();copied.append({'id':asset,'preview_only':not approved,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'media_path':media[asset]})
-        compositions={c['id']:{'background':c['layout']['background'], 'slots':[rect(s,metrics[s['asset']]) for s in c['layout']['slots'] if s['asset'] in metrics]} for c in direction['compositions']}
+            media[asset]=dest.relative_to(game).as_posix();paths[asset]=path;copied.append({'id':asset,'preview_only':not approved,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'media_path':media[asset]})
+        compositions={}
+        for c in direction['compositions']:
+            placements=[];portraits={}
+            for slot in c['layout']['slots']:
+                asset=slot['asset'];crop=slot.get('crop');key=(asset,tuple(crop[k] for k in ('x','y','w','h')) if crop else None)
+                if asset in paths:
+                    try:
+                        if key not in metrics:metrics[key]=alpha_bounds(paths[asset],crop=crop)
+                        placements.append(rect(slot,metrics[key]))
+                    except ValueError as exc:warnings.append(f'{asset}: {exc}，略過裁切立繪')
+                port=slot.get('portrait')
+                if port and slot.get('character') and port['asset'] in media:
+                    pcrop=port.get('crop');portraits[slot['character']]=(port['asset'],tuple(pcrop[k] for k in ('x','y','w','h')) if pcrop else None)
+            compositions[c['id']]={'background':c['layout']['background'],'slots':placements,'portraits':portraits}
         pages={}
         for c in direction['cues']:pages.setdefault((c['scene'],c['line']),[]).append(c)
         for key,rows in pages.items():rows.sort(key=lambda x:x['at']) # stable order at equal offsets

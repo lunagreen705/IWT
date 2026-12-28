@@ -3,7 +3,7 @@ const C=require('../editor/asset-core.js');
 const header='id,類別,審核,使用,路徑,規格,場景或事件,備註';
 const csv=header+'\r\n'+'sprite,立繪,已完成,待接入,art/base.png,1024x1536 透明 PNG,角色,"逗號, 引號 ""範例""\n換行"\r\n'+'bg,背景,已完成,引擎,game/art/bg.png,1672x941,背景,正式\r\n'+'atlas,立繪,已完成,引擎,game/art/atlas.png,透明 PNG 圖集,角色,圖集\r\n'+'missing,音效,尚未製作,待接入,,OGG,場景,待做\r\n';
 const catalog=C.parseCatalog('\uFEFF'+csv);assert.equal(catalog.length,4);assert.equal(catalog[0].note,'逗號, 引號 "範例"\n換行');
-assert(C.spriteAsset(catalog[0]));assert(!C.spriteAsset(catalog[2]));assert(C.backgroundAsset(catalog[1]));assert(C.engineReady(catalog[1]));assert(!C.engineReady(catalog[0]));
+assert(C.spriteAsset(catalog[0]));assert(!C.spriteAsset(catalog[2]));assert(C.spriteSlotAsset(catalog[2],{crop:{x:0,y:0,w:4,h:8}}));assert(!C.spriteSlotAsset(catalog[2],{}));assert(!C.spriteSlotAsset(catalog[2],{crop:{x:-1,y:0,w:4,h:8}}));assert(C.backgroundAsset(catalog[1]));assert(C.engineReady(catalog[1]));assert(!C.engineReady(catalog[0]));
 assert.deepEqual(C.filterCatalog(catalog,{query:'角色',use:'待接入'}).map(x=>x.id),['sprite']);assert.throws(()=>C.parseCatalog(csv.replace('art/base.png','../base.png')));assert.throws(()=>C.parseCatalog(csv.replace('art/base.png','https://x/base.png')));assert.throws(()=>C.parseCatalog(csv+'sprite,立繪,已完成,待接入,art/x.png,PNG,,\n'));assert.throws(()=>C.parseCatalog(header+'\ninvalid,立繪,已完成,待接入,art/x.png,PNG,角色,"未閉合'));
 for(const bad of ['/abs.png','../a','a/../b','a//b','a\\b','https://x','a%2f..','a#b'])assert(!C.safePath(bad),bad);
 const manifest=C.normalizeManifest([{webkitRelativePath:'IWT/docs/assets.csv'},{webkitRelativePath:'IWT/art/base.png'},{webkitRelativePath:'IWT/../x'}]);assert.deepEqual([...manifest.keys()],['docs/assets.csv','art/base.png']);

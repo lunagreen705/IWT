@@ -1,4 +1,4 @@
-# IWT Editor 0.6｜離線劇本與遊戲製作工作台
+# IWT Editor 0.7｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -80,8 +80,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 
 - 每人有基礎立繪、代碼、可選設定身高、畫面高度、腳底修正及頭像裁切，另可記錄三視圖、服裝／五官細節、標準色票、表情差分、姿勢、服裝及光影參考。
 - 可指定既有來源素材 ID，不必把單張立繪、表情圖集和三視圖混為一物。裁切以原圖像素設定，支持等分圖集格、局部透明 PNG 匯出。取色選取畫布實際有色像素；光影使用原圖透明度上的疊色試看。
-- 匯出角色規格 JSON 只保存 ID、裁切座標、色票、備註及配置；匯出 B19 構圖可傳入角色基礎圖、腳底修正與顯示高度。局部 PNG 是審稿衍生檔，不自動列入素材清單。正式差分／頭像、服裝切換接入仍待驗證。
+- 匯出角色規格 JSON 只保存 ID、裁切座標、色票、備註及配置；匯出 B19 構圖可傳入角色基礎圖、腳底修正與顯示高度。局部 PNG 是審稿衍生檔，不自動列入素材清單。B24 已支援差分與個別頭像配置從角色 JSON 傳到 B19、B20 及隔離 Ren’Py 排演；正式母圖換入與差分選稿仍由總監核准。
 - 測試：現行 60 項清單及六人母圖 ID、合版格裁切、色票、光影資料、構圖輸出。離線 Chromium 實際載入六張經 Git hash 核對原圖，測試諾拉 380×380 頭像裁切及保留未定身高，以及合成圖集格、透明 PNG、JSON 往返與取色。
+
+## B24 角色配置接入原生演出
+
+- B23 的表情／姿勢／服裝參考可各自指定來源裁切與選用頭像；預設頭像可由特定差分覆寫。基礎立繪不會被修改。同一角色只在選定配置時改變差分。
+- B19「載入角色規格」可選角色及基礎／差分，支援引用舊圖集指定格作單張演出（不直接將整張圖集當立繪）。構圖 JSON 除原有座標外可含 character、variant、crop 和 portrait；舊 JSON 仍可載入。
+- B20 依當頁說話角色與構圖中的角色 ID 顯示灰階頭像；匯出時間軸保留相同素材 ID 和裁切座標。隔離 Ren’Py builder 對 RGBA／不透明 RGB PNG 量測裁切後 alpha 範圍，沿用既有腳底錨點，原生對話顯示指定頭像。索引／tRNS 等不支援格式會明示跳過，不自動改圖。
+- Native 預設核准素材規則保持，待接入的新基礎／差分須明確 private preview 且不許打包。角色資料及構圖可調整，不會讓候選自動變成正式。
+- 實測既有維拉舊圖集的第三格 512×1024、原圖頭像框 355×355，自角色規格進入 B19／B20，並由 Ren’Py 8.6.2 原生畫面顯示立繪與灰階頭像。這是舊圖集技術驗收，**非新版正式差分選定**。試驗目錄只有相關圖，正式字型缺件警告仍保留，完整倉庫建置才會複製正式字型。另以合成驗收圖驗證差分頭像、RGBA 裁切、JSON、無網路及原生存讀回歸。
 
 ## 輸出限制
 
@@ -108,6 +116,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `node tools/test_graph_editor.cjs`、`python tools/test_graph_browser.py`：節點、條件、拖曳、重新命名同步引用、缺失連線測試。
 - `python tools/test_studio.py`：離線建置/試玩命令、安全打包與素材雜湊驗證。
 - `node tools/test_character_editor.cjs`、`python tools/test_character_browser.py`：角色規格、圖集格裁切、色票、光影、透明 PNG 與 B19 設定 handoff。
+- `python tools/test_character_pipeline.py`：B23 角色規格 → B19 圖集格 → B20 角色頭像瀏覽器驗收，`test_directed_rehearsal.py` 同步驗 Ren’Py 裁切與頭像。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
