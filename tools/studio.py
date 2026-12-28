@@ -30,8 +30,8 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
     if not sdk:raise ValueError('選擇已安裝的 Ren’Py SDK 8.6.2')
     sdk=Path(sdk).resolve();exe=sdk/('renpy.exe' if os.name=='nt' else 'renpy.sh')
     if not exe.is_file():raise ValueError('找不到 Ren’Py SDK 啟動檔')
-    if action in ('test_logic','test_direction','test_opening','test_ui','test_localization','test_visual','test_interaction','test_evidence','test_glass','test_mask','test_mixer','test_cue_conditions'):
-        test={'test_logic':'test_story_engine.py','test_direction':'test_directed_rehearsal.py','test_opening':'test_directed_opening.py','test_ui':'test_rehearsal_ui.py','test_localization':'test_localization_engine.py','test_visual':'test_rehearsal_visual.py','test_interaction':'test_interaction_engine.py','test_evidence':'test_evidence_engine.py','test_glass':'test_glass_engine.py','test_mask':'test_mask_engine.py','test_mixer':'test_mixer_engine.py','test_cue_conditions':'test_cue_conditions_engine.py'}[action]
+    if action in ('test_logic','test_direction','test_opening','test_ui','test_localization','test_visual','test_interaction','test_evidence','test_glass','test_mask','test_mixer','test_cue_conditions','test_profile'):
+        test={'test_logic':'test_story_engine.py','test_direction':'test_directed_rehearsal.py','test_opening':'test_directed_opening.py','test_ui':'test_rehearsal_ui.py','test_localization':'test_localization_engine.py','test_visual':'test_rehearsal_visual.py','test_interaction':'test_interaction_engine.py','test_evidence':'test_evidence_engine.py','test_glass':'test_glass_engine.py','test_mask':'test_mask_engine.py','test_mixer':'test_mixer_engine.py','test_cue_conditions':'test_cue_conditions_engine.py','test_profile':'profile_rehearsal.py'}[action]
         return [sys.executable,str(root/'tools'/test),str(sdk)]
     if not project:raise ValueError('先選擇建置完成的隔離排演資料夾')
     project=Path(project).resolve();report=project/'rehearsal-report.json'
@@ -104,7 +104,7 @@ def main():
             except Exception as exc:q.put(('log',str(exc)+'\n'))
             finally:q.put(('done',None))
         threading.Thread(target=worker,daemon=True).start()
-    for index,(action,text) in enumerate([('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('package','私人測試包')]):
+    for index,(action,text) in enumerate([('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('test_profile','六人效能量測'),('package','私人測試包')]):
         b=ttk.Button(toolbar,text=text,command=lambda a=action:run(a));b.grid(row=index//5,column=index%5,padx=2,pady=2,sticky='w');buttons.append(b)
     def poll():
         while not q.empty():

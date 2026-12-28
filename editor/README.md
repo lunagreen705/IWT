@@ -1,4 +1,4 @@
-# IWT Editor 0.23｜離線劇本與遊戲製作工作台
+# IWT Editor 0.24｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -300,5 +300,13 @@ Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原
 - Node 旗標／留痕、精確 cue 錨點、前頁篩選、改名／翻譯與路線不變；Chromium 實際 Audio 條件靜音／播放、工作區及原生 false one-shot、循環目標、存讀回退 11 項通過。音訊均為靜音技術測試，正式聲音由 A 組。
 
 `node tools/test_cue_conditions.cjs`、`python tools/test_cue_conditions_browser.py`（Chromium/Playwright）、`python tools/test_cue_conditions_engine.py <RenPy SDK 目錄>`。
+
+## B41｜真實六人私人效能量測
+
+`python tools/profile_rehearsal.py <RenPy SDK 目錄> [--source 倉庫] [--output 新報告.json]`，或 Studio「六人效能量測」。選取六位已定稿的基礎立繪來源，保持核准與待接入之用途邊界，僅建立暫存私人預覽、不打包；正式教室背景、原彩窗在清單與檔案均可用時帶入。固定六人同場、微呼吸、雨、背景模糊、顯色及有／無減動態，使用兩秒短窗量測兩種狀態。
+
+報告明列 renderer／GPU 名稱、實際物理窗大小、1280×720 虛擬大小、回呼次數與每秒回呼、中位／P95 間隔、累積程序峰值 RSS、建置時間、使用的六圖 SHA-256 與審核用途（非遊戲成品 FPS）。本機軟體 llvmpipe、實際 922×519 物理窗、六真圖與原彩窗、缺本機正式教室：活躍約 43.95 render callbacks/s（P95 46.07ms）；減動態約 60.97/s（P95 27.29ms）。這是一輪受控暫存壓力基準，不能保證最終成品或玩家硬體速度；程序峰值為累積值，不可當每模式獨立記憶體。
+
+完整雙平台 CI 會使用真正倉庫的背景、字型、六人與原彩窗，並只保存技術報告 JSON；原型及正式核准素材的私人 04-B 測試包照原工作流建置，私人六人候選排演從不包裝。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

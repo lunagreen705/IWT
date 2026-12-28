@@ -107,6 +107,7 @@ jobs:
           "${runner[@]}" python tools/test_workflow.py "$sdk"
           "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
           "${runner[@]}" python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
+          "${runner[@]}" python tools/profile_rehearsal.py "$sdk" --output "$RUNNER_TEMP/iwt-profile.json"
       - name: 保存私有驗收包（非正式發行）
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -114,5 +115,6 @@ jobs:
           path: |
             ${{ runner.temp }}/out/*-pc.zip
             ${{ runner.temp }}/editor-out/*-pc.zip
+            ${{ runner.temp }}/iwt-profile.json
           if-no-files-found: error
           retention-days: 7
