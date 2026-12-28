@@ -34,7 +34,7 @@
 
 ## B 組｜離線製作工具
 
-[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [IWT Editor 0.1](editor/README.md)。下載完整倉庫後開啟 `editor/index.html`，可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。
+[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [IWT Editor 0.2](editor/README.md)。下載完整倉庫後開啟 `editor/index.html`，可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。B19 新增素材庫及 1280×720 構圖工作台，選取完整專案資料夾即可篩選清單、加入背景及角色、調整腳底與比例，匯出構圖 JSON 和 PNG 預覽。
 
 ## 如何試玩
 

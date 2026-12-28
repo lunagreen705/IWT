@@ -17,9 +17,9 @@
 | ID | 分類／模組 | 優先度 | 當前進度及接續 |
 | --- | --- | --- | --- |
 | E01 | Editor / script-editor | 優先 | 部分；B18 草稿工作台，台詞、場次、選項、JSON、草稿 RPY 匯出。正式原稿匯入與 IWT 演出欄位待做。 |
-| E02 | Editor / scene-editor | 優先 | 待做；沿用 stage.rpy 鏡位規格，場景選擇與 1280×720 對位。 |
-| E03 | Editor / character-editor | 優先 | 待做；六人核准母圖、表情、姿勢、服裝、頭像及腳底。 |
-| E04 | Editor / asset-browser | 優先 | 部分；現有 web 美術圖錄與 assets.csv，不另建立資產真相來源。 |
+| E02 | Editor / scene-editor | 優先 | 部分；B19 已有背景選擇、1280×720 構圖、腳底及安全區；正式 stage.rpy 鏡位待綁定。 |
+| E03 | Editor / character-editor | 優先 | 部分；B19 六人母圖、alpha 腳底、拖曳、圖層和畫面高度，表情／姿勢／服裝／頭像配置待擴。 |
+| E04 | Editor / asset-browser | 優先 | 部分；B19 直接讀取 assets.csv，依類別、審核、用途篩選並標示缺件；不另建立資產真相來源。 |
 | E05 | Editor / timeline | 中期 | 部分；B13 頁碼排演、cue_sheet.py，待視覺化編輯及同步標註。 |
 | E06 | Editor / node-editor | 中期 | 部分；B18 有文字式下一場和選項去向，視覺節點圖待做。 |
 | C01 | Core / story | 優先 | 已有；B1/B2、build_opening.py、opening.rpy；擴編劇本資料。 |
@@ -29,7 +29,7 @@
 | C05 | Core / save-system | 優先 | 已有；B1/B7 archive.rpy，版本及平台相容需續驗。 |
 | C06 | Core / rollback | 優先 | 已有；B1/B5/B15 回退同步留痕與線索，接入新故事重驗。 |
 | D01 | Direction / camera | 優先 | 部分；B6 stage.rpy 八鏡試看、淡接及推鏡，編輯配置待做。 |
-| D02 | Direction / composition | 優先 | 部分；既有姊妹縮放及站位，六人正式比例與預覽待做。 |
+| D02 | Direction / composition | 優先 | 部分；既有姊妹縮放及站位；B19 六人同腳底等可見高與可調構圖預覽，正式比例待核。 |
 | D03 | Direction / transitions | 中期 | 部分；已有開場淡接，其他轉場按劇本需求。 |
 | D04 | Direction / animation | 中期 | 部分；既有差分、顯色及動態，依故事補動作。 |
 | D05 | Direction / lighting | 中期 | 部分；明暗底圖、主場／顯色，正式照明規格待接入。 |
@@ -55,10 +55,10 @@
 | T01 | Tools / asset-validator | 優先 | 已有 check_assets.py、build_catalog.py、test_assets.py。 |
 | T02 | Tools / script-validator | 優先 | 部分；verify.py、build_opening.py 和 B18 資料檢查；正式腳本 Lint 不可省。 |
 | T03 | Tools / route-validator | 優先 | 部分；B18 重複 ID／缺目標／不可達／無收尾循環檢查，正式全路線待擴。 |
-| T04 | Tools / sprite-viewer | 優先 | 部分；web 圖錄、姊妹八表情、六人同框；可配置人體比例與定位待做。 |
+| T04 | Tools / sprite-viewer | 優先 | 部分；B19 已能檢視與定位單張透明立繪及六人同框；圖集拆格和正式差分管理待做。 |
 | T05 | Tools / debugger | 優先 | 部分；rehearsal.rpy、獨立試演、本局線索，變數及事件檢視待擴。 |
 | T06 | Tools / localization | 後期 | 待做；保留繁中源稿，未決定翻譯範圍。 |
-| Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18 純邏輯測試。 |
+| Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18／B19 純邏輯及離線 Chromium 煙霧測試。 |
 | Q02 | QA/Release / visual-tests | 中期 | 已有 sheet_pixels、resize_probe、Canvas 比對；新圖需重驗。 |
 | Q03 | QA/Release / performance | 中期 | 部分；現有桌面驗收，完整場景資產效能基準待做。 |
 | Q04 | QA/Release / compatibility | 中期 | 部分；Linux／Windows、解壓測試、縮放；最新實機及中文輸入待驗。 |
@@ -70,7 +70,7 @@
 | 階段 | 交付目標 | 驗收門檻 |
 | --- | --- | --- |
 | B18｜劇本草稿編輯器 | 離線瀏覽器、編輯場次／台詞／去向、閱讀預覽、JSON 儲存與載入、獨立草稿 RPY。 | 同一份草稿往返不丟失；重新命名時更新引用；缺失去向阻止匯出；循環提示；無網路呼叫。 |
-| B19｜素材與角色 | 讀取既有 assets.csv，選擇場景、人物、表情及腳底，保持母圖、差分與素材審核分離。 | 六人不變形，素材 ID 可追溯，未核准檔只供編輯器預覽。 |
+| B19｜素材與角色（0.2 原型已實作） | 讀取既有 assets.csv，選擇場景、人物、表情及腳底，保持母圖、差分與素材審核分離。 | 六人不變形，素材 ID 可追溯，未核准檔只供編輯器預覽。 |
 | B20｜構圖與演出 | 1280×720 預覽、站位與畫面遮擋、鏡頭和聲音 cue。 | 以 04-B 對照頁次、六事件及八鏡；維持閱讀節奏及靜音回退。 |
 | B21｜劇本接入 | 原稿與場次資料的合約，加入分支條件、留痕及對話 UI，編譯時保留正式原稿。 | 選項的語意獨立於措辭；不覆寫舊檔；Ren’Py Lint、回退及存讀測試。 |
 | B22｜除錯與完整工作流 | 視覺分支、告警、素材缺失、測試／建置入口。 | 同一份總監核准劇本可離線試玩、打包；輸出可審查、可重現。 |

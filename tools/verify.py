@@ -91,6 +91,7 @@ def check_project(base=None):
                 check((doc.parent / match.split("#")[0]).exists(), str(doc) + " / " + match)
     if shutil.which("node"):
         subprocess.run(["node", str(ROOT / "tools/test_editor.cjs")], cwd=ROOT, check=True)
+        subprocess.run(["node", str(ROOT / "tools/test_asset_editor.cjs")], cwd=ROOT, check=True)
     else:
         print("SKIP IWT Editor Node regression: Node not installed")
     print("Sister expression thumbnails, local links, asset references OK")
