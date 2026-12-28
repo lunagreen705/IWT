@@ -219,6 +219,8 @@ init python:
             store.iwt_directed_comp, store.iwt_directed_opacity = d["composition"], d["opacity"]
             store.iwt_directed_motions, store.iwt_directed_actor_lights = {}, {}
             iwt_directed_draw()
+            if not suppress and iwt_directed_comp in iwt_directed_review_cg:
+                iwt_ui_mark("iwt_directed_seen_cg",iwt_directed_comp)
         elif kind == "camera":
             old = iwt_directed_camera
             store.iwt_directed_camera = (d["x"], d["y"], d["zoom"])
@@ -263,6 +265,8 @@ init python:
                 loops[channel] = dict(d)
                 store.iwt_directed_loops = loops
                 iwt_directed_play_loop(d,restore=suppress)
+                if not suppress and channel == "music" and d["asset"] in iwt_directed_review_music and iwt_directed_media_path(d["asset"]):
+                    iwt_ui_mark("iwt_directed_seen_music",d["asset"])
             else:
                 loops.pop(channel, None)
                 store.iwt_directed_loops = loops
@@ -280,6 +284,7 @@ init python:
 
     def iwt_directed_enter(scene, line):
         store.iwt_directed_page = (scene, line)
+        store.save_name = iwt_directed_review_scenes.get(scene,scene) + " / " + str(line+1)
         store.iwt_directed_fired = ()
         store.iwt_directed_restored = bool(renpy.in_rollback())
         for channel in ("sfx", "detail"):
@@ -296,6 +301,8 @@ init python:
                 iwt_directed_fire(cue["id"], restore=True)
         for channel in ("sfx", "detail"):
             iwt_directed_stop_channel(channel)
+        if iwt_directed_page is not None and not renpy.in_rollback():
+            iwt_ui_mark("iwt_directed_seen_lines",iwt_directed_page)
         store.iwt_directed_page = None
 
     def iwt_directed_restore():
@@ -366,14 +373,26 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
                 text who id "who" font iwt_directed_font size 24 color "#e1e1e1" pos ((208 if portrait else 75), 22)
             text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos ((400 if portrait else 275), 26)
             text ">" font iwt_directed_font size 32 color "#a1a9a6" pos ((208 if portrait else 76), 68)
-            text what id "what" font iwt_directed_font size 31 color "#ffffff" xmaximum (970 if portrait else 1080) pos ((246 if portrait else 110), 66) language "unicode"
+            text what id "what" font iwt_directed_font size (35 if persistent.iwt_directed_large_text else 31) color "#ffffff" xmaximum (970 if portrait else 1080) pos ((246 if portrait else 110), 66) language "unicode"
     if iwt_logic_traces:
         add IwtTraceFrame(iwt_logic_traces)
     key "K_F3" action ToggleScreen("iwt_directed_debug")
     textbutton "下一句" id "ed_next" text_font iwt_directed_font action Return() pos (1142, 674)
-    textbutton "儲存" id "ed_save" text_font iwt_directed_font action FileSave(1, confirm=False) pos (880, 30)
-    textbutton "讀取" id "ed_load" text_font iwt_directed_font action FileLoad(1, confirm=False) pos (980, 30)
-    textbutton "減少動態" id "ed_reduce" text_font iwt_directed_font action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw), Function(iwt_directed_draw_fx)] pos (1080, 30)
+    hbox:
+        pos (610, 20)
+        spacing 3
+        textbutton "紀錄" id "ed_history" style "iwt_rehearsal_small" action ShowMenu("iwt_rehearsal_history")
+        textbutton "自動" id "ed_auto" style "iwt_rehearsal_small" action Preference("auto-forward","toggle")
+        textbutton "選單" id "ed_menu" style "iwt_rehearsal_small" action ShowMenu("iwt_rehearsal_pause")
+        textbutton "儲存" id "ed_save" style "iwt_rehearsal_small" action FileSave(1, confirm=False)
+        textbutton "讀取" id "ed_load" style "iwt_rehearsal_small" action FileLoad(1, confirm=False)
+        textbutton "減動" id "ed_reduce" style "iwt_rehearsal_small" action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw), Function(iwt_directed_draw_fx)]
+    key "K_l" action ShowMenu("iwt_rehearsal_history")
+    key "K_a" action Preference("auto-forward","toggle")
+    key "K_h" action HideInterface()
+    key "K_F5" action FileSave(1,confirm=False)
+    key "K_F9" action FileLoad(1,confirm=False)
+    key "game_menu" action ShowMenu("iwt_rehearsal_pause")
 
 screen choice(items):
     vbox:

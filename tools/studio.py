@@ -45,7 +45,7 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
         expected={item['media_path'] for item in metadata.get('asset_copies',[])}
         actual={x.relative_to(project/'game').as_posix() for x in (project/'game/editor_media').rglob('*') if x.is_file()}
         if expected!=actual:raise ValueError('發現未登記的排演素材，請重新建置。')
-        allowed={'draft.rpy','directed_runtime.rpy','direction_data.rpy','start.rpy','shared_trace_art.rpy'}
+        allowed={'draft.rpy','directed_runtime.rpy','direction_data.rpy','start.rpy','shared_trace_art.rpy','rehearsal_ui.rpy'}
         if {x.name for x in (project/'game').glob('*.rpy')}!=allowed:raise ValueError('排演含額外腳本，請建立乾淨專案。')
         if not destination:raise ValueError('選擇新建的輸出資料夾')
         destination=Path(destination).resolve()

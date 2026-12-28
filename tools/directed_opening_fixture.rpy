@@ -1,4 +1,6 @@
 testcase opening_direction:
+    assert screen "main_menu" timeout 4.0
+    click id "ed_main_start"
     assert screen "iwt_directed_say" timeout 4.0
     run Preference("text speed", 0)
     run SetField(persistent, "iwt_directed_reduced", True)

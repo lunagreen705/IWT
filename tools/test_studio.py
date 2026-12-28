@@ -9,7 +9,7 @@ from studio import command
 with tempfile.TemporaryDirectory() as d:
     root=Path(d);sdk=root/'sdk';sdk.mkdir();exe=sdk/('renpy.exe' if os.name=='nt' else 'renpy.sh');exe.touch()
     story=root/'story.json';story.write_text('{}');project=root/'rehearsal';(project/'game/editor_media').mkdir(parents=True);media=project/'game/editor_media/test.png';media.write_bytes(b'fixture')
-    for name in ['draft.rpy','directed_runtime.rpy','direction_data.rpy','start.rpy','shared_trace_art.rpy']:(project/'game'/name).touch()
+    for name in ['draft.rpy','directed_runtime.rpy','direction_data.rpy','start.rpy','shared_trace_art.rpy','rehearsal_ui.rpy']:(project/'game'/name).touch()
     report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':False,'asset_copies':[{'id':'test','media_path':'editor_media/test.png','preview_only':False,'source_sha256':hashlib.sha256(b'fixture').hexdigest()}]};manifest=project/'rehearsal-report.json';manifest.write_text(json.dumps(report))
     assert command('play',project=project,sdk=sdk)==[str(exe),str(project)]
     assert command('lint',project=project,sdk=sdk)[-2:]==['lint','--error-code']

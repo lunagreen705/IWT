@@ -1,4 +1,4 @@
-# IWT Editor 0.11｜離線劇本與遊戲製作工作台
+# IWT Editor 0.12｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -156,5 +156,13 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_motion_browser.py`：人物緩動、腳底、局部與場景光影、背景景深及靜態減動態驗收；SDK 原生動作用 directed rehearsal 測試。
 - `node tools/test_audio_editor.cjs`、`python tools/test_audio_browser.py`：聲音漸變、循環重用、換軌及停止；僅靜音技術測試檔。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
+
+## B29｜隔離排演介面及閱讀無障礙
+
+- 啟動原生排演會進入主選單，保留私人測試標籤。對話框可開閱讀歷史、自動閱讀、選單、快存快讀及減少動態。
+- 六格原生存讀顯示縮圖、時間及場次／頁次，覆寫及讀取確認採 Ren’Py 原生動作。預覽候選與僅核准素材的排演使用不同存檔目錄；新版 UI 使用 v3，保留舊版目錄且不混用正式遊戲。
+- 設定提供字速、自動翻頁、較大文字、減少動態、系統朗讀、音量及靜音。快捷鍵 L 紀錄、A 自動、H 隱藏、F5/F9 快存讀、PageUp 回退、F3 除錯。
+- 回顧僅顯示已讀頁面與曾遇到的核准引擎事件圖／原創配樂，不改遊戲旗標，不解鎖未遇資料。候選圖與聲音即使私下排演也不進核准回顧。回顧聲道獨立於遊戲聲音。
+- 使用 `python tools/test_rehearsal_ui.py <RenPy SDK 目錄>` 驗證主選單、歷史、設定、六格存檔、覆寫確認與回顧；使用測試圖與靜音音檔。正式 UI 美術、繁中字型實機與鍵盤／系統朗讀易用性仍待完整實機驗收。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
