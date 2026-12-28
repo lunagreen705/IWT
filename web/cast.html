@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我也想知道 · 六人主場與彩窗</title>
+<style>
+@font-face{font-family:Terminal;src:url("../game/fonts/NotoSansMonoCJKtc-Regular.otf") format("opentype");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#060809;color:#e1e5e6;
+  font:16px/1.5 Terminal,"PingFang TC","Microsoft JhengHei",monospace;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{width:100%;max-width:min(1440px,calc((100vh - 72px)*1.82857));min-width:0}
+section{position:relative}
+canvas{display:block;width:100%;height:auto}
+nav{position:absolute;display:grid;inset:12.857% 5% auto;height:46%;grid-template-columns:repeat(6,1fr)}
+footer{display:grid;grid-template-columns:1fr 2fr 1fr 1.2fr;gap:2px;padding-top:3px}
+a,button{font:inherit;color:inherit;border:0;border-radius:0;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
+nav button{background:transparent}
+footer>*{display:grid;place-items:center;background:#171b1d;min-height:46px;padding:7px 2px}
+#trigger{color:#060809;background:#dde0dd}
+:focus-visible{outline:2px solid white;outline-offset:-4px}
+#trigger:focus-visible{outline-color:#121619}
+@media (hover:hover){nav button:hover{background:#fff1}footer>*:hover{box-shadow:inset 0 -2px #ddd}}
+@media (max-aspect-ratio:11/10){
+  main{max-width:min(800px,calc((100vh - 72px)*.72072))}
+  nav{top:8.55856%;height:57.65766%;grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:620px){footer{font-size:13px}}
+#help{margin:1em} #say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <canvas width="1280" height="700" id="screen" aria-hidden="true"></canvas>
+    <nav aria-label="選擇主場，數字 1 至 6 或左右鍵">
+      <button aria-label="01 諾拉"></button><button aria-label="02 維拉"></button>
+      <button aria-label="03 米拉"></button><button aria-label="04 洛朗"></button>
+      <button aria-label="05 基甸"></button><button aria-label="06 奧蕾莉亞，覆寫提案"></button>
+    </nav>
+  </section>
+  <p id="help" role="status">請用瀏覽器開啟完整倉庫中的試演，並啟用 JavaScript。</p>
+  <footer>
+    <a href="index.html">回目錄</a>
+    <button id="trigger" title="試看轉折 T">試看轉折</button>
+    <button id="reset" title="重設 R">重設</button>
+    <button id="quiet" aria-pressed="false">減少動態</button>
+  </footer>
+  <span id="say" role="status" aria-live="polite"></span>
+</main>
+<script src="ink/cues.js"></script>
+<script src="cast.js"></script>
+</body>
+</html>
