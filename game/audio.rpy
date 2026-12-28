@@ -1,4 +1,6 @@
 # 事件在腳本中觸發一次。畫面預測、游標閃動和重繪都不呼叫播放。
+default iwt_audio_pending = False
+
 init python:
     renpy.music.register_channel("iwt_room", mixer="iwt_amb", loop=True, tight=True)
     renpy.music.register_channel("iwt_detail", mixer="sfx", loop=False)
@@ -19,6 +21,8 @@ init python:
         return iwt_media(asset)
 
     def iwt_audio(event, restore=False):
+        if iwt_audio_pending:
+            return
         score, room, shots = iwt_cues.get(event, (None, None, ()))
         fade = 0.0 if event == "op04_window" or not event or restore else 0.32
         for channel, asset in (("music", score), ("iwt_room", room)):
@@ -34,6 +38,14 @@ init python:
                 path = iwt_audio_file(shots[i])
                 if path:
                     renpy.music.play(path, channel=channel, loop=False, fadeout=0.0)
+
+    # after_load 可能還在上一頁。等腳本重走到存檔的互動點，再只還原當頁循環。
+    def iwt_resume_audio():
+        if iwt_audio_pending:
+            store.iwt_audio_pending = False
+            iwt_audio(iwt_event, restore=True)
+
+    config.start_interact_callbacks.append(iwt_resume_audio)
 
 label after_load:
     $ iwt_restore()

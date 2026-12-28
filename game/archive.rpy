@@ -88,7 +88,7 @@ init python:
         if iwt_event:
             page = int(save_name.split()[1]) if save_name.startswith("開場 ") else iwt_page
             iwt_set_page(page, restore=True)
-        iwt_audio(iwt_event, restore=True)
+        store.iwt_audio_pending = True
 
     # 舊包重新編譯後，敘述位置 ID 可能變化。只允許回到已知頁面。
     def iwt_resume_label(title):

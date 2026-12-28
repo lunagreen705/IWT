@@ -29,8 +29,7 @@ init python in iwt_probe:
     def matches(page):
         expected = opening.get(page, ())
         if tuple(calls) != expected:
-            renpy.log("IWT | B16 | %02d | expected %r, got %r" % (page, expected, tuple(calls)))
-            return False
+            raise AssertionError("IWT | B16 | %02d | expected %r, got %r" % (page, expected, tuple(calls)))
         return True
 
 testcase iwt_audio_pages:
@@ -48,7 +47,8 @@ testcase iwt_audio_pages:
     # iwt_enter 比 iwt_set_page 早，等當頁出現再結算，避免把聲音算到上一頁。
     for page in range(1, 73):
         if eval (page > 1):
-            advance until eval (iwt_page == page) timeout 10.0
+            advance
+            assert eval (iwt_page == page)
         if eval (page == 54):
             assert eval (not renpy.music.is_playing("music") and not renpy.music.is_playing("iwt_room")) timeout 2.0
         if eval (page == 65):
@@ -105,8 +105,20 @@ testcase silent_wiring:
     assert eval (iwt_page == 8 and tuple(iwt_probe.calls) == (iwt_probe.crt,))
     advance until eval (iwt_event == "op03_corridor") timeout 20.0
     assert eval (renpy.music.get_playing("music") == "audio/bgm/bgm_old_wing.ogg") timeout 2.0
+    # 非事件起點也要能恢復兩路循環，並保留再次正常進入 54 時的玻璃聲。
+    advance until eval (iwt_page == 40) timeout 6.0
+    keysym "K_F5"
+    assert eval (FileJson(1, "iwt_page", page="quick") == 40) timeout 3.0
+    advance until eval (iwt_page == 54) timeout 20.0
+    $ iwt_probe.calls.clear()
+    keysym "K_F9"
+    click "確認"
+    assert eval (iwt_page == 40 and renpy.music.get_playing("music") == iwt_probe.score[1] and renpy.music.get_playing("iwt_room") == iwt_probe.boiler[1]) timeout 4.0
+    assert eval (tuple(iwt_probe.calls) == (iwt_probe.score, iwt_probe.boiler))
+    $ iwt_probe.calls.clear()
     advance until eval (iwt_event == "op04_window") timeout 15.0
     assert eval (renpy.music.get_playing("sound") == "audio/sfx/sfx_glass.ogg" and not renpy.music.is_playing("music") and not renpy.music.is_playing("iwt_room")) timeout 2.0
+    assert eval iwt_probe.matches(54)
     $ iwt_probe.calls.clear()
     keysym "K_F5"
     assert eval (FileJson(1, "iwt_page", page="quick") == 54) timeout 3.0
