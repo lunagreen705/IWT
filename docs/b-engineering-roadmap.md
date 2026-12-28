@@ -21,7 +21,7 @@
 | E03 | Editor / character-editor | 優先 | 部分；B19 六人母圖、alpha 腳底、拖曳、圖層和畫面高度，表情／姿勢／服裝／頭像配置待擴。 |
 | E04 | Editor / asset-browser | 優先 | 部分；B19 直接讀取 assets.csv，依類別、審核、用途篩選並標示缺件；不另建立資產真相來源。 |
 | E05 | Editor / timeline | 中期 | 部分；B20 頁錨點、毫秒 cue、構圖／運鏡／淡接與四聲道；B21 已可編譯隔離原生排演，正式主線待核准。 |
-| E06 | Editor / node-editor | 中期 | 部分；B18 文字式分支，B21 有旗標條件與狀態驗證；視覺節點圖待做。 |
+| E06 | Editor / node-editor | 中期 | 已有 B22 視覺分支圖、拖曳、節點／連線編輯、條件顯示與狀態路線檢查；正式分支待作者核定。 |
 | C01 | Core / story | 優先 | 已有；B1/B2、build_opening.py、opening.rpy；擴編劇本資料。 |
 | C02 | Core / events | 優先 | 已有；stage.rpy、audio.rpy、inquiry.rpy；正式事件待作者核定。 |
 | C03 | Core / variables | 優先 | 已有；state.rpy 及本局狀態，B21 獨立布林／整數旗標編輯與原生存讀回退驗收；正式合併待做。 |
@@ -56,13 +56,13 @@
 | T02 | Tools / script-validator | 優先 | 部分；verify.py、build_opening.py 和 B18 資料檢查；正式腳本 Lint 不可省。 |
 | T03 | Tools / route-validator | 優先 | 部分；B21 有限狀態探索最多一萬狀態，檢查條件死路／不可達／無收尾路徑，正式全路線待原稿。 |
 | T04 | Tools / sprite-viewer | 優先 | 部分；B19 已能檢視與定位單張透明立繪及六人同框；圖集拆格和正式差分管理待做。 |
-| T05 | Tools / debugger | 優先 | 部分；rehearsal.rpy、獨立試演、本局線索，變數及事件檢視待擴。 |
+| T05 | Tools / debugger | 優先 | 部分；B22 圖形路線檢查、原生 F3 旗標／留痕／頁次／聲道／cue 除錯；正式引擎除錯適配待核准。 |
 | T06 | Tools / localization | 後期 | 待做；保留繁中源稿，未決定翻譯範圍。 |
 | Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18～B21 純邏輯與離線 Chromium；B21 獨立 SDK Lint、條件、音畫 cue、存讀／回退、跨程序讀回及 04-B 72 頁試演。 |
 | Q02 | QA/Release / visual-tests | 中期 | 已有 sheet_pixels、resize_probe、Canvas 比對；新圖需重驗。 |
 | Q03 | QA/Release / performance | 中期 | 部分；現有桌面驗收，完整場景資產效能基準待做。 |
 | Q04 | QA/Release / compatibility | 中期 | 部分；Linux／Windows、解壓測試、縮放；最新實機及中文輸入待驗。 |
-| Q05 | QA/Release / build | 優先 | 已有 desktop.yml、test_engine.py；B21 新建隔離 Ren’Py 專案工具；最新正式建包尚未完成。 |
+| Q05 | QA/Release / build | 優先 | 已有 desktop.yml、test_engine.py；B21 新建隔離 Ren’Py 專案，B22 Studio 一站式工具與私人 PC ZIP、解壓 Linux Lint 通過；正式建包尚未完成。 |
 | Q06 | QA/Release / release | 後期 | 部分；Git、交接、版本及試玩包制度；正式發布由總監審核。 |
 
 ## 實際里程碑
@@ -73,6 +73,10 @@
 | B19｜素材與角色（0.2 原型已實作） | 讀取既有 assets.csv，選擇場景、人物、表情及腳底，保持母圖、差分與素材審核分離。 | 六人不變形，素材 ID 可追溯，未核准檔只供編輯器預覽。 |
 | B20｜構圖與演出（0.3 排演原型已實作） | 1280×720 預覽、站位與畫面遮擋、鏡頭和聲音 cue。 | 以 04-B 對照頁次、六事件及八鏡；維持閱讀節奏及靜音回退。 |
 | B21｜劇本接入（隔離原生演出與邏輯已驗） | 原稿與場次資料的合約，加入分支條件、留痕及對話 UI，編譯時保留正式原稿。 | 選項的語意獨立於措辭；不覆寫舊檔；Ren’Py Lint、回退及存讀測試。 |
-| B22｜除錯與完整工作流 | 視覺分支、告警、素材缺失、測試／建置入口。 | 同一份總監核准劇本可離線試玩、打包；輸出可審查、可重現。 |
+| B22｜除錯與完整工作流（0.5 隔離工作流程已實作） | 視覺分支、告警、素材缺失、測試／建置入口。 | 同一份總監核准劇本可離線試玩、打包；輸出可審查、可重現。 |
 
 投入原則：編輯器 35%、核心 20%、工具 15%、專屬玩法 15%、電影化演出 10%、其他 5%。各階段不是硬性時程；遊戲劇本與核准素材的實際需求優先於擴充平台。
+
+## B23 之後：逐項補齊八大類
+
+B22 不是「48 項全部完成」的宣告。依既有優先級續做：角色資產／差分／姿勢／服裝／頭像、場景與鏡頭完整演出（震動、轉場、動作、光影、VFX）、正式音畫及動態音訊、UI／無障礙／回顧、文案與多語系、效能、Windows／Linux 成品和正式發布前驗收。維持所有原稿及藝術審核，正式章節、素材及發行決策等待總監。每輪將實作與待驗收分開標註。

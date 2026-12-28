@@ -1,4 +1,4 @@
-# IWT Editor 0.4｜劇本、素材、分鏡與劇情邏輯
+# IWT Editor 0.5｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -64,6 +64,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 
 本機驗收命令：`python tools/test_directed_rehearsal.py <SDK>`、`python tools/test_directed_opening.py <SDK>`。測試包含標準庫 alpha 定位、候選排除、無覆寫、Ren’Py Lint、延遲 cue、快讀、讀回防重播、回退、跨程序讀檔及 72 頁實際 04-B 靜音排演。
 
+## B22 視覺節點、除錯與離線 Studio
+
+- `graph.html` 載入 B21 邏輯 JSON，以 SVG 顯示入口、直連、選項與條件連線，可拖曳、自動排列、增刪場次、修改去向與入口；重新命名會同步場次引用、cue、條件及原始錨點。其他內容變更保留失效錨點供人工重綁。圖形位置獨立存於 `graphLayout`，不影響引擎。
+- 原生隔離排演按 F3 開啟除錯：頁次、旗標、留痕、構圖、鏡頭、循環、已送 cue、近 12 筆事件，關閉後繼續閱讀。這是開發工具，不屬於正式玩家介面。
+- 在整個倉庫根目錄執行 `python tools/studio.py` 開啟 Python Tkinter 工作台，各編輯器入口、劇情 JSON、專案新路徑、Ren’Py SDK、建置排演、Lint、試玩、回歸與私人 QA 打包均集中在同一處。也可用 `python tools/studio.py --open graph` 只開指定頁面。
+- 「私人測試包」僅接受新版隔離排演報告、無預覽素材、每個已登記素材的 SHA-256 相符、無多餘素材及腳本，並要求新輸出位置。包名 `IWTRehearsal-0.5-rehearsal-pc.zip`，保留原生 .rpyc，排除草稿源碼、內部報告、測試與存檔。打包不等於發布。
+- 工具全程離線，需作者電腦已安裝 Python（含 Tkinter）、Node 及 Ren’Py SDK。若不能開 GUI，可繼續直接開啟各 HTML，使用 CLI 建置。
+
+驗收：Graph Node／Chromium、Studio 命令及打包政策測試、F3 原生試演回歸通過；使用官方 SDK 生成私人測試 PC ZIP、驗 ZIP 及 Windows/Linux 啟動檔、排除源碼和報告、Linux 解壓後 Lint 通過。尚未在有實體桌面的 Windows 電腦開啟 Tkinter 或執行 Windows 成品；不是正式 IWT 的發行版。
+
 ## 輸出限制
 
 - 生成物使用 `iwt_editor_entry` 入口及 `iwt_ed_` 前綴。不替換正式 `start`，只在總監核准後另行接入。以 Ren’Py Lint 與實際試玩確認後，才可用作故事製作。
@@ -86,6 +96,8 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_story_engine.py <RenPy SDK 目錄>`：使用獨立測試專案 Lint、原生路線、回退、存讀及跨程序讀檔；不包入正式遊戲。
 - `python tools/test_directed_rehearsal.py [SDK]`：隔離建置、候選排除、alpha 位置，新專案原生音畫／存讀回退測試。
 - `python tools/test_directed_opening.py <SDK>`：以 04-B 原文、八鏡 cue 和現行清單建立隔離排演驗收。
+- `node tools/test_graph_editor.cjs`、`python tools/test_graph_browser.py`：節點、條件、拖曳、重新命名同步引用、缺失連線測試。
+- `python tools/test_studio.py`：離線建置/試玩命令、安全打包與素材雜湊驗證。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

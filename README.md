@@ -34,7 +34,7 @@
 
 ## B 組｜離線製作工具
 
-[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [IWT Editor 0.4](editor/README.md)。下載完整倉庫後開啟 `editor/index.html`，可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。B19 新增素材庫及 1280×720 構圖工作台，選取完整專案資料夾即可篩選清單、加入背景及角色、調整腳底與比例，匯出構圖 JSON 和 PNG 預覽。B20 加入頁次分鏡與演出 cue（匯入劇本及構圖、運鏡、淡接、四聲道、音畫試看），並從既有 04-B 原稿與引擎表產生可編輯排演副本。B21 第一階段提供旗標、條件、效果、五人留痕和語氣、狀態路線探索及獨立邏輯 RPY；已通過 Ren’Py SDK 原生條件與存讀／回退驗收。B21 第二階段可由 `python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal` 建立隔離可玩 Ren’Py 音畫排演；預設不帶待接入素材，正式主線仍未變更。
+[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [IWT Editor 0.5](editor/README.md)。下載完整倉庫後開啟 `editor/index.html`，可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。B19 新增素材庫及 1280×720 構圖工作台，選取完整專案資料夾即可篩選清單、加入背景及角色、調整腳底與比例，匯出構圖 JSON 和 PNG 預覽。B20 加入頁次分鏡與演出 cue（匯入劇本及構圖、運鏡、淡接、四聲道、音畫試看），並從既有 04-B 原稿與引擎表產生可編輯排演副本。B21 第一階段提供旗標、條件、效果、五人留痕和語氣、狀態路線探索及獨立邏輯 RPY；已通過 Ren’Py SDK 原生條件與存讀／回退驗收。B21 第二階段可由 `python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal` 建立隔離可玩 Ren’Py 音畫排演；預設不帶待接入素材，正式主線仍未變更。B22 已新增視覺分支節點、F3 原生除錯及 `python tools/studio.py` 一站式離線工作台；私人 QA 測試包不含候選素材和草稿源碼。
 
 ## 如何試玩
 

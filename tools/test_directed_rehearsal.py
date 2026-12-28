@@ -53,6 +53,10 @@ testcase directed_route:
     assert screen "iwt_directed_say" timeout 4.0
     assert eval (iwt_directed_page == ("start", 0) and iwt_directed_comp == "test_comp")
     assert eval (iwt_directed_loops["ambience"]["asset"] == "amb_sample")
+    keysym "K_F3"
+    assert screen "iwt_directed_debug" timeout 4.0
+    click id "ed_debug_close"
+    assert not screen "iwt_directed_debug" timeout 4.0
     assert eval ("cue_sfx0" in iwt_directed_fired) timeout 4.0
     assert eval (iwt_directed_camera == (640, 360, 1.1))
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) == 1)

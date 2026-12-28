@@ -191,6 +191,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
             text what id "what" font iwt_directed_font size 31 color "#ffffff" xmaximum 1080 pos (110, 66) language "unicode"
     if iwt_logic_traces:
         add IwtTraceFrame(iwt_logic_traces)
+    key "K_F3" action ToggleScreen("iwt_directed_debug")
     textbutton "下一句" id "ed_next" text_font iwt_directed_font action Return() pos (1142, 674)
     textbutton "儲存" id "ed_save" text_font iwt_directed_font action FileSave(1, confirm=False) pos (880, 30)
     textbutton "讀取" id "ed_load" text_font iwt_directed_font action FileLoad(1, confirm=False) pos (980, 30)
@@ -206,3 +207,28 @@ screen choice(items):
 label after_load:
     $ iwt_directed_restore()
     return
+
+
+screen iwt_directed_debug():
+    zorder 180
+    key "K_F3" action Hide("iwt_directed_debug")
+    frame:
+        pos (14, 14)
+        xysize (660, 480)
+        background Solid("#101510ef")
+        padding (18, 14)
+        vbox:
+            spacing 8
+            text "IWT / DEVELOPMENT DEBUG (F3)" size 25 color "#c4b48b"
+            text ("Page: " + repr(iwt_directed_page)) size 18
+            text ("Flags: " + repr(iwt_logic_flags).replace("{", "{{")) size 18 xmaximum 620
+            text ("Traces: " + repr(iwt_logic_traces)) size 18 xmaximum 620
+            text ("Composition: " + str(iwt_directed_comp)) size 18
+            text ("Camera: " + repr(iwt_directed_camera)) size 18
+            text ("Loops: " + repr(tuple(iwt_directed_loops.keys()))) size 18
+            text ("Fired: " + repr(iwt_directed_fired)) size 18 xmaximum 620
+            viewport:
+                ymaximum 130
+                mousewheel True
+                text ("\n".join("%s: %s" % entry for entry in iwt_directed_log[-12:])) size 16
+            textbutton "Close" id "ed_debug_close" action Hide("iwt_directed_debug")

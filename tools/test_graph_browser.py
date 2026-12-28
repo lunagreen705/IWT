@@ -1,0 +1,13 @@
+"""Optional offline Chromium test for the visual node editor."""
+import os,json,subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1]
+with TemporaryDirectory() as temp,sync_playwright() as p:
+    directory=Path(temp);story=directory/'story.json';subprocess.run(['node',str(root/'tools/test_story_editor.cjs'),'--fixture',str(directory/'fixture.rpy'),str(story)],check=True)
+    chrome=os.environ.get('CHROMIUM_PATH');browser=p.chromium.launch(**({'executable_path':chrome} if chrome else {}),args=['--no-sandbox']);ctx=browser.new_context(offline=True,accept_downloads=True,viewport={'width':1400,'height':900});page=ctx.new_page();errors=[];requests=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda q:requests.append(q.url));page.on('dialog',lambda d:d.accept());page.goto((root/'editor/graph.html').as_uri());page.locator('#file').set_input_files(str(story));page.wait_for_function("document.querySelectorAll('.node').length===3");assert page.locator('.edge').count()==2;assert page.locator('.edge.conditional').count()==2;page.locator('#scan').click();assert 'unused' in page.locator('#report').inner_text();node=page.locator('[data-id="end"]');node.scroll_into_view_if_needed();rect=node.bounding_box();page.mouse.move(rect['x']+40,rect['y']+30);page.mouse.down();page.mouse.move(rect['x']+90,rect['y']+65,steps=6);page.mouse.up();page.get_by_label('場次 ID',exact=True).fill('finish');page.get_by_label('場次 ID',exact=True).press('Tab');assert page.locator('[data-id="finish"]').count()==1
+    with page.expect_download() as d:page.locator('#save').click()
+    path=directory/'graph.json';d.value.save_as(path);data=json.loads(path.read_text());assert data['direction']['script']['scenes'][0]['choices'][0]['target']=='finish' and data['choiceRules'][0]['anchor']['target']=='finish';assert 'finish' in data['graphLayout'];assert data['graphLayout']['finish']['x']>346
+    page.locator('#auto').click();page.locator('#add').click();assert page.locator('.node').count()==4;page.get_by_label('第一句（草稿；修改需核對錨點）').fill('New scene test');page.get_by_label('第一句（草稿；修改需核對錨點）').press('Tab');page.locator('[data-id="finish"]').click();page.get_by_role('button',name='刪除場次').click();assert page.locator('.edge.broken').count()==1;assert '不存在' in page.locator('#report').inner_text();assert not errors,errors;assert not [q for q in requests if q.startswith(('http:','https:'))],requests;browser.close()
+print('OK graph browser: load, conditional edges, drag, rename/references, JSON, auto layout, add/delete, broken link warning.')
