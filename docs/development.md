@@ -101,6 +101,8 @@ python3 tools/test_engine.py /path/to/renpy-sdk --audio --screens dist/screens-0
 
 ### 0.9 驗收紀錄
 
-Ren’Py 8.6.2，Linux 離屏。SDK 共 119 項，分別是主流程 51、跨程序讀回 6、閱讀與控制 40、六事件八鏡 10、靜音聲道 12。另測 0.8 兩格 6 項，讀取前後原檔 SHA-256 相同。另開一般程序確認視窗兩種比例、1024 × 768 全螢幕與還原。試玩時長須取自真人測試。
+Ren’Py 8.6.2，Linux 離屏。首次完整 SDK 119 項、解壓版 57 項通過。主流程之後加入存檔選單與輸入狀態的檢查。另測 0.8 兩格 6 項，讀取前後原檔 SHA-256 相同。另開一般程序確認視窗兩種比例、1024 × 768 全螢幕與還原。試玩時長須取自真人測試。
 
-[Windows 自動驗收](../.github/workflows/desktop.yml)從 `qa/windows-study` 或手動啟動，在 Windows 2025 驗證 SDK 雜湊、引擎流程和解壓後的 `IWT.exe`。只讀倉庫，不上傳桌面包、存檔或畫面。
+[Windows 自動驗收](../.github/workflows/desktop.yml)從 `qa/windows-study` 或手動啟動，在 Windows 2025 驗證 SDK 雜湊、引擎流程和解壓後的 `IWT.exe`。只讀倉庫，不上傳桌面包、存檔或畫面。初次成品回測回傳錯誤，Windows 啟動器沒有將詳細輸出送到終端。已改讀 Ren’Py 測試報告並核對通過標記。[第二輪](https://github.com/lunagreen705/IWT/actions/runs/52250483209)在相同遊戲程式通過 SDK 107 項與成品 57 項，兩種視窗及全螢幕往返符合預期。之後在 Linux 與 Windows 同樣發現第 08 頁取消覆寫後偶發停滯，測試現在等待儲存頁打開、確認返回，再把指標移到正文空白處。另在回退改選後等候自動存檔點，直接核對圖號欄的輸入內容。
+
+Linux 最終回測通過 SDK 124 項（主流程 56、重啟 6、閱讀與控制 40、八鏡 10、靜音 12）和解壓版 62 項。Windows 不執行另需 FFmpeg 的靜音組。

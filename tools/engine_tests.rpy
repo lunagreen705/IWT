@@ -31,7 +31,10 @@ testcase iwt_navigation:
     click id "slot_1"
     assert screen "confirm" timeout 3.0
     click "取消"
+    assert screen "save" timeout 3.0
     click "返回"
+    assert not screen "save" timeout 3.0
+    move pos (582, 395)
     advance until eval (iwt_event == "op02_room") timeout 15.0
     keysym "game_menu"
     assert screen "iwt_pause" timeout 3.0
