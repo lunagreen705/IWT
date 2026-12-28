@@ -66,10 +66,9 @@ testcase iwt_green:
     click "檢索"
     assert eval (iwt_problem == "請輸入圖號。") timeout 3.0
     assert screen "iwt_search" timeout 3.0
-    pause 0.25
-    type "bad"
-    pause 0.2
-    keysym "K_RETURN"
+    type "bad" id "query"
+    assert eval (renpy.get_screen_variable("query", screen="iwt_search") == "bad") timeout 3.0
+    keysym "K_RETURN" id "query"
     assert eval iwt_problem.startswith("查無") timeout 3.0
     click "帶入圖號"
     pause 0.2
@@ -144,11 +143,11 @@ testcase iwt_opening:
     click "先去機房"
     assert screen "iwt_search" timeout 3.0
     assert eval (not iwt_traces and iwt_clues == ("W-17",)) timeout 3.0
-    # Let the input field take focus after rollback before dispatching keyboard events.
-    pause 0.25
-    type "w17"
-    pause 0.3
-    keysym "K_RETURN"
+    # Wait for the actual checkpoint before sending keys into the restored field.
+    assert eval (iwt_last_auto == "search") timeout 5.0
+    type "w17" id "query"
+    assert eval (renpy.get_screen_variable("query", screen="iwt_search") == "w17") timeout 3.0
+    keysym "K_RETURN" id "query"
     assert screen "iwt_sheet_result" timeout 3.0
     click "調出兩版圖紙"
     assert screen "iwt_night" timeout 3.0
