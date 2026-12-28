@@ -1,4 +1,4 @@
-# IWT Editor 0.7｜離線劇本與遊戲製作工作台
+# IWT Editor 0.8｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -91,6 +91,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - Native 預設核准素材規則保持，待接入的新基礎／差分須明確 private preview 且不許打包。角色資料及構圖可調整，不會讓候選自動變成正式。
 - 實測既有維拉舊圖集的第三格 512×1024、原圖頭像框 355×355，自角色規格進入 B19／B20，並由 Ren’Py 8.6.2 原生畫面顯示立繪與灰階頭像。這是舊圖集技術驗收，**非新版正式差分選定**。試驗目錄只有相關圖，正式字型缺件警告仍保留，完整倉庫建置才會複製正式字型。另以合成驗收圖驗證差分頭像、RGBA 裁切、JSON、無網路及原生存讀回歸。
 
+## B25 電影化鏡頭、轉場與程式化 VFX
+
+分鏡工作台擴充三種 cue，會隨原有 B20 時間軸保存及由 B21 隔離排演 builder 編譯：
+
+- 鏡頭震動：0–35 px、0–3000 ms，預設輕微震動；不是攝影機位置永久變更。讀回／快速閱讀／減少動態不重播震動。
+- 轉場：淡接、淡至黑再進、擦除三種；舊 JSON 未指定模式仍沿用淡接。瀏覽器與 Ren’Py 的淡接／擦除為各自的預覽／原生實作，若鏡頭移動與震動重疊會提示分段安排。
+- 程式化特效：雨、雪、細微膠片顆粒、低對比視覺異常與關閉。由確定性 seed 生成，強度 0–1，沒有外部音樂或圖檔、不使用快速全畫面閃爍；減少動態改為靜態，離場／關閉後不殘留。前頁效果可還原為持續狀態。
+
+驗收：Node VFX 與 cue 資料測試、Chromium 離線延時震動、三種轉場／效果、停止及減少動態，原生 SDK 延時 cue、震動、淡接／擦除、特效還原、存讀回退以及四種 VFX 實畫測試。真實舊維拉來源做排演畫面測試，非正式場景或美術核定。人物動作、景深、角色與場景光影是下一組任務。
+
 ## 輸出限制
 
 - 生成物使用 `iwt_editor_entry` 入口及 `iwt_ed_` 前綴。不替換正式 `start`，只在總監核准後另行接入。以 Ren’Py Lint 與實際試玩確認後，才可用作故事製作。
@@ -117,6 +127,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_studio.py`：離線建置/試玩命令、安全打包與素材雜湊驗證。
 - `node tools/test_character_editor.cjs`、`python tools/test_character_browser.py`：角色規格、圖集格裁切、色票、光影、透明 PNG 與 B19 設定 handoff。
 - `python tools/test_character_pipeline.py`：B23 角色規格 → B19 圖集格 → B20 角色頭像瀏覽器驗收，`test_directed_rehearsal.py` 同步驗 Ren’Py 裁切與頭像。
+- `node tools/test_visual_editor.cjs`、`python tools/test_visual_browser.py`：四種低對比效果、震動、轉場相容／順序、減少動態及關閉；Ren’Py 另走 directed rehearsal 測試。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

@@ -39,11 +39,16 @@ def fixture(source, story):
         d['cues'].append({'id':id,'scene':scene,'line':index,'anchor':line,'at':at,'type':kind,'data':data})
     cue('cue_comp','start',0,0,'composition',{'composition':'test_comp','opacity':.8})
     cue('cue_loop','start',0,0,'audio',{'channel':'ambience','action':'play','asset':'amb_sample','loop':True,'volume':.3})
-    cue('cue_fade','start',0,0,'transition',{'duration':40})
+    cue('cue_fade','start',0,0,'transition',{'duration':40,'mode':'fade_black'})
+    cue('cue_rain','start',0,0,'effect',{'mode':'rain','intensity':.4})
+    cue('cue_shake','start',0,300,'shake',{'amplitude':8,'duration':150})
     cue('cue_camera','start',0,100,'camera',{'x':640,'y':360,'zoom':1.1,'duration':120})
     cue('cue_sfx0','start',0,150,'audio',{'channel':'sfx','action':'play','asset':'sfx_sample','loop':False,'volume':.5})
+    cue('cue_wipe','start',1,0,'transition',{'duration':50,'mode':'wipe_left'})
     cue('cue_sfx1','start',1,5000,'audio',{'channel':'detail','action':'play','asset':'sfx_sample','loop':False,'volume':.5})
+    cue('cue_snow','start',1,5000,'effect',{'mode':'snow','intensity':.4})
     cue('cue_camera_late','start',1,5000,'camera',{'x':640,'y':360,'zoom':1.2,'duration':200})
+    cue('cue_fx_stop','end',0,0,'effect',{'mode':'off','intensity':0})
     cue('cue_stop','end',0,0,'audio',{'channel':'ambience','action':'stop','asset':'','loop':False,'volume':1})
     story.write_text(json.dumps(p,ensure_ascii=False),encoding='utf8')
 
@@ -53,12 +58,14 @@ testcase directed_route:
     assert screen "iwt_directed_say" timeout 4.0
     assert eval (iwt_directed_page == ("start", 0) and iwt_directed_comp == "test_comp")
     assert eval (iwt_directed_loops["ambience"]["asset"] == "amb_sample")
+    assert eval (iwt_directed_effect["mode"] == "rain" and renpy.showing("iwt_directed_fx"))
     keysym "K_F3"
     assert screen "iwt_directed_debug" timeout 4.0
     click id "ed_debug_close"
     assert not screen "iwt_directed_debug" timeout 4.0
     assert eval ("cue_sfx0" in iwt_directed_fired) timeout 4.0
     assert eval (iwt_directed_camera == (640, 360, 1.1))
+    assert eval ("cue_shake" in iwt_directed_fired) timeout 4.0
     assert eval (iwt_directed_portrait("nora") is not None and iwt_directed_compositions["test_comp"]["slots"][0][5] == (2,1,6,10))
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) == 1)
     click id "ed_save"
@@ -68,10 +75,10 @@ testcase directed_route:
     click id "ed_next"
     assert screen "choice" timeout 4.0
     assert eval (("cue_sfx1", "silent-or-suppressed") in iwt_directed_log)
-    assert eval (iwt_directed_camera == (640, 360, 1.2))
+    assert eval (iwt_directed_camera == (640, 360, 1.2) and iwt_directed_effect["mode"] == "snow")
     click "Wait one minute"
     assert eval (iwt_logic_flags["insight"] == 2 and iwt_logic_traces == ("vera", "mila"))
-    assert eval (not iwt_directed_loops)
+    assert eval (not iwt_directed_loops and iwt_directed_effect["mode"] == "off" and not renpy.showing("iwt_directed_fx"))
     keysym "rollback"
     assert screen "choice" timeout 4.0
     assert eval (iwt_logic_flags["insight"] == 0 and iwt_logic_traces == ("vera",))
@@ -86,7 +93,7 @@ testcase directed_reopen:
     assert eval FileLoadable(1) timeout 4.0
     click id "ed_load"
     assert eval (iwt_directed_page == ("start", 0) and iwt_directed_restored) timeout 4.0
-    assert eval (iwt_directed_camera == (640, 360, 1.1) and "ambience" in iwt_directed_loops)
+    assert eval (iwt_directed_camera == (640, 360, 1.1) and "ambience" in iwt_directed_loops and iwt_directed_effect["mode"] == "rain")
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) <= 1 and "cue_sfx0" in iwt_directed_fired)
 '''
 

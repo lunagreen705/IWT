@@ -4,6 +4,7 @@ default iwt_directed_fired = ()
 default iwt_directed_comp = ""
 default iwt_directed_opacity = 1.0
 default iwt_directed_camera = (640.0, 360.0, 1.0)
+default iwt_directed_effect = {"mode": "off", "intensity": 0.0}
 default iwt_directed_loops = {}
 default iwt_directed_restored = False
 default iwt_directed_log = ()
@@ -17,7 +18,67 @@ transform iwt_directed_move(x, y, z, tx, ty, tz, duration):
     zoom z
     ease duration xanchor tx yanchor ty zoom tz
 
+transform iwt_directed_shake(amp, seconds):
+    xoffset 0
+    yoffset 0
+    linear (seconds/8.) xoffset amp yoffset (amp*.2)
+    linear (seconds/8.) xoffset (-amp*.8) yoffset (-amp*.2)
+    linear (seconds/8.) xoffset (amp*.7) yoffset (amp*.15)
+    linear (seconds/8.) xoffset (-amp*.55) yoffset (-amp*.15)
+    linear (seconds/8.) xoffset (amp*.4) yoffset (amp*.1)
+    linear (seconds/8.) xoffset (-amp*.25) yoffset (-amp*.1)
+    linear (seconds/8.) xoffset (amp*.15) yoffset 0
+    linear (seconds/8.) xoffset 0 yoffset 0
+
 init python:
+    import math as iwt_fx_math
+
+    def iwt_fx_rand(n):
+        x = (n+0x9e3779b9) & 0xffffffff
+        x = ((x ^ (x >> 16))*0x7feb352d) & 0xffffffff
+        x = ((x ^ (x >> 15))*0x846ca68b) & 0xffffffff
+        return (x ^ (x >> 16))/4294967296.
+
+    class IwtDirectedFx(renpy.Displayable):
+        def __init__(self, mode, intensity, **kwargs):
+            super().__init__(**kwargs)
+            self.mode, self.intensity = mode, intensity
+
+        def render(self, width, height, st, at):
+            rv = renpy.Render(1280, 720)
+            c = rv.canvas()
+            reduced = persistent.iwt_directed_reduced
+            t = 0.0 if reduced else st
+            strength = min(1., max(0., self.intensity))
+            count = int({"rain": 90, "snow": 55, "grain": 220, "anomaly": 6}.get(self.mode, 0)*strength+.5)
+            def tint(color, alpha):
+                return color  # Apply opacity once on the outer displayable, not both canvas and compositor.
+            for i in range(count):
+                x0, y0, v = iwt_fx_rand(i*11+3)*1280, iwt_fx_rand(i*11+5)*720, iwt_fx_rand(i*11+7)
+                if self.mode == "rain":
+                    x, y = (x0+t*(24+v*28))%1280, (y0+t*(175+v*120))%720
+                    c.line(tint("#a7b9c3", .08+.14*strength), (int(x),int(y)), (int(x-6-v*8),int(y+12+v*16)), 1)
+                elif self.mode == "snow":
+                    x, y = (x0+iwt_fx_math.sin(t*.8+v*6)*18)%1280, (y0+t*(22+v*26))%720
+                    c.circle(tint("#dfe4e2", .12+.16*strength), (int(x),int(y)), max(1,int(1+v*2)))
+                elif self.mode == "grain":
+                    tick=int(t*8);x=iwt_fx_rand(i*19+tick*953+17)*1280;y=iwt_fx_rand(i*19+tick*953+31)*720
+                    c.rect(tint("#d8d5c8" if i%2 else "#6c6960", .07+.10*strength), (int(x),int(y),max(1,int(1+v*2)),max(1,int(1+v*2))))
+                elif self.mode == "anomaly":
+                    tick=int(t*2);x=iwt_fx_rand(i*31+tick*71+9)*1280*.6;y=iwt_fx_rand(i*31+tick*71+15)*720
+                    c.rect(tint("#9cb4ad", .06+.13*strength), (int(x),int(y),int(60+v*280),max(1,int(1+v*3))))
+            if not reduced and count:
+                renpy.redraw(self, 1./24)
+            return rv
+
+    def iwt_directed_draw_fx():
+        mode, intensity = iwt_directed_effect["mode"], iwt_directed_effect["intensity"]
+        if mode == "off" or intensity == 0:
+            renpy.hide("iwt_directed_fx")
+        else:
+            opacity = {"rain":.08+.14*intensity,"snow":.12+.16*intensity,"grain":.07+.10*intensity,"anomaly":.06+.13*intensity}.get(mode,0.)
+            renpy.show("iwt_directed_fx", what=Transform(IwtDirectedFx(mode,intensity), alpha=opacity), zorder=10)
+
     iwt_directed_channels = {"music": "iwt_ed_music", "ambience": "iwt_ed_amb", "sfx": "iwt_ed_sfx", "detail": "iwt_ed_detail"}
     renpy.music.register_channel("iwt_ed_music", mixer="music", loop=True)
     renpy.music.register_channel("iwt_ed_amb", mixer="sfx", loop=True)
@@ -28,7 +89,7 @@ init python:
         path = iwt_directed_media.get(asset)
         return path if path and renpy.loadable(path) else None
 
-    def iwt_directed_draw(old_camera=None, duration=0):
+    def iwt_directed_draw(old_camera=None, duration=0, shake=None):
         # IWT background/body coordinate system is always 1280×720.
         layers = [Solid("#181d19")]
         comp = iwt_directed_compositions.get(iwt_directed_comp, {})
@@ -49,6 +110,8 @@ init python:
             frame = At(frame, iwt_directed_move(ox/1280., oy/720., oz, x/1280., y/720., zoom, duration/1000.))
         else:
             frame = Transform(frame, xpos=0.5, ypos=0.5, xanchor=x/1280., yanchor=y/720., zoom=zoom)
+        if shake and shake[1] > 0 and not persistent.iwt_directed_reduced:
+            frame = At(frame, iwt_directed_shake(shake[0], shake[1]/1000.))
         renpy.show("iwt_directed_stage", what=frame)
 
     def iwt_directed_portrait(actor):
@@ -96,9 +159,17 @@ init python:
             old = iwt_directed_camera
             store.iwt_directed_camera = (d["x"], d["y"], d["zoom"])
             iwt_directed_draw(old, 0 if suppress else d["duration"])
+        elif kind == "shake":
+            if not suppress and not persistent.iwt_directed_reduced:
+                iwt_directed_draw(shake=(d["amplitude"],d["duration"]))
         elif kind == "transition":
             if not suppress and not persistent.iwt_directed_reduced and d["duration"]:
-                renpy.transition(Dissolve(d["duration"]/1000.), layer="master")
+                seconds, mode = d["duration"]/1000., d.get("mode", "dissolve")
+                transition = Fade(seconds/2, 0, seconds/2) if mode == "fade_black" else (CropMove(seconds, "wipeleft") if mode == "wipe_left" else Dissolve(seconds))
+                renpy.transition(transition, layer="master")
+        elif kind == "effect":
+            store.iwt_directed_effect = dict(d)
+            iwt_directed_draw_fx()
         elif kind == "audio":
             channel = d["channel"]
             loops = dict(iwt_directed_loops)
@@ -157,11 +228,14 @@ init python:
             if cue["id"] not in iwt_directed_fired:
                 iwt_directed_fire(cue["id"], restore=True)
         iwt_directed_draw()
+        iwt_directed_draw_fx()
 
     def iwt_directed_reset():
         store.iwt_directed_page, store.iwt_directed_fired = None, ()
         store.iwt_directed_comp, store.iwt_directed_opacity = "", 1.0
         store.iwt_directed_camera = (640., 360., 1.)
+        store.iwt_directed_effect = {"mode":"off","intensity":0.0}
+        iwt_directed_draw_fx()
         store.iwt_directed_loops = {}
         store.iwt_directed_restored = False
         store.iwt_directed_log = ()
@@ -175,6 +249,8 @@ init python:
         store.iwt_directed_loops = {}
         store.iwt_directed_page = None
         renpy.hide("iwt_directed_stage")
+        renpy.hide("iwt_directed_fx")
+        store.iwt_directed_effect = {"mode":"off","intensity":0.0}
 
     iwt_directed_codes = {"nora": "N.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
 
@@ -214,7 +290,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
     textbutton "下一句" id "ed_next" text_font iwt_directed_font action Return() pos (1142, 674)
     textbutton "儲存" id "ed_save" text_font iwt_directed_font action FileSave(1, confirm=False) pos (880, 30)
     textbutton "讀取" id "ed_load" text_font iwt_directed_font action FileLoad(1, confirm=False) pos (980, 30)
-    textbutton "減少動態" id "ed_reduce" text_font iwt_directed_font action ToggleField(persistent, "iwt_directed_reduced") pos (1080, 30)
+    textbutton "減少動態" id "ed_reduce" text_font iwt_directed_font action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw_fx)] pos (1080, 30)
 
 screen choice(items):
     vbox:
@@ -244,6 +320,7 @@ screen iwt_directed_debug():
             text ("Traces: " + repr(iwt_logic_traces)) size 18 xmaximum 620
             text ("Composition: " + str(iwt_directed_comp)) size 18
             text ("Camera: " + repr(iwt_directed_camera)) size 18
+            text ("Effect: " + str(iwt_directed_effect["mode"])) size 18
             text ("Loops: " + repr(tuple(iwt_directed_loops.keys()))) size 18
             text ("Fired: " + repr(iwt_directed_fired)) size 18 xmaximum 620
             viewport:

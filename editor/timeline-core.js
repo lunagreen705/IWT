@@ -1,12 +1,12 @@
 /* Script-driven direction data: reusable, deterministic, no player/runtime mutation. */
-(function(root,factory){const api=typeof module==='object'&&module.exports?factory(require('./core.js'),require('./asset-core.js')):factory(root.IWTEditor,root.IWTAssets);if(typeof module==='object'&&module.exports)module.exports=api;else root.IWTTimeline=api;})(typeof globalThis!=='undefined'?globalThis:this,function(S,A){
+(function(root,factory){const api=typeof module==='object'&&module.exports?factory(require('./core.js'),require('./asset-core.js'),require('./visual-core.js')):factory(root.IWTEditor,root.IWTAssets,root.IWTVisual);if(typeof module==='object'&&module.exports)module.exports=api;else root.IWTTimeline=api;})(typeof globalThis!=='undefined'?globalThis:this,function(S,A,V){
  'use strict';
- const KIND='iwt-direction',SCHEMA=1,CHANNELS=['music','ambience','sfx','detail'],TYPES=['composition','camera','transition','audio'];
+ const KIND='iwt-direction',SCHEMA=1,CHANNELS=['music','ambience','sfx','detail'],TYPES=['composition','camera','shake','transition','effect','audio'];
  const ID=/^[a-z][a-z0-9_]{0,63}$/;const finite=n=>typeof n==='number'&&Number.isFinite(n);const inRange=(n,lo,hi)=>finite(n)&&n>=lo&&n<=hi;
  const clone=p=>JSON.parse(JSON.stringify(p));const cameraDefault=()=>({x:640,y:360,zoom:1,duration:0});
  function fresh(script=S.fresh()){return {kind:KIND,schema:SCHEMA,script:clone(script),compositions:[],cues:[]};}
  function anchor(script,scene,line){const s=script.scenes.find(x=>x.id===scene);const l=s?.lines[line];return l?{speaker:l.speaker,text:l.text}:null;}
- function cue(p,id,scene,line,type){if(!anchor(p.script,scene,line))throw Error('找不到指定台詞');let data;if(type==='composition')data={composition:p.compositions[0]?.id||'',opacity:1};else if(type==='camera')data=cameraDefault();else if(type==='transition')data={duration:450};else if(type==='audio')data={channel:'sfx',action:'play',asset:'',loop:false,volume:1};else throw Error('未知 cue 類型');return {id,scene,line,anchor:anchor(p.script,scene,line),at:0,type,data};}
+ function cue(p,id,scene,line,type){if(!anchor(p.script,scene,line))throw Error('找不到指定台詞');let data;if(type==='composition')data={composition:p.compositions[0]?.id||'',opacity:1};else if(type==='camera')data=cameraDefault();else if(type==='shake')data={amplitude:8,duration:400};else if(type==='transition')data={duration:450,mode:'dissolve'};else if(type==='effect')data={mode:'rain',intensity:.3};else if(type==='audio')data={channel:'sfx',action:'play',asset:'',loop:false,volume:1};else throw Error('未知 cue 類型');return {id,scene,line,anchor:anchor(p.script,scene,line),at:0,type,data};}
  function audioAsset(a,channel){if(!a)return false;if(channel==='music')return a.category==='原創配樂';if(channel==='ambience')return a.category==='環境音';return ['音效','介面音效'].includes(a.category);}
  function validate(p,catalog=[]){const errors=[],warnings=[];if(!p||p.kind!==KIND||p.schema!==SCHEMA||!p.script||!Array.isArray(p.compositions)||!Array.isArray(p.cues)||p.compositions.length>256||p.cues.length>10000)return {errors:['時間軸格式不支援'],warnings:[]};
   const scriptCheck=S.validate(p.script);errors.push(...scriptCheck.errors.map(x=>'劇本：'+x));warnings.push(...scriptCheck.warnings.map(x=>'劇本：'+x));
@@ -19,7 +19,9 @@
    const d=c.data;
    if(c.type==='composition'){if(typeof d.composition!=='string'||!comps.has(d.composition)||!inRange(d.opacity,0,1))errors.push(`${c.id}｜構圖或背景不透明度無效`);}
    if(c.type==='camera'&&(!inRange(d.x,0,A.WIDTH)||!inRange(d.y,0,A.HEIGHT)||!inRange(d.zoom,1,3)||!Number.isInteger(d.duration)||!inRange(d.duration,0,30000)))errors.push(`${c.id}｜鏡頭中心、倍率或持續時間無效`);
-   if(c.type==='transition'&&(!Number.isInteger(d.duration)||!inRange(d.duration,0,10000)))errors.push(`${c.id}｜轉場時間無效`);
+   if(c.type==='shake'&&(!inRange(d.amplitude,0,35)||!Number.isInteger(d.duration)||!inRange(d.duration,0,3000)))errors.push(`${c.id}｜震動振幅或時間無效`);
+   if(c.type==='transition'&&(!Number.isInteger(d.duration)||!inRange(d.duration,0,10000)||!V.TRANSITIONS.includes(d.mode===undefined?'dissolve':d.mode)))errors.push(`${c.id}｜轉場模式或時間無效`);
+   if(c.type==='effect'&&(!V.EFFECTS.includes(d.mode)||!inRange(d.intensity,0,1)))errors.push(`${c.id}｜特效模式或強度無效`);
    if(c.type==='audio'){
     if(!CHANNELS.includes(d.channel)||!['play','stop'].includes(d.action)||typeof d.asset!=='string'||typeof d.loop!=='boolean'||!inRange(d.volume,0,1)){errors.push(`${c.id}｜聲道或動作、音量無效`);continue;}
     if(d.action==='play'){
@@ -29,6 +31,7 @@
     }
    }
   }
+  const shakes=new Map();for(const c of p.cues)if(c&&c.type==='shake'){const k=c.scene+':'+c.line;if(!shakes.has(k))shakes.set(k,[]);shakes.get(k).push(c);}for(const a of p.cues)if(a&&a.type==='camera'&&a.data?.duration>0)for(const b of shakes.get(a.scene+':'+a.line)||[])if(b.at>=a.at&&b.at<a.at+a.data.duration)warnings.push(`${a.id}/${b.id}｜運鏡與震動時間重疊，原生排演可能直接採鏡頭目標；建議分段`);
   return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
  }
  function parse(text){const p=JSON.parse(text);if(!p||p.kind!==KIND||p.schema!==SCHEMA||!Array.isArray(p.compositions)||!Array.isArray(p.cues)||p.compositions.length>256||p.cues.length>10000)throw Error('時間軸格式不支援');S.parse(JSON.stringify(p.script));
@@ -38,8 +41,8 @@
   if(new Set(p.compositions.map(c=>c.id)).size!==p.compositions.length||new Set(p.cues.map(c=>c.id)).size!==p.cues.length)throw Error('重複 ID');return p;
  }
  function ordered(p,scene,line){return p.cues.map((c,i)=>({c,i})).filter(x=>x.c.scene===scene&&x.c.line===line).sort((a,b)=>a.c.at-b.c.at||a.i-b.i).map(x=>x.c);}
- function priorState(p,scene,line){const state={composition:'',opacity:1,camera:cameraDefault(),loops:{}};const prior=p.cues.map((c,i)=>({c,i})).filter(x=>x.c.scene===scene&&x.c.line<line).sort((a,b)=>a.c.line-b.c.line||a.c.at-b.c.at||a.i-b.i).map(x=>x.c);
-  for(const c of prior){const d=c.data;if(c.type==='composition'){state.composition=d.composition;state.opacity=d.opacity;}if(c.type==='camera')state.camera={...d,duration:0};if(c.type==='audio'){if(d.action==='stop')delete state.loops[d.channel];else if(d.loop)state.loops[d.channel]={...d};else delete state.loops[d.channel];}}
+ function priorState(p,scene,line){const state={composition:'',opacity:1,camera:cameraDefault(),effect:{mode:'off',intensity:0},loops:{}};const prior=p.cues.map((c,i)=>({c,i})).filter(x=>x.c.scene===scene&&x.c.line<line).sort((a,b)=>a.c.line-b.c.line||a.c.at-b.c.at||a.i-b.i).map(x=>x.c);
+  for(const c of prior){const d=c.data;if(c.type==='composition'){state.composition=d.composition;state.opacity=d.opacity;}if(c.type==='camera')state.camera={...d,duration:0};if(c.type==='effect')state.effect={...d};if(c.type==='audio'){if(d.action==='stop')delete state.loops[d.channel];else if(d.loop)state.loops[d.channel]={...d};else delete state.loops[d.channel];}}
   return state;
  }
  function replaceScript(p,next){const r=clone(p);r.script=clone(next);return r;}
