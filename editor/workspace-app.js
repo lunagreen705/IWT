@@ -42,6 +42,7 @@
  $('opening').onclick=()=>{if(canReplace())replace(W.fresh(L.fresh(IWTOpeningReference)));};
  $('save').onclick=()=>{download('IWT-workspace.json',w);dirty=false;msg('已匯出目前帶回的資料。');};
  $('build').onclick=()=>{try{download('IWT-story-logic.json',W.buildable(w,catalog));msg('已匯出獨立可建置副本，正式遊戲未改。');}catch(e){msg(e.message);}};
+ $('seed-profiles').onclick=()=>{if(['characters','assets'].includes(tool)){msg('請先帶回並切離目前角色或構圖工具，避免覆蓋本機配置。');return;}try{const merged=W.mergeProfiles(w,IWTApprovedProfiles);w=merged.workspace;dirty||=!!merged.added.length;update();msg('加入 '+merged.added.length+' 角色配置；保留 '+merged.skipped.length+' 個既有角色。未核定的差分或頭像不會補造。');}catch(e){msg(e.message);}};
  $('catalog').onclick=()=>$('catalog-file').click();$('catalog-file').onchange=()=>read($('catalog-file'),s=>{catalog=A.parseCatalog(s);update();msg('唯讀素材清單已載入，不會寫回或保存在工作區。');});
  $('attach-layout').onclick=()=>{if(['timeline','story','graph'].includes(tool)){msg('請先帶回並切到其他工具，避免開啟的劇情或時間軸覆蓋新的構圖。');return;}try{w=W.addLayout(w,$('layout-id').value.trim());dirty=true;update();msg('構圖已加入共同時間軸；尚未插入任何正式鏡頭。');}catch(e){msg(e.message);}};
  window.addEventListener('beforeunload',e=>{if(dirty||tool){e.preventDefault();e.returnValue='';}});update();

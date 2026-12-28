@@ -1,4 +1,4 @@
-# IWT Editor 0.24｜離線劇本與遊戲製作工作台
+# IWT Editor 0.25｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -308,5 +308,11 @@ Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原
 報告明列 renderer／GPU 名稱、實際物理窗大小、1280×720 虛擬大小、回呼次數與每秒回呼、中位／P95 間隔、累積程序峰值 RSS、建置時間、使用的六圖 SHA-256 與審核用途（非遊戲成品 FPS）。本機軟體 llvmpipe、實際 922×519 物理窗、六真圖與原彩窗、缺本機正式教室：活躍約 43.95 render callbacks/s（P95 46.07ms）；減動態約 60.97/s（P95 27.29ms）。這是一輪受控暫存壓力基準，不能保證最終成品或玩家硬體速度；程序峰值為累積值，不可當每模式獨立記憶體。
 
 完整雙平台 CI 會使用真正倉庫的背景、字型、六人與原彩窗，並只保存技術報告 JSON；原型及正式核准素材的私人 04-B 測試包照原工作流建置，私人六人候選排演從不包裝。
+
+## B42｜已定稿六人共用底稿與正式接入準備
+
+統一工作區「加入六人基礎配置」與角色工具「加入核准基礎配置」從 `docs/assets.csv` 六個已完成基礎 ID 生成角色規格，保留使用者既有角色不覆寫；未核准的角色不指定基礎素材，未核定身高、頭像、差分、閉眼、色票與樣式不填假資料。生成檔為 `editor/approved-profiles.js`，由 `python tools/build_editor_profiles.py --check` 核對相關六個清單列；源圖不複製也不改核准。
+
+`python tools/asset_adoption_audit.py [--profiles 角色 JSON] [--output 新報告.json]` 或 Studio「正式接入盤點」以實際 PNG、alpha 錨點、SHA-256、現行用途與建議路徑確認交件。所有正式路徑僅建議；基礎圖定稿不作為八表情差分、引擎接入及正式演出核准。見 [正式接入交件單](../docs/asset-adoption-checklist.md)。Node、實際六圖、Chromium 原圖預覽及作者備註保留測試已通過。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
