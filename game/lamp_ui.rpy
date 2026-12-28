@@ -28,11 +28,15 @@ init python:
 
     def lamp_portrait(key, pose):
         source, body, face = lamp_frame(key, pose)
+        if not renpy.loadable(source):
+            return Null(width=134, height=134)
         tile = Transform(source, crop=face)
         return Transform(tile, xysize=(134, 134), matrixcolor=SaturationMatrix(0.0))
 
     def lamp_actor(key, pose):
         source, body, face = lamp_frame(key, pose)
+        if not renpy.loadable(source):
+            return Null()
         tile = Transform(source, crop=body)
         return Transform(tile, xysize=(350, 700) if key == "classmate" else (307, 614))
 
@@ -44,10 +48,21 @@ screen lamp_sisters():
 define iwt_stein_actors = {2: ("classmate", "V.STEIN"), 3: ("sister", "M.STEIN")}
 
 screen lamp_say(who, what, actor_id=None):
-    use lamp_sisters
     $ actor, code = iwt_stein_actors.get(actor_id, (None, ""))
     $ active_pose = classmate_pose if actor_id == 2 else sister_pose
-    textbutton "選單" pos (1088, 20) style "iwt_small" action ShowMenu("iwt_pause")
+    default tools_open = False
+    if tools_open:
+        fixed:
+            pos (435, 20)
+            xysize (762, 42)
+            use iwt_tools
+    else:
+        key "K_l" action ShowMenu("history")
+        key "K_a" action Preference("auto-forward", "toggle")
+        textbutton "工具" pos (976, 20) style "iwt_tool" action SetScreenVariable("tools_open", True)
+        textbutton "選單" pos (1088, 20) style "iwt_tool" action ShowMenu("iwt_pause")
+    if tools_open:
+        textbutton "收起" pos (1088, 72) style "iwt_tool" action SetScreenVariable("tools_open", False)
     window:
         id "window"
         pos (0, 532)

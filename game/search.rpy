@@ -10,6 +10,7 @@ init python:
         return "查無圖號。請核對借閱索引，再試一次。"
 
 screen iwt_search(problem):
+    use iwt_auto_point("search")
     use iwt_trial_header("黃昏    /    圖紙檢索", "ARCHIVE    /    04-B")
     default query = ""
     text "中央教務終端" size 39 pos (86, 130)
@@ -65,11 +66,22 @@ screen iwt_overlay():
             add Solid("#253035") pos (x, 0) xysize (1, 300)
         for y in range(10, 300, 24):
             add Solid("#253035") pos (0, y) xysize (1114, 1)
-        for y in (49, 55, 237, 250):
-            add Solid("#899399") pos (39, y) xysize (1036, 2)
+        $ original = iwt_media("sheet_w17_old")
+        $ revised = iwt_media("sheet_w17_new")
+        $ paired = original and revised
+        if paired:
+            if view != "new":
+                add original
+            if view == "new":
+                add revised
+            elif view == "both":
+                add Transform(revised, matrixcolor=BrightnessMatrix(-0.41))
+        else:
+            for y in (49, 55, 237, 250):
+                add Solid("#899399") pos (39, y) xysize (1036, 2)
         for i in range(7):
             $ left = 85 + i * 144
-            if view != "new" or i != 4:
+            if not paired and (view != "new" or i != 4):
                 $ tone = "#e9eeef" if view != "both" or i == 4 else "#79868c"
                 for x in (0, 41, 82):
                     add Solid(tone) pos (left + x, 82) xysize (2, 136)
@@ -97,6 +109,8 @@ label iwt_lookup:
     if iwt_problem:
         jump .retry
     $ save_name = "黃昏 ／ 檢索結果"
+    $ iwt_timepoint("成功查圖")
+label iwt_resume_result:
     call screen iwt_sheet_result
     $ iwt_clues += ("revisions",)
     jump iwt_night

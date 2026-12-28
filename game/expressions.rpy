@@ -5,7 +5,7 @@ screen iwt_expressions():
     default younger = 0
     key "game_menu" action Return()
 
-    add "art/classroom.png" xysize (1280, 720)
+    add "lamp classroom"
     add Solid("#07080a50")
     add lamp_actor("classmate", older) xpos 436 xanchor 0.5 ypos 8
     add lamp_actor("sister", younger) xpos 836 xanchor 0.5 ypos 79

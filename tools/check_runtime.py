@@ -25,6 +25,11 @@ def check_runtime(check):
     markers = re.findall(r'\$ save_name = "開場 (\d+) ／ ', opening)
     pages = len(re.findall(r"^    iwt_voice ", opening, re.M))
     check([int(n) for n in markers] == list(range(1, pages + 1)), "opening page numbers")
+    page_list = list(range(1, pages + 1))
+    check([int(n) for n in re.findall(r"^label iwt_page_(\d+):", opening, re.M)] == page_list, "resume labels")
+    check([int(n) for n in re.findall(r"iwt_set_page\((\d+)\)", opening)] == page_list, "camera anchors")
+    angles = table("stage.rpy", "iwt_shots")
+    check(list(angles) == [20, 21, 22, 38, 54, 55, 68, 70], "04-B camera sequence")
     cues = table("audio.rpy", "iwt_cues")
     plates = table("stage.rpy", "iwt_plates")
     expected = ["op01_terminal", "op01_error09", "op02_room", "op03_corridor", "op04_window", "op05_return"]
@@ -35,6 +40,11 @@ def check_runtime(check):
     with (ROOT / "docs/assets.csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = {row["id"]: row for row in csv.DictReader(stream)}
     paths = {asset: f"game/art/stage/{asset}.png" for asset in plates.values()}
+    from build_catalog import PREVIEW
+    check({data[0] for data in angles.values()} == PREVIEW, "preview IDs")
+    for asset, alpha, fade, zoom in angles.values():
+        check(asset in rows and 0 < alpha <= 1 and 0 <= fade <= 2 and type(zoom) is bool, "shot " + asset)
+        paths[asset] = f"game/art/stage/{asset}.png"
     for music, room, shots in cues.values():
         check(len(shots) <= 2, "SFX channel count")
         for key in (music, room, *shots):

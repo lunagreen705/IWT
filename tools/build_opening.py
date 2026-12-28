@@ -89,12 +89,15 @@ def render():
             if motif:
                 body.append(f'    $ iwt_motif = "{motif}"')
                 used.append(motif)
+            body.append(f"    $ iwt_set_page({page})")
+            body.append(f"label iwt_page_{page:02d}:")
             body.append('    iwt_voice "' + r"\n".join(data) + '"')
             if motif:
                 body.append("    $ iwt_motif = None")
     if used != ["terminal", "terminal", "rise", "seek"]:
         raise ValueError("請同步 04-B 終端與 web/ink/cues.js 的兩句顯色台詞")
-    body += ["    $ iwt_enter(None)", '    $ save_name = "第一章 ／ 扉頁"',
+    body += ["    $ iwt_enter(None)", "    $ iwt_page = 0", "    $ iwt_timepoint('扉頁')",
+             "    $ preferences.afm_enable = False", "    $ renpy.stop_skipping()", "label iwt_resume_chapter:", '    $ save_name = "第一章 ／ 扉頁"',
              "    scene iwt dark", "    if not persistent.iwt_reduced:", "        with fade",
              "    call screen iwt_chapter_one", '    if _return == "day":', "        jump iwt_day", "    return", ""]
     return "\n".join(body)

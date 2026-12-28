@@ -1,6 +1,5 @@
 """Run Ren'Py in an isolated project, optionally building a clean PC zip."""
 import argparse
-import csv
 import os
 from pathlib import Path
 import shutil
@@ -9,27 +8,19 @@ import tempfile
 from zipfile import ZipFile
 
 from build_opening import ROOT
-from check_assets import check_assets
+from build_catalog import mappings, verify_catalog
 from check_runtime import table
+from check_assets import check_ogg
 from fonts import NAME
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "audio expressions ink lamp_ui menu opening script search stage state stein traces".split()
+MODULES = "archive audio catalog expressions ink lamp_ui media menu opening reading script search stage state stein traces".split()
 
 
 def resources():
-    check_assets(ROOT)
+    verify_catalog(ROOT)
     paths = {"game/fonts/Noto-OFL.txt", "game/fonts/" + NAME}
-    with (ROOT / "docs/assets.csv").open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
-            if row["使用"] != "引擎":
-                continue
-            path = row["路徑"]
-            if not path.startswith(("game/art/", "game/audio/")) or Path(path).suffix.lower() not in {
-                    ".png", ".webp", ".ogg"} or ".." in Path(path).parts:
-                raise ValueError("請核對引擎素材 " + path)
-            paths.add(path)
-    return paths
+    return paths | {"game/" + path for path in mappings(ROOT)[0].values()}
 
 
 def stage(project, assets):
@@ -69,14 +60,35 @@ def stage_audio(root, assets):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
                     "anullsrc=r=48000:cl=stereo", "-t", "5", "-c:a", "libvorbis", blank],
                    check=True, timeout=30)
+    check_ogg(blank.read_bytes(), "立體聲")
+    test_media = {}
     for music, room, shots in table("audio.rpy", "iwt_cues").values():
         for asset in (music, room, *shots):
             if asset:
                 path = project / "game/audio" / asset.split("_")[0] / (asset + ".ogg")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(blank, path)
+                test_media[asset] = path.relative_to(project / "game").as_posix()
+    (project / "game/fixture.rpy").write_text("init python:\n    iwt_catalog.update(" + repr(test_media) + ")\n", encoding="utf-8")
     shutil.copyfile(ROOT / "tools/audio_tests.rpy", project / "game/audio_tests.rpy")
     return project
+
+
+def add_tests(project, *names):
+    for name in names:
+        shutil.copyfile(ROOT / "tools" / (name + ".rpy"), project / "game" / (name + ".rpy"))
+
+
+def unpack(archive, root):
+    dest = root / "desktop"
+    with ZipFile(archive) as zf:
+        zf.extractall(dest)
+    desktop, = dest.iterdir()
+    binary = desktop / ("IWT.exe" if os.name == "nt" else "IWT.sh")
+    if os.name != "nt":
+        binary.chmod(0o755)
+        (desktop / "lib/py3-linux-x86_64/IWT").chmod(0o755)
+    return desktop, binary
 
 
 def main():
@@ -98,8 +110,12 @@ def main():
             env.setdefault("SDL_VIDEO_DRIVER", "offscreen")
             env.setdefault("SDL_AUDIO_DRIVER", "dummy")
 
-        def run(*params):
-            subprocess.run([exe, *params], cwd=root, env=env, check=True, timeout=240)
+        def run(*params, binary=exe, directory=root):
+            print("IWT | start", binary, *params, flush=True)
+            subprocess.run([binary, *params], cwd=directory, env=env, check=True, timeout=300)
+
+        def test(folder, *cases, **kwargs):
+            run(folder, "test", *cases, "--nopersist", "--report-detailed", **kwargs)
 
         run(project, "lint", "--error-code")
         if args.pc:
@@ -108,17 +124,51 @@ def main():
                 "--no-update", "--destination", packages)
             archive, = packages.glob("*-pc.zip")
             check_package(archive, assets)
-        # The test cases are added only after packaging and use temporary saves.
-        shutil.copyfile(ROOT / "tools/engine_tests.rpy", project / "game/engine_tests.rpy")
-        run(project, "test", "--nopersist", "--report-detailed")
-        shutil.copyfile(ROOT / "tools/resume_tests.rpy", project / "game/resume_tests.rpy")
-        run(project, "test", "iwt_reopen", "--nopersist", "--report-detailed")
+        # Never package the test scripts, original candidate art, logs or fixtures.
+        add_tests(project, "engine_tests")
+        test(project)
+        add_tests(project, "resume_tests")
+        test(project, "iwt_reopen")
+
+        controls = root / "controls"
+        stage(controls, assets)
+        env["RENPY_PATH_TO_SAVES"] = str(root / "controls-saves")
+        add_tests(controls, "display_tests", "reader_tests")
+        test(controls)
+        previews = mappings(ROOT)[1]
+        camera = root / "camera"
+        stage(camera, assets | {"game/" + path for path in previews.values()})
+        env["RENPY_PATH_TO_SAVES"] = str(root / "camera-saves")
+        add_tests(camera, "camera_tests")
+        test(camera)
+
+        sizing = root / "resize"
+        stage(sizing, assets)
+        env["RENPY_PATH_TO_SAVES"] = str(root / "display-saves")
+        add_tests(sizing, "resize_probe")
+        run(sizing)
+        for filename in ("preferences.png", "iwt_overlay.png"):
+            if not (sizing / filename).is_file():
+                raise RuntimeError("未完成視窗縮放驗證 " + filename)
+
         if args.audio:
             env["RENPY_PATH_TO_SAVES"] = str(root / "audio-saves")
-            run(stage_audio(root, assets), "test", "--nopersist", "--report-detailed")
+            test(stage_audio(root, assets))
         if args.screens:
             shutil.copytree(project / "tests/screenshots", args.screens)
+            for other in (controls, camera):
+                shutil.copytree(other / "tests/screenshots", args.screens / other.name)
+            for filename in ("preferences.png", "iwt_overlay.png"):
+                shutil.copyfile(sizing / filename, args.screens / filename)
         if args.pc:
+            # Exercise the shipped launcher in an extracted copy, in two processes.
+            desktop, binary = unpack(archive, root)
+            env["RENPY_PATH_TO_SAVES"] = str(root / "pc-saves")
+            run(".", "lint", "--error-code", binary=binary, directory=desktop)
+            add_tests(desktop, "engine_tests")
+            test(".", binary=binary, directory=desktop)
+            add_tests(desktop, "resume_tests")
+            test(".", "iwt_reopen", binary=binary, directory=desktop)
             args.pc.mkdir(parents=True, exist_ok=True)
             dest = args.pc / archive.name
             with archive.open("rb") as source, dest.open("xb") as output:

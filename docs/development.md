@@ -82,3 +82,25 @@ python3 tools/test_engine.py /path/to/renpy-sdk --audio --screens dist/screens-0
 [技術交接](engineering.md)列出模組順序、驗收方式與開場事件。A 組按事件排分鏡和聲音，B 組按相同事件接入引擎。修改[視聽清單](assets.csv)後可執行 `python3 tools/check_assets.py`，比對 `art/`、`game/art/` 和 `game/audio/` 中的媒體檔。歷史專案另由封存清單核對。
 
 來源包括作者提供的文字和兩份 WebP、開發對話中生成的原創圖像與腳本，以及附授權的 Noto Sans Mono CJK TC。歷史網頁曾比較局部顯色及固定人物色，現版採指定整句顯色。
+
+## 0.9 桌面版驗收
+
+```sh
+python3 tools/verify.py
+python3 tools/verify.py --base HEAD
+python3 tools/test_assets.py
+python3 tools/build_catalog.py --check
+python3 tools/test_engine.py /path/to/renpy-sdk --audio --screens dist/screens-09 --pc dist
+```
+
+沿用 8.6.2。暫存專案分開存檔，原始碼、測試素材與測試案例不放進 PC 包。先過 Lint、建包與 ZIP 清單，再測正式流程、兩槽重開、[閱讀與存檔](../tools/reader_tests.rpy)、[選單和疊圖](../tools/display_tests.rpy)、[八鏡試看](../tools/camera_tests.rpy)、[實際視窗](../tools/resize_probe.rpy)。可選 `--audio` 只用 FFmpeg 產生的靜音 OGG 驗聲道，`--pc` 會解壓到另一目錄，從成品啟動器重跑 Lint、五組流程和重開測試。全部通過才複製 ZIP。
+
+- **兼容性**　以 0.8 版在空白測試目錄執行 `engine_tests.rpy`，保留第一格第 08 頁和第二格深夜舊翼。新版本在同一測試目錄執行 `resume_tests.rpy`，確認事件、圖號、修訂紀錄及未留下的路線。不可用玩家原檔跑回測。自動存檔落在開場 08、20、38、54、68、章扉及試段三個時段，快速通過或回退時略過。
+- **節奏**　從新遊戲開始，分別走留下與先去機房。結束後選「試玩紀錄」，看扉頁、成功查圖、結束三個累計時間。直接進檢索不會補出扉頁耗時。計時保留在本局，讀檔接續，不上傳。記下初讀者是否主動發現措辭和綠線，過早收圖另列。
+- **平台**　Linux 離屏畫面實測 896 × 504 及 672 × 504，再切至全螢幕並回視窗。Windows 仍需實機核對中文輸入法、視窗縮放與全螢幕操作、關閉確認、真正退出重啟、兩路疊圖。真人盲測及正式聲音留待有條件時執行。
+
+### 0.9 驗收紀錄
+
+Ren’Py 8.6.2，Linux 離屏。SDK 共 119 項，分別是主流程 51、跨程序讀回 6、閱讀與控制 40、六事件八鏡 10、靜音聲道 12。另測 0.8 兩格 6 項，讀取前後原檔 SHA-256 相同。另開一般程序確認視窗兩種比例、1024 × 768 全螢幕與還原。試玩時長須取自真人測試。
+
+[Windows 自動驗收](../.github/workflows/desktop.yml)從 `qa/windows-study` 或手動啟動，在 Windows 2025 驗證 SDK 雜湊、引擎流程和解壓後的 `IWT.exe`。只讀倉庫，不上傳桌面包、存檔或畫面。

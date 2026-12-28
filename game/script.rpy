@@ -1,7 +1,7 @@
 # I Wonder, Too ｜ 我也想知道
 # 主線與獨立試演。歷版試作在 renpy/，保留各自的儲存空間。
 define config.name = "我也想知道 ／ I Wonder, Too"
-define config.version = "0.8-study"
+define config.version = "0.9-study"
 define config.screen_width = 1280
 define config.screen_height = 720
 define config.save_directory = "IWT-Archive-08"
@@ -10,7 +10,7 @@ default lamp_step = 1
 default classmate_pose = 0
 default sister_pose = 0
 
-define iwt_voice = Character(None, screen="iwt_read")
+define iwt_voice = Character(None, screen="iwt_read", ctc=ConditionSwitch("iwt_page == 1 and not persistent.iwt_reduced", "iwt_cursor", "True", Null()))
 define classmate_name = "維拉"
 define sister_name = "米拉"
 
@@ -27,39 +27,44 @@ define iwt_red_turn = Transform(Solid("#ee3f50"), xysize=(20, 20))
 define iwt_stein_turn = ConditionSwitch("iwt_host == 2", iwt_green_turn, "iwt_host == 3", iwt_red_turn, "True", Null())
 define classmate = Character(classmate_name, screen="lamp_say", show_actor_id=2, ctc=iwt_stein_turn)
 define sister = Character(sister_name, screen="lamp_say", show_actor_id=3, ctc=iwt_stein_turn)
-image lamp classroom = Transform("art/classroom.png", xysize=(1280, 720))
+image lamp classroom = Transform(iwt_media("bg_classroom") or Solid("#080909"), xysize=(1280, 720))
 image iwt dark = Solid("#080909")
 
 label start:
-    $ iwt_mode = "story"
+    $ iwt_begin("story")
     $ iwt_host = 0
     $ iwt_clues, iwt_traces = (), ()
     scene iwt dark
     jump iwt_opening
 
 label iwt_read_study:
-    $ iwt_mode = "demo"
+    $ iwt_begin("demo")
+    scene iwt dark
+    jump iwt_opening
+
+label iwt_camera_study:
+    $ iwt_begin("demo")
+    $ iwt_preview = True
     scene iwt dark
     jump iwt_opening
 
 label iwt_duo:
-    $ iwt_mode = "demo"
+    $ iwt_begin("demo")
     $ save_name = "試演 ／ 頁邊"
     call margins from iwt_duo_end
     return
 
 label iwt_faces:
-    $ iwt_mode = "demo"
+    $ iwt_begin("demo")
     call screen iwt_expressions
     return
 
 label iwt_search_study:
-    $ iwt_mode = "demo"
+    $ iwt_begin("demo")
     scene iwt dark
     jump iwt_day
 
 screen iwt_read(who, what):
-    use iwt_backdrop(iwt_event)
     $ motif = iwt_motif if persistent.iwt_geometry and not persistent.iwt_reduced else None
     $ terminal = iwt_motif == "terminal"
     $ positioned = motif in ("seek", "rise")
@@ -89,12 +94,16 @@ screen iwt_read(who, what):
             slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
             language "unicode"
             outlines []
+    if iwt_page in (8, 20, 38, 54, 68):
+        use iwt_auto_point(iwt_page)
     use iwt_read_controls
 
 screen iwt_chapter_one():
     modal True
+    use iwt_storage_keys
+    use iwt_auto_point("chapter")
     add Solid("#080909")
-    add "art/ink/clear-window.png" xalign 0.5 ypos 31
+    add iwt_card() xalign 0.5 ypos 31
     text "第一章" font lamp_font size 34 color "#eeeeee" xalign 0.5 ypos 496
     if iwt_mode == "story":
         key "game_menu" action ShowMenu("iwt_pause")
@@ -112,6 +121,7 @@ screen iwt_chapter_one():
 
 label margins:
     scene lamp classroom
+    show screen lamp_sisters
     # 句次、姊姊表情、妹妹表情。0 為平常，1 為遮掩，2 為笑。
     $ lamp_step, classmate_pose, sister_pose = 1, 0, 0
     sister "姊，這本妳怎麼又借了一次？"

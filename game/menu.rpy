@@ -41,7 +41,7 @@ style iwt_note is text:
 
 screen iwt_panel(title, index):
     add Solid("#090d0f")
-    add Transform("art/classroom.png", xysize=(1280, 720), alpha=0.095)
+    add Transform("lamp classroom", alpha=0.095)
     add Solid("#06090b75")
     text ("IWT    /    04-B     +     " + title) style "iwt_note" pos (64, 31)
     text index style "iwt_note" xanchor 1.0 pos (1215, 31)
@@ -72,7 +72,7 @@ screen main_menu():
     add Solid("#526065") pos (649, 115) xysize (1, 482)
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
-    add "art/ink/clear-window.png" pos (735, 105)
+    add iwt_card() pos (735, 105)
     text "FIG. 01    /    透明" style "iwt_note" xcenter 935 ypos 576
     text "國立高等工業預科學院    /    檔案檢索與系統編目科" style "iwt_note" pos (65, 662)
     text ("IWT    " + config.version) style "iwt_note" xanchor 1.0 pos (1215, 662)
@@ -89,6 +89,8 @@ screen iwt_studies():
         textbutton "02     頁邊        /    姊妹同場" style "iwt_option" action Start("iwt_duo")
         textbutton "03     姊妹        /    八種表情" style "iwt_option" action Start("iwt_faces")
         textbutton "04     檢索        /    圖紙對照" style "iwt_option" action Start("iwt_search_study")
+    if iwt_preview_available():
+        textbutton "05     八鏡試看    /    04-B" style "iwt_option" pos (84, 551) action Start("iwt_camera_study")
     use iwt_stein_selector
     use iwt_back
 
@@ -106,7 +108,16 @@ screen iwt_pause():
         textbutton "系統設定" style "iwt_option" action ShowMenu("preferences")
         textbutton "回主選單" style "iwt_option" action MainMenu(confirm=iwt_mode == "story", save=False)
         textbutton "離開遊戲" style "iwt_option" action Quit(confirm=True)
-    add Transform("art/ink/clear-window.png", alpha=0.65) pos (734, 122)
+    add Transform(iwt_card(), alpha=0.12) pos (734, 122)
+    vbox:
+        pos (709, 215)
+        spacing 10
+        textbutton "閱讀紀錄" style "iwt_option" action ShowMenu("history")
+        if iwt_mode == "story":
+            textbutton "快速存檔    /    F5" style "iwt_option" action QuickSave("已快速存檔")
+            textbutton "快速讀取    /    F9" style "iwt_option" sensitive iwt_quick_loadable() action QuickLoad()
+        textbutton "操作說明" style "iwt_option" action ShowMenu("iwt_help")
+    use iwt_storage_keys
     use iwt_back
 
 screen save():
@@ -116,34 +127,6 @@ screen save():
 screen load():
     tag menu
     use iwt_files(False)
-
-screen iwt_files(saving):
-    use iwt_panel("儲存進度" if saving else "讀取進度", "SAVE" if saving else "LOAD")
-    text ("選擇儲存位置" if saving else "選擇讀取位置") pos (78, 101) size 31
-    if not saving and not any(FileLoadable(n, page=1) for n in range(1, 7)):
-        text "還沒有存檔。" style "iwt_note" xanchor 1.0 pos (1203, 113)
-    grid 2 3:
-        pos (78, 167)
-        spacing 16
-        for n in range(1, 7):
-            $ occupied = FileLoadable(n, page=1)
-            button:
-                id ("slot_%d" % n)
-                action (FileSave(n, page=1, newest=False, action=Notify("已儲存至 %02d" % n)) if saving else FileLoad(n, page=1, newest=False))
-                padding (0, 0)
-                xysize (554, 136)
-                background Solid("#151b1f")
-                hover_background Solid("#324047")
-                insensitive_background Solid("#111619")
-                add Solid("#070a0c") pos (14, 14) xysize (192, 108)
-                if occupied:
-                    add FileScreenshot(n, page=1) pos (14, 14) xysize (192, 108)
-                else:
-                    text "—" color "#758186" pos (98, 50)
-                text ("%02d" % n) size 20 pos (227, 13) color "#bcc9cb"
-                text FileSaveName(n, empty="空白", page=1) size 22 pos (227, 48) xmaximum 320 color ("#f3f5f4" if occupied else "#8b999e")
-                text FileTime(n, format="%Y-%m-%d   %H:%M", page=1) style "iwt_note" pos (227, 93)
-    use iwt_back
 
 screen preferences():
     tag menu
@@ -169,12 +152,12 @@ screen preferences():
         textbutton "開" style "iwt_small" action SetField(persistent, "iwt_reduced", True)
         text "直接顯示全文，保留字色。" style "iwt_note" yalign 0.5
     add Solid("#536066") pos (84, 356) xysize (1112, 1)
-    text "聲音" size 30 pos (84, 373)
-    text "試作版尚未收錄音樂與音效。" style "iwt_note" pos (321, 383)
+    text "聲音" size 30 pos (84, 367)
+    text ("部分聲音素材尚未接入。" if iwt_has_audio() else "試作版尚未收錄音樂與音效。") style "iwt_note" pos (321, 377)
     for i, (title, pref) in enumerate((("配樂", "music volume"), ("環境", "mixer iwt_amb volume"), ("音效", "sound volume"))):
-        text title pos (84, 438 + 60 * i)
+        text title pos (84, 416 + 47 * i)
         bar:
-            pos (321, 442 + 60 * i)
+            pos (321, 420 + 47 * i)
             xysize (726, 30)
             id ("level_%d" % i)
             value Preference(pref)
@@ -182,6 +165,13 @@ screen preferences():
             right_bar Solid("#293135")
             thumb Solid("#f5faf8", xsize=8)
             thumb_offset 4
+    text "顯示" pos (84, 576)
+    hbox:
+        pos (321, 568)
+        spacing 10
+        textbutton "視窗" style "iwt_small" action Preference("display", "window")
+        textbutton "全螢幕" style "iwt_small" action Preference("display", "fullscreen")
+        textbutton "閱讀設定" style "iwt_small" action ShowMenu("iwt_help")
     use iwt_back
 
 screen confirm(message, yes_action, no_action):

@@ -16,11 +16,7 @@ init python:
     def iwt_audio_file(asset):
         if not asset:
             return None
-        path = "audio/{}/{}.ogg".format(asset.split("_", 1)[0], asset)
-        if renpy.loadable(path):
-            return path
-        renpy.log("IWT | silent | " + asset)
-        return None
+        return iwt_media(asset)
 
     def iwt_audio(event, restore=False):
         score, room, shots = iwt_cues.get(event, (None, None, ()))
@@ -40,5 +36,5 @@ init python:
                     renpy.music.play(path, channel=channel, loop=False, fadeout=0.0)
 
 label after_load:
-    $ iwt_audio(iwt_event, restore=True)
+    $ iwt_restore()
     return

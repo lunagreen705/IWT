@@ -10,8 +10,24 @@ default persistent.iwt_reduced = False
 define _game_menu_screen = "iwt_pause"
 define config.thumbnail_width = 192
 define config.thumbnail_height = 108
-define config.has_autosave = False
-define config.has_quicksave = False
+define config.has_autosave = True
+define config.has_quicksave = True
+define config.autosave_slots = 6
+define config.quicksave_slots = 6
+define config.autosave_frequency = 0
+define config.autosave_on_choice = False
+define config.autosave_on_input = False
+define config.autosave_on_quit = False
+define config.history_length = 200
+define config.load_failed_label = "iwt_recover"
+default preferences.skip_unseen = False
+default preferences.afm_time = 14
+default iwt_page = 0
+default iwt_preview = False
+default iwt_times = ()
+default iwt_last_auto = None
+default iwt_epoch = 0.0
+default iwt_save_format = 1
 define config.check_conflicting_properties = True
 define build.name = "IWT"
 
@@ -27,6 +43,7 @@ init python:
     def iwt_question(message):
         return {
             layout.OVERWRITE_SAVE: "這一格已有紀錄。要覆寫嗎？",
+            layout.DELETE_SAVE: "確定刪除這份存檔嗎？刪除後無法復原。",
             layout.LOADING: "讀檔會放棄尚未儲存的進度。要繼續嗎？",
             layout.MAIN_MENU: "回主選單會放棄尚未儲存的進度。要繼續嗎？",
             layout.QUIT: "確定要關閉終端嗎？" if main_menu else "確定要離開遊戲嗎？尚未儲存的進度將會消失。",

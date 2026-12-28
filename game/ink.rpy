@@ -13,12 +13,16 @@ init python:
 
     def iwt_ink_frame(st, at, motif):
         path, left, top, w, h, columns, count = iwt_sheets[motif]
+        if not renpy.loadable(path):
+            return Null(width=w, height=h), None
         index = min(int(st * 12), count - 1)
         bounds = ((index % columns) * w, (index // columns) * h, w, h)
         wait = None if index == count - 1 else (index + 1) / 12.0 - st
         return Transform(path, crop=bounds), wait
 
     def iwt_layout_text(what):
+        if what and what.startswith("> ") and what.endswith("_") and not persistent.iwt_reduced:
+            return what[:-1]  # 等提示打完才由 ctc 接手閃動。
         # 在進入對話系統前排版，讓逐字顯示、快轉和畫面共用同一段文字。
         if not what or not what.startswith("好奇" * 4 + "，"):
             return what
