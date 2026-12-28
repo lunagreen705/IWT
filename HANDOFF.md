@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B43 將 20 組離線 Chromium 回歸整合為單命令與專用 QA 工作流，記錄逐項、時間、失敗不中斷獨立測試；固定可選開發依賴，Studio 可啟動。正式 game/、劇本與 A 組素材不改。
-- 測試結果：B42 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52404270679) 通過。B41 [最新版 Windows／Linux 完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) 雙平台成功，私人 [Windows](https://github.com/lunagreen705/IWT/actions/runs/52403493397/artifacts/18094578452)／[Linux](https://github.com/lunagreen705/IWT/actions/runs/52403493397/artifacts/18096460625) 測試包含實際效能報告。B43 本機 20 組瀏覽器全部通過（49.71 秒），專用 CI 待跑。B41 真六圖＋正式教室／原卡壓力軟體渲染約 12.6～13.7 render callbacks/s，非顯示 FPS；宜補低負載模式。
-- 未完成：低負載畫面效能選項與重驗；正式 A 組素材、作者主線、正式接入、實體繁中與真人、正式發行。詳見 [交件單](docs/asset-adoption-checklist.md)。
-- 下一步：A 繼續正式素材與圖紙；B 追加可選效能優先模式，重新量測真實素材與雙平台；跑瀏覽器 CI 及收斂剩餘正式依賴。
+- 本版變更：B44 可選效能優先模式（預設關），原生／時間軸暫停昂貴背景模糊與動態，保持作者 cue、劇情、留痕、原圖、音訊計時與存讀；可即時恢復原畫面目標，正式 game/ 未改。
+- 測試結果：B43 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52404956769) 與 [20 組瀏覽器 CI](https://github.com/lunagreen705/IWT/actions/runs/52404974640) 通過；B41 [Windows／Linux 完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) 通過。B44 本機原六圖＋原教室＋原卡驗收，llvmpipe 922×519：活躍／減動態／效能優先 35.76／50.11／61.19 render callbacks/s，P95 活躍 68.04→23.98ms（非成品 FPS）；原生模式切換 10 項與 Chromium 實際像素／原 cue 不變通過。整庫及最新版專用 QA 待跑。
+- 未完成：最新版完整雙平台及瀏覽器 CI、正式 A 素材與作者主線、正式接入及實機真人／正式發行。六張已定稿基礎來源共用配置已準備，正式差分等詳見交件單。
+- 下一步：A 繼續正式素材；B 觸發最新版雙平台與 21 組瀏覽器回歸，修正剩餘測試問題後，量化 48 項技術證據並整理僅剩的總監／A／真人正式依賴。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B43 20 組瀏覽器完整回歸本機通過，專用工作流；B41 雙平台原生全套成功，接續效能優先。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[最新版 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) | 實際測試才計入通過，軟體 renderer 非成品 FPS；低負載不能影響劇本與資料，正式依賴照交件單。 |
+| B 遊戲技術開發部 | 進行中 | B44 效能優先模式、真實六圖原教室量測完成；觸發最新雙平台及瀏覽器全部回歸。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[原型雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) | 低負載由玩家選擇，不改 cue、旗標、來源及核准；正式成品與實機由總監驗收。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

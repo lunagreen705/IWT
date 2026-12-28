@@ -14,6 +14,7 @@ default iwt_directed_loops = {}
 default iwt_directed_restored = False
 default iwt_directed_log = ()
 default persistent.iwt_directed_reduced = False
+default persistent.iwt_directed_performance = False
 
 transform iwt_directed_move(x, y, z, tx, ty, tz, duration):
     xpos 0.5
@@ -60,6 +61,19 @@ transform iwt_directed_actor_breathe(ax, ay, ox, oy, oz, oa, tx, ty, tz, ta, sec
 init python:
     import math as iwt_fx_math
 
+    def iwt_directed_low_motion():
+        return persistent.iwt_directed_reduced or persistent.iwt_directed_performance
+
+    def iwt_directed_effective_blur():
+        # Only the display is degraded. The author light state and cues stay intact.
+        return 0 if persistent.iwt_directed_performance else (iwt_directed_scene_light or {}).get("blur",0)
+
+    def iwt_directed_refresh_quality():
+        if iwt_directed_page is not None:
+            iwt_directed_draw()
+            iwt_directed_draw_fx()
+            iwt_directed_draw_glass()
+
     def iwt_fx_rand(n):
         x = (n+0x9e3779b9) & 0xffffffff
         x = ((x ^ (x >> 16))*0x7feb352d) & 0xffffffff
@@ -74,7 +88,7 @@ init python:
         def render(self, width, height, st, at):
             rv = renpy.Render(1280, 720)
             c = rv.canvas()
-            reduced = persistent.iwt_directed_reduced
+            reduced = iwt_directed_low_motion()
             t = 0.0 if reduced else st
             strength = min(1., max(0., self.intensity))
             count = int({"rain": 90, "snow": 55, "grain": 220, "anomaly": 6}.get(self.mode, 0)*strength+.5)
@@ -136,7 +150,7 @@ init python:
         renpy.show("iwt_directed_glass_panel",what=Transform(composite,zoom=data["scale"],alpha=data["opacity"],pos=(data["x"],data["y"]),xanchor=0,yanchor=0),zorder=12)
 
     def iwt_directed_blink_frame(st, at, base, closed, interval, duration):
-        if persistent.iwt_directed_reduced:
+        if iwt_directed_low_motion():
             return base, None
         phase = (st*1000.) % interval
         if phase >= interval-duration:
@@ -150,7 +164,7 @@ init python:
         bg = iwt_directed_media_path(comp.get("background"))
         scene_light = iwt_directed_scene_light or {}
         if bg:
-            layers.append(Transform(bg, xysize=(1280, 720), alpha=iwt_directed_opacity, blur=scene_light.get("blur", 0)))
+            layers.append(Transform(bg, xysize=(1280, 720), alpha=iwt_directed_opacity, blur=iwt_directed_effective_blur()))
         for entry in comp.get("slots", []):
             asset, x, y, w, h = entry[:5]
             crop = entry[5] if len(entry) > 5 else None
@@ -169,11 +183,11 @@ init python:
                 motion = iwt_directed_motions.get(actor, iwt_directed_motion_default())
                 ax, ay = (fx-x)/float(w), (fy-y)/float(h)
                 tx, ty, tz, ta = fx+motion["dx"], fy+motion["dy"], motion["scale"], motion["opacity"]
-                if actor_move and actor_move[0] == actor and actor_move[2] > 0 and not persistent.iwt_directed_reduced:
+                if actor_move and actor_move[0] == actor and actor_move[2] > 0 and not iwt_directed_low_motion():
                     old = actor_move[1];ox,oy,oz,oa = fx+old["dx"],fy+old["dy"],old["scale"],old["opacity"]
                     transform = iwt_directed_actor_breathe if motion["breath"] else iwt_directed_actor_tween
                     layers.append(At(base,transform(ax,ay,ox,oy,oz,oa,tx,ty,tz,ta,actor_move[2]/1000.)))
-                elif motion["breath"] and not persistent.iwt_directed_reduced:
+                elif motion["breath"] and not iwt_directed_low_motion():
                     layers.append(At(base,iwt_directed_actor_breathe(ax,ay,tx,ty,tz,ta,tx,ty,tz,ta,.001)))
                 else:
                     layers.append(Transform(base,xpos=tx,ypos=ty,xanchor=ax,yanchor=ay,zoom=tz,alpha=ta))
@@ -181,12 +195,12 @@ init python:
             layers.append(Transform(Solid(scene_light["color"]), alpha=scene_light["opacity"]))
         frame = Fixed(*layers, xysize=(1280, 720))
         x, y, zoom = iwt_directed_camera
-        if old_camera and duration and not persistent.iwt_directed_reduced:
+        if old_camera and duration and not iwt_directed_low_motion():
             ox, oy, oz = old_camera
             frame = At(frame, iwt_directed_move(ox/1280., oy/720., oz, x/1280., y/720., zoom, duration/1000.))
         else:
             frame = Transform(frame, xpos=0.5, ypos=0.5, xanchor=x/1280., yanchor=y/720., zoom=zoom)
-        if shake and shake[1] > 0 and not persistent.iwt_directed_reduced:
+        if shake and shake[1] > 0 and not iwt_directed_low_motion():
             frame = At(frame, iwt_directed_shake(shake[0], shake[1]/1000.))
         renpy.show("iwt_directed_stage", what=frame)
 
@@ -260,11 +274,11 @@ init python:
             store.iwt_directed_camera = (d["x"], d["y"], d["zoom"])
             iwt_directed_draw(old, 0 if suppress else d["duration"])
         elif kind == "shake":
-            if not suppress and not persistent.iwt_directed_reduced:
+            if not suppress and not iwt_directed_low_motion():
                 iwt_directed_draw(shake=(d["amplitude"],d["duration"]))
         elif kind == "transition":
-            store.iwt_directed_last_transition = "suppressed" if suppress else "reduced" if persistent.iwt_directed_reduced else d.get("mode","dissolve")
-            if not suppress and not persistent.iwt_directed_reduced and d["duration"]:
+            store.iwt_directed_last_transition = "suppressed" if suppress else "reduced" if persistent.iwt_directed_reduced else "performance" if persistent.iwt_directed_performance else d.get("mode","dissolve")
+            if not suppress and not iwt_directed_low_motion() and d["duration"]:
                 seconds, mode = d["duration"]/1000., d.get("mode", "dissolve")
                 if mode == "mask":
                     path=iwt_directed_media_path(d.get("maskAsset"))
@@ -474,7 +488,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
         textbutton "選單" id "ed_menu" style "iwt_rehearsal_small" action ShowMenu("iwt_rehearsal_pause")
         textbutton "儲存" id "ed_save" style "iwt_rehearsal_small" action FileSave(1, confirm=False)
         textbutton "讀取" id "ed_load" style "iwt_rehearsal_small" action FileLoad(1, confirm=False)
-        textbutton "減動" id "ed_reduce" style "iwt_rehearsal_small" action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw), Function(iwt_directed_draw_fx)]
+        textbutton "減動" id "ed_reduce" style "iwt_rehearsal_small" action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_refresh_quality)]
     key "K_l" action ShowMenu("iwt_rehearsal_history")
     key "K_a" action Preference("auto-forward","toggle")
     key "K_h" action HideInterface()
@@ -634,6 +648,7 @@ screen iwt_directed_debug():
             spacing 8
             text "IWT / DEVELOPMENT DEBUG (F3)" size 25 color "#c4b48b"
             text ("Page: " + repr(iwt_directed_page)) size 18
+            text ("Display: " + ("performance" if persistent.iwt_directed_performance else "reduced" if persistent.iwt_directed_reduced else "normal")) size 16
             text ("Flags: " + repr(iwt_logic_flags).replace("{", "{{")) size 18 xmaximum 620
             text ("Traces: " + repr(iwt_logic_traces)) size 18 xmaximum 620
             text ("Composition: " + str(iwt_directed_comp)) size 18

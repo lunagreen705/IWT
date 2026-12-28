@@ -139,7 +139,8 @@ screen iwt_rehearsal_settings():
             text "自動翻頁速度" font iwt_directed_font size 20
             bar value Preference("auto-forward time") xsize 450
             textbutton ("大字：開" if persistent.iwt_directed_large_text else "大字：關") id "ed_large_text" style "iwt_rehearsal_small" action ToggleField(persistent,"iwt_directed_large_text")
-            textbutton ("減少動態：開" if persistent.iwt_directed_reduced else "減少動態：關") id "ed_reduce_pref" style "iwt_rehearsal_small" action ToggleField(persistent,"iwt_directed_reduced")
+            textbutton ("減少動態：開" if persistent.iwt_directed_reduced else "減少動態：關") id "ed_reduce_pref" style "iwt_rehearsal_small" action [ToggleField(persistent,"iwt_directed_reduced"),Function(iwt_directed_refresh_quality)]
+            textbutton ("效能優先：開" if persistent.iwt_directed_performance else "效能優先：關") id "ed_performance_pref" style "iwt_rehearsal_small" action [ToggleField(persistent,"iwt_directed_performance"),Function(iwt_directed_refresh_quality)]
             textbutton "切換系統朗讀" id "ed_tts" style "iwt_rehearsal_small" action Preference("self voicing","toggle")
         vbox:
             xsize 520

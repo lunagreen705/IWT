@@ -32,7 +32,7 @@ def main():
         if os.name!='nt' and not(env.get('DISPLAY') or env.get('WAYLAND_DISPLAY')):env.setdefault('SDL_VIDEO_DRIVER','offscreen');env.setdefault('SDL_AUDIO_DRIVER','dummy')
         subprocess.run([str(exe),str(out)],cwd=root,env=env,check=True,timeout=120)
         result=json.loads((out/'native-profile.json').read_text(encoding='utf8'))
-        assert result['active']['callbacks']>=2 and result['reduced']['callbacks']>=2
+        assert result['active']['callbacks']>=2 and result['reduced']['callbacks']>=2 and result['performance']['callbacks']>=2
         report={'kind':'private-native-stress-profile','not_display_fps':True,'not_release':True,'build_seconds':round(elapsed,3),'six_base_sprites':[{'id':id,'sha256':actual[id]['source_sha256'],'preview_only':actual[id]['preview_only']} for id in ids],'background':bg or None,'original_glass':glass,'effects':'rain, six breathing actors, global color/blur, trace windows if present','copied_asset_count':len(metadata['asset_copies']),'native':result}
         if a.output:
             a.output.parent.mkdir(parents=True,exist_ok=True)

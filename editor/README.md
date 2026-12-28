@@ -1,4 +1,4 @@
-# IWT Editor 0.25｜離線劇本與遊戲製作工作台
+# IWT Editor 0.26｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -320,5 +320,13 @@ Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原
 開發驗收可用 Studio「瀏覽器全回測」或 `python tools/browser_suite.py --report 新報告.json`。此工具自動列出／執行所有 `test_*_browser.py` 及角色差分串接測試，一項失敗仍完成其他獨立測試，最後給逐項結果、耗時與非零退出碼。可用 `--list` 檢視、`--only test_workspace_browser test_cue_conditions_browser` 指定名稱。實際 20 組於離線 Chromium 本機全部成功，以實際核准六圖／原彩窗或明確技術用圖、純靜音檔測試。
 
 瀏覽器開發驗證依賴固定 Playwright（`python -m pip install -r tools/requirements-browser.txt`，`python -m playwright install chromium`）。若已安裝可指定 `CHROMIUM_PATH`。編輯器日常離線使用不需 Python、Playwright 或外部網路。GitHub 的 `qa/browser-study` 專用分支／手動工作流執行全部瀏覽器試驗並保存回歸 JSON，不觸發正式發行。
+
+## B44｜效能優先模式
+
+原生隔離排演設定新增「效能優先」。預設關閉，由玩家明確選擇；與減少動態獨立。開啟時使用原 cue 的最終站位、縮放、色彩與透明度，停用昂貴背景模糊、持續呼吸／眨眼、震動及動態轉場，特效保留靜態樣式，不改作者 cue、故事旗標、留痕、配樂計時、原圖或存讀。關閉即恢復原渲染目標。瀏覽器時間軸也有對應試看開關，不保存到方向 JSON。
+
+B41 完整軟體 renderer QA 真六圖加正式教室與原卡在 CI 壓力情境約 12.6～13.7 render callbacks/s，不能當成品 FPS。B44 本機使用原正式教室（Git blob `975abfd83c71e56063ad687cd6609ec347c161d0`）、六真圖與原卡，llvmpipe 物理 922×519、虛擬 1280×720；同一輪量測活躍 35.76 回呼/s、減動態 50.11/s、效能優先 61.19/s，P95 間隔 68.04 → 23.98 ms（活躍對效能優先）。約 71% 本機回呼率改善，非顯示 FPS、硬體通用基準或正式成品承諾。另驗原生模式切換 10 項、Chrome 實際模糊像素恢復、匯出資料不變。
+
+`python tools/test_performance_browser.py`、`python tools/test_performance_engine.py <RenPy SDK 目錄>`、原 `python tools/profile_rehearsal.py <SDK>` 現在報告三種模式。正式演出和使用者硬體實測仍待總監與正式素材。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

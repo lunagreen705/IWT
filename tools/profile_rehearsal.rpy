@@ -53,6 +53,7 @@ label splashscreen:
     $ preferences.text_cps = 0
     $ renpy.set_physical_size((1280,720))
     $ persistent.iwt_directed_reduced = False
+    $ persistent.iwt_directed_performance = False
     $ iwt_logic_traces = ("vera","mila","laurent","gideon","aurelia")
     $ iwt_directed_reset()
     $ iwt_directed_enter("benchmark",0)
@@ -66,9 +67,14 @@ label splashscreen:
     $ iwt_directed_draw_glass()
     $ renpy.pause(0.4,hard=True)
     $ reduced_metrics = iwt_profile_phase(2.0)
+    $ persistent.iwt_directed_reduced = False
+    $ persistent.iwt_directed_performance = True
+    $ iwt_directed_refresh_quality()
+    $ renpy.pause(0.4,hard=True)
+    $ performance_metrics = iwt_profile_phase(2.0)
     python:
         renderer=renpy.get_renderer_info()
-        metrics={"renderer":{k:str(renderer[k]) for k in ("renderer","gpu_vendor","gpu_name","gpu_driver") if k in renderer},"physical_size":list(renpy.get_physical_size()),"virtual_size":[config.screen_width,config.screen_height],"active":active_metrics,"reduced":reduced_metrics}
+        metrics={"renderer":{k:str(renderer[k]) for k in ("renderer","gpu_vendor","gpu_name","gpu_driver") if k in renderer},"physical_size":list(renpy.get_physical_size()),"virtual_size":[config.screen_width,config.screen_height],"active":active_metrics,"reduced":reduced_metrics,"performance":performance_metrics}
         with open(iwt_profile_os.path.join(config.basedir,"native-profile.json"),"w",encoding="utf8") as stream:
             iwt_profile_json.dump(metrics,stream,indent=2)
     $ renpy.quit(status=0)
