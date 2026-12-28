@@ -112,6 +112,7 @@ def check_project(base=None):
         subprocess.run([sys.executable, str(ROOT / "tools/build_editor_profiles.py"), "--check"], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_approved_profiles.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_adoption_audit.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/browser_suite.py"), "--list"], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_graph_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_character_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_studio.py")], cwd=ROOT, check=True)

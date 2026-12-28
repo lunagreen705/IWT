@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def command(action, story=None, project=None, sdk=None, preview=False, destination=None, root=ROOT):
     root=Path(root).resolve()
+    if action=='browser_suite':return [sys.executable,str(root/'tools/browser_suite.py')]
     if action=='adoption':return [sys.executable,str(root/'tools/asset_adoption_audit.py')]
     if action=='verify':return [sys.executable,str(root/'tools/verify.py')]
     if action=='workflow':
@@ -105,7 +106,7 @@ def main():
             except Exception as exc:q.put(('log',str(exc)+'\n'))
             finally:q.put(('done',None))
         threading.Thread(target=worker,daemon=True).start()
-    for index,(action,text) in enumerate([('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('adoption','正式接入盤點'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('test_profile','六人效能量測'),('package','私人測試包')]):
+    for index,(action,text) in enumerate([('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('browser_suite','瀏覽器全回測'),('adoption','正式接入盤點'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('test_profile','六人效能量測'),('package','私人測試包')]):
         b=ttk.Button(toolbar,text=text,command=lambda a=action:run(a));b.grid(row=index//5,column=index%5,padx=2,pady=2,sticky='w');buttons.append(b)
     def poll():
         while not q.empty():

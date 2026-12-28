@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B42 原清單核准六人參照生成共用角色底稿，工作區／角色工具只加入未設定角色，不覆寫作者規格；實際腳底、來源 hash、建議路徑衝突與正式交件清單唯讀檢視。六張基礎已定稿而用途待接入，未核定頭像／差分／身高保持空白；正式 game/、美術和素材審核不改。
-- 測試結果：B41 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52403476660) 通過， [最新版雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) 進行中。B42 Node 六人底稿與無覆寫合併、Python 接入盤點／衝突／不改核准、Chrome 實際核准原圖預覽及作者備註保留通過。60 筆清單 38 已完成、19 尚未製作、2 需修正、1 待審、10 引擎。整庫 CI 待驗。
-- 未完成：最新全庫 QA 結果、A 組正式頭像／差分／CG／圖紙／聲音／遮罩，總監第一章主線與接入決策、實體字型輸入／真人、正式發行。詳見 [交件單](docs/asset-adoption-checklist.md)。
-- 下一步：A 繼續正式素材與圖紙；B 查最新雙平台驗收，如有可獨立修復問題先完成；若其餘均依正式素材／總監核定／真人實機，提供具體技術完成與待決項，不假稱正式成品。
+- 本版變更：B43 將 20 組離線 Chromium 回歸整合為單命令與專用 QA 工作流，記錄逐項、時間、失敗不中斷獨立測試；固定可選開發依賴，Studio 可啟動。正式 game/、劇本與 A 組素材不改。
+- 測試結果：B42 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52404270679) 通過。B41 [最新版 Windows／Linux 完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) 雙平台成功，私人 [Windows](https://github.com/lunagreen705/IWT/actions/runs/52403493397/artifacts/18094578452)／[Linux](https://github.com/lunagreen705/IWT/actions/runs/52403493397/artifacts/18096460625) 測試包含實際效能報告。B43 本機 20 組瀏覽器全部通過（49.71 秒），專用 CI 待跑。B41 真六圖＋正式教室／原卡壓力軟體渲染約 12.6～13.7 render callbacks/s，非顯示 FPS；宜補低負載模式。
+- 未完成：低負載畫面效能選項與重驗；正式 A 組素材、作者主線、正式接入、實體繁中與真人、正式發行。詳見 [交件單](docs/asset-adoption-checklist.md)。
+- 下一步：A 繼續正式素材與圖紙；B 追加可選效能優先模式，重新量測真實素材與雙平台；跑瀏覽器 CI 及收斂剩餘正式依賴。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B42 六人已定稿原圖共用配置與正式接入交件單完成本機檢查；等待最新雙平台完整 QA。 | [正式接入交件單](docs/asset-adoption-checklist.md)、[驗收矩陣](docs/b-acceptance-matrix.md)、[最新版 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) | 不自動升級核准、保留作者資料，新基礎與舊表情不混用，正式主線及發行待總監。 |
+| B 遊戲技術開發部 | 進行中 | B43 20 組瀏覽器完整回歸本機通過，專用工作流；B41 雙平台原生全套成功，接續效能優先。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[最新版 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) | 實際測試才計入通過，軟體 renderer 非成品 FPS；低負載不能影響劇本與資料，正式依賴照交件單。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

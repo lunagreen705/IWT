@@ -1,0 +1,2 @@
+# Optional dev-only regression requirement, not needed by the offline editor.
+playwright==1.62.0

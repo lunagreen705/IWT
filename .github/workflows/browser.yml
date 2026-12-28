@@ -1,0 +1,42 @@
+name: 離線編輯器 Chromium 驗收
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/browser-study]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/iwt-test-venv"
+          "$RUNNER_TEMP/iwt-test-venv/bin/python" -m pip install --disable-pip-version-check -r tools/requirements-browser.txt
+          if ! "$RUNNER_TEMP/iwt-test-venv/bin/python" -m playwright install --with-deps chromium; then
+            # This exact Chromium was already used in the local offline tests.
+            npm install --prefix "$RUNNER_TEMP/iwt-browser" --ignore-scripts --no-audit --no-fund @sparticuz/chromium@158.0.1
+            cd "$RUNNER_TEMP/iwt-browser"
+            location=$(node --input-type=module -e 'import chromium from "@sparticuz/chromium";console.log(await chromium.executablePath())')
+            test -x "$location"
+            echo "CHROMIUM_PATH=$location" >> "$GITHUB_ENV"
+          fi
+      - name: All offline editor browser regression tests
+        run: |
+          "$RUNNER_TEMP/iwt-test-venv/bin/python" tools/browser_suite.py --report "$RUNNER_TEMP/browser-report.json"
+      - name: Preserve test report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: iwt-browser-qa
+          path: ${{ runner.temp }}/browser-report.json
+          if-no-files-found: warn
+          retention-days: 7

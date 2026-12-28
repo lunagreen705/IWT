@@ -315,4 +315,10 @@ Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原
 
 `python tools/asset_adoption_audit.py [--profiles 角色 JSON] [--output 新報告.json]` 或 Studio「正式接入盤點」以實際 PNG、alpha 錨點、SHA-256、現行用途與建議路徑確認交件。所有正式路徑僅建議；基礎圖定稿不作為八表情差分、引擎接入及正式演出核准。見 [正式接入交件單](../docs/asset-adoption-checklist.md)。Node、實際六圖、Chromium 原圖預覽及作者備註保留測試已通過。
 
+## B43｜離線瀏覽器完整回歸
+
+開發驗收可用 Studio「瀏覽器全回測」或 `python tools/browser_suite.py --report 新報告.json`。此工具自動列出／執行所有 `test_*_browser.py` 及角色差分串接測試，一項失敗仍完成其他獨立測試，最後給逐項結果、耗時與非零退出碼。可用 `--list` 檢視、`--only test_workspace_browser test_cue_conditions_browser` 指定名稱。實際 20 組於離線 Chromium 本機全部成功，以實際核准六圖／原彩窗或明確技術用圖、純靜音檔測試。
+
+瀏覽器開發驗證依賴固定 Playwright（`python -m pip install -r tools/requirements-browser.txt`，`python -m playwright install chromium`）。若已安裝可指定 `CHROMIUM_PATH`。編輯器日常離線使用不需 Python、Playwright 或外部網路。GitHub 的 `qa/browser-study` 專用分支／手動工作流執行全部瀏覽器試驗並保存回歸 JSON，不觸發正式發行。
+
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
