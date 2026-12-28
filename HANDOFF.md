@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B44 可選效能優先模式（預設關），原生／時間軸暫停昂貴背景模糊與動態，保持作者 cue、劇情、留痕、原圖、音訊計時與存讀；可即時恢復原畫面目標，正式 game/ 未改。
-- 測試結果：B43 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52404956769) 與 [20 組瀏覽器 CI](https://github.com/lunagreen705/IWT/actions/runs/52404974640) 通過；B41 [Windows／Linux 完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) 通過。B44 本機原六圖＋原教室＋原卡驗收，llvmpipe 922×519：活躍／減動態／效能優先 35.76／50.11／61.19 render callbacks/s，P95 活躍 68.04→23.98ms（非成品 FPS）；原生模式切換 10 項與 Chromium 實際像素／原 cue 不變通過。整庫及最新版專用 QA 待跑。
-- 未完成：最新版完整雙平台及瀏覽器 CI、正式 A 素材與作者主線、正式接入及實機真人／正式發行。六張已定稿基礎來源共用配置已準備，正式差分等詳見交件單。
-- 下一步：A 繼續正式素材；B 觸發最新版雙平台與 21 組瀏覽器回歸，修正剩餘測試問題後，量化 48 項技術證據並整理僅剩的總監／A／真人正式依賴。
+- 本版變更：B45 技術驗收交付；B44 程式與藝術內容不變。八大類 48 項皆有可執行實作及證據，正式作品另按總監與 A 組交件驗收。
+- 測試結果：B44 commit `1f041c8b7f0f576695efc641f33ac6f8deda3c86`：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52405735605) 通過；[Windows／Linux 原生完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52405739244) 兩平台成功（正式原型 SDK、解壓 QA、隔離原生演出與私人排演包）；[Chromium 21/21](https://github.com/lunagreen705/IWT/actions/runs/52405745648)，21 組全過，32.91 秒。B44 原生效能優先模式新增 10 項雙平台斷言，保持作者 cue／旗標／留痕／存讀與原畫面目標不變；瀏覽器實際像素與匯出一致性通過。驗收成果：[Windows 私人驗收包](https://github.com/lunagreen705/IWT/actions/runs/52405739244/artifacts/18096757003)、[Linux 私人驗收包](https://github.com/lunagreen705/IWT/actions/runs/52405739244/artifacts/18096457076)、[瀏覽器報告](https://github.com/lunagreen705/IWT/actions/runs/52405745648/artifacts/18097765903)（七日保留）。 真六圖＋原教室＋原卡同機活躍／減動態／效能優先回呼：Linux 15.32／17.80／25.42、Windows 5.74／7.39／12.95 次／秒（非成品 FPS）。
+- 未完成：A 組正式素材、總監正式 04-B／第一章原稿、正式接入及真人／實機／正式發行驗收。不得未核准替換美術與劇本。
+- 下一步：A 繼續正式素材；B 已完成可單獨驗收的 48 項技術基線，等待核准交件後正式接入、各路線回歸及實機驗收。詳見[技術交付與接入關卡](docs/b-technical-handover.md)。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B44 效能優先模式、真實六圖原教室量測完成；觸發最新雙平台及瀏覽器全部回歸。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[原型雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52403493397) | 低負載由玩家選擇，不改 cue、旗標、來源及核准；正式成品與實機由總監驗收。 |
+| B 遊戲技術開發部 | 進行中 | 48 項技術基線與 B44 三套 QA 已驗收；正式接入待 A／總監交件。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[技術交付](docs/b-technical-handover.md)、[Windows／Linux 原生完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52405739244)、[Chromium 21/21](https://github.com/lunagreen705/IWT/actions/runs/52405745648) | 正式劇本、素材、實機與公開發行由總監核定。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
