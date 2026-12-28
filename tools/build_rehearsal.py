@@ -1,0 +1,142 @@
+"""Build a NEW isolated IWT Ren'Py rehearsal project (never the production game/)."""
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import tempfile
+import zlib
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def paeth(a,b,c):
+    p=a+b-c;pa=abs(p-a);pb=abs(p-b);pc=abs(p-c)
+    return a if pa<=pb and pa<=pc else b if pb<=pc else c
+
+
+def alpha_bounds(path, threshold=24):
+    """PNG 8-bit straight RGBA, non-interlaced. Same bounds and foot-anchor rule as B19."""
+    data=Path(path).read_bytes()
+    if data[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('不是 PNG')
+    offset=8;chunks=[];w=h=0
+    while offset+12<=len(data):
+        n=struct.unpack_from('>I',data,offset)[0];typ=data[offset+4:offset+8];chunk=data[offset+8:offset+8+n];offset+=n+12
+        if len(chunk)!=n:raise ValueError('PNG 截斷')
+        if typ==b'IHDR':
+            w,h,depth,color,compression,filtering,interlace=struct.unpack('>IIBBBBB',chunk)
+            if (depth,color,compression,filtering,interlace)!=(8,6,0,0,0) or w<1 or h<1 or w*h>16_000_000:raise ValueError('需要非交錯 8-bit RGBA PNG')
+        elif typ==b'IDAT':chunks.append(chunk)
+        elif typ==b'IEND':break
+    if not w or not h or not chunks:raise ValueError('PNG 沒有圖像資料')
+    step=w*4+1;expected=h*step;dec=zlib.decompressobj();raw=dec.decompress(b''.join(chunks),expected+1)
+    if len(raw)!=expected or not dec.eof or dec.unconsumed_tail:raise ValueError('PNG 資料大小不符')
+    prev=bytearray(w);left=w;right=-1;top=h;bottom=-1;rows=[]
+    for y in range(h):
+        start=y*step;kind=raw[start];row=bytearray(raw[start+4:start+step:4]);a=0
+        if kind not in (0,1,2,3,4):raise ValueError('不支援 PNG 濾波')
+        if kind:
+            for x in range(w):
+                b=prev[x];c=prev[x-1] if x else 0
+                add=a if kind==1 else b if kind==2 else (a+b)//2 if kind==3 else paeth(a,b,c)
+                a=row[x]=(row[x]+add)&255
+        lo=w;hi=-1
+        for x,alpha in enumerate(row):
+            if alpha>=threshold:lo=min(lo,x);hi=x
+        rows.append((lo,hi))
+        if hi>=0:left=min(left,lo);right=max(right,hi);top=min(top,y);bottom=y
+        prev=row
+    if right<0:raise ValueError('立繪沒有可見像素')
+    # JS Math.round for a nonnegative value = floor(v+0.5).
+    band=max(1,int((bottom-top+1)*.02+.5));lowest=[r for r in rows[max(top,bottom-band+1):bottom+1] if r[1]>=0]
+    ax=(min(r[0] for r in lowest)+max(r[1] for r in lowest)+1)/2
+    return dict(w=w,h=h,left=left,top=top,right=right+1,bottom=bottom+1,anchorX=ax,anchorY=bottom+1)
+
+
+def rect(slot, m):
+    scale=slot['height']/(m['bottom']-m['top'])
+    return [slot['asset'],round(slot['x']-(m['anchorX']+slot['offsetX'])*scale),round(slot['feet']-(m['anchorY']+slot['offsetY'])*scale),max(1,round(m['w']*scale)),max(1,round(m['h']*scale))]
+
+
+def confined(root, rel):
+    p=Path(rel)
+    if not rel or p.is_absolute() or '..' in p.parts or '\\' in rel or ':' in rel:return None
+    path=(root/p).resolve()
+    return path if path.is_relative_to(root) and path.is_file() else None
+
+
+def build(source, story_file, output, preview_assets=False):
+    source=Path(source).resolve();story_file=Path(story_file).resolve();output=Path(output).resolve()
+    if output.exists():raise FileExistsError('請指定尚未存在的新試演專案資料夾')
+    if output.is_relative_to((source/'game').resolve()) or output.is_relative_to((source/'art').resolve()):raise ValueError('不能輸出到正式 game/ 或 art/')
+    catalog_file=source/'docs/assets.csv';raw=story_file.read_bytes()
+    if len(raw)>10*1024*1024:raise ValueError('草稿資料過大')
+    story=json.loads(raw);direction=story['direction']
+    with catalog_file.open(encoding='utf-8-sig',newline='') as handle:
+        catalog={r['id']:r for r in csv.DictReader(handle)}
+    warnings=[];used=set();sprites=set()
+    for comp in direction['compositions']:
+        layout=comp['layout']
+        if layout['background']:used.add(layout['background'])
+        for s in layout['slots']:used.add(s['asset']);sprites.add(s['asset'])
+    for cue in direction['cues']:
+        if cue['type']=='audio' and cue['data']['action']=='play':used.add(cue['data']['asset'])
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='iwt-rehearsal-',dir=output.parent) as tmp:
+        project=Path(tmp)/'project';game=project/'game';game.mkdir(parents=True);media_dir=game/'editor_media';media_dir.mkdir()
+        # Node validates all IDs, typed conditions, asset categories, page anchors and bounded routes.
+        subprocess.run(['node',str(ROOT/'tools/compile_directed.cjs'),str(story_file),str(catalog_file),str(game/'draft.rpy')],check=True)
+        media={};metrics={};copied=[]
+        allowed={'.png','.webp','.jpg','.jpeg','.svg','.ogg','.oga','.wav','.mp3','.m4a','.flac'}
+        for asset in sorted(used):
+            r=catalog.get(asset)
+            if not r:raise ValueError('清單未知素材 ID: '+asset)
+            approved=r['審核']=='已完成' and r['使用']=='引擎'
+            if not approved and not preview_assets:
+                warnings.append(f'{asset}: {r["審核"]}/{r["使用"]}，預設不複製');continue
+            path=confined(source,r['路徑'])
+            if not path or path.suffix.lower() not in allowed:
+                warnings.append(f'{asset}: 缺檔／不支援，靜音或替代底色');continue
+            if asset in sprites:
+                try:metrics[asset]=alpha_bounds(path)
+                except ValueError as exc:warnings.append(f'{asset}: {exc}，略過立繪');continue
+            dest=media_dir/(asset+path.suffix.lower());shutil.copyfile(path,dest)
+            media[asset]=dest.relative_to(game).as_posix();copied.append({'id':asset,'preview_only':not approved,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+        compositions={c['id']:{'background':c['layout']['background'], 'slots':[rect(s,metrics[s['asset']]) for s in c['layout']['slots'] if s['asset'] in metrics]} for c in direction['compositions']}
+        pages={}
+        for c in direction['cues']:pages.setdefault((c['scene'],c['line']),[]).append(c)
+        for key,rows in pages.items():rows.sort(key=lambda x:x['at']) # stable order at equal offsets
+        font=confined(source,'game/fonts/NotoSansMonoCJKtc-Regular.otf');license_file=confined(source,'game/fonts/Noto-OFL.txt')
+        font_name='DejaVuSans.ttf'
+        if font and license_file:
+            dst=game/'fonts';dst.mkdir();shutil.copyfile(font,dst/font.name);shutil.copyfile(license_file,dst/license_file.name);font_name='fonts/'+font.name
+        else:warnings.append('未帶入專案正式字型；使用 Ren’Py 預設字型（可能不涵蓋繁中）')
+        trace=confined(source,'game/trace_art.rpy')
+        if not trace:raise ValueError('需要 IWT 現有 trace_art.rpy 作為共用留痕繪圖來源')
+        prefix=trace.read_text(encoding='utf8').split('\nscreen ',1)[0]
+        if 'class IwtTraceFrame(' not in prefix:raise ValueError('留痕繪圖來源變更，需核對適配')
+        (game/'shared_trace_art.rpy').write_text('# Isolated copy of production IwtTraceFrame/IwtGlass definitions.\n'+prefix+'\n',encoding='utf8')
+        (game/'direction_data.rpy').write_text('define iwt_directed_media = '+repr(media)+'\ndefine iwt_directed_compositions = '+repr(compositions)+'\ndefine iwt_directed_pages = '+repr(pages)+'\ndefine iwt_directed_font = '+repr(font_name)+'\n',encoding='utf8')
+        shutil.copyfile(ROOT/'tools/directed_runtime.rpy',game/'directed_runtime.rpy')
+        fingerprint=hashlib.sha256(raw).hexdigest()[:16]
+        (game/'start.rpy').write_text('define config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.4-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-'+fingerprint)+'\ndefault preferences.text_cps = 14\nlabel start:\n    call iwt_logic_entry\n    return\n',encoding='utf8')
+        report={'kind':'IWT isolated rehearsal','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'asset_copies':copied,'warnings':warnings}
+        (project/'rehearsal-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+        if output.exists():raise FileExistsError('輸出已存在，未覆寫')
+        project.rename(output)
+    print(f'Isolated rehearsal: {output} ({len(copied)} assets, {len(warnings)} warnings). Not a distribution.')
+    for w in warnings:print('REVIEW',w)
+    return report
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('story',type=Path,help='B21 IWT-story-logic.json');parser.add_argument('output',type=Path,help='new isolated Ren’Py project directory')
+    parser.add_argument('--source',type=Path,default=ROOT,help='IWT repository directory, default current source checkout')
+    parser.add_argument('--preview-assets',action='store_true',help='explicitly include candidate/reference assets for private isolated rehearsal; never distribute')
+    args=parser.parse_args();build(args.source,args.story,args.output,args.preview_assets)
+
+if __name__=='__main__':main()

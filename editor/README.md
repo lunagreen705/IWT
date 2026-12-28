@@ -21,7 +21,7 @@
 - 構圖 JSON 只存素材 ID、畫面位置、腳底、可見高度、偏移及順序，不存本機路徑或圖檔。可載入並修改；PNG 預覽為 1280×720、標註 DRAFT，供總監審視。
 - 候選、參考與定稿待接入圖片可見，但不得直接當正式引擎素材；缺失的本機檔案或清單 ID 會阻止輸出預覽。正式接入另循 A/B 組流程。
 
-`asset-core.js` 是獨立資料與構圖計算模組；IWT 專屬六人預設留在介面層，日後其他遊戲可沿用清單與座標介面。B19 構圖 JSON 尚未與 B18 劇本 JSON 或引擎演出綁定；B20 已提供兩種草稿的匯入與頁次演出預覽；B21 已提供獨立邏輯試演匯出，音畫與正式主線接入仍待。
+`asset-core.js` 是獨立資料與構圖計算模組；IWT 專屬六人預設留在介面層，日後其他遊戲可沿用清單與座標介面。B19 構圖 JSON 尚未與 B18 劇本 JSON 或引擎演出綁定；B20 已提供兩種草稿的匯入與頁次演出預覽；B21 已提供獨立邏輯及完整音畫試演專案；正式主線接入仍待。
 
 ## B20 分鏡與時間軸
 
@@ -44,9 +44,25 @@
 - 試讀顯示旗標和五人痕跡，能回退到上一步快照；正式玩家介面不應顯示這些除錯數值。修改劇本後逐項重綁失效錨點。
 - 路線檢查探索最多 10,000 個場次與旗標／留痕狀態組合，提示無可用選項、不可達場次及無收尾路徑。達上限會明示未走完，不宣稱完整覆蓋。
 - 匯出「邏輯試演 RPY」使用 `iwt_logic_entry` 及隔離命名的旗標／留痕、原生 Ren’Py 條件和選單。檢查出現錯誤或可達無選項死路會阻止匯出。CLI：`node tools/compile_story.cjs IWT-story-logic.json output-draft.rpy`，不覆寫既有檔案或正式 game/。
-- 這第一階段的 RPY 是**邏輯試演，不含 B20 音畫 cue、不接 IWT 正式對話 UI、不自動加入主線**；使用者需先在獨立 Ren’Py 試演專案測試。音畫 cue 仍完整保存在 JSON，正式引擎適配是接續工作。
+- 這第一階段的 RPY 是**邏輯試演，不含 B20 音畫 cue、不接 IWT 正式對話 UI、不自動加入主線**；使用者需先在獨立 Ren’Py 試演專案測試。音畫 cue 仍完整保存在 JSON；若要試玩音畫和邏輯，請使用下方隔離試演建置工具。
 
 驗收：官方 SHA-256 核對的 Ren’Py 8.6.2 SDK 已在獨立非正篇測試專案通過 Lint、原生條件選單與口氣、旗標／留痕、回退、存檔及重新起程序讀回 20 項斷言；不代表正式 IWT 遊戲重新建包。
+
+## B21 第二階段：建置可玩的隔離 Ren’Py 排演專案
+
+在完整倉庫根目錄執行（需本機 Python 3、Node.js、Ren’Py 8.6.2；不需要網路或 AI）：
+
+```sh
+python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
+```
+
+- `NewRehearsal` 必須是尚未存在的新資料夾，而且不可放入正式 `game/` 或 `art/`。在 Ren’Py Launcher 選擇新專案即可啟動；不與正式 IWT 的存檔位置或入口共用。
+- 產生原生分支、留痕、條件、逐頁 cue、鏡頭、淡接和四聲道；沿用現有 IwtTraceFrame 彩框圖形、1280×720 構圖與 188 px 對話區。正式字型及授權檔存在時一併複製。腳底位置由標準庫 PNG alpha 解碼計算，與 B19 的畫布定位使用相同門檻及規則。
+- 預設僅複製清單中「已完成／引擎」且檔案存在的素材。缺件以暗底／靜音延續；`rehearsal-report.json` 記載來源雜湊和缺件。若明確要私下審稿，可加 `--preview-assets`，候選及待接入素材會標註 preview_only；此排演不得當發行包。
+- 快速翻頁時，未執行的構圖、鏡頭目標和循環聲道仍會延續，不補播單次音效。Native 存檔是台詞互動節點，讀回／回退還原本頁持續狀態的目標，而非強制重播單次音效或重現中間動畫幀。
+- 這仍是獨立排演，不自動寫入正式遊戲；尚需總監核定劇本、美術、聲音與正式接入，再驗原有 B1～B17 存讀。
+
+本機驗收命令：`python tools/test_directed_rehearsal.py <SDK>`、`python tools/test_directed_opening.py <SDK>`。測試包含標準庫 alpha 定位、候選排除、無覆寫、Ren’Py Lint、延遲 cue、快讀、讀回防重播、回退、跨程序讀檔及 72 頁實際 04-B 靜音排演。
 
 ## 輸出限制
 
@@ -68,6 +84,8 @@
 - `node tools/test_story_editor.cjs`：有限狀態、旗標／留痕、口氣、死路、不變更目標及 RPY 生成測試。
 - `python tools/test_story_browser.py`：選用的條件編輯、試讀回退、路線、JSON／RPY 輸出與缺引用測試。
 - `python tools/test_story_engine.py <RenPy SDK 目錄>`：使用獨立測試專案 Lint、原生路線、回退、存讀及跨程序讀檔；不包入正式遊戲。
+- `python tools/test_directed_rehearsal.py [SDK]`：隔離建置、候選排除、alpha 位置，新專案原生音畫／存讀回退測試。
+- `python tools/test_directed_opening.py <SDK>`：以 04-B 原文、八鏡 cue 和現行清單建立隔離排演驗收。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
