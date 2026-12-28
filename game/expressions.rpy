@@ -7,8 +7,7 @@ screen iwt_expressions():
 
     add "lamp classroom"
     add Solid("#07080a50")
-    add lamp_actor("classmate", older) xpos 436 xanchor 0.5 ypos 8
-    add lamp_actor("sister", younger) xpos 836 xanchor 0.5 ypos 79
+    use lamp_pair(older, younger)
 
     for x0, heading, actor_id, current, target in ((0, "02  維拉", "classmate", older, "older"), (1040, "03  米拉", "sister", younger, "younger")):
         fixed:

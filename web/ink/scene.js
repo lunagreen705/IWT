@@ -1,6 +1,6 @@
 function iwtClassroom(canvas,make,art,cues,mobile){
  const W=canvas.width,H=canvas.height,ctx=canvas.getContext('2d'),T=mobile?876:532;
- const factors=mobile?{classmate:[422,63,467,934],sister:[960,137,412,824]}:{classmate:[436,8,350,700],sister:[836,79,307,614]};
+ const factors=mobile?{classmate:[422,63,467,934],sister:[960,137,412,824]}:{classmate:[472,32,294,588],sister:[883,113,243,485]};
  const faces={classmate:[[74,39,355],[596,37,355],[1114,41,355]],sister:[[54,57,397],[583,58,397],[1109,59,397]]};
  const layers={},world=make(W,T),photo=world.getContext('2d');
  let seed=7813,roll=()=>{seed=seed*16807%2147483647;return seed/2147483647};

@@ -40,10 +40,13 @@ init python:
         tile = Transform(source, crop=body)
         return Transform(tile, xysize=(350, 700) if key == "classmate" else (307, 614))
 
+screen lamp_pair(older, younger):
+    # 共用總監選定的拉遠取景。白天索引和頭像維持獨立尺寸。
+    add lamp_actor("classmate", older) xpos 472 xanchor 0.5 ypos 32 zoom 0.84
+    add lamp_actor("sister", younger) xpos 883 xanchor 0.5 ypos 113 zoom 0.79
+
 screen lamp_sisters():
-    # 讓兩人側看的視線朝向彼此。
-    add lamp_actor("classmate", classmate_pose) xpos 436 xanchor 0.5 ypos 8
-    add lamp_actor("sister", sister_pose) xpos 836 xanchor 0.5 ypos 79
+    use lamp_pair(classmate_pose, sister_pose)
 
 define iwt_stein_actors = {2: ("classmate", "V.STEIN"), 3: ("sister", "M.STEIN")}
 

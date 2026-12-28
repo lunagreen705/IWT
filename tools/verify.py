@@ -56,7 +56,7 @@ def check_project(base=None):
             if ln.strip().startswith("$ "):
                 ast.parse(ln.strip()[2:])
     ui = (game / "lamp_ui.rpy").read_text(encoding="utf-8")
-    block = textwrap.dedent(ui.split("init python:")[1].split("screen lamp_sisters")[0])
+    block = textwrap.dedent(ui.split("init python:")[1].split("\nscreen ", 1)[0])
     from check_expressions import check_expressions
     check_expressions(game, block)
     web = (ROOT / "web/04.html").read_text(encoding="utf-8")
