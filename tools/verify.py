@@ -16,6 +16,7 @@ from check_traces import check_traces
 from build_catalog import verify_catalog
 from fonts import NAME, FULL, FONTDIRS, original
 from build_opening import ROOT, TARGET, passages, render
+from build_editor_opening import TARGET as EDITOR_OPENING, render as render_editor_opening
 
 
 def check(value, hint):
@@ -33,6 +34,7 @@ def check_project(base=None):
     except (FileNotFoundError, ValueError) as exc:
         raise SystemExit(f"FAIL {exc}") from None
     check(TARGET.read_bytes() == render().encode("utf-8"), "opening.rpy")
+    check(EDITOR_OPENING.read_bytes() == render_editor_opening().encode("utf-8"), "editor/opening-reference.js")
     chunks = passages()
     check(chunks and max(map(len, chunks)) <= 110, "opening length")
     print("Opening lines:", len(chunks))
@@ -92,6 +94,7 @@ def check_project(base=None):
     if shutil.which("node"):
         subprocess.run(["node", str(ROOT / "tools/test_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_asset_editor.cjs")], cwd=ROOT, check=True)
+        subprocess.run(["node", str(ROOT / "tools/test_timeline_editor.cjs")], cwd=ROOT, check=True)
     else:
         print("SKIP IWT Editor Node regression: Node not installed")
     print("Sister expression thumbnails, local links, asset references OK")
