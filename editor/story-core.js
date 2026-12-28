@@ -5,6 +5,12 @@
  function fresh(direction=T.fresh()){return {kind:KIND,schema:SCHEMA,direction:T.clone(direction),flags:[],lineRules:[],choiceRules:[]};}
  const script=p=>p.direction.script;const scene=(p,id)=>script(p).scenes.find(s=>s.id===id);const lineAnchor=(p,id,index)=>T.anchor(script(p),id,index);const choiceAnchor=(p,id,index)=>{const c=scene(p,id)?.choices[index];return c?{text:c.text,target:c.target}:null;};
  const lineRule=(p,id,index)=>p.lineRules.find(r=>r.scene===id&&r.index===index);const choiceRule=(p,id,index)=>p.choiceRules.find(r=>r.scene===id&&r.index===index);
+ const cueRule=(p,id)=>(p.cueRules||[]).find(r=>r.cue===id);
+ function stable(v){if(v===null||typeof v!=='object')return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(stable).join(',')+']';return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';}
+ function cueAnchor(p,id,direction=p.direction){const c=direction.cues.find(c=>c.id===id);if(!c)return null;const {scene,line,at,type,anchor,data}=c;return JSON.parse(JSON.stringify({scene,line,at,type,anchor,data}));}
+ function cueRuleCurrent(p,id,direction=p.direction){const r=cueRule(p,id);if(!r)return true;const a=cueAnchor(p,id,direction);return !!a&&stable(a)===stable(r.anchor);}
+ function cuePermitted(p,id,state,direction=p.direction){const r=cueRule(p,id);return !r||cueRuleCurrent(p,id,direction)&&permitted(state,r.when);}
+
  const same=(a,b,keys)=>!!a&&!!b&&keys.every(k=>a[k]===b[k]);
  const INTERACTION_KINDS=['terminal','investigation','schedule'];
  const interaction=(p,id)=>(p.interactions||[]).find(r=>r.scene===id);
@@ -57,11 +63,18 @@
    const seen=new Set();for(const r of rules){if(!r||typeof r.scene!=='string'||!int(r.index)||r.index<0){errors.push(`${type}規則錨點無效`);continue;}const key=`${r.scene}:${r.index}`;if(seen.has(key))errors.push(`${key}｜重複${type}規則`);seen.add(key);const where=`${type} ${key}`;if(!same(r.anchor,anchor(p,r.scene,r.index),keys))errors.push(`${where}｜文本／去向已更動，需重新綁定`);effects(r.effects,where);
    if(type==='選項'){conditions(r.when,where);if(!Array.isArray(r.tones)||r.tones.length>5)errors.push(`${where}｜口氣版本無效`);else{const used=new Set();for(const v of r.tones){if(!v||!ACTORS.includes(v.actor)||used.has(v.actor)||typeof v.text!=='string'||!v.text.trim()||/[\u0000-\u001f]/.test(v.text))errors.push(`${where}｜口氣版本格式錯誤`);else used.add(v.actor);}}}
    }
+  }if(p.cueRules!==undefined){
+   if(!Array.isArray(p.cueRules)||p.cueRules.length>10000)errors.push('演出條件格式無效');
+   else{const ids=new Set();for(const r of p.cueRules){
+    if(!r||typeof r.cue!=='string'||ids.has(r.cue)||!r.anchor){errors.push('演出條件 ID 重複或格式錯誤');continue;}ids.add(r.cue);
+    const a=cueAnchor(p,r.cue);if(!a||stable(a)!==stable(r.anchor))errors.push(r.cue+'｜演出條件錨點已變動，需重新核對');conditions(r.when,'演出條件 '+r.cue);
+   }}
   }errors.push(...interactionErrors(p,catalog,warnings));return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
  }
  function parse(text){const p=JSON.parse(text);if(!p||p.kind!==KIND||p.schema!==SCHEMA||!Array.isArray(p.flags)||!Array.isArray(p.lineRules)||!Array.isArray(p.choiceRules))throw Error('劇情邏輯格式不支援');T.parse(JSON.stringify(p.direction));
   for(const f of p.flags)if(!f||typeof f.id!=='string'||typeof f.title!=='string'||!['bool','int'].includes(f.type))throw Error('旗標格式不支援');
   for(const r of [...p.lineRules,...p.choiceRules])if(!r||typeof r.scene!=='string'||!int(r.index)||!r.anchor||typeof r.anchor.text!=='string'||!Array.isArray(r.effects)||r.effects.some(e=>!e||!['trace','set','add'].includes(e.kind)))throw Error('規則格式不支援');
+  if(p.cueRules!==undefined&&(!Array.isArray(p.cueRules)||p.cueRules.some(r=>!r||typeof r.cue!=='string'||!r.anchor||!Array.isArray(r.when)||r.when.some(c=>!c||!['flag','trace'].includes(c.kind)))))throw Error('演出條件格式錯誤');
   if(p.interactions!==undefined&&(!Array.isArray(p.interactions)||p.interactions.some(r=>!r||typeof r.scene!=='string'||!Array.isArray(r.entries)||r.entries.some(e=>!e||!Array.isArray(e.aliases)||!e.anchor)||(r.evidence!==undefined&&(!Array.isArray(r.evidence)||r.evidence.some(e=>!e||typeof e.asset!=='string'))))))throw Error('互動配置格式錯誤');
   for(const r of p.choiceRules)if(!Array.isArray(r.when)||!Array.isArray(r.tones)||r.when.some(c=>!c||!['flag','trace'].includes(c.kind))||r.tones.some(t=>!t||typeof t.text!=='string'||typeof t.actor!=='string'))throw Error('選項規則格式錯誤');return p;
  }
@@ -93,5 +106,5 @@
    else if(s.next)out.push(`    jump iwt_logic_scene_${s.next}`);else{if(directed)out.push('    $ iwt_directed_shutdown()');out.push('    return');}out.push('');}
   return out.join('\n');
  }
- return {KIND,SCHEMA,ACTORS,OPS,INTERACTION_KINDS,interaction,newInteraction,matchCommand,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,lineAnchor,choiceAnchor,lineRule,choiceRule,script,scene};
+ return {KIND,SCHEMA,ACTORS,OPS,INTERACTION_KINDS,interaction,newInteraction,matchCommand,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,lineAnchor,choiceAnchor,lineRule,choiceRule,cueRule,cueAnchor,cueRuleCurrent,cuePermitted,script,scene};
 });

@@ -228,12 +228,25 @@ init python:
         else:
             renpy.music.stop(channel=channel, fadeout=0)
 
+    def iwt_directed_cue_allowed(cue_id):
+        import operator
+        comparisons={"eq":operator.eq,"ne":operator.ne,"lt":operator.lt,"lte":operator.le,"gt":operator.gt,"gte":operator.ge}
+        for condition in iwt_directed_cue_conditions.get(cue_id,()):
+            if condition["kind"]=="trace":
+                if (condition["actor"] in iwt_logic_traces)!=condition["has"]:return False
+            else:
+                if condition["flag"] not in iwt_logic_flags or not comparisons[condition["op"]](iwt_logic_flags[condition["flag"]],condition["value"]):return False
+        return True
+
     def iwt_directed_fire(cue_id, restore=False):
         # Timer callbacks can arrive after a screen transition; never apply another page's cue.
         cue = next((c for c in iwt_directed_current() if c["id"] == cue_id), None)
         if cue is None or cue_id in iwt_directed_fired:
             return
         store.iwt_directed_fired = iwt_directed_fired + (cue_id,)
+        if not iwt_directed_cue_allowed(cue_id):
+            iwt_directed_note(cue_id,"condition-suppressed")
+            return
         kind, d = cue["type"], cue["data"]
         suppress = restore or iwt_directed_restored or renpy.in_rollback() or renpy.is_skipping()
         if kind == "composition":

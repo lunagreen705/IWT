@@ -23,7 +23,7 @@
   if(!tool||e.source!==$('frame').contentWindow||(location.protocol!=='file:'&&e.origin!==location.origin))return;
   const d=e.data;if(!d||d.kind!=='iwt-workspace-bridge'||d.token!==token)return;
   try{
-   if(d.name==='ready'){send('load',W.snapshot(w,tool,$('lang').value));}
+   if(d.name==='ready'){const data=tool==='timeline'?{direction:W.snapshot(w,'timeline'),logic:W.snapshot(w,'story')}:W.snapshot(w,tool,$('lang').value);send('load',data);}
    else if(d.name==='loaded'){ready=true;$('active').textContent=TOOLS[tool][0]+'：已載入共同資料，編輯後按「帶回」。';update();}
    else if(d.name==='snapshot'&&waiting){const next=W.accept(w,tool,d.payload);w=next;dirty=true;waiting=false;send('saved');msg('已帶回 '+TOOLS[tool][0]+'；仍需匯出工作區檔。');update();}
    else if(d.name==='navigate'){if(d.tool==='workspace'){if(discardTool()){closeTool();update();}}else if(TOOLS[d.tool])openTool(d.tool);}

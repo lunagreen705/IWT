@@ -1,4 +1,4 @@
-# IWT Editor 0.22｜離線劇本與遊戲製作工作台
+# IWT Editor 0.23｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -289,5 +289,16 @@ Chromium 對原畫面實際像素做對照，按 Ren’Py ImageDissolve 的時�
 Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原 B27 循環重用／漸變回歸；Ren’Py 原生四路、總音量、獨立靜音、舊增益、cue 與讀回 16 項通過。均使用靜音 PCM 技術檔，沒有生成正式配樂。
 
 `python tools/test_mixer_browser.py`（Chromium/Playwright）、`python tools/test_mixer_engine.py <RenPy SDK 目錄>`。
+
+## B40｜同場旗標／留痕條件式演出
+
+在「劇情條件與留痕」選擇帶有演出 cue 的台詞頁面，「同頁演出條件」可設定布林／整數旗標比較及五人留痕有無；全部條件成立才執行既有 cue。可讓同一頁循環音量、配樂、畫面或彩窗依角色狀態改變，不需複製整段劇本，也不讓 cue 寫入旗標或分支。
+
+- 條件保存 cue ID、場次、頁錨點、時間、類型與完整資料；改寫／移頁／變更 cue 後須明確核對重綁，不能套用過期條件。場次重新命名及作者譯本保留對應錨點，同一條件不改敘事路線。
+- 讀原生台詞前套用當頁劇情效果，cue 觸發時檢查當局狀態。未成立的 cue 記為已處理但不執行，快轉／存讀／回退按原狀態及防 one-shot 規則回復。
+- 統一工作區將劇情條件傳給時間軸的獨立試看，單獨時間軸亦可載入劇情邏輯 JSON。手動選旗標及試看留痕模擬一組狀態，非實際玩家前頁路線歷史；只匯出方向資料，不回寫玩家狀態。未帶條件的 standalone direction 按全部 cue 試看。條件工作台的閱讀試演顯示當頁實際條件執行／略過。
+- Node 旗標／留痕、精確 cue 錨點、前頁篩選、改名／翻譯與路線不變；Chromium 實際 Audio 條件靜音／播放、工作區及原生 false one-shot、循環目標、存讀回退 11 項通過。音訊均為靜音技術測試，正式聲音由 A 組。
+
+`node tools/test_cue_conditions.cjs`、`python tools/test_cue_conditions_browser.py`（Chromium/Playwright）、`python tools/test_cue_conditions_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B39 隔離排演四個獨立 mixer 配樂／環境／事件／細節及總音量、逐路靜音與舊設定首次轉入；玩家混音不改作者 cue 目標、循環或旗標。瀏覽器試看片同樣各路增益與總音量，原演出 JSON 不變。正式 game/ 未改。
-- 測試結果：B38 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52401709408) 通過；B35 [Windows／Linux 全套 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 仍為最近完整雙平台基準。B39 原生各 mixer、靜音、目標音量和讀回 16 項、Chromium 真實 Audio 增益及原 B27 漸變／同循環回歸通過；僅技術靜音，無正式配樂生成。整庫 CI 待驗。
-- 未完成：同場旗標／留痕條件 cue；最新完整雙平台重驗及執行時效能、正式 A 組音畫、圖紙、主線與實機真人、正式發行核定。
-- 下一步：A 繼續正式素材；B 增加由旗標／留痕決定的同場 cue，保留原頁次與存讀規則，之後做最新雙平台、效能與 48 項技術結案依賴盤點。
+- 本版變更：B40 同一頁演出 cue 可設布林／整數旗標與角色留痕條件，精確 cue 資料錨點，失效需重綁；原生假條件不執行（含 one-shot），實際狀態回退／讀回，統一工作區時間軸可選一組預覽旗標與留痕。正式 game/ 未改。
+- 測試結果：B39 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52402219881) 通過；B35 [完整雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 基準成功。B40 Node 旗標／留痕、精確 cue 錨點、翻譯／改名、路線不變；Chromium 條件音訊、實際閱讀及七工具共享工作區；Ren’Py 11 項假條件 one-shot、持續聲道、存讀與回退通過，僅技術靜音。整庫 CI 待驗。
+- 未完成：最新雙平台重驗、正式全體素材執行時效能、實體中文／真人驗收，正式主線、A 組正式角色／CG／聲音與遮罩、正式發行。技術與正式依賴詳見 48 項矩陣。
+- 下一步：A 持續正式素材；B 做實際六人私下效能量測、最新完整雙平台 QA、確認剩餘項目是否僅正式／人為驗收依賴；如有可獨立修復缺口先完成。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B39 四聲道獨立混音及試看片增益已通過原生／Chromium，接續同場條件 cue 與最新 QA。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) | 玩家設定不覆寫作者 cue，靜音不重送音效，正式素材與混音由 A／總監核定。 |
+| B 遊戲技術開發部 | 進行中 | B40 同場條件 cue 原生／Chromium 與工作區交換完成本機驗收；接續真實效能與最新雙平台全套。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[雙平台基準](https://github.com/lunagreen705/IWT/actions/runs/52399975512) | 只讀旗標與留痕決定 cue，不改作者分支；假條件音效不補播，失效錨點需重綁，正式成品由總監核定。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

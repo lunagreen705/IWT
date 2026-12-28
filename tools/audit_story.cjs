@@ -9,7 +9,7 @@ try{
  for(const cue of p.direction.cues){if(cue.type==='audio'&&cue.data.action==='play')ref(cue.data.asset,'audio:'+cue.id);if(cue.type==='glass'&&cue.data.show)ref('window_card','glass:'+cue.id);if(cue.type==='transition'&&cue.data.mode==='mask')ref(cue.data.maskAsset,'mask:'+cue.id);}
  for(const adapter of p.interactions||[])for(const e of adapter.evidence||[])ref(e.asset,'evidence:'+adapter.scene);
  const check=L.validate(p,catalog);out.errors.push(...check.errors);out.warnings.push(...check.warnings);
- const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length};
+ const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length,cueRules:(p.cueRules||[]).length};
  if(!check.errors.length){const scan=L.scan(p);out.route={visited:scan.visited,cap:10000,truncated:scan.truncated,dead:scan.dead.map(d=>d.scene),unreachable:scan.unreachable,cycles:scan.cycles};
   if(scan.dead.length)out.errors.push('可達狀態有無選項死路');
   if(scan.truncated)out.errors.push('路線探索達上限，未完成全路線驗證');

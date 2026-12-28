@@ -58,6 +58,7 @@
   for(const rule of copy.lineRules)rule.anchor=L.lineAnchor(copy,rule.scene,rule.index);
   for(const rule of copy.choiceRules)rule.anchor=L.choiceAnchor(copy,rule.scene,rule.index);
   for(const r of copy.interactions||[])for(const e of r.entries)e.anchor=L.choiceAnchor(copy,r.scene,e.index);
+  for(const r of copy.cueRules||[])r.anchor=L.cueAnchor(copy,r.cue);
   const checked=L.validate(copy);if(checked.errors.length)throw Error(checked.errors.join('\n'));
   return copy;
  }
