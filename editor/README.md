@@ -1,4 +1,4 @@
-# IWT Editor 0.9｜離線劇本與遊戲製作工作台
+# IWT Editor 0.10｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -109,6 +109,14 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 建議眨眼應使用 A 組核可的閉眼／半閉眼差分，不用程式變形眼睛；自動眨眼素材切換待接續。
 - 驗收：Node 腳底、光影、呼吸及狀態測試，離線 Chromium 實際移動和局部／場景色罩、模糊與減少動態，Ren’Py 原生 motion／lighting cue、F3、存讀和回退；以既有維拉舊圖集實際右移、放大、局部冷色及減少動態驗證。非正式劇情、美術或身高定案。
 
+## B27 動態音訊與混音 cue
+
+時間軸聲音 cue 現可為四聲道指定播放、停止、音量漸變；可配置 0–10 秒淡入／前音淡出／漸變時間。舊 JSON 未填欄位仍採原先即時行為。瀏覽器可同時淡出前一軌並淡入下一軌；原生 Ren’Py 使用本身聲道淡出淡入與音量漸變，不硬性模擬成完全相同的演算法。重複要求相同循環不重新開啟。快速翻頁及讀回只恢復循環聲道與目標音量，單次音效不補播；缺檔靜音。
+
+04-B 排演副本同步現有引擎 0.32 秒聲道淡接規則，第 54 頁仍即時抽空，55 頁不新增聲音事件。此處不生成配樂或音效，不改 A 組素材；原創正式聽感與混音仍待交件。
+
+驗收：Node 新舊資料、漸變範圍與前頁聲道音量回復，Chromium 使用靜音 PCM 測試漸變、同循環重用、換軌淡出淡入及停止，Ren’Py SDK 原生音量漸變、存讀及回退通過。自動眨眼的作者差分來源另作下一批。
+
 ## 輸出限制
 
 - 生成物使用 `iwt_editor_entry` 入口及 `iwt_ed_` 前綴。不替換正式 `start`，只在總監核准後另行接入。以 Ren’Py Lint 與實際試玩確認後，才可用作故事製作。
@@ -137,6 +145,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_character_pipeline.py`：B23 角色規格 → B19 圖集格 → B20 角色頭像瀏覽器驗收，`test_directed_rehearsal.py` 同步驗 Ren’Py 裁切與頭像。
 - `node tools/test_visual_editor.cjs`、`python tools/test_visual_browser.py`：四種低對比效果、震動、轉場相容／順序、減少動態及關閉；Ren’Py 另走 directed rehearsal 測試。
 - `python tools/test_motion_browser.py`：人物緩動、腳底、局部與場景光影、背景景深及靜態減動態驗收；SDK 原生動作用 directed rehearsal 測試。
+- `node tools/test_audio_editor.cjs`、`python tools/test_audio_browser.py`：聲音漸變、循環重用、換軌及停止；僅靜音技術測試檔。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

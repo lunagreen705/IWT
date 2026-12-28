@@ -180,15 +180,16 @@ init python:
     def iwt_directed_current():
         return iwt_directed_pages.get(iwt_directed_page, ())
 
-    def iwt_directed_stop_channel(channel):
-        renpy.music.stop(channel=iwt_directed_channels[channel], fadeout=0)
+    def iwt_directed_stop_channel(channel, fadeout=0):
+        renpy.music.stop(channel=iwt_directed_channels[channel], fadeout=fadeout/1000.)
 
-    def iwt_directed_play_loop(data):
+    def iwt_directed_play_loop(data, restore=False):
         channel = iwt_directed_channels[data["channel"]]
         path = iwt_directed_media_path(data["asset"])
         if path:
-            renpy.music.set_volume(data["volume"], channel=channel)
-            renpy.music.play(path, channel=channel, loop=True, if_changed=True, fadeout=0)
+            same = renpy.music.get_playing(channel=channel) == path
+            renpy.music.set_volume(data["volume"], delay=data.get("fadeIn",0)/1000. if same and not restore else 0, channel=channel)
+            renpy.music.play(path, channel=channel, loop=True, if_changed=True, fadeout=0 if restore else data.get("fadeOut",0)/1000., fadein=0 if restore else data.get("fadeIn",0)/1000.)
         else:
             renpy.music.stop(channel=channel, fadeout=0)
 
@@ -238,20 +239,25 @@ init python:
             if d["action"] == "stop":
                 loops.pop(channel, None)
                 store.iwt_directed_loops = loops
-                iwt_directed_stop_channel(channel)
+                iwt_directed_stop_channel(channel, 0 if suppress else d.get("fadeOut",0))
+            elif d["action"] == "volume":
+                if channel in loops:
+                    updated = dict(loops[channel]); updated["volume"] = d["volume"]; loops[channel] = updated
+                    store.iwt_directed_loops = loops
+                renpy.music.set_volume(d["volume"], delay=0 if suppress else d.get("ramp",0)/1000.,channel=iwt_directed_channels[channel])
             elif d["loop"]:
                 loops[channel] = dict(d)
                 store.iwt_directed_loops = loops
-                iwt_directed_play_loop(d)
+                iwt_directed_play_loop(d,restore=suppress)
             else:
                 loops.pop(channel, None)
                 store.iwt_directed_loops = loops
-                iwt_directed_stop_channel(channel)
+                iwt_directed_stop_channel(channel,0 if suppress else d.get("fadeOut",0))
                 path = iwt_directed_media_path(d["asset"])
                 if not suppress and path:
                     engine_channel = iwt_directed_channels[channel]
                     renpy.music.set_volume(d["volume"], channel=engine_channel)
-                    renpy.music.play(path, channel=engine_channel, loop=False, fadeout=0)
+                    renpy.music.play(path, channel=engine_channel, loop=False, fadeout=0, fadein=d.get("fadeIn",0)/1000.)
                     iwt_directed_note(cue_id, "one-shot")
                 else:
                     iwt_directed_note(cue_id, "silent-or-suppressed")
@@ -283,7 +289,7 @@ init python:
         for channel in iwt_directed_channels:
             iwt_directed_stop_channel(channel)
         for data in iwt_directed_loops.values():
-            iwt_directed_play_loop(data)
+            iwt_directed_play_loop(data,restore=True)
         # Native save checkpoints are at say interactions, not exact animation frames.
         # Restore the saved page's persistent targets, never restart its one-shots.
         for cue in iwt_directed_current():

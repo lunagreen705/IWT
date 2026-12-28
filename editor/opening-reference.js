@@ -403,7 +403,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 320,
+        "ramp": 0
       }
     },
     {
@@ -421,7 +424,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "amb_crt",
         "loop": true,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 320,
+        "fadeOut": 320,
+        "ramp": 0
       }
     },
     {
@@ -439,7 +445,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -457,7 +466,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_keys",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -475,7 +487,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -493,7 +508,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -511,7 +529,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_error09",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -529,7 +550,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -593,7 +617,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "amb_boiler",
         "loop": true,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 320,
+        "fadeOut": 320,
+        "ramp": 0
       }
     },
     {
@@ -611,7 +638,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -629,7 +659,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_tube",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -647,7 +680,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -803,7 +839,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "bgm_old_wing",
         "loop": true,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 320,
+        "fadeOut": 320,
+        "ramp": 0
       }
     },
     {
@@ -821,7 +860,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -839,7 +881,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_page",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -857,7 +902,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -921,7 +969,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -939,7 +990,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -957,7 +1011,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -975,7 +1032,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_glass",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -993,7 +1053,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -1103,7 +1166,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "amb_boiler",
         "loop": true,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 320,
+        "fadeOut": 320,
+        "ramp": 0
       }
     },
     {
@@ -1121,7 +1187,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -1139,7 +1208,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_bell",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -1157,7 +1229,10 @@ window.IWTOpeningReference={
         "action": "stop",
         "asset": "",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {
@@ -1175,7 +1250,10 @@ window.IWTOpeningReference={
         "action": "play",
         "asset": "sfx_capsule",
         "loop": false,
-        "volume": 1
+        "volume": 1,
+        "fadeIn": 0,
+        "fadeOut": 0,
+        "ramp": 0
       }
     },
     {

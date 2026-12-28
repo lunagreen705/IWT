@@ -24,7 +24,9 @@ def make():
                               'type': kind, 'data': data})
     def audio(page, channel, asset=None, loop=False):
         cue(page, 'audio', {'channel': channel, 'action': 'play' if asset else 'stop',
-                            'asset': asset or '', 'loop': bool(asset and loop), 'volume': 1})
+                            'asset': asset or '', 'loop': bool(asset and loop), 'volume': 1,
+                            'fadeIn': 320 if asset and loop and page != 54 else 0,
+                            'fadeOut': 320 if channel in ('music','ambience') and page != 54 else 0, 'ramp': 0})
     previous_event = None
     previous_loops = {'music': None, 'ambience': None}
     transitions = 0

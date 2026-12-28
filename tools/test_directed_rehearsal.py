@@ -38,7 +38,8 @@ def fixture(source, story):
         line=next(s for s in d['script']['scenes'] if s['id']==scene)['lines'][index]
         d['cues'].append({'id':id,'scene':scene,'line':index,'anchor':line,'at':at,'type':kind,'data':data})
     cue('cue_comp','start',0,0,'composition',{'composition':'test_comp','opacity':.8})
-    cue('cue_loop','start',0,0,'audio',{'channel':'ambience','action':'play','asset':'amb_sample','loop':True,'volume':.3})
+    cue('cue_loop','start',0,0,'audio',{'channel':'ambience','action':'play','asset':'amb_sample','loop':True,'volume':.3,'fadeIn':100,'fadeOut':80})
+    cue('cue_vol','start',0,210,'audio',{'channel':'ambience','action':'volume','asset':'','loop':False,'volume':.6,'ramp':100})
     cue('cue_fade','start',0,0,'transition',{'duration':40,'mode':'fade_black'})
     cue('cue_rain','start',0,0,'effect',{'mode':'rain','intensity':.4})
     cue('cue_light_scene','start',0,0,'lighting',{'target':'scene','actor':'','color':'#223344','opacity':.12,'blur':2})
@@ -52,7 +53,7 @@ def fixture(source, story):
     cue('cue_snow','start',1,5000,'effect',{'mode':'snow','intensity':.4})
     cue('cue_camera_late','start',1,5000,'camera',{'x':640,'y':360,'zoom':1.2,'duration':200})
     cue('cue_fx_stop','end',0,0,'effect',{'mode':'off','intensity':0})
-    cue('cue_stop','end',0,0,'audio',{'channel':'ambience','action':'stop','asset':'','loop':False,'volume':1})
+    cue('cue_stop','end',0,0,'audio',{'channel':'ambience','action':'stop','asset':'','loop':False,'volume':1,'fadeOut':100})
     story.write_text(json.dumps(p,ensure_ascii=False),encoding='utf8')
 
 TEST='''define config.log = "directed-events.log"
@@ -70,6 +71,7 @@ testcase directed_route:
     assert eval (iwt_directed_camera == (640, 360, 1.1))
     assert eval ("cue_shake" in iwt_directed_fired) timeout 4.0
     assert eval ("cue_motion" in iwt_directed_fired and iwt_directed_motions["nora"]["dx"] == 40) timeout 4.0
+    assert eval (iwt_directed_loops["ambience"]["volume"] == .6 and "cue_vol" in iwt_directed_fired)
     assert eval (iwt_directed_scene_light["blur"] == 2 and iwt_directed_actor_lights["nora"]["color"] == "#ffcc99")
     assert eval (iwt_directed_portrait("nora") is not None and iwt_directed_compositions["test_comp"]["slots"][0][5] == (2,1,6,10))
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) == 1)
