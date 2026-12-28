@@ -82,7 +82,7 @@
 | 校園 | [雨後的校園與管線](../art/concept/campus.png) 為建築尺度參考。 |
 | 書庫 | [閱覽室](../art/concept/library.png) 有書架、氣送筒和檢索設備。 |
 | 教室 | [舊講堂](../art/concept/lecture-hall.png) · [陰雨教室](../game/art/classroom.png) · [教室彩窗試景](../art/concept/classroom-glass.png) |
-| 宿舍 | [藍色黃昏](../art/concept/dormitory.png) · [雨窗](../renpy/Lamplight/game/art/dormitory.png) |
+| 宿舍 | [藍色黃昏](../art/concept/dormitory.png) |
 | 終端機室與舊翼 | [新開場](../writing/opening.md) 已指定黃昏長廊、半掩的書庫木門與拱窗。已有[機室至門縫的六張試作](backgrounds.md)，待驗收。 |
 
 ## 三層美術

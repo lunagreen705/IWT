@@ -18,7 +18,7 @@
 | ![道具畫風樣張](props/stein.png) | ![放學後的製圖教室](../game/art/backdrops/classroom.png) |
 | 道具畫風已定。合版保留材質與結構圖。 | 開場六張、[姊妹教室](../web/07-bg01.html)一張、備選七張，均待驗收。 |
 
-本次新增 17 張 PNG 原圖。另保留 18 張不同的早期 PNG、彩窗試景、三張透明動畫圖集、一張無色扉頁窗紋和作者提供的兩張 WebP。不同版本引用同一張圖時，由 Git 保留相同內容。
+0.8 新增 17 張 PNG 原圖；現行倉庫保留場景、彩窗試景、三張透明動畫圖集、一張無色扉頁窗紋和作者提供的兩張 WebP。早期版本另見歷史快照。
 
 ## 六人介面與彩窗
 
@@ -49,8 +49,8 @@
 | ![校園](concept/campus.png) | ![圖書館](concept/library.png) |
 | [講堂](concept/lecture-hall.png) | [宿舍](concept/dormitory.png) |
 | ![講堂](concept/lecture-hall.png) | ![宿舍](concept/dormitory.png) |
-| [陰雨教室](../game/art/classroom.png) | [宿舍雨窗](../renpy/Lamplight/game/art/dormitory.png) |
-| ![教室](../game/art/classroom.png) | ![窗景](../renpy/Lamplight/game/art/dormitory.png) |
+| [陰雨教室](../game/art/classroom.png) | |
+| ![教室](../game/art/classroom.png) | |
 
 ## 0.7 史坦因姊妹
 
@@ -66,10 +66,4 @@
 
 ## 早期風格探索
 
-[像素抱書](../renpy/LamplightCast/game/art/O.png) · [教室裡的藍髮讀者](design/reader-in-class.png) · [六表情表](../renpy/Lamplight/game/art/expressions.png)
-
-| A 回眸 | B 挑眉 | C 銀杏 |
-| --- | --- | --- |
-| ![回眸](../renpy/LamplightCast/game/art/A.png) | ![挑眉](../renpy/LamplightCast/game/art/B.png) | ![銀杏](../renpy/LamplightCast/game/art/C.png) |
-
-0.2 的 A、B、C 為較成熟的造型草稿。0.3 的 A 圍巾與 B 抱書在 0.4 已拆為姊妹兩角。這些代號與主角性格比例無關。
+0.1～0.4 舊版立繪、早期讀者概念稿和網頁演出已移出目前工作樹。需要復原時，請查閱[歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)，不影響本版立繪與圖錄。0.2 的 A、B、C 為較成熟的造型草稿；0.3 的 A 圍巾與 B 抱書在 0.4 已拆為姊妹兩角。這些代號與主角性格比例無關。

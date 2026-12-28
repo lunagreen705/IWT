@@ -1,5 +1,5 @@
 # I Wonder, Too ｜ 我也想知道
-# 主線與獨立試演。歷版試作在 renpy/，保留各自的儲存空間。
+# 主線與獨立試演。0.1～0.4 舊試作已保留在 Git 歷史，現行存檔位置不變。
 define config.name = "我也想知道 ／ I Wonder, Too"
 define config.version = "0.11-study"
 define config.screen_width = 1280

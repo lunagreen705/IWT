@@ -5,6 +5,7 @@ import argparse
 import ast
 import json
 import re
+import subprocess
 import textwrap
 from check_handoff import verify_handoff
 from check_ink import check_ink
@@ -40,11 +41,28 @@ def check_project(base=None):
     compactsha = (ROOT / "vendor/noto/subset.sha256").read_text().strip()
     for folder in FONTDIRS:
         check(digest(folder / NAME) in (FULL, compactsha), folder)
+    # 0.1–0.4 were removed from the working tree; verify the immutable snapshot.
+    # A shallow checkout cannot read the old files, but the manifest and current font remain checked.
+    legacy = "1494fce7387a2dc367c2dd8861c357328771592a"
+    try:
+        historic = subprocess.run(["git", "cat-file", "-e", legacy + "^{commit}"], cwd=ROOT,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    except FileNotFoundError:
+        historic = False
     for name, report in archive.items():
+        check(re.fullmatch(r"[0-9a-f]{64}", report["archive_sha256"]), name)
         for rel, expected in report["files"].items():
-            actual = fullsha if rel.endswith("/" + NAME) else digest(ROOT / "renpy" / rel)
-            check(actual == expected, rel)
-        print("OK", name, len(report["files"]))
+            check(re.fullmatch(r"[0-9a-f]{64}", expected) and rel.startswith("Lamplight")
+                  and ".." not in Path(rel).parts, rel)
+            if rel.endswith("/" + NAME):
+                check(fullsha == expected, rel)
+            elif historic:
+                actual = sha256(subprocess.check_output(
+                    ["git", "show", legacy + ":renpy/" + rel], cwd=ROOT)).hexdigest()
+                check(actual == expected, rel)
+        print("OK historical manifest", name, len(report["files"]))
+    if not historic:
+        print("SKIP historical byte comparison: immutable Git snapshot not present in this checkout")
     game = ROOT / "game"
     for src in game.glob("*.rpy"):
         text = src.read_text(encoding="utf-8")

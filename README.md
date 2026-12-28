@@ -77,7 +77,7 @@
 - [諾拉的第一人稱](docs/protagonist.md) · [史坦因姊妹的對戲](docs/stein.md) · [六人框線、游標與彩窗對照圖](art/dos-cast.svg)
 - [作者的 04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
 - [三份靈感與融合素材](writing/source-notes.md) · [五個早期方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
-- [0.5 舊開場](writing/drafts/opening-05.md) · [四版歷史試作](renpy/) · [美術圖錄](art/README.md)
+- [0.5 舊開場](writing/drafts/opening-05.md) · [0.1～0.4 歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy) · [美術圖錄](art/README.md)
 
 開場保留作者的字句和演出提示。圖紙對照是獨立玩法試段，正式第一章、人物初遇、完整場景、聲音與結局仍待製作。〈頁邊〉與開場互相獨立。
 

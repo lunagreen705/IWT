@@ -189,6 +189,6 @@ A 交兩層和一張疊合校樣供比對。B 沿用[現行工作台](../game/se
 | 程式繪製／內測、試演／內測 | [圖集建置](../tools/build_ink.cjs)、[六人對照](../art/dos-cast.svg)或網頁試演錄影。可重建項核對生成來源，對外使用一併核對字型與底圖。 |
 | 擬原創／未交 | 暫無檔案或授權證明。交件時按實際繪製、作曲、錄製、樣本及工具來源逐項補記。 |
 
-盤點範圍為 `art/`、`game/art/`、`game/audio/` 的媒體。字型和[授權檔](../game/fonts/Noto-OFL.txt)由 B 組另行隨包附上，歷版依[封存清單](../tools/archive.json)核對。介面程式、重用圖層及靜音測試檔不另造素材列。
+盤點範圍為 `art/`、`game/art/`、`game/audio/` 的媒體。字型和[授權檔](../game/fonts/Noto-OFL.txt)由 B 組另行隨包附上，歷版已移出工作樹，依[封存清單](../tools/archive.json)與[歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)核對。介面程式、重用圖層及靜音測試檔不另造素材列。
 
 [查看美術圖錄](../art/README.md) · [開啟互動圖錄](../web/art.html) · [14 張背景與分鏡](backgrounds.md)

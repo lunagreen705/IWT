@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "NotoSansMonoCJKtc-Regular.otf"
 FULL = "b0447098f8d73b91235083f3d8ff5f7c79e9ad0f98020d8eb391514318ba5b9b"
-FONTDIRS = [ROOT / 'game/fonts', *sorted((ROOT / 'renpy').glob('*/game/fonts'))]
+FONTDIRS = [ROOT / 'game/fonts']
 
 
 def original():
@@ -70,5 +70,5 @@ if __name__ == '__main__':
         print('Development font:', len(out), 'bytes')
     else:
         print('Source SHA-256:', sha256(full).hexdigest())
-        print('python3 tools/fonts.py --restore    還原五份原始字型')
+        print('python3 tools/fonts.py --restore    還原現行原始字型')
         print('python3 tools/fonts.py --subset     重製開發字型，需 fontTools')

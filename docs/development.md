@@ -7,7 +7,7 @@
 | [game](../game/) | 04-B、圖紙對照、〈頁邊〉與姊妹表情。1280 × 720，獨立存檔位置。 |
 | [writing](../writing/) | 作者提供的三項靈感與融合描述、五個人物方向、前稿、04-B 原稿及開場閱讀版。 |
 | [docs](./) | 創作意圖、主角設定、世界與角色、美術規格。 |
-| [renpy](../renpy/) | 原始試作逐版解開存放，包含原說明、原碼、原圖與字型，可各自啟動。 |
+| [歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy) | 0.1～0.4 舊試作已自目前工作樹移除；需要時由 Git 歷史還原。 |
 | [art](../art/) | 場景概念圖、角色試畫、作者指定的兩張 WebP 與全部 PNG 的索引。 |
 | [web](../web/) | [試演目錄](../web/index.html)、美術圖錄與各版互動試作，共用倉庫內的美術素材。 |
 | [tools](../tools/) | 開場轉換、檔案核對與封存清單使用 Python 3。重繪幾何圖集另見[介面說明](interface.md)。 |
@@ -22,12 +22,12 @@
 
 | 版號 | 專案 | 內容 |
 | --- | --- | --- |
-| 0.1 | [Lamplight](../renpy/Lamplight/) | 〈留燈〉六句。教室與宿舍、六表情表、逐字顯示和指定整句變色。 |
-| 0.2 | [LamplightCast](../renpy/LamplightCast/) | 在相同台詞上切換原版、回眸、挑眉、銀杏。 |
-| 0.3 | [LamplightExpression](../renpy/LamplightExpression/) | 圍巾與抱書兩款，各三種表情。當時按替代方案測試。 |
-| 0.4 | [LamplightSisters](../renpy/LamplightSisters/) | 兩人正式拆為同學與妹妹。〈頁邊〉七句，說話者與頭像同步。 |
+| 0.1 | [Lamplight](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy/Lamplight) | 〈留燈〉六句。教室與宿舍、六表情表、逐字顯示和指定整句變色。 |
+| 0.2 | [LamplightCast](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy/LamplightCast) | 在相同台詞上切換原版、回眸、挑眉、銀杏。 |
+| 0.3 | [LamplightExpression](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy/LamplightExpression) | 圍巾與抱書兩款，各三種表情。當時按替代方案測試。 |
+| 0.4 | [LamplightSisters](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a/renpy/LamplightSisters) | 兩人正式拆為同學與妹妹。〈頁邊〉七句，說話者與頭像同步。 |
 
-將 Launcher 的專案目錄指到 renpy 可單獨選取四版。各版內容按原始 ZIP 的路徑與檔案位元組逐項比對，結果記於 [清單](../tools/archive.json)。GitHub 工作目錄使用精簡字型，執行 `python3 tools/fonts.py --restore` 可還原歷版全部原始位元組。詳見[原始字型與授權](../vendor/noto/README.md)。不另重複保存 ZIP 容器。不要把多個版本的 game 目錄覆蓋在一起。
+舊版、早期 web/00～03 試演及早期讀者概念圖已移出現行工作樹。需要復原時，用[固定 Git 快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)另行下載或建立工作樹，將 Launcher 的專案目錄指向該快照的 renpy；不要覆蓋現行 game。原始 ZIP 路徑與雜湊記於[封存清單](../tools/archive.json)，完整 Git 歷史可驗證原始快照檔案；淺層下載僅檢查清單格式。現行字型依[保存與授權](../vendor/noto/README.md)還原。
 
 ## 姊妹表情試看
 
