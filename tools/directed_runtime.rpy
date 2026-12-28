@@ -114,6 +114,14 @@ init python:
         path = iwt_directed_media.get(asset)
         return path if path and renpy.loadable(path) else None
 
+    def iwt_directed_blink_frame(st, at, base, closed, interval, duration):
+        if persistent.iwt_directed_reduced:
+            return base, None
+        phase = (st*1000.) % interval
+        if phase >= interval-duration:
+            return closed, max(.01,(interval-phase)/1000.)
+        return base, max(.01,(interval-duration-phase)/1000.)
+
     def iwt_directed_draw(old_camera=None, duration=0, shake=None, actor_move=None):
         # IWT background/body coordinate system is always 1280×720.
         layers = [Solid("#181d19")]
@@ -126,9 +134,15 @@ init python:
             asset, x, y, w, h = entry[:5]
             crop = entry[5] if len(entry) > 5 else None
             actor, fx, fy = entry[6:9] if len(entry) >= 9 else (None, x+w/2., y+h)
+            blink = entry[9] if len(entry) > 9 else None
             path = iwt_directed_media_path(asset)
             if path:
                 art = Transform(path, crop=crop) if crop else path
+                if blink:
+                    blink_path = iwt_directed_media_path(blink[0])
+                    if blink_path:
+                        closed = Transform(blink_path, crop=blink[1]) if blink[1] else blink_path
+                        art = DynamicDisplayable(iwt_directed_blink_frame, art, closed, blink[2], blink[3])
                 light = iwt_directed_actor_lights.get(actor)
                 base = Transform(art, xysize=(w, h), matrixcolor=TintMatrix(iwt_directed_tint(light)) if light else None)
                 motion = iwt_directed_motions.get(actor, iwt_directed_motion_default())

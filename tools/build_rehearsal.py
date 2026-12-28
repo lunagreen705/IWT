@@ -90,6 +90,7 @@ def build(source, story_file, output, preview_assets=False):
         for s in layout['slots']:
             used.add(s['asset']);sprites.add(s['asset'])
             if s.get('portrait'):used.add(s['portrait']['asset'])
+            if s.get('blink'):used.add(s['blink']['asset']);sprites.add(s['blink']['asset'])
     for cue in direction['cues']:
         if cue['type']=='audio' and cue['data']['action']=='play':used.add(cue['data']['asset'])
     output.parent.mkdir(parents=True,exist_ok=True)
@@ -121,7 +122,15 @@ def build(source, story_file, output, preview_assets=False):
                 if asset in paths:
                     try:
                         if key not in metrics:metrics[key]=alpha_bounds(paths[asset],crop=crop)
-                        placements.append(rect(slot,metrics[key]))
+                        placement=rect(slot,metrics[key]);blink=slot.get('blink');blink_frame=None
+                        if blink and blink['asset'] in paths:
+                            bcrop=blink.get('crop');bkey=(blink['asset'],tuple(bcrop[k] for k in ('x','y','w','h')) if bcrop else None)
+                            try:
+                                if bkey not in metrics:metrics[bkey]=alpha_bounds(paths[blink['asset']],crop=bcrop)
+                                if (metrics[key]['w'],metrics[key]['h'])!=(metrics[bkey]['w'],metrics[bkey]['h']):raise ValueError('眨眼幀尺寸與母圖不一致')
+                                blink_frame=(blink['asset'],tuple(bcrop[k] for k in ('x','y','w','h')) if bcrop else None,blink['interval'],blink['duration'])
+                            except ValueError as exc:warnings.append(f'{blink["asset"]}: {exc}，眨眼停用')
+                        placement.append(blink_frame);placements.append(placement)
                     except ValueError as exc:warnings.append(f'{asset}: {exc}，略過裁切立繪')
                 port=slot.get('portrait')
                 if port and slot.get('character') and port['asset'] in media:

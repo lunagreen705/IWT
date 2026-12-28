@@ -14,26 +14,26 @@ from build_rehearsal import alpha_bounds, build
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def png(path, opaque=False):
+def png(path, opaque=False, color=(100,135,160)):
     path.parent.mkdir(parents=True,exist_ok=True)
     w,h=10,12
     def chunk(t,d):return struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
-    pixels=b''.join(b'\0'+b''.join(bytes((100,135,160,255 if opaque or (3<=x<7 and 2<=y<10) else 0)) for x in range(w)) for y in range(h))
+    pixels=b''.join(b'\0'+b''.join(bytes((*color,255 if opaque or (3<=x<7 and 2<=y<10) else 0)) for x in range(w)) for y in range(h))
     path.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(pixels))+chunk(b'IEND',b''))
 
 
 def fixture(source, story):
     (source/'docs').mkdir(parents=True);(source/'game').mkdir()
     shutil.copyfile(ROOT/'game/trace_art.rpy',source/'game/trace_art.rpy')
-    png(source/'game/art/test_bg.png',True);png(source/'game/art/test_sprite.png');png(source/'art/candidate.png')
+    png(source/'game/art/test_bg.png',True);png(source/'game/art/test_sprite.png');png(source/'game/art/test_blink.png',color=(170,100,120));png(source/'art/candidate.png')
     wav=source/'game/audio/silence.wav';wav.parent.mkdir()
     # Silent technical test media only, never a musical work or production sound.
     with wave.open(str(wav),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(8000);f.writeframes(b'\0'*16000)
     wav2=source/'game/audio/loop.wav';shutil.copyfile(wav,wav2)
-    rows=['id,類別,審核,使用,路徑,規格,場景或事件,備註', 'bg_sample,背景,已完成,引擎,game/art/test_bg.png,10x12,測試,fixture', 'spr_sample,立繪,已完成,引擎,game/art/test_sprite.png,10x12 透明 PNG,測試,fixture','spr_candidate,立繪,已完成,待接入,art/candidate.png,10x12 透明 PNG,測試,fixture','sfx_sample,音效,已完成,引擎,game/audio/silence.wav,PCM,測試,fixture','amb_sample,環境音,已完成,引擎,game/audio/loop.wav,PCM,測試,fixture']
+    rows=['id,類別,審核,使用,路徑,規格,場景或事件,備註', 'bg_sample,背景,已完成,引擎,game/art/test_bg.png,10x12,測試,fixture', 'spr_sample,立繪,已完成,引擎,game/art/test_sprite.png,10x12 透明 PNG,測試,fixture','spr_blink,立繪,已完成,引擎,game/art/test_blink.png,10x12 透明 PNG,測試,fixture','spr_candidate,立繪,已完成,待接入,art/candidate.png,10x12 透明 PNG,測試,fixture','sfx_sample,音效,已完成,引擎,game/audio/silence.wav,PCM,測試,fixture','amb_sample,環境音,已完成,引擎,game/audio/loop.wav,PCM,測試,fixture']
     (source/'docs/assets.csv').write_text('\n'.join(rows)+'\n',encoding='utf8')
     with tempfile.TemporaryDirectory() as temp:subprocess.run(['node',str(ROOT/'tools/test_story_editor.cjs'),'--fixture',str(Path(temp)/'draft.rpy'),str(story)],check=True)
-    p=json.loads(story.read_text(encoding='utf8'));d=p['direction'];d['compositions']=[{'id':'test_comp','layout':{'schema':1,'title':'測試','background':'bg_sample','dialogueGuide':True,'slots':[{'asset':a,'x':x,'feet':700,'height':440,'offsetX':0,'offsetY':0,**({'crop':{'x':2,'y':1,'w':6,'h':10},'character':'nora','variant':'expressions_test','portrait':{'asset':'spr_sample','crop':{'x':3,'y':2,'w':4,'h':4}}} if a=='spr_sample' else {})} for a,x in [('spr_sample',450),('spr_candidate',900)]]}}]
+    p=json.loads(story.read_text(encoding='utf8'));d=p['direction'];d['compositions']=[{'id':'test_comp','layout':{'schema':1,'title':'測試','background':'bg_sample','dialogueGuide':True,'slots':[{'asset':a,'x':x,'feet':700,'height':440,'offsetX':0,'offsetY':0,**({'crop':{'x':2,'y':1,'w':6,'h':10},'character':'nora','variant':'expressions_test','portrait':{'asset':'spr_sample','crop':{'x':3,'y':2,'w':4,'h':4}},'blink':{'asset':'spr_blink','crop':{'x':2,'y':1,'w':6,'h':10},'interval':1000,'duration':180}} if a=='spr_sample' else {})} for a,x in [('spr_sample',450),('spr_candidate',900)]]}}]
     def cue(id,scene,index,at,kind,data):
         line=next(s for s in d['script']['scenes'] if s['id']==scene)['lines'][index]
         d['cues'].append({'id':id,'scene':scene,'line':index,'anchor':line,'at':at,'type':kind,'data':data})
@@ -74,6 +74,8 @@ testcase directed_route:
     assert eval (iwt_directed_loops["ambience"]["volume"] == .6 and "cue_vol" in iwt_directed_fired)
     assert eval (iwt_directed_scene_light["blur"] == 2 and iwt_directed_actor_lights["nora"]["color"] == "#ffcc99")
     assert eval (iwt_directed_portrait("nora") is not None and iwt_directed_compositions["test_comp"]["slots"][0][5] == (2,1,6,10))
+    assert eval (iwt_directed_compositions["test_comp"]["slots"][0][9] == ("spr_blink",(2,1,6,10),1000,180))
+    assert eval (iwt_directed_blink_frame(.9,0,"open","closed",1000,180)[0] == "closed")
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) == 1)
     click id "ed_save"
     assert eval FileLoadable(1) timeout 4.0
@@ -110,8 +112,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix='iwt-directed-test-') as temp:
         root=Path(temp);source=root/'source';story=root/'logic.json';fixture(source,story)
         m=alpha_bounds(source/'game/art/test_sprite.png');assert m==dict(w=10,h=12,left=3,top=2,right=7,bottom=10,anchorX=5,anchorY=10); assert alpha_bounds(source/'game/art/test_sprite.png',crop={'x':2,'y':1,'w':6,'h':10})==dict(w=6,h=10,left=1,top=1,right=5,bottom=9,anchorX=3,anchorY=9)
-        out=root/'rehearsal';report=build(source,story,out);assert len(report['asset_copies'])==4 and all(not r['preview_only'] for r in report['asset_copies']);assert any('spr_candidate' in w for w in report['warnings']);assert not (out/'game/editor_media/spr_candidate.png').exists();assert (source/'art/candidate.png').exists()
-        pre=root/'preview';report=build(source,story,pre,True);assert len(report['asset_copies'])==5 and any(r['preview_only'] for r in report['asset_copies']);assert (pre/'game/editor_media/spr_candidate.png').exists()
+        out=root/'rehearsal';report=build(source,story,out);assert len(report['asset_copies'])==5 and all(not r['preview_only'] for r in report['asset_copies']);assert any('spr_candidate' in w for w in report['warnings']);assert not (out/'game/editor_media/spr_candidate.png').exists();assert (source/'art/candidate.png').exists()
+        pre=root/'preview';report=build(source,story,pre,True);assert len(report['asset_copies'])==6 and any(r['preview_only'] for r in report['asset_copies']);assert (pre/'game/editor_media/spr_candidate.png').exists()
         try:build(source,story,out);raise AssertionError('Do not overwrite existing project')
         except FileExistsError:pass
         print('OK directed builder: alpha parity, review boundary, new isolated project, no overwrite.')
