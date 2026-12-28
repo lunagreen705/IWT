@@ -21,6 +21,10 @@
    if(c.type==='camera'&&(!inRange(d.x,0,A.WIDTH)||!inRange(d.y,0,A.HEIGHT)||!inRange(d.zoom,1,3)||!Number.isInteger(d.duration)||!inRange(d.duration,0,30000)))errors.push(`${c.id}｜鏡頭中心、倍率或持續時間無效`);
    if(c.type==='shake'&&(!inRange(d.amplitude,0,35)||!Number.isInteger(d.duration)||!inRange(d.duration,0,3000)))errors.push(`${c.id}｜震動振幅或時間無效`);
    if(c.type==='transition'&&(!Number.isInteger(d.duration)||!inRange(d.duration,0,10000)||!V.TRANSITIONS.includes(d.mode===undefined?'dissolve':d.mode)))errors.push(`${c.id}｜轉場模式或時間無效`);
+   if(c.type==='transition'&&d.mode==='mask'){
+    if(typeof d.maskAsset!=='string'||!ID.test(d.maskAsset)||typeof d.reverse!=='boolean'||![1,2,4,8,16,32,64,128,256].includes(d.ramp))errors.push(c.id+'｜遮罩需素材 ID、方向及合法漸變長度');
+    if(catalog.length){const a=catalog.find(a=>a.id===d.maskAsset);if(!a||a.category!=='動效'||a.path&&!/\.png$/i.test(a.path))errors.push(c.id+'｜遮罩需動效 PNG 素材');else if(!A.engineReady(a)||!A.imageAsset(a))warnings.push(c.id+'｜遮罩尚未核准／交件；預設以普通淡接替代');}
+   }
    if(c.type==='glass'){
     if(typeof d.show!=='boolean'||!inRange(d.x,0,1280)||!inRange(d.y,0,720)||!inRange(d.scale,.25,1)||!inRange(d.opacity,0,1)||d.x+400*d.scale>1280||d.y+460*d.scale>720)errors.push(c.id+'｜彩窗需保持完整 400×460 比例並位於舞台內');
     if(d.show&&catalog.length){const card=catalog.find(a=>a.id==='window_card');if(!card||card.category!=='扉頁')errors.push(c.id+'｜找不到原有 window_card 扉頁');else if(!A.imageAsset(card)||!A.engineReady(card))warnings.push(c.id+'｜原彩窗缺件／未核准，正式排演不顯示');}

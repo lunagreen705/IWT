@@ -1,4 +1,4 @@
-# IWT Editor 0.20｜離線劇本與遊戲製作工作台
+# IWT Editor 0.21｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -271,5 +271,13 @@ Studio 選擇劇情 JSON、新排演資料夾及 Ren’Py SDK，按「預檢＋�
 Python 預檢／封包完整性、安全拒絕、原生隔離建置 Lint 與技術測試 PC ZIP 已驗。真正 04-B 及正式原型桌面 QA 沿用獨立工作流；不以僅 Lint 當作全遊戲測試。 [48 項驗收矩陣](../docs/b-acceptance-matrix.md)。
 
 `python tools/test_workflow.py [RenPy SDK 目錄]`。
+
+## B38｜作者遮罩轉場
+
+在時間軸先指定構圖變更，再以轉場 cue 選「作者遮罩」。素材 ID 必須是清單「動效」類的 1280×720 非交錯 8-bit 不透明灰階／RGB／RGBA PNG（控制紅色通道，建議灰階），正向白色先顯露新畫面、反向黑色先顯露，可選 1～256 的 2 次冪柔邊長度。遮罩不得含透明像素。不生成正式遮罩，A 組提供與核准來源。
+
+Chromium 對原畫面實際像素做對照，按 Ren’Py ImageDissolve 的時間及 ramp 混合；Ren’Py 排演使用原生 ImageDissolve。預覽或正式排演缺件／未核准素材以普通淡接代替，避免假造遮罩。候選明確私人預覽且不得包裝；減少動態、快轉／讀檔及回退遵循原轉場規則而不重播。B37 預檢辨識遮罩素材 hash。測試採合成技術色塊，非正式事件演出。
+
+`node tools/test_mask.cjs`、`python tools/test_mask_browser.py`（Chromium/Playwright）、`python tools/test_mask_engine.py <RenPy SDK 目錄>`。實際瀏覽器中途白／黑顏色及反向驗收、原生核准／候選 fallback／減動態 8 項通過。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

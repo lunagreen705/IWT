@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B37 一鍵預檢、完整來源及素材 hash、有限路徑驗證、獨立原生建置 Lint及可選私有 QA ZIP；保留原稿、審核及正式發行，檔案變更、無選項死路、探索達上限與核准缺件阻擋建置。新增 48 項技術驗收矩陣與具體依賴。
-- 測試結果：B36 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52400399252) 通過。B37 本地預檢、缺件及候選防護、原稿與 hash、封包路徑及完整性測試通過；Ren’Py 隔離建置原生 Lint 與技術測試私人 PC ZIP 實際成功。B35 [雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 仍執行；整庫 CI 待驗。
-- 未完成：作者遮罩、四聲道混音設定、旗標／留痕條件 cue；Linux 及最新雙平台完整 QA、正式素材接入、主線及總監批准、真人與實機。
-- 下一步：A 持續正式素材；B 按矩陣先補作者自選遮罩、獨立聲道及條件式 cue，再做 QA、效能與正式依賴的最終驗收。
+- 本版變更：B38 作者遮罩轉場以清單動效類全畫面不透明 PNG 的紅色通道控制顯露順序，支援反向及柔邊；原生 ImageDissolve、Chromium 真實像素混合、缺件普通淡接、減動態／回退抑制。正式 game/ 與素材不改。
+- 測試結果：B37 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52401120901) 通過；B35 [Windows／Linux 全套 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 雙平台成功，原型與隔離排演解壓包、Linux 全螢幕及靜音音訊驗收均通過，私人包 [Windows](https://github.com/lunagreen705/IWT/actions/runs/52399975512/artifacts/18092644338)、[Linux](https://github.com/lunagreen705/IWT/actions/runs/52399975512/artifacts/18092254882)。B38 Node／Chromium 實際中途像素與反向、Ren’Py 核准／候選缺件 fallback／減動態 8 項通過，整庫 CI 待驗。
+- 未完成：四聲道獨立混音、同場條件 cue、最新完整雙平台重驗；正式影視與聲音、A 遮罩與圖紙、主線／真人／實機及總監核定。
+- 下一步：A 持續正式素材；B 完善個別聲道混音與同場旗標／留痕 cue，再重跑最新完整雙平台並核對正式依賴。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B37 一鍵預檢建置、原生 Lint、私人包 hash 與 48 項矩陣完成本機驗收；接續遮罩、混音、條件 cue 與雙平台 QA。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[開發路線](docs/b-engineering-roadmap.md)、[編輯器](editor/README.md) | 預檢與實際使用檔雜湊一致，有限路徑未驗完不可宣稱成功，不會打包候選或發布正式遊戲。 |
+| B 遊戲技術開發部 | 進行中 | B38 作者遮罩原生／瀏覽器像素驗收通過；B35 雙平台完整驗收成功；接續四聲道混音與條件 cue。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) | 遮罩僅作者提供，核准素材／候選隔離、缺件淡接、減動態不重播，正式發行仍由總監核定。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

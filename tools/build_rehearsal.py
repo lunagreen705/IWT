@@ -54,6 +54,29 @@ def decode_png_alpha(path):
     return w,h,bytes(plane)
 
 
+def check_transition_mask(path):
+    """Ren'Py reads red channel; require exact 1280x720 opaque 8-bit PNG."""
+    data=Path(path).read_bytes()
+    if data[:8]!=b"\x89PNG\r\n\x1a\n":raise ValueError("遮罩必須是 PNG")
+    offset=8;chunks=[];color=None;transparency=False
+    while offset+12<=len(data):
+        n=struct.unpack_from(">I",data,offset)[0];typ=data[offset+4:offset+8];chunk=data[offset+8:offset+8+n];offset+=n+12
+        if len(chunk)!=n:raise ValueError("遮罩 PNG 截斷")
+        if typ==b"IHDR":
+            w,h,depth,color,compression,filtering,interlace=struct.unpack(">IIBBBBB",chunk)
+            if (w,h,depth)!=(1280,720,8) or color not in (0,2,6) or (compression,filtering,interlace)!=(0,0,0):raise ValueError("遮罩需非交錯 1280×720 8-bit 灰階/RGB/RGBA PNG")
+        elif typ==b"IDAT":chunks.append(chunk)
+        elif typ==b"tRNS":transparency=True
+        elif typ==b"IEND":break
+    if color is None or not chunks or transparency:raise ValueError("遮罩需完整不透明 PNG")
+    if color in (2,6):
+        w,h,alpha=decode_png_alpha(path)
+        if alpha is not None and min(alpha)!=255:raise ValueError("遮罩不得包含透明像素")
+    else:
+        expected=720*(1280+1);decoder=zlib.decompressobj();raw=decoder.decompress(b"".join(chunks),expected+1)
+        if len(raw)!=expected or not decoder.eof or decoder.unconsumed_tail:raise ValueError("灰階遮罩資料大小不符")
+        if any(raw[y*1281]>4 for y in range(720)):raise ValueError("灰階遮罩濾波無效")
+
 def alpha_bounds_from_plane(decoded, threshold=24, crop=None):
     w,h,plane=decoded
     crop=crop or {'x':0,'y':0,'w':w,'h':h};cx,cy,cw,ch=(crop[k] for k in ('x','y','w','h'))
@@ -117,7 +140,7 @@ def build(source, story_file, output, preview_assets=False):
     story=json.loads(raw);direction=story['direction']
     with catalog_file.open(encoding='utf-8-sig',newline='') as handle:
         catalog={r['id']:r for r in csv.DictReader(handle)}
-    warnings=[];used=set();sprites=set()
+    warnings=[];used=set();sprites=set();masks=set()
     for comp in direction['compositions']:
         layout=comp['layout']
         if layout['background']:used.add(layout['background'])
@@ -129,6 +152,7 @@ def build(source, story_file, output, preview_assets=False):
         for evidence in interaction.get('evidence',[]):used.add(evidence['asset'])
     for cue in direction['cues']:
         if cue['type']=='glass' and cue['data']['show']:used.add('window_card')
+        if cue['type']=='transition' and cue['data'].get('mode')=='mask':used.add(cue['data']['maskAsset']);masks.add(cue['data']['maskAsset'])
         if cue['type']=='audio' and cue['data']['action']=='play':used.add(cue['data']['asset'])
     output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='iwt-rehearsal-',dir=output.parent) as tmp:
@@ -146,6 +170,9 @@ def build(source, story_file, output, preview_assets=False):
             path=confined(source,r['路徑'])
             if not path or path.suffix.lower() not in allowed:
                 warnings.append(f'{asset}: 缺檔／不支援，靜音或替代底色');continue
+            if asset in masks:
+                try:check_transition_mask(path)
+                except ValueError as exc:warnings.append(f'{asset}: {exc}，使用普通淡接');continue
             if asset=='window_card':
                 try:
                     w,h,alpha=decode_png_alpha(path)
@@ -202,7 +229,7 @@ def build(source, story_file, output, preview_assets=False):
         shutil.copyfile(ROOT/'tools/directed_runtime.rpy',game/'directed_runtime.rpy')
         shutil.copyfile(ROOT/'tools/rehearsal_ui.rpy',game/'rehearsal_ui.rpy')
         fingerprint=hashlib.sha256(raw).hexdigest()[:16]
-        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.19-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
+        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.21-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
         report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'asset_copies':copied,'warnings':warnings,'localization':story.get('localization',{}).get('targetLanguage')}
         (project/'rehearsal-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if output.exists():raise FileExistsError('輸出已存在，未覆寫')

@@ -6,7 +6,7 @@ try{
  const p=L.parse(fs.readFileSync(storyFile,'utf8')),catalog=A.parseCatalog(fs.readFileSync(catalogFile,'utf8')),byId=new Map(catalog.map(a=>[a.id,a])),used=new Map();
  const ref=(id,context)=>{if(!id)return;if(!used.has(id))used.set(id,new Set());used.get(id).add(context);};
  for(const c of p.direction.compositions){ref(c.layout.background,'composition:'+c.id);for(const s of c.layout.slots){ref(s.asset,'sprite:'+c.id);ref(s.portrait?.asset,'portrait:'+c.id);ref(s.blink?.asset,'blink:'+c.id);}}
- for(const cue of p.direction.cues){if(cue.type==='audio'&&cue.data.action==='play')ref(cue.data.asset,'audio:'+cue.id);if(cue.type==='glass'&&cue.data.show)ref('window_card','glass:'+cue.id);}
+ for(const cue of p.direction.cues){if(cue.type==='audio'&&cue.data.action==='play')ref(cue.data.asset,'audio:'+cue.id);if(cue.type==='glass'&&cue.data.show)ref('window_card','glass:'+cue.id);if(cue.type==='transition'&&cue.data.mode==='mask')ref(cue.data.maskAsset,'mask:'+cue.id);}
  for(const adapter of p.interactions||[])for(const e of adapter.evidence||[])ref(e.asset,'evidence:'+adapter.scene);
  const check=L.validate(p,catalog);out.errors.push(...check.errors);out.warnings.push(...check.warnings);
  const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length};

@@ -107,6 +107,7 @@ def check_project(base=None):
         subprocess.run([sys.executable, str(ROOT / "tools/build_glass_geometry.py"), "--check"], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_glass.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_workflow.py")], cwd=ROOT, check=True)
+        subprocess.run(["node", str(ROOT / "tools/test_mask.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_graph_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_character_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_studio.py")], cwd=ROOT, check=True)

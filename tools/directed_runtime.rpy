@@ -4,6 +4,7 @@ default iwt_directed_fired = ()
 default iwt_directed_comp = ""
 default iwt_directed_opacity = 1.0
 default iwt_directed_camera = (640.0, 360.0, 1.0)
+default iwt_directed_last_transition = None
 default iwt_directed_glass = None
 default iwt_directed_effect = {"mode": "off", "intensity": 0.0}
 default iwt_directed_motions = {}
@@ -248,9 +249,19 @@ init python:
             if not suppress and not persistent.iwt_directed_reduced:
                 iwt_directed_draw(shake=(d["amplitude"],d["duration"]))
         elif kind == "transition":
+            store.iwt_directed_last_transition = "suppressed" if suppress else "reduced" if persistent.iwt_directed_reduced else d.get("mode","dissolve")
             if not suppress and not persistent.iwt_directed_reduced and d["duration"]:
                 seconds, mode = d["duration"]/1000., d.get("mode", "dissolve")
-                transition = Fade(seconds/2, 0, seconds/2) if mode == "fade_black" else (CropMove(seconds, "wipeleft") if mode == "wipe_left" else Dissolve(seconds))
+                if mode == "mask":
+                    path=iwt_directed_media_path(d.get("maskAsset"))
+                    try:
+                        intact=path and renpy.image_size(path)==(1280,720)
+                    except Exception:
+                        intact=False
+                    store.iwt_directed_last_transition = "mask" if intact else "dissolve-fallback"
+                    transition=ImageDissolve(path,seconds,ramplen=d["ramp"],reverse=d["reverse"]) if intact else Dissolve(seconds)
+                else:
+                    transition = Fade(seconds/2, 0, seconds/2) if mode == "fade_black" else (CropMove(seconds, "wipeleft") if mode == "wipe_left" else Dissolve(seconds))
                 renpy.transition(transition, layer="master")
         elif kind == "motion":
             actor = d["actor"]
@@ -349,6 +360,7 @@ init python:
         store.iwt_directed_camera = (640., 360., 1.)
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
         store.iwt_directed_glass = None
+        store.iwt_directed_last_transition = None
         iwt_directed_draw_glass()
         store.iwt_directed_motions, store.iwt_directed_actor_lights, store.iwt_directed_scene_light = {}, {}, None
         iwt_directed_draw_fx()
