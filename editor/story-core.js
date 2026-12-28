@@ -10,7 +10,7 @@
  const interaction=(p,id)=>(p.interactions||[]).find(r=>r.scene===id);
  const commandKey=value=>typeof value==='string'&&/^[A-Za-z0-9._-]{1,32}$/.test(value.trim())?value.trim().toLowerCase():'';
  function newInteraction(p,id,kind='terminal'){const s=scene(p,id);if(!s||!s.choices.length||!INTERACTION_KINDS.includes(kind))throw Error('互動需要既有選項及有效類型');return {scene:id,kind,title:{terminal:'DOS 終端',investigation:'檔案檢索',schedule:'時段與地點'}[kind],prompt:'',entries:s.choices.map((c,index)=>({index,anchor:choiceAnchor(p,id,index),aliases:[]}))};}
- function interactionErrors(p){
+ function interactionErrors(p,catalog=[],warnings=[]){
   const errors=[],list=p.interactions;if(list===undefined)return errors;
   if(!Array.isArray(list)||list.length>1000)return ['互動配置格式無效'];
   const used=new Set();for(const r of list){
@@ -21,6 +21,14 @@
     for(const a of e.aliases){const k=commandKey(a);if(!k||aliases.has(k)||r.kind!=='terminal')errors.push(r.scene+'｜命令無效或重複：'+a);else aliases.add(k);}
    }
    if(r.kind==='terminal'&&!aliases.size)errors.push(r.scene+'｜DOS 至少需要一個明確命令');
+   if(r.evidence!==undefined){
+    if(r.kind!=='investigation'||!Array.isArray(r.evidence)||r.evidence.length>2){errors.push(r.scene+'｜只有文件檢索可指定最多兩張證物');continue;}
+    const ids=new Set();for(const item of r.evidence){
+     if(!item||typeof item.asset!=='string'||!ID.test(item.asset)||ids.has(item.asset)||typeof item.title!=='string'||!item.title.trim()||item.title.length>60||/[\u0000-\u001f]/.test(item.title)||typeof item.note!=='string'||item.note.length>240||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(item.note)){errors.push(r.scene+'｜證物 ID、標題或備註無效／重複');continue;}ids.add(item.asset);
+     if(catalog.length){const a=catalog.find(a=>a.id===item.asset);if(!a||!['道具','事件圖'].includes(a.category)){errors.push(r.scene+'｜未知證物或類別不符：'+item.asset);continue;}if(a.path&&!/\.(png|jpe?g|webp|svg)$/i.test(a.path)){errors.push(r.scene+'｜證物不是圖片：'+item.asset);continue;}if(!a.path||a.review!=='已完成'||a.use!=='引擎')warnings.push(r.scene+'｜'+item.asset+' 尚未核准／交件，正式排演顯示缺件。');}
+    }
+   }
+
   }return errors;
  }
  function matchCommand(config,available,query){const key=commandKey(query);if(!key||config?.kind!=='terminal')return null;const row=config.entries.find(e=>e.aliases.some(a=>commandKey(a)===key));return row?available.find(c=>c.index===row.index)||null:null;}
@@ -49,12 +57,12 @@
    const seen=new Set();for(const r of rules){if(!r||typeof r.scene!=='string'||!int(r.index)||r.index<0){errors.push(`${type}規則錨點無效`);continue;}const key=`${r.scene}:${r.index}`;if(seen.has(key))errors.push(`${key}｜重複${type}規則`);seen.add(key);const where=`${type} ${key}`;if(!same(r.anchor,anchor(p,r.scene,r.index),keys))errors.push(`${where}｜文本／去向已更動，需重新綁定`);effects(r.effects,where);
    if(type==='選項'){conditions(r.when,where);if(!Array.isArray(r.tones)||r.tones.length>5)errors.push(`${where}｜口氣版本無效`);else{const used=new Set();for(const v of r.tones){if(!v||!ACTORS.includes(v.actor)||used.has(v.actor)||typeof v.text!=='string'||!v.text.trim()||/[\u0000-\u001f]/.test(v.text))errors.push(`${where}｜口氣版本格式錯誤`);else used.add(v.actor);}}}
    }
-  }errors.push(...interactionErrors(p));return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
+  }errors.push(...interactionErrors(p,catalog,warnings));return {errors:[...new Set(errors)],warnings:[...new Set(warnings)]};
  }
  function parse(text){const p=JSON.parse(text);if(!p||p.kind!==KIND||p.schema!==SCHEMA||!Array.isArray(p.flags)||!Array.isArray(p.lineRules)||!Array.isArray(p.choiceRules))throw Error('劇情邏輯格式不支援');T.parse(JSON.stringify(p.direction));
   for(const f of p.flags)if(!f||typeof f.id!=='string'||typeof f.title!=='string'||!['bool','int'].includes(f.type))throw Error('旗標格式不支援');
   for(const r of [...p.lineRules,...p.choiceRules])if(!r||typeof r.scene!=='string'||!int(r.index)||!r.anchor||typeof r.anchor.text!=='string'||!Array.isArray(r.effects)||r.effects.some(e=>!e||!['trace','set','add'].includes(e.kind)))throw Error('規則格式不支援');
-  if(p.interactions!==undefined&&(!Array.isArray(p.interactions)||p.interactions.some(r=>!r||typeof r.scene!=='string'||!Array.isArray(r.entries)||r.entries.some(e=>!e||!Array.isArray(e.aliases)||!e.anchor))))throw Error('互動配置格式錯誤');
+  if(p.interactions!==undefined&&(!Array.isArray(p.interactions)||p.interactions.some(r=>!r||typeof r.scene!=='string'||!Array.isArray(r.entries)||r.entries.some(e=>!e||!Array.isArray(e.aliases)||!e.anchor)||(r.evidence!==undefined&&(!Array.isArray(r.evidence)||r.evidence.some(e=>!e||typeof e.asset!=='string'))))))throw Error('互動配置格式錯誤');
   for(const r of p.choiceRules)if(!Array.isArray(r.when)||!Array.isArray(r.tones)||r.when.some(c=>!c||!['flag','trace'].includes(c.kind))||r.tones.some(t=>!t||typeof t.text!=='string'||typeof t.actor!=='string'))throw Error('選項規則格式錯誤');return p;
  }
  function initial(p){return {flags:Object.fromEntries(p.flags.map(f=>[f.id,f.initial])),traces:[]};}

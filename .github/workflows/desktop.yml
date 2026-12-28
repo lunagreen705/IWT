@@ -65,9 +65,9 @@ jobs:
         run: |
           set -e
           # SDL fullscreen needs a real EWMH window manager, not a bare Xvfb server.
-          if ! command -v openbox >/dev/null || ! command -v xprop >/dev/null; then
+          if ! command -v openbox >/dev/null || ! command -v xprop >/dev/null || ! command -v ffmpeg >/dev/null; then
             sudo apt-get update
-            sudo apt-get install -y openbox x11-utils
+            sudo apt-get install -y openbox x11-utils ffmpeg
           fi
           xvfb-run -a -s "-screen 0 1920x1080x24" bash -eu -c '
             openbox --sm-disable >"$RUNNER_TEMP/iwt-wm.log" 2>&1 &
@@ -88,14 +88,20 @@ jobs:
         run: |
           set -e
           sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
-          python tools/test_story_engine.py "$sdk"
-          python tools/test_directed_rehearsal.py "$sdk"
-          python tools/test_directed_opening.py "$sdk"
-          python tools/test_rehearsal_ui.py "$sdk"
-          python tools/test_localization_engine.py "$sdk"
-          python tools/test_interaction_engine.py "$sdk"
-          python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
-          python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
+          # Use X11/GLX on Linux runners: SDL offscreen can require an unavailable EGL library.
+          runner=()
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            runner=(xvfb-run -a -s "-screen 0 1920x1080x24")
+          fi
+          "${runner[@]}" python tools/test_story_engine.py "$sdk"
+          "${runner[@]}" python tools/test_directed_rehearsal.py "$sdk"
+          "${runner[@]}" python tools/test_directed_opening.py "$sdk"
+          "${runner[@]}" python tools/test_rehearsal_ui.py "$sdk"
+          "${runner[@]}" python tools/test_localization_engine.py "$sdk"
+          "${runner[@]}" python tools/test_interaction_engine.py "$sdk"
+          "${runner[@]}" python tools/test_evidence_engine.py "$sdk"
+          "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
+          "${runner[@]}" python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
       - name: 保存私有驗收包（非正式發行）
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

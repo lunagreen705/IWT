@@ -471,6 +471,8 @@ screen choice(items, iwt_interaction=None):
             $ top = 425
         else:
             $ top = 310
+            if kind == "investigation" and iwt_interaction.get("evidence"):
+                textbutton "查看證物" id "ed_evidence_open" pos (960,145) style "iwt_rehearsal_small" action Show("iwt_directed_evidence",adapter=iwt_interaction)
     else:
         $ kind = ""
         $ top = 180 if len(items)>4 else 310
@@ -492,6 +494,74 @@ screen choice(items, iwt_interaction=None):
             xysize (20,690-top)
             value YScrollValue("ed_choice_scroll")
             unscrollable "hide"
+
+init python:
+    def iwt_directed_evidence_aligned(paths):
+        # The editor never stretches one source onto a different source canvas.
+        if len(paths)!=2 or not all(paths):return False
+        if not all(p.lower().endswith((".png",".webp",".jpg",".jpeg")) for p in paths):return False
+        try:
+            a,b=(renpy.image_size(p) for p in paths)
+            return a==b and a[0]>0 and a[1]>0
+        except Exception:
+            return False
+
+style iwt_evidence_opacity:
+    bar_vertical False
+    bar_invert False
+    left_bar Solid("#637f68")
+    right_bar Solid("#2a342c")
+    thumb Transform(Solid("#efe6c6"),xysize=(20,24))
+    hover_thumb Transform(Solid("#ffffff"),xysize=(20,24))
+
+screen iwt_directed_evidence(adapter):
+    modal True
+    zorder 210
+    default overlay = False
+    default mix = .5
+    $ records = adapter.get("evidence",[])
+    $ paths = [iwt_directed_media_path(item["asset"]) for item in records]
+    $ aligned = iwt_directed_evidence_aligned(paths)
+    use iwt_rehearsal_header("證物檢視｜唯讀")
+    text "不會改變旗標或選擇；未核准素材不補造。" font iwt_directed_font size 19 pos (85,155) color "#c4b48b"
+    if len(records)==2:
+        if aligned:
+            textbutton ("並排檢視" if overlay else "同尺寸疊圖") id "ed_evidence_overlay" style "iwt_rehearsal_small" pos (970,150) action ToggleScreenVariable("overlay")
+        else:
+            text "缺件或原尺寸不同，僅並排。" font iwt_directed_font size 18 pos (800,160) color "#d3a07f"
+    if overlay and aligned:
+        add Solid("#0a0e0c") pos (135,208) xysize (1010,324)
+        add Transform(paths[0],xysize=(1000,320),fit="contain") pos (140,210)
+        add Transform(paths[1],xysize=(1000,320),fit="contain",alpha=mix) pos (140,210)
+        text iwt_ui_literal(records[0]["title"]) substitute False font iwt_directed_font size 18 xmaximum 430 pos (145,540)
+        text iwt_ui_literal(records[1]["title"]) substitute False font iwt_directed_font size 18 xmaximum 430 xpos 1138 ypos 540 xanchor 1.0
+        bar id "ed_evidence_mix" style "iwt_evidence_opacity" value ScreenVariableValue("mix",1.0,step=.05) pos (250,605) xysize (780,26)
+        text ("%.0f%%" % (mix*100)) font iwt_directed_font size 20 pos (1048,604)
+    else:
+        for n,item in enumerate(records):
+            $ x = 365 if len(records)==1 else 85+n*560
+            $ notes_id = "ed_evidence_note_%d" % n
+            text iwt_ui_literal(item["title"]) substitute False font iwt_directed_font size (18 if len(item["title"])>28 else 22) xmaximum 535 pos (x,190)
+            add Solid("#070b08") pos (x,252) xysize (550,274)
+            if paths[n]:
+                add Transform(paths[n],xysize=(540,266),fit="contain") pos (x+5,256)
+            else:
+                text "圖片缺件／未核准" font iwt_directed_font size 23 color "#c0a587" pos (x+120,350)
+            viewport:
+                id notes_id
+                pos (x+5,535)
+                xysize (515,95)
+                mousewheel True
+                draggable True
+                text iwt_ui_literal(item["note"]) substitute False font iwt_directed_font size 19 xmaximum 510 pos (0,0)
+            vbar:
+                style "iwt_rehearsal_scroll"
+                pos (x+530,535)
+                xysize (14,95)
+                value YScrollValue(notes_id)
+    textbutton "返回分支" id "ed_evidence_close" style "iwt_rehearsal_button" pos (1010,650) action Hide("iwt_directed_evidence")
+    key "game_menu" action Hide("iwt_directed_evidence")
+
 
 label after_load:
     $ iwt_directed_restore()

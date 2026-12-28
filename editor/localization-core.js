@@ -13,7 +13,7 @@
   for(const [id,name] of Object.entries(C.CAST))add('cast:'+id,'cast',id,name);
   for(const s of script.scenes){
    add('scene:'+s.id,'scene',s.id,s.title);
-   const adapter=L.interaction(p,s.id);if(adapter){add('interaction_title:'+s.id,'interaction_title',s.id+' / '+adapter.kind,adapter.title);if(adapter.prompt)add('interaction_prompt:'+s.id,'interaction_prompt',s.id+' / '+adapter.kind,adapter.prompt);}
+   const adapter=L.interaction(p,s.id);if(adapter){add('interaction_title:'+s.id,'interaction_title',s.id+' / '+adapter.kind,adapter.title);if(adapter.prompt)add('interaction_prompt:'+s.id,'interaction_prompt',s.id+' / '+adapter.kind,adapter.prompt);for(const e of adapter.evidence||[]){add('evidence_title:'+s.id+':'+e.asset,'evidence_title',s.id+' / '+e.asset,e.title);if(e.note)add('evidence_note:'+s.id+':'+e.asset,'evidence_note',s.id+' / '+e.asset,e.note);}}
    s.lines.forEach((l,i)=>add('line:'+s.id+':'+i,'line',s.id+' / '+(i+1)+' / '+l.speaker,l.text));
    s.choices.forEach((c,i)=>{
     const context=s.id+' / 選項 '+(i+1)+' → '+c.target;
@@ -50,7 +50,7 @@
   copy.localization={sourceLanguage:table.sourceLanguage,targetLanguage:table.targetLanguage,missing:v.missing.length,castNames:Object.fromEntries(Object.keys(C.CAST).map(id=>[id,value('cast:'+id)]))};
   for(const s of script.scenes){
    s.title=value('scene:'+s.id);
-   const adapter=L.interaction(copy,s.id);if(adapter){adapter.title=value('interaction_title:'+s.id);if(adapter.prompt)adapter.prompt=value('interaction_prompt:'+s.id);}
+   const adapter=L.interaction(copy,s.id);if(adapter){adapter.title=value('interaction_title:'+s.id);if(adapter.prompt)adapter.prompt=value('interaction_prompt:'+s.id);for(const e of adapter.evidence||[]){e.title=value('evidence_title:'+s.id+':'+e.asset);if(e.note)e.note=value('evidence_note:'+s.id+':'+e.asset);}}
    s.lines.forEach((l,i)=>l.text=value('line:'+s.id+':'+i));
    s.choices.forEach((c,i)=>{c.text=value('choice:'+s.id+':'+i);for(const t of L.choiceRule(copy,s.id,i)?.tones||[])t.text=value('tone:'+s.id+':'+i+':'+t.actor);});
   }

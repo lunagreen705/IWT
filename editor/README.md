@@ -1,4 +1,4 @@
-# IWT Editor 0.17｜離線劇本與遊戲製作工作台
+# IWT Editor 0.18｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -240,5 +240,15 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 本版維持正式原型原主線及正式玩法檔不變，屬作者可配置的演出適配層。
 
 `node tools/test_interaction.cjs`、`python tools/test_interaction_browser.py`（Chromium/Playwright）、`python tools/test_interaction_engine.py <RenPy SDK 目錄>`。
+
+## B35｜證物與同畫布對照
+
+在劇情條件工作台的「文件／證物檢索」指定一或兩個素材 ID、證物標題及備註；唯讀載入倉庫資料夾即可從清單選擇道具或事件圖，預覽原圖及審核狀態。資料與素材 ID 留在同一劇情資料，不生成或改畫圖紙。
+
+- 原生排演可開「查看證物」暫時檢視，並排原圖與可捲動備註，不改旗標、語氣或任何選項。兩張圖皆可載入且實際點陣尺寸相同才顯示疊圖功能，第二張透明度可調；不同尺寸、缺件或不適用的圖像不自動拉伸校對，維持並排／缺件提示。
+- 正式隔離排演只複製已完成且引擎用途的素材；候選只允許明確私下預覽且禁止包裝。檢視不代表判定窗格差異，既有正式 W-17 程式線稿及點選區仍不改。
+- 證物文字可納入 B30 譯表，素材 ID 不會變。Node、Chromium 唯讀檢視和原生 40 項（缺候選、私下預覽、核准同畫布、不同尺寸）均通過；測試為技術用 PNG，並非 A 組正式兩張圖紙。
+
+`node tools/test_evidence.cjs`、`python tools/test_evidence_browser.py`（Chromium／Playwright）、`python tools/test_evidence_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

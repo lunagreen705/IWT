@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B34 作者可將既有選項設為 DOS 命令、文件檢索、時段／地點呈現。純資料匹配、同一條件／效果／語氣／路線，未知命令不改旗標，文字替代永遠可用，標題提示可翻譯、錨點失效阻擋建置。正式 game/ 未改。
-- 測試結果：B33 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52397515711) 通過；B32 [Windows 完整 QA](https://github.com/lunagreen705/IWT/actions/runs/52397048245) 成功，原型與解壓版 672 項、原生隔離編輯工具及 72 頁排演解壓版通過，[私人測試包](https://github.com/lunagreen705/IWT/actions/runs/52397048245/artifacts/18092117764) 保存七天。Linux 前段遊戲測試成功，裸 Xvfb 無視窗管理器致全螢幕測試失敗；B34 工作流補視窗管理器後重跑。B34 Node、Chromium、Ren’Py 原生三種呈現、狀態回退 16 項已通過，整庫 CI 待驗。
-- 未完成：Linux 全套及最新 Windows QA、實機繁中字型／輸入法、正式主線與 A 組正式角色差分、圖紙、CG、音畫；專屬圖紙證物適配、正式接入及真人驗收。
-- 下一步：A 持續正式素材。B 重跑雙平台 QA，完善作者指定圖紙／證物配對檢視，保持缺件時不補造與不增加無關玩法；正式發行由總監核定。
+- 本版變更：B35 作者可在文件檢索配置一至兩個證物 ID、標題、備註；從本機唯讀清單預覽，核准排演僅帶已核准圖片。同實際點陣尺寸才允許原圖疊合與透明度，不同尺寸和缺件只並排／提示；開關證物不改狀態或路徑。正式 game/、兩張 W-17 圖紙與 A 組原圖未改。
+- 測試結果：B34 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52398559897) 通過；[雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52398574358) Linux 原型遊戲前段、視窗尺寸與全螢幕已通過；後段 runner 缺 ffmpeg 及隔離 SDL offscreen 缺 EGL。B35 工作流補 ffmpeg 與 X11/GLX 環境重驗，Windows 上輪完整驗收包仍可用。B35 Node／Chromium、原生缺件、私下預覽、核准配對、不同尺寸 40 項均通過；整庫 CI 待驗。
+- 未完成：最新雙平台 QA、正式 A 組圖紙、角色差分、CG、音畫、主線；正式接入、實機字型／輸入法、真人閱讀與正式發行核定。
+- 下一步：A 持續正式素材；B 追雙平台 QA，依 48 項核對尚可獨立實作的工具能力，繼續改善作者導向的完整製作流程。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B34 DOS／文件／時段適配與原生回退通過；Windows B32 私人 QA 包已生成，Linux 視窗環境修正待重跑；接續圖紙檢視。 | [開發路線](docs/b-engineering-roadmap.md)、[編輯器](editor/README.md)、[私人驗收包](https://github.com/lunagreen705/IWT/actions/runs/52397048245/artifacts/18092117764) | 選項語意及狀態不因呈現改動，未知／不可用命令不能改旗標，原稿／核准清單維持不變。 |
+| B 遊戲技術開發部 | 進行中 | B35 證物並排／同尺寸疊圖、缺件與核准邊界原生驗收完成；追蹤雙平台環境問題及技術缺口。 | [開發路線](docs/b-engineering-roadmap.md)、[編輯器](editor/README.md)、[Windows 私人包](https://github.com/lunagreen705/IWT/actions/runs/52397048245/artifacts/18092117764) | 不修改正式圖紙，疊圖只准同尺寸，候選不打包；證物檢視不改遊戲旗標，缺件不造假。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
