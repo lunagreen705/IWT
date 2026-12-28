@@ -1,5 +1,5 @@
 id,類別,審核,使用,路徑,規格,場景或事件,備註
-bg_classroom,背景,待審,引擎,game/art/classroom.png,1672x941,頁邊,現有讀稿目錄也使用
+bg_classroom,背景,待審,引擎,game/art/classroom.png,1672x941,頁邊,現有主選單與姊妹試演使用
 vera_01_03,立繪,待審,引擎,game/art/scarf.png,1536x1024,維拉,平常／遮掩／微笑
 vera_04_06,立繪,待審,引擎,game/art/scarf_04_06.png,1536x1024,維拉,疑惑／不滿／難過
 vera_07_08,立繪,待審,引擎,game/art/scarf_07_08.png,1254x1254,維拉,驚訝／沉思
@@ -21,9 +21,23 @@ ref_lecture,概念,待審,參考,art/concept/lecture-hall.png,1672x941,講堂,�
 ref_reader,概念,待審,參考,art/design/reader-in-class.png,1672x941,教室,早期造型探索
 demo_ink,試演,待審,參考,art/point-line-plane.mp4,1280x720,點線面,無音軌
 demo_stein,試演,待審,參考,art/stein.mp4,1280x720,姊妹主場,無音軌
-bg_04b_room,背景,尚未製作,待接入,,16:9,op02_room,舊機房退鏡與暖黃檯燈
-bg_corridor,背景,尚未製作,待接入,,16:9,op03_corridor,舊書庫門縫留光並供 op05_return 回用
-cg_clear_window,事件圖,尚未製作,待接入,,16:9,op04_window,初見透明拱窗全景與扉頁分開
+bg_04b_room,背景,待審,待接入,game/art/backdrops/terminal.png,1672x941,op02_room,BG 01 舊終端機室。關機後顯示。檯燈、黑屏與椅背酒紅織物。
+bg_boiler_view,背景,待審,待接入,game/art/backdrops/landing.png,1672x941,op02_room,BG 02 降壓時刻。從走廊側窗看向鍋爐房與煙囪。
+bg_corridor,背景,待審,待接入,game/art/backdrops/gallery.png,1672x941,op03_corridor,BG 03 半掩的書庫門。試作鏡 2、4。0.8 的 op05_return 也索取本 ID，鏡 7、8 分鏡另見背景表。
+bg_arch,背景,待審,待接入,game/art/backdrops/arch.png,1672x941,op04_window,BG 04 盡頭的拱窗。現實的蒙塵玻璃。op05_return 回到同一張。
+cg_clear_window,事件圖,待審,待接入,game/art/backdrops/clear.png,1672x941,op04_window,BG 05 無色窗格。首次顯影。保持透明，與扉頁的 window_card 分開。
+bg_threshold,背景,待審,待接入,game/art/backdrops/threshold.png,1672x941,op05_return,BG 06 鎖門前十分鐘。末鏡看銅膠囊與門縫。門後的人物留白。
+bg_courtyard,背景,待審,參考,game/art/backdrops/campus.png,1672x941,學院,BG 07 雨後中庭。圓頂、連橋、雙煙囪。
+bg_reading_room,背景,待審,參考,game/art/backdrops/library.png,1672x941,舊校區,BG 08 舊書庫閱覽室。書架、氣送筒與靠窗桌燈。
+bg_drafting_day,背景,待審,參考,game/art/backdrops/lecture.png,1672x941,製圖教室,BG 09 製圖教室・上課時。與 BG 10 配對。投影幕放下。
+bg_drafting_after,背景,待審,網頁,game/art/backdrops/classroom.png,1672x941,頁邊,BG 10 製圖教室・放學後。web/07-bg01.html 試演。原有 bg_classroom 仍在引擎。
+bg_workshop,背景,待審,參考,game/art/backdrops/workshop.png,1672x941,實習工場,BG 11 機械實習工場。沿窗排列的車床與半成品。
+bg_duty,背景,待審,參考,game/art/backdrops/duty.png,1672x941,宿舍,BG 12 宿舍值班窗。鑰匙格、登記簿和入口樓梯。
+bg_dorm_dusk,背景,待審,參考,game/art/backdrops/evening.png,1672x941,宿舍,BG 13 雙人宿舍・黃昏。與 BG 14 配對。室友身分留白。
+bg_dorm_night,背景,待審,參考,game/art/backdrops/dorm.png,1672x941,宿舍,BG 14 雙人宿舍・入夜。同一間房，對樓僅有一扇亮窗。
+prop_stein,道具,已完成,參考,art/props/stein.png,1672x941,史坦因姊妹,合版風格樣張已定案。布面書、黃銅鑰匙與銀杏髮夾。未拆單件。
+cg_margin_01,劇情 CG,待審,參考,art/cg/margin-01.png,1672x941,頁邊,第一稿。近景與米拉的笑容，保留比較。
+cg_margin_02,劇情 CG,待審,參考,art/cg/margin-02.png,1672x941,頁邊第五句,紙墨試作。滿版疊框遮住指尖，試看完整入框。未寫入劇本。
 amb_crt,環境音,尚未製作,待接入,,循環,op01_terminal,終端關機時退出
 sfx_keys,音效,尚未製作,待接入,,短句,op01_terminal,鍵盤停下後留白
 sfx_error09,音效,尚未製作,待接入,,單次,op01_error09,短蜂鳴

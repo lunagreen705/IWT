@@ -83,7 +83,7 @@
 | 書庫 | [閱覽室](../art/concept/library.png) 有書架、氣送筒和檢索設備。 |
 | 教室 | [舊講堂](../art/concept/lecture-hall.png) · [陰雨教室](../game/art/classroom.png) · [教室彩窗試景](../art/concept/classroom-glass.png) |
 | 宿舍 | [藍色黃昏](../art/concept/dormitory.png) · [雨窗](../renpy/Lamplight/game/art/dormitory.png) |
-| 終端機室與舊翼 | [新開場](../writing/opening.md) 已指定黃昏長廊、半掩的書庫木門與拱窗。專屬背景待製作。 |
+| 終端機室與舊翼 | [新開場](../writing/opening.md) 已指定黃昏長廊、半掩的書庫木門與拱窗。已有[機室至門縫的六張試作](backgrounds.md)，待驗收。 |
 
 ## 三層美術
 
@@ -91,4 +91,4 @@
 2. **介面**　冰冷黑白 DOS、說話者灰階頭像、逐字顯示與指定整句顯色。參見[點線面演出](interface.md)。
 3. **精神**　01 的哥德式彩繪玻璃起初無色。五段關係逐步留下顏色，人物離場後仍保留。首次顯影維持無色，染色時機留白。
 
-[美術圖錄](../art/README.md) 收錄姊妹各八張表情、頭像來源與場景探索。角色 CG、01 與 04～06 立繪、配樂與音效尚待製作。
+[美術圖錄](../art/README.md) 收錄姊妹各八張表情、頭像來源與場景探索。[道具樣張](../art/props/stein.png)的畫風已定，[兩版姊妹 CG](art-direction.md)仍待選稿。01 與 04～06 立繪、配樂與音效尚待製作。
