@@ -25,7 +25,7 @@ def check_stein(check):
         check(f'define {key}_name = "{name}"' in script and code in ui, key + " in game")
     for pair in ("02 × 03", "02 × 01", "03 × 01"):
         check(pair in bio, pair)
-    check("use iwt_stein_selector" in script and "use iwt_stein_frame" in ui, "host controls")
+    check("use iwt_stein_selector" in read("game/menu.rpy") and "use iwt_stein_frame" in ui, "host controls")
     check(script.count("ctc=iwt_stein_turn") == 2, "both hosts need a turn marker")
     html = read("web/07.html")
     assets = re.findall(r'"(?:rain|clear|classmate|sister)": "([^"]+)"', html)

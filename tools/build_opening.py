@@ -69,16 +69,23 @@ def render():
     highlights = {entry["s"]: entry["form"] for scene in cues[:2] for entry in scene["lines"] if "form" in entry}
     body = ["# 由 writing/opening-04-b.txt 產生。修改原稿後請執行 python3 tools/build_opening.py。",
             "label iwt_opening:", "    $ iwt_motif = None"]
+    stage_ids = dict(zip(LOCATIONS, ("op01_terminal", "op02_room", "op03_corridor", "op04_window", "op05_return")))
+    page = 0
     used = []
     for kind, data in events():
         if kind == "scene":
             body.extend(["", '    $ iwt_location = "' + data + '"'])
+            body.append(f'    $ iwt_enter("{stage_ids[data]}")')
         elif kind == "direction":
             body.append("    # " + data)
         else:
             if any(any(c in text for c in ('"', chr(92), '[', '{', '%')) for text in data):
                 raise ValueError("請先處理 Ren’Py 特殊字元：" + str(data))
             motif = "terminal" if kind == "terminal" else highlights.get(data[0])
+            page += 1
+            if kind == "terminal" and "錯誤代碼 09" in data[0]:
+                body.append('    $ iwt_enter("op01_error09")')
+            body.append(f'    $ save_name = "開場 {page:02d} ／ " + iwt_location')
             if motif:
                 body.append(f'    $ iwt_motif = "{motif}"')
                 used.append(motif)
@@ -87,7 +94,9 @@ def render():
                 body.append("    $ iwt_motif = None")
     if used != ["terminal", "terminal", "rise", "seek"]:
         raise ValueError("請同步 04-B 終端與 web/ink/cues.js 的兩句顯色台詞")
-    body += ["    scene iwt dark", "    with fade", "    call screen iwt_chapter_one", "    jump iwt_menu", ""]
+    body += ["    $ iwt_enter(None)", '    $ save_name = "第一章 ／ 扉頁"',
+             "    scene iwt dark", "    if not persistent.iwt_reduced:", "        with fade",
+             "    call screen iwt_chapter_one", '    if _return == "day":', "        jump iwt_day", "    return", ""]
     return "\n".join(body)
 
 

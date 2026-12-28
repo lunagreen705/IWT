@@ -41,10 +41,13 @@ screen lamp_sisters():
     add lamp_actor("classmate", classmate_pose) xpos 436 xanchor 0.5 ypos 8
     add lamp_actor("sister", sister_pose) xpos 836 xanchor 0.5 ypos 79
 
-screen lamp_say(who, what):
+define iwt_stein_actors = {2: ("classmate", "V.STEIN"), 3: ("sister", "M.STEIN")}
+
+screen lamp_say(who, what, actor_id=None):
     use lamp_sisters
-    $ actor = "classmate" if who == classmate_name else "sister"
-    $ active_pose = classmate_pose if actor == "classmate" else sister_pose
+    $ actor, code = iwt_stein_actors.get(actor_id, (None, ""))
+    $ active_pose = classmate_pose if actor_id == 2 else sister_pose
+    textbutton "選單" pos (1088, 20) style "iwt_small" action ShowMenu("iwt_pause")
     window:
         id "window"
         pos (0, 532)
@@ -57,7 +60,8 @@ screen lamp_say(who, what):
             add Solid("#a0a0a0") pos (0, 5) xysize (1280, 1)
             add Solid("#c2c2c2") pos (36, 24) xysize (142, 142)
             add Solid("#080808") pos (37, 25) xysize (140, 140)
-            add lamp_portrait(actor, active_pose) pos (40, 28)
+            if actor:
+                add lamp_portrait(actor, active_pose) pos (40, 28)
             add Solid("#e6e6e5") pos (208, 24) xysize (94, 36)
             text who:
                 id "who"
@@ -65,9 +69,8 @@ screen lamp_say(who, what):
                 size 24
                 color "#080808"
                 outlines []
-                align (0.0, 0.0)
                 pos (231, 24)
-            text ("V.STEIN" if actor == "classmate" else "M.STEIN"):
+            text code:
                 pos (322, 25)
                 font lamp_font
                 size 22
@@ -92,12 +95,12 @@ screen lamp_say(who, what):
                 xmaximum 971
                 font lamp_font
                 size 32
-                slow_cps 14
+                slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
                 color "#ffffff"
                 outlines []
                 line_spacing 1
                 language "unicode"
-            if iwt_geometry and lamp_step == 7 and actor == "sister":
+            if persistent.iwt_geometry and not persistent.iwt_reduced and lamp_step == 7 and actor == "sister":
                 # 原點為對話窗左上，換算圖集的全螢幕座標。
                 add DynamicDisplayable(iwt_ink_frame, "margin") pos (360, 52)
             use iwt_stein_frame

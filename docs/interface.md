@@ -44,6 +44,6 @@
 ## 既有試演與製作
 
 - [姊妹主場](../web/07.html) · [28 秒短片](../art/stein.mp4)　按 2、3 在同句切主場，1 看開場四句的留痕，G 看窗紋，T 比較綠線或試震。左右翻頁，空白鍵補全或前進，R 重播。[顯色試演](../web/06.html) 另有 C 切換純字色、A 自動翻頁。
-- Ren’Py 在主選單選〈頁邊〉主場和顯色模式。純字色保留整句顏色。1280 × 720 畫面的對話窗自 y=532 開始，圖集以 12 fps 播放，末格停留至翻頁。引擎文字可隨時推進。
+- Ren’Py 在「獨立試演」目錄選〈頁邊〉主場，在「系統設定」選顯色模式。純字色保留整句顏色。減少動態會直接顯示全文。1280 × 720 畫面的對話窗自 y=532 開始，圖集以 12 fps 播放，末格停留至翻頁。引擎文字可隨時推進。
 - [六人試演程式](../web/cast.js) 裁取同一張[彩窗圖](../art/dos-cast.svg)。[姊妹主場](../web/stein/render.js) 共用 [0.6 台詞](../web/ink/cues.js)，另見 [0.7 控制](../web/stein/player.js)、[留痕資料](../web/stein/cues.js) 與 [Ren’Py 主場](../game/stein.rpy)。
 - [網頁播放器](../web/ink/player.js) 呼叫[幾何](../web/ink/geometry.js)與[教室](../web/ink/scene.js)。調整構圖後，以可載入 `@napi-rs/canvas` 的 Node.js 執行 `node tools/build_ink.cjs`，重建[引擎](../game/ink.rpy)使用的透明圖集與無色扉頁。詳見[製作說明](development.md)。

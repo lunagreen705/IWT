@@ -1,5 +1,4 @@
 # 《我也想知道》0.6 · 只在腳本指定的整句上顯色。圖集沒有烘入文字。
-default iwt_geometry = True
 default iwt_motif = None
 default iwt_location = "04-B"
 
@@ -19,18 +18,26 @@ init python:
         wait = None if index == count - 1 else (index + 1) / 12.0 - st
         return Transform(path, crop=bounds), wait
 
-    def iwt_layout_text(what, motif):
-        # 只排版，不改寫劇本文字。四次「好奇」按四拍逐漸緊靠。
-        if motif != "seek" or not what.startswith("好奇" * 4 + "，"):
+    def iwt_layout_text(what):
+        # 在進入對話系統前排版，讓逐字顯示、快轉和畫面共用同一段文字。
+        if not what or not what.startswith("好奇" * 4 + "，"):
+            return what
+        if getattr(store, "iwt_motif", None) != "seek" or not persistent.iwt_geometry or persistent.iwt_reduced:
             return what
         parts = ["{size=54}"]
         for i, (cps, gap) in enumerate(((5, 65), (7, 33), (10, 11), (14, 0))):
-            parts.append("{cps=%d}%s{/cps}" % (cps, what[2*i:2*i+2]))
+            pair = what[2*i:2*i+2]
+            speed = preferences.text_cps
+            if speed:
+                pair = "{cps=%d}%s{/cps}" % (max(1, round(cps * speed / 14)), pair)
+            parts.append(pair)
             if gap:
                 parts.append("{space=%d}" % gap)
         first, comma, last = what[9:].partition("，")
         parts.extend([what[8], "{/size}{vspace=80}", first, comma, "{vspace=18}", last])
         return "".join(parts)
+
+    config.say_menu_text_filter = iwt_layout_text
 
 screen iwt_ink(motif):
     $ sheet = iwt_sheets[motif]

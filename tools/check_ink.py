@@ -17,13 +17,17 @@ def check_ink(check, dialogue):
     dialogue_rows = [ast.literal_eval(line.strip().removeprefix("iwt_voice "))
                      for line in opening.splitlines() if line.strip().startswith("iwt_voice ")]
     check("\n".join(dialogue_rows).splitlines() == passages(), "04-B dialogue text and order")
-    check("use iwt_ink(motif)" in main and 'ToggleVariable("iwt_geometry")' in main, "reading switch")
+    menu = (ROOT / "game/menu.rpy").read_text(encoding="utf-8")
+    check("use iwt_ink(motif)" in main and "persistent.iwt_geometry" in main, "reading switch")
+    for flag in ("iwt_geometry", "iwt_reduced"):
+        for value in (True, False):
+            check(f'SetField(persistent, "{flag}", {value})' in menu, flag)
     ui = (ROOT / "game/lamp_ui.rpy").read_text(encoding="utf-8")
     check('DynamicDisplayable(iwt_ink_frame, "margin")' in ui, "margin cue")
     ink = (ROOT / "game/ink.rpy").read_text(encoding="utf-8")
     code = textwrap.dedent(ink.split("init python:")[1].split("screen iwt_ink")[0])
     tables = {stmt.targets[0].id: ast.literal_eval(stmt.value)
-              for stmt in ast.parse(code).body if isinstance(stmt, ast.Assign)}
+              for stmt in ast.parse(code).body if isinstance(stmt, ast.Assign) and isinstance(stmt.targets[0], ast.Name)}
     sheets, colors = tables["iwt_sheets"], tables["iwt_ink_colors"]
     cues = read_cues()
     check([s["name"] for s in cues] == ["好奇", "欣喜", "頁邊"], "cue groups")
