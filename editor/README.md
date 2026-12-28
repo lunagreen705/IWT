@@ -1,4 +1,4 @@
-# IWT Editor 0.12｜離線劇本與遊戲製作工作台
+# IWT Editor 0.13｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -164,5 +164,16 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 設定提供字速、自動翻頁、較大文字、減少動態、系統朗讀、音量及靜音。快捷鍵 L 紀錄、A 自動、H 隱藏、F5/F9 快存讀、PageUp 回退、F3 除錯。
 - 回顧僅顯示已讀頁面與曾遇到的核准引擎事件圖／原創配樂，不改遊戲旗標，不解鎖未遇資料。候選圖與聲音即使私下排演也不進核准回顧。回顧聲道獨立於遊戲聲音。
 - 使用 `python tools/test_rehearsal_ui.py <RenPy SDK 目錄>` 驗證主選單、歷史、設定、六格存檔、覆寫確認與回顧；使用測試圖與靜音音檔。正式 UI 美術、繁中字型實機與鍵盤／系統朗讀易用性仍待完整實機驗收。
+
+## B30｜多語系翻譯校對
+
+從劇本工作台的「翻譯校對」或 `python tools/studio.py --open localization` 進入。載入已驗證的作者劇情邏輯 JSON，選目標語系、建立翻譯表，手動翻譯作品名、場次、角色顯示名、台詞、選項與每位留痕的語氣版本。每條保留場次 ID／索引、角色或去向的上下文及完整原文；任何過期、缺漏或重複來源會拒絕匯入。匯出 JSON 可交譯者／再載入，不需要網路或模型。
+
+- 匯出的是獨立 `IWT-語系-story-logic.json`，未翻項須明確勾選保留原文。套用時只改文案及其頁錨點，維持場次與角色 ID、條件、效果、旗標、留痕、分支去向、鏡頭、時間與素材。
+- 再用 `python tools/build_rehearsal.py <譯文 JSON> <新排演目錄>` 建譯文版，語系與草稿內容各自有存檔識別；翻譯內容不回寫正式原稿。角色顯示名與回顧文字讀取譯本。
+- Node 校驗原稿不變、分支狀態等價、失效翻譯拒絕及實際 04-B 共 72 頁翻譯表；Chromium 離線編輯／往返，Ren’Py 原生語氣選項與聲畫、角色、旗標及存檔測試。
+- 正式 UI 系統文案翻譯、遊戲內即時切語系、長譯文畫面與實機字型、譯文內容尚待核定。目前只有各語系獨立排演，不聲稱已翻譯 04-B。
+
+`node tools/test_localization.cjs`、`python tools/test_localization_browser.py`（需 Chromium/Playwright）、`python tools/test_localization_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

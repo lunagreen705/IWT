@@ -26,8 +26,8 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
     if not sdk:raise ValueError('選擇已安裝的 Ren’Py SDK 8.6.2')
     sdk=Path(sdk).resolve();exe=sdk/('renpy.exe' if os.name=='nt' else 'renpy.sh')
     if not exe.is_file():raise ValueError('找不到 Ren’Py SDK 啟動檔')
-    if action in ('test_logic','test_direction','test_opening'):
-        test={'test_logic':'test_story_engine.py','test_direction':'test_directed_rehearsal.py','test_opening':'test_directed_opening.py'}[action]
+    if action in ('test_logic','test_direction','test_opening','test_ui','test_localization'):
+        test={'test_logic':'test_story_engine.py','test_direction':'test_directed_rehearsal.py','test_opening':'test_directed_opening.py','test_ui':'test_rehearsal_ui.py','test_localization':'test_localization_engine.py'}[action]
         return [sys.executable,str(root/'tools'/test),str(sdk)]
     if not project:raise ValueError('先選擇建置完成的隔離排演資料夾')
     project=Path(project).resolve();report=project/'rehearsal-report.json'
@@ -56,8 +56,8 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--open',choices=['script','assets','characters','timeline','story','graph']);args=parser.parse_args()
-    editors={'script':'index.html','assets':'assets.html','characters':'characters.html','timeline':'timeline.html','story':'story.html','graph':'graph.html'}
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--open',choices=['script','assets','characters','timeline','story','graph','localization']);args=parser.parse_args()
+    editors={'script':'index.html','assets':'assets.html','characters':'characters.html','timeline':'timeline.html','story':'story.html','graph':'graph.html','localization':'localization.html'}
     if args.open:webbrowser.open((ROOT/'editor'/editors[args.open]).as_uri());return
     try:import tkinter as tk;from tkinter import ttk,filedialog,messagebox
     except ImportError:raise SystemExit('此 Python 未安裝 Tkinter。請直接開起 editor/index.html 並使用 build_rehearsal.py。')
@@ -65,7 +65,7 @@ def main():
     frame=ttk.Frame(window,padding=14);frame.pack(fill='both',expand=True)
     ttk.Label(frame,text='IWT Studio · 離線工具',font=('TkDefaultFont',16,'bold')).pack(anchor='w')
     links=ttk.Frame(frame);links.pack(fill='x',pady=8)
-    for id,text in [('script','劇本'),('assets','素材構圖'),('characters','角色設定'),('timeline','分鏡'),('story','條件留痕'),('graph','分支節點')]:ttk.Button(links,text=text,command=lambda key=id:webbrowser.open((ROOT/'editor'/editors[key]).as_uri())).pack(side='left',padx=3)
+    for id,text in [('script','劇本'),('assets','素材構圖'),('characters','角色設定'),('timeline','分鏡'),('story','條件留痕'),('graph','分支節點'),('localization','翻譯校對')]:ttk.Button(links,text=text,command=lambda key=id:webbrowser.open((ROOT/'editor'/editors[key]).as_uri())).pack(side='left',padx=3)
     form=ttk.Frame(frame);form.pack(fill='x');form.columnconfigure(1,weight=1)
     story,project,sdk,dest=(tk.StringVar() for _ in range(4));preview=tk.BooleanVar(value=False)
     def row(i,label,var,chooser):ttk.Label(form,text=label).grid(row=i,column=0,sticky='w',padx=4,pady=5);ttk.Entry(form,textvariable=var).grid(row=i,column=1,sticky='ew',padx=4);ttk.Button(form,text='選擇',command=chooser).grid(row=i,column=2,padx=4)
@@ -100,8 +100,8 @@ def main():
             except Exception as exc:q.put(('log',str(exc)+'\n'))
             finally:q.put(('done',None))
         threading.Thread(target=worker,daemon=True).start()
-    for action,text in [('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('package','私人測試包')]:
-        b=ttk.Button(toolbar,text=text,command=lambda a=action:run(a));b.pack(side='left',padx=2);buttons.append(b)
+    for index,(action,text) in enumerate([('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('package','私人測試包')]):
+        b=ttk.Button(toolbar,text=text,command=lambda a=action:run(a));b.grid(row=index//5,column=index%5,padx=2,pady=2,sticky='w');buttons.append(b)
     def poll():
         while not q.empty():
             kind,data=q.get_nowait()
