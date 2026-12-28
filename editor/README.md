@@ -1,4 +1,4 @@
-# IWT Editor 0.8｜離線劇本與遊戲製作工作台
+# IWT Editor 0.9｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -69,7 +69,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `graph.html` 載入 B21 邏輯 JSON，以 SVG 顯示入口、直連、選項與條件連線，可拖曳、自動排列、增刪場次、修改去向與入口；重新命名會同步場次引用、cue、條件及原始錨點。其他內容變更保留失效錨點供人工重綁。圖形位置獨立存於 `graphLayout`，不影響引擎。
 - 原生隔離排演按 F3 開啟除錯：頁次、旗標、留痕、構圖、鏡頭、循環、已送 cue、近 12 筆事件，關閉後繼續閱讀。這是開發工具，不屬於正式玩家介面。
 - 在整個倉庫根目錄執行 `python tools/studio.py` 開啟 Python Tkinter 工作台，各編輯器入口、劇情 JSON、專案新路徑、Ren’Py SDK、建置排演、Lint、試玩、回歸與私人 QA 打包均集中在同一處。也可用 `python tools/studio.py --open graph` 只開指定頁面。
-- 「私人測試包」僅接受新版隔離排演報告、無預覽素材、每個已登記素材的 SHA-256 相符、無多餘素材及腳本，並要求新輸出位置。包名 `IWTRehearsal-0.5-rehearsal-pc.zip`，保留原生 .rpyc，排除草稿源碼、內部報告、測試與存檔。打包不等於發布。
+- 「私人測試包」僅接受新版隔離排演報告、無預覽素材、每個已登記素材的 SHA-256 相符、無多餘素材及腳本，並要求新輸出位置。包名 `IWTRehearsal-<版號>-pc.zip`（B22 驗收版為 0.5-rehearsal），保留原生 .rpyc，排除草稿源碼、內部報告、測試與存檔。打包不等於發布。
 - 工具全程離線，需作者電腦已安裝 Python（含 Tkinter）、Node 及 Ren’Py SDK。若不能開 GUI，可繼續直接開啟各 HTML，使用 CLI 建置。
 
 驗收：Graph Node／Chromium、Studio 命令及打包政策測試、F3 原生試演回歸通過；使用官方 SDK 生成私人測試 PC ZIP、驗 ZIP 及 Windows/Linux 啟動檔、排除源碼和報告、Linux 解壓後 Lint 通過。尚未在有實體桌面的 Windows 電腦開啟 Tkinter 或執行 Windows 成品；不是正式 IWT 的發行版。
@@ -99,7 +99,15 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 轉場：淡接、淡至黑再進、擦除三種；舊 JSON 未指定模式仍沿用淡接。瀏覽器與 Ren’Py 的淡接／擦除為各自的預覽／原生實作，若鏡頭移動與震動重疊會提示分段安排。
 - 程式化特效：雨、雪、細微膠片顆粒、低對比視覺異常與關閉。由確定性 seed 生成，強度 0–1，沒有外部音樂或圖檔、不使用快速全畫面閃爍；減少動態改為靜態，離場／關閉後不殘留。前頁效果可還原為持續狀態。
 
-驗收：Node VFX 與 cue 資料測試、Chromium 離線延時震動、三種轉場／效果、停止及減少動態，原生 SDK 延時 cue、震動、淡接／擦除、特效還原、存讀回退以及四種 VFX 實畫測試。真實舊維拉來源做排演畫面測試，非正式場景或美術核定。人物動作、景深、角色與場景光影是下一組任務。
+驗收：Node VFX 與 cue 資料測試、Chromium 離線延時震動、三種轉場／效果、停止及減少動態，原生 SDK 延時 cue、震動、淡接／擦除、特效還原、存讀回退以及四種 VFX 實畫測試。真實舊維拉來源做排演畫面測試，非正式場景或美術核定。B26 已擴充人物動作、呼吸、景深、角色及場景光影。
+
+## B26 人物動作、呼吸、景深與光影
+
+- 分鏡「人物動作」指定角色配置 ID（由 B23／B24 傳入構圖），依母圖腳底配置做相對 X/Y 位移、0.5–1.8 倍縮放、透明度、0–10000 ms 緩動；可開啟極輕微四秒呼吸。角色切換構圖會清除前一構圖的位移和個人光影，避免錯套；未綁定角色的雜圖不被當成人物。
+- 「光影／景深」支持場景色罩、角色局部乘色、背景 0–12 px 模糊。只改演出顯示，不改任何角色或背景母圖，對話頭像保持既有灰階。
+- B20 以同一個腳底錨點做動畫，B21 native ATL 對等執行。減少動態停止呼吸／緩動並呈現目標位置；讀回持續的是該頁目標，不重演途中的動態。相互競逐的鏡頭、動作或新構圖可能中止尚未完成的動畫，建議作者依鏡頭需求分段。
+- 建議眨眼應使用 A 組核可的閉眼／半閉眼差分，不用程式變形眼睛；自動眨眼素材切換待接續。
+- 驗收：Node 腳底、光影、呼吸及狀態測試，離線 Chromium 實際移動和局部／場景色罩、模糊與減少動態，Ren’Py 原生 motion／lighting cue、F3、存讀和回退；以既有維拉舊圖集實際右移、放大、局部冷色及減少動態驗證。非正式劇情、美術或身高定案。
 
 ## 輸出限制
 
@@ -128,6 +136,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `node tools/test_character_editor.cjs`、`python tools/test_character_browser.py`：角色規格、圖集格裁切、色票、光影、透明 PNG 與 B19 設定 handoff。
 - `python tools/test_character_pipeline.py`：B23 角色規格 → B19 圖集格 → B20 角色頭像瀏覽器驗收，`test_directed_rehearsal.py` 同步驗 Ren’Py 裁切與頭像。
 - `node tools/test_visual_editor.cjs`、`python tools/test_visual_browser.py`：四種低對比效果、震動、轉場相容／順序、減少動態及關閉；Ren’Py 另走 directed rehearsal 測試。
+- `python tools/test_motion_browser.py`：人物緩動、腳底、局部與場景光影、背景景深及靜態減動態驗收；SDK 原生動作用 directed rehearsal 測試。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

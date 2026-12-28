@@ -5,6 +5,9 @@ default iwt_directed_comp = ""
 default iwt_directed_opacity = 1.0
 default iwt_directed_camera = (640.0, 360.0, 1.0)
 default iwt_directed_effect = {"mode": "off", "intensity": 0.0}
+default iwt_directed_motions = {}
+default iwt_directed_actor_lights = {}
+default iwt_directed_scene_light = None
 default iwt_directed_loops = {}
 default iwt_directed_restored = False
 default iwt_directed_log = ()
@@ -29,6 +32,28 @@ transform iwt_directed_shake(amp, seconds):
     linear (seconds/8.) xoffset (-amp*.25) yoffset (-amp*.1)
     linear (seconds/8.) xoffset (amp*.15) yoffset 0
     linear (seconds/8.) xoffset 0 yoffset 0
+
+transform iwt_directed_actor_tween(ax, ay, ox, oy, oz, oa, tx, ty, tz, ta, seconds):
+    xanchor ax
+    yanchor ay
+    xpos ox
+    ypos oy
+    zoom oz
+    alpha oa
+    ease seconds xpos tx ypos ty zoom tz alpha ta
+
+transform iwt_directed_actor_breathe(ax, ay, ox, oy, oz, oa, tx, ty, tz, ta, seconds):
+    xanchor ax
+    yanchor ay
+    xpos ox
+    ypos oy
+    zoom oz
+    alpha oa
+    ease seconds xpos tx ypos ty zoom tz alpha ta
+    block:
+        ease 2.0 zoom (tz*1.012)
+        ease 2.0 zoom tz
+        repeat
 
 init python:
     import math as iwt_fx_math
@@ -89,20 +114,36 @@ init python:
         path = iwt_directed_media.get(asset)
         return path if path and renpy.loadable(path) else None
 
-    def iwt_directed_draw(old_camera=None, duration=0, shake=None):
+    def iwt_directed_draw(old_camera=None, duration=0, shake=None, actor_move=None):
         # IWT background/body coordinate system is always 1280×720.
         layers = [Solid("#181d19")]
         comp = iwt_directed_compositions.get(iwt_directed_comp, {})
         bg = iwt_directed_media_path(comp.get("background"))
+        scene_light = iwt_directed_scene_light or {}
         if bg:
-            layers.append(Transform(bg, xysize=(1280, 720), alpha=iwt_directed_opacity))
+            layers.append(Transform(bg, xysize=(1280, 720), alpha=iwt_directed_opacity, blur=scene_light.get("blur", 0)))
         for entry in comp.get("slots", []):
             asset, x, y, w, h = entry[:5]
             crop = entry[5] if len(entry) > 5 else None
+            actor, fx, fy = entry[6:9] if len(entry) >= 9 else (None, x+w/2., y+h)
             path = iwt_directed_media_path(asset)
             if path:
                 art = Transform(path, crop=crop) if crop else path
-                layers.append(Transform(art, xpos=x, ypos=y, xysize=(w, h)))
+                light = iwt_directed_actor_lights.get(actor)
+                base = Transform(art, xysize=(w, h), matrixcolor=TintMatrix(iwt_directed_tint(light)) if light else None)
+                motion = iwt_directed_motions.get(actor, iwt_directed_motion_default())
+                ax, ay = (fx-x)/float(w), (fy-y)/float(h)
+                tx, ty, tz, ta = fx+motion["dx"], fy+motion["dy"], motion["scale"], motion["opacity"]
+                if actor_move and actor_move[0] == actor and actor_move[2] > 0 and not persistent.iwt_directed_reduced:
+                    old = actor_move[1];ox,oy,oz,oa = fx+old["dx"],fy+old["dy"],old["scale"],old["opacity"]
+                    transform = iwt_directed_actor_breathe if motion["breath"] else iwt_directed_actor_tween
+                    layers.append(At(base,transform(ax,ay,ox,oy,oz,oa,tx,ty,tz,ta,actor_move[2]/1000.)))
+                elif motion["breath"] and not persistent.iwt_directed_reduced:
+                    layers.append(At(base,iwt_directed_actor_breathe(ax,ay,tx,ty,tz,ta,tx,ty,tz,ta,.001)))
+                else:
+                    layers.append(Transform(base,xpos=tx,ypos=ty,xanchor=ax,yanchor=ay,zoom=tz,alpha=ta))
+        if scene_light.get("opacity", 0):
+            layers.append(Transform(Solid(scene_light["color"]), alpha=scene_light["opacity"]))
         frame = Fixed(*layers, xysize=(1280, 720))
         x, y, zoom = iwt_directed_camera
         if old_camera and duration and not persistent.iwt_directed_reduced:
@@ -113,6 +154,13 @@ init python:
         if shake and shake[1] > 0 and not persistent.iwt_directed_reduced:
             frame = At(frame, iwt_directed_shake(shake[0], shake[1]/1000.))
         renpy.show("iwt_directed_stage", what=frame)
+
+    def iwt_directed_motion_default():
+        return dict(dx=0,dy=0,scale=1.0,opacity=1.0,breath=False)
+
+    def iwt_directed_tint(light):
+        color=light["color"]
+        return "#" + "".join("%02x" % int(255+(int(color[i:i+2],16)-255)*light["opacity"]+.5) for i in (1,3,5))
 
     def iwt_directed_portrait(actor):
         spec = iwt_directed_compositions.get(iwt_directed_comp, {}).get("portraits", {}).get(actor)
@@ -154,6 +202,7 @@ init python:
         suppress = restore or iwt_directed_restored or renpy.in_rollback() or renpy.is_skipping()
         if kind == "composition":
             store.iwt_directed_comp, store.iwt_directed_opacity = d["composition"], d["opacity"]
+            store.iwt_directed_motions, store.iwt_directed_actor_lights = {}, {}
             iwt_directed_draw()
         elif kind == "camera":
             old = iwt_directed_camera
@@ -167,6 +216,19 @@ init python:
                 seconds, mode = d["duration"]/1000., d.get("mode", "dissolve")
                 transition = Fade(seconds/2, 0, seconds/2) if mode == "fade_black" else (CropMove(seconds, "wipeleft") if mode == "wipe_left" else Dissolve(seconds))
                 renpy.transition(transition, layer="master")
+        elif kind == "motion":
+            actor = d["actor"]
+            old = iwt_directed_motions.get(actor, iwt_directed_motion_default())
+            motions = dict(iwt_directed_motions); motions[actor] = dict(d)
+            store.iwt_directed_motions = motions
+            iwt_directed_draw(actor_move=(actor, old, 0 if suppress else d["duration"]))
+        elif kind == "lighting":
+            if d["target"] == "scene":
+                store.iwt_directed_scene_light = dict(d)
+            else:
+                lights = dict(iwt_directed_actor_lights); lights[d["actor"]] = dict(d)
+                store.iwt_directed_actor_lights = lights
+            iwt_directed_draw()
         elif kind == "effect":
             store.iwt_directed_effect = dict(d)
             iwt_directed_draw_fx()
@@ -235,6 +297,7 @@ init python:
         store.iwt_directed_comp, store.iwt_directed_opacity = "", 1.0
         store.iwt_directed_camera = (640., 360., 1.)
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
+        store.iwt_directed_motions, store.iwt_directed_actor_lights, store.iwt_directed_scene_light = {}, {}, None
         iwt_directed_draw_fx()
         store.iwt_directed_loops = {}
         store.iwt_directed_restored = False
@@ -290,7 +353,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
     textbutton "下一句" id "ed_next" text_font iwt_directed_font action Return() pos (1142, 674)
     textbutton "儲存" id "ed_save" text_font iwt_directed_font action FileSave(1, confirm=False) pos (880, 30)
     textbutton "讀取" id "ed_load" text_font iwt_directed_font action FileLoad(1, confirm=False) pos (980, 30)
-    textbutton "減少動態" id "ed_reduce" text_font iwt_directed_font action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw_fx)] pos (1080, 30)
+    textbutton "減少動態" id "ed_reduce" text_font iwt_directed_font action [ToggleField(persistent, "iwt_directed_reduced"), Function(iwt_directed_draw), Function(iwt_directed_draw_fx)] pos (1080, 30)
 
 screen choice(items):
     vbox:
@@ -321,6 +384,8 @@ screen iwt_directed_debug():
             text ("Composition: " + str(iwt_directed_comp)) size 18
             text ("Camera: " + repr(iwt_directed_camera)) size 18
             text ("Effect: " + str(iwt_directed_effect["mode"])) size 18
+            text ("Motion actors: " + repr(tuple(iwt_directed_motions.keys()))) size 16
+            text ("Lit actors: " + repr(tuple(iwt_directed_actor_lights.keys()))) size 16
             text ("Loops: " + repr(tuple(iwt_directed_loops.keys()))) size 18
             text ("Fired: " + repr(iwt_directed_fired)) size 18 xmaximum 620
             viewport:

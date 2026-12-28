@@ -41,6 +41,9 @@ def fixture(source, story):
     cue('cue_loop','start',0,0,'audio',{'channel':'ambience','action':'play','asset':'amb_sample','loop':True,'volume':.3})
     cue('cue_fade','start',0,0,'transition',{'duration':40,'mode':'fade_black'})
     cue('cue_rain','start',0,0,'effect',{'mode':'rain','intensity':.4})
+    cue('cue_light_scene','start',0,0,'lighting',{'target':'scene','actor':'','color':'#223344','opacity':.12,'blur':2})
+    cue('cue_light_actor','start',0,0,'lighting',{'target':'actor','actor':'nora','color':'#ffcc99','opacity':.3,'blur':0})
+    cue('cue_motion','start',0,500,'motion',{'actor':'nora','dx':40,'dy':-15,'scale':1.1,'opacity':.9,'duration':120,'breath':True})
     cue('cue_shake','start',0,300,'shake',{'amplitude':8,'duration':150})
     cue('cue_camera','start',0,100,'camera',{'x':640,'y':360,'zoom':1.1,'duration':120})
     cue('cue_sfx0','start',0,150,'audio',{'channel':'sfx','action':'play','asset':'sfx_sample','loop':False,'volume':.5})
@@ -66,6 +69,8 @@ testcase directed_route:
     assert eval ("cue_sfx0" in iwt_directed_fired) timeout 4.0
     assert eval (iwt_directed_camera == (640, 360, 1.1))
     assert eval ("cue_shake" in iwt_directed_fired) timeout 4.0
+    assert eval ("cue_motion" in iwt_directed_fired and iwt_directed_motions["nora"]["dx"] == 40) timeout 4.0
+    assert eval (iwt_directed_scene_light["blur"] == 2 and iwt_directed_actor_lights["nora"]["color"] == "#ffcc99")
     assert eval (iwt_directed_portrait("nora") is not None and iwt_directed_compositions["test_comp"]["slots"][0][5] == (2,1,6,10))
     assert eval (iwt_directed_log.count(("cue_sfx0", "one-shot")) == 1)
     click id "ed_save"
