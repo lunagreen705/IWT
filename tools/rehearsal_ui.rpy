@@ -2,10 +2,12 @@
 init -2 python:
     gui.init(1280, 720)
 default persistent.iwt_directed_large_text = False
+default persistent.iwt_directed_mixer_setup = False
 default persistent.iwt_directed_seen_lines = ()
 default persistent.iwt_directed_seen_cg = ()
 default persistent.iwt_directed_seen_music = ()
 define config.history_length = 200
+define config.preserve_volume_when_muted = True
 
 init python:
     renpy.music.register_channel("iwt_ed_review", mixer="music", loop=False)
@@ -16,6 +18,18 @@ init python:
         values = getattr(persistent, field)
         if item not in values:
             setattr(persistent, field, values + (item,))
+
+    def iwt_ui_init_mixers():
+        if persistent.iwt_directed_mixer_setup:
+            return
+        # Existing isolated preferences shared ambience/detail with sound.
+        # Carry their previous gain/mute forward exactly once, not every launch.
+        gain = preferences.get_volume("sfx")
+        muted = preferences.get_mute("sfx")
+        for mixer in ("iwt_ambience","iwt_detail"):
+            preferences.set_volume(mixer,gain)
+            preferences.set_mute(mixer,muted)
+        persistent.iwt_directed_mixer_setup = True
 
     def iwt_ui_title():
         return "PRIVATE PREVIEW / CANDIDATE ASSETS" if iwt_directed_preview_only else "PRIVATE QA / APPROVED ASSETS ONLY"
@@ -34,6 +48,13 @@ style iwt_rehearsal_button_text:
 style iwt_rehearsal_small is iwt_rehearsal_button
 style iwt_rehearsal_small_text is iwt_rehearsal_button_text:
     size 18
+style iwt_rehearsal_mixbar:
+    bar_vertical False
+    bar_invert False
+    left_bar Solid("#748b73")
+    right_bar Solid("#2a342c")
+    thumb Transform(Solid("#d9cdac"),xysize=(16,22))
+    hover_thumb Transform(Solid("#ffffff"),xysize=(16,22))
 style iwt_rehearsal_scroll:
     bar_vertical True
     bar_invert True
@@ -50,7 +71,7 @@ screen iwt_rehearsal_header(title, title_size=38):
 
 screen main_menu():
     tag menu
-    on "show" action Function(iwt_directed_shutdown)
+    on "show" action [Function(iwt_directed_shutdown),Function(iwt_ui_init_mixers)]
     use iwt_rehearsal_header("我也想知道｜獨立排演")
     text "I WONDER, TOO" font iwt_directed_font size 28 color "#c4b48b" pos (87, 160)
     text "編輯器測試專案，非正式發行版" font iwt_directed_font size 19 color "#a0a89d" pos (87, 207)
@@ -123,13 +144,17 @@ screen iwt_rehearsal_settings():
         vbox:
             xsize 520
             spacing 12
-            text "聲音" font iwt_directed_font size 24 color "#c4b48b"
-            text "配樂音量" font iwt_directed_font size 20
-            bar value Preference("music volume") xsize 450
-            text "環境及音效音量" font iwt_directed_font size 20
-            bar value Preference("sound volume") xsize 450
-            textbutton "切換靜音" style "iwt_rehearsal_small" action Preference("all mute","toggle")
-            text "快捷鍵：L 紀錄、A 自動、Tab 快轉已讀、H 隱藏、F5/F9 存讀、PageUp 回退、F3 除錯。" font iwt_directed_font size 18 color "#adb4a9" xmaximum 460
+            text "獨立混音｜玩家音量" font iwt_directed_font size 24 color "#c4b48b"
+            for mixer, caption in (("main","總音量"),("music","配樂"),("iwt_ambience","環境"),("sfx","事件音效"),("iwt_detail","細節音效")):
+                hbox:
+                    spacing 8
+                    text caption font iwt_directed_font size 19 xsize 95 yalign .5
+                    bar id ("ed_mixer_"+mixer) style "iwt_rehearsal_mixbar" value MixerValue(mixer) xysize (240,22) yalign .5
+                    text ("%d%%" % round(preferences.get_volume(mixer)*100)) font iwt_directed_font size 16 xsize 55 yalign .5
+                    if mixer != "main":
+                        textbutton ("已靜音" if preferences.get_mute(mixer) else "靜音") id ("ed_mute_"+mixer) style "iwt_rehearsal_small" action Preference("mixer "+mixer+" mute","toggle")
+            textbutton "全部靜音／取消" id "ed_mute_all" style "iwt_rehearsal_small" action Preference("all mute","toggle")
+            text "玩家混音不改劇本 cue 音量或計時。快捷鍵 L、A、H、F5／F9、F3。" font iwt_directed_font size 18 color "#adb4a9" xmaximum 460
     textbutton "返回" id "ed_settings_back" style "iwt_rehearsal_button" pos (1050, 650) action Return()
     key "game_menu" action Return()
 

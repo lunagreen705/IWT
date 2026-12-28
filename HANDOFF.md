@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B38 作者遮罩轉場以清單動效類全畫面不透明 PNG 的紅色通道控制顯露順序，支援反向及柔邊；原生 ImageDissolve、Chromium 真實像素混合、缺件普通淡接、減動態／回退抑制。正式 game/ 與素材不改。
-- 測試結果：B37 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52401120901) 通過；B35 [Windows／Linux 全套 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 雙平台成功，原型與隔離排演解壓包、Linux 全螢幕及靜音音訊驗收均通過，私人包 [Windows](https://github.com/lunagreen705/IWT/actions/runs/52399975512/artifacts/18092644338)、[Linux](https://github.com/lunagreen705/IWT/actions/runs/52399975512/artifacts/18092254882)。B38 Node／Chromium 實際中途像素與反向、Ren’Py 核准／候選缺件 fallback／減動態 8 項通過，整庫 CI 待驗。
-- 未完成：四聲道獨立混音、同場條件 cue、最新完整雙平台重驗；正式影視與聲音、A 遮罩與圖紙、主線／真人／實機及總監核定。
-- 下一步：A 持續正式素材；B 完善個別聲道混音與同場旗標／留痕 cue，再重跑最新完整雙平台並核對正式依賴。
+- 本版變更：B39 隔離排演四個獨立 mixer 配樂／環境／事件／細節及總音量、逐路靜音與舊設定首次轉入；玩家混音不改作者 cue 目標、循環或旗標。瀏覽器試看片同樣各路增益與總音量，原演出 JSON 不變。正式 game/ 未改。
+- 測試結果：B38 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52401709408) 通過；B35 [Windows／Linux 全套 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) 仍為最近完整雙平台基準。B39 原生各 mixer、靜音、目標音量和讀回 16 項、Chromium 真實 Audio 增益及原 B27 漸變／同循環回歸通過；僅技術靜音，無正式配樂生成。整庫 CI 待驗。
+- 未完成：同場旗標／留痕條件 cue；最新完整雙平台重驗及執行時效能、正式 A 組音畫、圖紙、主線與實機真人、正式發行核定。
+- 下一步：A 繼續正式素材；B 增加由旗標／留痕決定的同場 cue，保留原頁次與存讀規則，之後做最新雙平台、效能與 48 項技術結案依賴盤點。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B38 作者遮罩原生／瀏覽器像素驗收通過；B35 雙平台完整驗收成功；接續四聲道混音與條件 cue。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) | 遮罩僅作者提供，核准素材／候選隔離、缺件淡接、減動態不重播，正式發行仍由總監核定。 |
+| B 遊戲技術開發部 | 進行中 | B39 四聲道獨立混音及試看片增益已通過原生／Chromium，接續同場條件 cue 與最新 QA。 | [驗收矩陣](docs/b-acceptance-matrix.md)、[編輯器](editor/README.md)、[雙平台 QA](https://github.com/lunagreen705/IWT/actions/runs/52399975512) | 玩家設定不覆寫作者 cue，靜音不重送音效，正式素材與混音由 A／總監核定。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

@@ -102,6 +102,7 @@ jobs:
           "${runner[@]}" python tools/test_evidence_engine.py "$sdk"
           "${runner[@]}" python tools/test_glass_engine.py "$sdk"
           "${runner[@]}" python tools/test_mask_engine.py "$sdk"
+          "${runner[@]}" python tools/test_mixer_engine.py "$sdk"
           "${runner[@]}" python tools/test_workflow.py "$sdk"
           "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
           "${runner[@]}" python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"

@@ -106,11 +106,12 @@ init python:
             opacity = {"rain":.08+.14*intensity,"snow":.12+.16*intensity,"grain":.07+.10*intensity,"anomaly":.06+.13*intensity}.get(mode,0.)
             renpy.show("iwt_directed_fx", what=Transform(IwtDirectedFx(mode,intensity), alpha=opacity), zorder=10)
 
+    iwt_directed_mixers = {"music":"music","ambience":"iwt_ambience","sfx":"sfx","detail":"iwt_detail"}
     iwt_directed_channels = {"music": "iwt_ed_music", "ambience": "iwt_ed_amb", "sfx": "iwt_ed_sfx", "detail": "iwt_ed_detail"}
-    renpy.music.register_channel("iwt_ed_music", mixer="music", loop=True)
-    renpy.music.register_channel("iwt_ed_amb", mixer="sfx", loop=True)
-    renpy.music.register_channel("iwt_ed_sfx", mixer="sfx", loop=False)
-    renpy.music.register_channel("iwt_ed_detail", mixer="sfx", loop=False)
+    renpy.music.register_channel("iwt_ed_music", mixer="music", loop=True, stop_on_mute=False)
+    renpy.music.register_channel("iwt_ed_amb", mixer="iwt_ambience", loop=True, stop_on_mute=False)
+    renpy.music.register_channel("iwt_ed_sfx", mixer="sfx", loop=False, stop_on_mute=False)
+    renpy.music.register_channel("iwt_ed_detail", mixer="iwt_detail", loop=False, stop_on_mute=False)
 
     def iwt_directed_media_path(asset):
         path = iwt_directed_media.get(asset)

@@ -1,4 +1,4 @@
-# IWT Editor 0.21｜離線劇本與遊戲製作工作台
+# IWT Editor 0.22｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -279,5 +279,15 @@ Python 預檢／封包完整性、安全拒絕、原生隔離建置 Lint 與技�
 Chromium 對原畫面實際像素做對照，按 Ren’Py ImageDissolve 的時間及 ramp 混合；Ren’Py 排演使用原生 ImageDissolve。預覽或正式排演缺件／未核准素材以普通淡接代替，避免假造遮罩。候選明確私人預覽且不得包裝；減少動態、快轉／讀檔及回退遵循原轉場規則而不重播。B37 預檢辨識遮罩素材 hash。測試採合成技術色塊，非正式事件演出。
 
 `node tools/test_mask.cjs`、`python tools/test_mask_browser.py`（Chromium/Playwright）、`python tools/test_mask_engine.py <RenPy SDK 目錄>`。實際瀏覽器中途白／黑顏色及反向驗收、原生核准／候選 fallback／減動態 8 項通過。
+
+## B39｜四聲道獨立混音
+
+隔離排演使用四個獨立 mixer：music 配樂、iwt_ambience 環境、sfx 事件、iwt_detail 細節。設定可調總音量與各聲道、逐一靜音或全部靜音；靜音保留之前玩家增益，循環不因靜音重新啟動。若為舊隔離版本，首次把先前共用音效增益及靜音帶入環境／細節，之後設定彼此獨立。正式遊戲設定未更動。
+
+瀏覽器時間軸試看片有總音量與四個臨時聲道增益，乘在原作者 cue 音量上；可在漸變／播放時即時調整，不覆寫作者 cue 或觸發重播，也不儲存到劇情檔。原生玩家設定由 Ren’Py 管理，讀檔及回退不會覆蓋玩家音量；劇情自行控制的聲道目標與 fade 仍依原稿恢復。
+
+Chromium 真實音訊物件四路增益、零音量／恢復、JSON 不變及原 B27 循環重用／漸變回歸；Ren’Py 原生四路、總音量、獨立靜音、舊增益、cue 與讀回 16 項通過。均使用靜音 PCM 技術檔，沒有生成正式配樂。
+
+`python tools/test_mixer_browser.py`（Chromium/Playwright）、`python tools/test_mixer_engine.py <RenPy SDK 目錄>`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
