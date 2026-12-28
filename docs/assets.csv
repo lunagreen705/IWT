@@ -1,0 +1,36 @@
+id,類別,審核,使用,路徑,規格,場景或事件,備註
+bg_classroom,背景,待審,引擎,game/art/classroom.png,1672x941,頁邊,現有讀稿目錄也使用
+vera_01_03,立繪,待審,引擎,game/art/scarf.png,1536x1024,維拉,平常／遮掩／微笑
+vera_04_06,立繪,待審,引擎,game/art/scarf_04_06.png,1536x1024,維拉,疑惑／不滿／難過
+vera_07_08,立繪,待審,引擎,game/art/scarf_07_08.png,1254x1254,維拉,驚訝／沉思
+mila_01_03,立繪,待審,引擎,game/art/book.png,1536x1024,米拉,平常／遮掩／微笑
+mila_04_06,立繪,待審,引擎,game/art/book_04_06.png,1536x1024,米拉,疑惑／不滿／難過
+mila_07_08,立繪,待審,引擎,game/art/book_07_08.png,1254x1254,米拉,驚訝／沉思
+ink_rise,動效,待審,引擎,game/art/ink/rise.png,3460x2796,op02_room,欣喜 26 格
+ink_seek,動效,待審,引擎,game/art/ink/seek.png,4040x3164,op03_corridor,好奇 28 格
+ink_margin,動效,待審,引擎,game/art/ink/margin.png,3424x1088,頁邊第七句,琥珀色 32 格
+window_card,扉頁,待審,引擎,game/art/ink/clear-window.png,400x460,op05_return,第一章無色窗紋
+cast_overview,介面,待審,網頁,art/dos-cast.svg,1220x788,六人主場,網頁切出六個窗格
+study_glass,概念,待審,網頁,art/concept/classroom-glass.png,1672x941,頁邊,教室彩窗僅供比較
+ref_vera,參考,待審,參考,art/reference/classmate.webp,1536x1024,維拉,作者提供
+ref_mila,參考,待審,參考,art/reference/sister.webp,1536x1024,米拉,作者提供
+ref_campus,概念,待審,參考,art/concept/campus.png,1672x941,校園,場景試色
+ref_library,概念,待審,參考,art/concept/library.png,1672x941,圖書館,與舊翼場景分開審閱
+ref_dormitory,概念,待審,參考,art/concept/dormitory.png,1672x941,宿舍,場景試色
+ref_lecture,概念,待審,參考,art/concept/lecture-hall.png,1672x941,講堂,場景試色
+ref_reader,概念,待審,參考,art/design/reader-in-class.png,1672x941,教室,早期造型探索
+demo_ink,試演,待審,參考,art/point-line-plane.mp4,1280x720,點線面,無音軌
+demo_stein,試演,待審,參考,art/stein.mp4,1280x720,姊妹主場,無音軌
+bg_04b_room,背景,尚未製作,待接入,,16:9,op02_room,舊機房退鏡與暖黃檯燈
+bg_corridor,背景,尚未製作,待接入,,16:9,op03_corridor,舊書庫門縫留光並供 op05_return 回用
+cg_clear_window,事件圖,尚未製作,待接入,,16:9,op04_window,初見透明拱窗全景與扉頁分開
+amb_crt,環境音,尚未製作,待接入,,循環,op01_terminal,終端關機時退出
+sfx_keys,音效,尚未製作,待接入,,短句,op01_terminal,鍵盤停下後留白
+sfx_error09,音效,尚未製作,待接入,,單次,op01_error09,短蜂鳴
+sfx_tube,音效,尚未製作,待接入,,單次,op02_room,頭頂氣送筒撞擊
+amb_boiler,環境音,尚未製作,待接入,,循環,op02_room,拱窗前抽空並於 op05_return 恢復
+sfx_page,音效,尚未製作,待接入,,單次,op03_corridor,遠處翻頁
+bgm_old_wing,原創配樂,尚未製作,待接入,,候選,op03_corridor,由 A 比較配樂與只留環境音兩案
+sfx_glass,音效,尚未製作,待接入,,單次,op04_window,其餘聲音抽空後玻璃輕響
+sfx_bell,音效,尚未製作,待接入,,單次,op05_return,遠處熄燈預備鐘
+sfx_capsule,音效,尚未製作,待接入,,單次,op05_return,近處銅膠囊落下

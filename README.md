@@ -2,7 +2,9 @@
 
 **I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.7-study
 
-[團隊交接與當前任務](HANDOFF.md#雙組並行任務)
+另一個片名是《寫了兩遍的我》 **I Write Twice**，兩個名字都簡寫為 **IWT**。
+
+[雙組交接與當前任務](HANDOFF.md#雙組並行任務) · [技術規格與開場事件](docs/engineering.md) · [視聽素材清單](docs/assets.csv)
 
 > 我想當那個開頭的人。
 >
