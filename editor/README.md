@@ -1,4 +1,4 @@
-# IWT Editor 0.19｜離線劇本與遊戲製作工作台
+# IWT Editor 0.20｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -261,5 +261,15 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 正式遊戲／原留痕機制本身未改，正式何時顯色由總監劇本決定。
 
 `python tools/build_glass_geometry.py --check`、`node tools/test_glass.cjs`、`python tools/test_glass_browser.py`（Chromium/Playwright）、`python tools/test_glass_engine.py <RenPy SDK 目錄>`。
+
+## B37｜一鍵預檢與可驗收建置
+
+Studio 選擇劇情 JSON、新排演資料夾及 Ren’Py SDK，按「預檢＋建置＋Lint」即可完成原稿格式、有限狀態、檔案／審核及 SHA-256、原稿不變校驗、隔離建置及 Ren’Py Lint。報告另存為新排演目錄旁的 `目錄名-workflow.json`，不會覆寫既有報告、原稿或正式素材。
+
+等效 CLI：`python tools/rehearsal_workflow.py IWT-story-logic.json NewRehearsal --sdk <RenPy SDK 目錄>`。只要預檢可加 `--audit-only`（無 SDK）。若作者選擇私人測試包，額外指定全新目錄 `--package-dir NewPrivateQA`，會核對封包內腳本、素材路徑及 SHA-256、字型／授權檔、無開發資料；候選預覽不可打包。條件死路、路徑探索達一萬上限、核准文件缺失或原稿／素材中途更動時阻擋建置或打包。尚未核准的素材仍可明示缺件，不等同正式完成，報告的正式發行核定永遠為 false。
+
+Python 預檢／封包完整性、安全拒絕、原生隔離建置 Lint 與技術測試 PC ZIP 已驗。真正 04-B 及正式原型桌面 QA 沿用獨立工作流；不以僅 Lint 當作全遊戲測試。 [48 項驗收矩陣](../docs/b-acceptance-matrix.md)。
+
+`python tools/test_workflow.py [RenPy SDK 目錄]`。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

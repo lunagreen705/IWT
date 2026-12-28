@@ -18,6 +18,7 @@ with tempfile.TemporaryDirectory() as d:
         try:command('package',project=project,sdk=sdk,destination=root/'package');raise AssertionError('Unsafe package accepted')
         except ValueError:pass
     report['preview_assets']=True;manifest.write_text(json.dumps(report));reject();report['preview_assets']=False;manifest.write_text(json.dumps(report));media.write_bytes(b'changed');reject();media.write_bytes(b'fixture');(project/'game/editor_media/unknown.png').touch();reject();(project/'game/editor_media/unknown.png').unlink();(project/'game/extra.rpy').touch();reject();(project/'game/extra.rpy').unlink();report.pop('package_policy');manifest.write_text(json.dumps(report));reject()
+    assert 'rehearsal_workflow.py' in command('workflow',story=story,project=root/'fresh',sdk=sdk)[1]
     assert 'test_directed_rehearsal.py' in command('test_direction',sdk=sdk)[1]
 print('OK Studio: native play/lint/test command, approved media hash and package policy, reject candidates/extra scripts/unknown assets.')
 
