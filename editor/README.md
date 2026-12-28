@@ -1,4 +1,4 @@
-# IWT Editor 0.5｜離線劇本與遊戲製作工作台
+# IWT Editor 0.6｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -74,6 +74,15 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 
 驗收：Graph Node／Chromium、Studio 命令及打包政策測試、F3 原生試演回歸通過；使用官方 SDK 生成私人測試 PC ZIP、驗 ZIP 及 Windows/Linux 啟動檔、排除源碼和報告、Linux 解壓後 Lint 通過。尚未在有實體桌面的 Windows 電腦開啟 Tkinter 或執行 Windows 成品；不是正式 IWT 的發行版。
 
+## B23 角色資產、差分及美術規格
+
+從劇本、素材或 Studio 進入 `characters.html`；選完整 IWT 倉庫資料夾，再按「IWT 六人預設」。只引用清單中基礎立繪 ID，不會重建母圖或設定未由作者核定的身高。
+
+- 每人有基礎立繪、代碼、可選設定身高、畫面高度、腳底修正及頭像裁切，另可記錄三視圖、服裝／五官細節、標準色票、表情差分、姿勢、服裝及光影參考。
+- 可指定既有來源素材 ID，不必把單張立繪、表情圖集和三視圖混為一物。裁切以原圖像素設定，支持等分圖集格、局部透明 PNG 匯出。取色選取畫布實際有色像素；光影使用原圖透明度上的疊色試看。
+- 匯出角色規格 JSON 只保存 ID、裁切座標、色票、備註及配置；匯出 B19 構圖可傳入角色基礎圖、腳底修正與顯示高度。局部 PNG 是審稿衍生檔，不自動列入素材清單。正式差分／頭像、服裝切換接入仍待驗證。
+- 測試：現行 60 項清單及六人母圖 ID、合版格裁切、色票、光影資料、構圖輸出。離線 Chromium 實際載入六張經 Git hash 核對原圖，測試諾拉 380×380 頭像裁切及保留未定身高，以及合成圖集格、透明 PNG、JSON 往返與取色。
+
 ## 輸出限制
 
 - 生成物使用 `iwt_editor_entry` 入口及 `iwt_ed_` 前綴。不替換正式 `start`，只在總監核准後另行接入。以 Ren’Py Lint 與實際試玩確認後，才可用作故事製作。
@@ -98,6 +107,7 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - `python tools/test_directed_opening.py <SDK>`：以 04-B 原文、八鏡 cue 和現行清單建立隔離排演驗收。
 - `node tools/test_graph_editor.cjs`、`python tools/test_graph_browser.py`：節點、條件、拖曳、重新命名同步引用、缺失連線測試。
 - `python tools/test_studio.py`：離線建置/試玩命令、安全打包與素材雜湊驗證。
+- `node tools/test_character_editor.cjs`、`python tools/test_character_browser.py`：角色規格、圖集格裁切、色票、光影、透明 PNG 與 B19 設定 handoff。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

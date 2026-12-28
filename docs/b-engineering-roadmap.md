@@ -18,7 +18,7 @@
 | --- | --- | --- | --- |
 | E01 | Editor / script-editor | 優先 | 部分；B18 草稿工作台，台詞、場次、選項、JSON、草稿 RPY 匯出。正式原稿匯入與 IWT 演出欄位待做。 |
 | E02 | Editor / scene-editor | 優先 | 部分；B19 已有背景選擇、1280×720 構圖、腳底及安全區；正式 stage.rpy 鏡位待綁定。 |
-| E03 | Editor / character-editor | 優先 | 部分；B19 六人母圖、alpha 腳底、拖曳、圖層和畫面高度，表情／姿勢／服裝／頭像配置待擴。 |
+| E03 | Editor / character-editor | 優先 | 部分；B19 可見高度與腳底，B23 三視圖、細節、色票、表情、姿勢、服裝、頭像、光影及裁切配置。正式差分／服裝切換接入待做。 |
 | E04 | Editor / asset-browser | 優先 | 部分；B19 直接讀取 assets.csv，依類別、審核、用途篩選並標示缺件；不另建立資產真相來源。 |
 | E05 | Editor / timeline | 中期 | 部分；B20 頁錨點、毫秒 cue、構圖／運鏡／淡接與四聲道；B21 已可編譯隔離原生排演，正式主線待核准。 |
 | E06 | Editor / node-editor | 中期 | 已有 B22 視覺分支圖、拖曳、節點／連線編輯、條件顯示與狀態路線檢查；正式分支待作者核定。 |
@@ -32,7 +32,7 @@
 | D02 | Direction / composition | 優先 | 部分；既有姊妹縮放及站位；B19 六人同腳底等可見高，B21 原生試演可重建 alpha 腳底與圖層，正式比例待核。 |
 | D03 | Direction / transitions | 中期 | 部分；B20 淡接秒數試看、B21 隔離原生淡接；遮罩和其他效果仍待。 |
 | D04 | Direction / animation | 中期 | 部分；既有差分、顯色及動態，依故事補動作。 |
-| D05 | Direction / lighting | 中期 | 部分；明暗底圖、主場／顯色，正式照明規格待接入。 |
+| D05 | Direction / lighting | 中期 | 部分；明暗底圖、主場／顯色、B23 角色剪影透明疊色及試色規格，正式場景與照明接入待做。 |
 | D06 | Direction / effects | 後期 | 部分；ink.rpy 和 trace_art.rpy，雨雪、膠片等按場次。 |
 | G01 | Gameplay / traces | 優先 | 已有；B15 五人多重留痕，B21 獨立邏輯可指定模仿效果，正式人物節點待核定。 |
 | G02 | Gameplay / stained-glass | 優先 | 已有；cast.rpy、trace_art.rpy，主場覆寫只供示範。 |
@@ -55,7 +55,7 @@
 | T01 | Tools / asset-validator | 優先 | 已有 check_assets.py、build_catalog.py、test_assets.py。 |
 | T02 | Tools / script-validator | 優先 | 部分；verify.py、build_opening.py 和 B18 資料檢查；正式腳本 Lint 不可省。 |
 | T03 | Tools / route-validator | 優先 | 部分；B21 有限狀態探索最多一萬狀態，檢查條件死路／不可達／無收尾路徑，正式全路線待原稿。 |
-| T04 | Tools / sprite-viewer | 優先 | 部分；B19 已能檢視與定位單張透明立繪及六人同框；圖集拆格和正式差分管理待做。 |
+| T04 | Tools / sprite-viewer | 優先 | 部分；B19 單張立繪及六人同框，B23 頭像／圖集格裁切、差分來源及透明 PNG 預覽，正式差分及接入待審。 |
 | T05 | Tools / debugger | 優先 | 部分；B22 圖形路線檢查、原生 F3 旗標／留痕／頁次／聲道／cue 除錯；正式引擎除錯適配待核准。 |
 | T06 | Tools / localization | 後期 | 待做；保留繁中源稿，未決定翻譯範圍。 |
 | Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18～B21 純邏輯與離線 Chromium；B21 獨立 SDK Lint、條件、音畫 cue、存讀／回退、跨程序讀回及 04-B 72 頁試演。 |
@@ -79,4 +79,4 @@
 
 ## B23 之後：逐項補齊八大類
 
-B22 不是「48 項全部完成」的宣告。依既有優先級續做：角色資產／差分／姿勢／服裝／頭像、場景與鏡頭完整演出（震動、轉場、動作、光影、VFX）、正式音畫及動態音訊、UI／無障礙／回顧、文案與多語系、效能、Windows／Linux 成品和正式發布前驗收。維持所有原稿及藝術審核，正式章節、素材及發行決策等待總監。每輪將實作與待驗收分開標註。
+B22 不是「48 項全部完成」的宣告。B23 角色規格、差分來源與頭像裁切已實作，接續正式角色差分、服裝及姿勢配置接入，以及場景與鏡頭完整演出（震動、轉場、動作、光影、VFX）、正式音畫及動態音訊、UI／無障礙／回顧、文案與多語系、效能、Windows／Linux 成品和正式發布前驗收。維持所有原稿及藝術審核，正式章節、素材及發行決策等待總監。每輪將實作與待驗收分開標註。

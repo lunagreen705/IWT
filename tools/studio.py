@@ -56,8 +56,8 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--open',choices=['script','assets','timeline','story','graph']);args=parser.parse_args()
-    editors={'script':'index.html','assets':'assets.html','timeline':'timeline.html','story':'story.html','graph':'graph.html'}
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--open',choices=['script','assets','characters','timeline','story','graph']);args=parser.parse_args()
+    editors={'script':'index.html','assets':'assets.html','characters':'characters.html','timeline':'timeline.html','story':'story.html','graph':'graph.html'}
     if args.open:webbrowser.open((ROOT/'editor'/editors[args.open]).as_uri());return
     try:import tkinter as tk;from tkinter import ttk,filedialog,messagebox
     except ImportError:raise SystemExit('此 Python 未安裝 Tkinter。請直接開起 editor/index.html 並使用 build_rehearsal.py。')
@@ -65,7 +65,7 @@ def main():
     frame=ttk.Frame(window,padding=14);frame.pack(fill='both',expand=True)
     ttk.Label(frame,text='IWT Studio · 離線工具',font=('TkDefaultFont',16,'bold')).pack(anchor='w')
     links=ttk.Frame(frame);links.pack(fill='x',pady=8)
-    for id,text in [('script','劇本'),('assets','素材構圖'),('timeline','分鏡'),('story','條件留痕'),('graph','分支節點')]:ttk.Button(links,text=text,command=lambda key=id:webbrowser.open((ROOT/'editor'/editors[key]).as_uri())).pack(side='left',padx=3)
+    for id,text in [('script','劇本'),('assets','素材構圖'),('characters','角色設定'),('timeline','分鏡'),('story','條件留痕'),('graph','分支節點')]:ttk.Button(links,text=text,command=lambda key=id:webbrowser.open((ROOT/'editor'/editors[key]).as_uri())).pack(side='left',padx=3)
     form=ttk.Frame(frame);form.pack(fill='x');form.columnconfigure(1,weight=1)
     story,project,sdk,dest=(tk.StringVar() for _ in range(4));preview=tk.BooleanVar(value=False)
     def row(i,label,var,chooser):ttk.Label(form,text=label).grid(row=i,column=0,sticky='w',padx=4,pady=5);ttk.Entry(form,textvariable=var).grid(row=i,column=1,sticky='ew',padx=4);ttk.Button(form,text='選擇',command=chooser).grid(row=i,column=2,padx=4)
