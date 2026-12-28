@@ -2,11 +2,26 @@
 
 [美術規格與審圖狀態](../docs/art-direction.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
 
-## 0.11　／　諾拉造型試稿
+## 0.11　／　六人正式基礎立繪
+
+[![六人同框造型對照](design/approved/cast-lineup.png)](design/approved/cast-lineup.png)
+
+2026-12-29 總監拍板六張基礎立繪。每張 1024×1536 透明 PNG，原圖不改；對照圖採同圖幅、同足底線，不代表角色設定身高。正式母圖用於後續差分與頭像，尚未接入遊戲。
+
+| 角色 | 正式基礎立繪 |
+| --- | --- |
+| 諾拉 | [透明 PNG](design/approved/nora-base.png) |
+| 維拉 | [透明 PNG](design/approved/vera-base.png) |
+| 米拉 | [透明 PNG](design/approved/mila-base.png) |
+| 洛朗 | [透明 PNG](design/approved/laurent-base.png) |
+| 基甸 | [透明 PNG](design/approved/gideon-base.png) |
+| 奧蕾莉亞 | [透明 PNG](design/approved/aurelia-base.png) |
+
+## 0.11　／　諾拉早期造型參考
 
 [![諾拉平常、看鑰匙、插袋微笑](design/nora-01.png)](design/nora-01.png)
 
-依總監提供的概念圖重繪，以維拉、米拉的同場畫面校準輪廓線與表情。灰帽、黑色短髮、淺色外套與證件夾沿用原概念。這張生成稿待總監選定，未拆成透明立繪，鑰匙僅作姿勢參照。
+依總監提供的概念圖重繪，以維拉、米拉的同場畫面校準輪廓線與表情。灰帽、黑色短髮、淺色外套與證件夾沿用原概念。此為三姿研究圖，正式基礎立繪使用上方的獨立短裙版定稿。鑰匙仍作姿勢參照。
 
 ## 0.8　／　姊妹、道具與學院
 
