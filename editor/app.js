@@ -65,6 +65,18 @@
   $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;try{if(file.size>5*1024*1024)throw Error('草稿過大');const loaded=C.parse(await file.text());project=loaded;selected=project.scenes.some(s=>s.id===project.entry)?project.entry:project.scenes[0].id;preview=null;dirty=false;render();}catch(e){alert(`無法載入：${e.message}`);}finally{$('file').value='';}};
   $('save').onclick=()=>{download('IWT-editor-draft.json','application/json',JSON.stringify(project,null,2)+'\n');dirty=false;};
   $('export').onclick=()=>{const v=updateCheck();if(v.errors.length)return;if(v.warnings.length&&!confirm('仍有路徑警告，確認匯出供審核？'))return;download('iwt_editor_draft.rpy','text/plain;charset=utf-8',C.compile(project));};
+  // Manuscript is an explicitly adopted draft; no automatic edits to author source.
+  const M=window.IWTManuscript;let manuscriptCandidate=null;
+  function manuscriptChanged(){manuscriptCandidate=null;$('manuscript-adopt').disabled=true;$('manuscript-result').textContent='';}
+  $('manuscript-open').onclick=()=>{$('manuscript-dialog').showModal();manuscriptChanged();};
+  $('manuscript-cancel').onclick=()=>$('manuscript-dialog').close();
+  ['manuscript-mode','manuscript-title','manuscript-text'].forEach(id=>$(id).addEventListener('input',manuscriptChanged));
+  $('manuscript-file-btn').onclick=()=>$('manuscript-file').click();
+  $('manuscript-file').onchange=async()=>{const f=$('manuscript-file').files[0];$('manuscript-file').value='';if(!f)return;try{if(f.size>5*1024*1024)throw Error('手稿超過 5 MiB');const text=await f.text();$('manuscript-text').value=text;$('manuscript-title').value=f.name.replace(/\.[^.]+$/,'');$('manuscript-mode').value=text.replace(/^\uFEFF/,'').startsWith(M.HEADER)?'structured':'plain';manuscriptChanged();}catch(e){$('manuscript-result').textContent=e.message;}};
+  $('manuscript-template').onclick=()=>{$('manuscript-mode').value='structured';$('manuscript-text').value=M.exportText(M.paragraphs('測試範例第一頁。\n\n測試範例第二頁。','格式範例（非正篇）'));manuscriptChanged();};
+  $('manuscript-preview').onclick=()=>{manuscriptChanged();try{const raw=$('manuscript-text').value;manuscriptCandidate=$('manuscript-mode').value==='structured'?M.readText(raw):M.paragraphs(raw,$('manuscript-title').value);const p=manuscriptCandidate,v=C.validate(p);$('manuscript-result').textContent='✓ '+p.scenes.length+' 場／'+p.scenes.reduce((n,s)=>n+s.lines.length,0)+' 頁／'+p.scenes.reduce((n,s)=>n+s.choices.length,0)+' 選項\n首段：'+p.scenes[0].lines[0].text.slice(0,250)+(v.warnings.length?'\n'+v.warnings.join('\n'):'');$('manuscript-adopt').disabled=false;}catch(e){$('manuscript-result').textContent=e.message;}};
+  $('manuscript-adopt').onclick=()=>{if(!manuscriptCandidate)return;if(dirty&&!confirm('目前劇本尚未儲存，確定以匯入副本取代這個草稿？'))return;project=manuscriptCandidate;selected=project.entry;preview=null;dirty=true;$('manuscript-dialog').close();render();manuscriptChanged();};
+  $('manuscript-export').onclick=()=>{try{download('IWT-manuscript.txt','text/plain;charset=utf-8',M.exportText(project));}catch(e){alert(e.message);}};
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
 
  window.IWTWorkspaceBridge?.register({load:data=>{project=C.parse(JSON.stringify(data));selected=project.entry;preview=null;dirty=false;render();},get:()=>project,saved:()=>{dirty=false;}});

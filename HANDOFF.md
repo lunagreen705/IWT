@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B32 統一 IWT 工作區，七個獨立編輯工具直接載入及帶回對應資料，單一專案 JSON 保存劇情／演出、角色、構圖及多語系譯表；不拷貝素材或改審核，失效 cue／條件拒絕建置。正式 game/ 未改。
-- 測試結果：B31 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52396251232) 通過；[雙平台首輪 QA](https://github.com/lunagreen705/IWT/actions/runs/52396273822) 失敗：Windows mock 暫存路徑未按平台 resolve，Linux 原版選單早已移除而測試仍點擊該項。B32 修正這兩項測試，不復原舊遊戲；Node 工作區、Chromium 七工具直接往返、無外部請求通過。整庫 CI 與雙平台重驗待執行。
-- 未完成：全庫 Windows/Linux QA、正式繁中字型實機、正式主線及 A 組素材；正式接入、成品效能與完整真人試玩。工作區可繼續製作隔離劇情，無需覆寫正式原稿。
-- 下一步：A 持續正式素材；B 重跑雙平台 QA，修復實際驗收問題，逐項完成可獨立驗收的技術差距，正式遊戲與發行等待總監核定。
+- 本版變更：B33 作者手稿可直接貼上或選取 TXT／MD，純文字按空行段落轉頁且不推測角色；IWT 結構手稿可明確保存場次、入口、角色、台詞、選項及接續，預覽後作者才採用工作副本。正式 game/、原稿與素材不改。
+- 測試結果：B32 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52397033750) 通過；[Windows/Linux QA 重驗](https://github.com/lunagreen705/IWT/actions/runs/52397048245) 執行中。B33 Node 正常 LF 文本、指令字面逃脫、錯誤拒絕與實際 04-B 72 頁完全往返；Chromium 手稿預覽、採用、匯出、載入、錯誤拒絕通過。整庫 CI 待驗。
+- 未完成：正式主線、A 組核准角色差分、CG、聲音、正式遊戲接入；Windows/Linux 全庫執行、實機繁中及真人 QA。
+- 下一步：A 持續正式素材；B 追蹤雙平台 QA 與修復；逐項補足 IWT 專屬玩法可編輯適配及作者核對，維持劇本優先。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B32 七工具統一工作區與瀏覽器交換已驗；修正雙平台首輪兩項失效測試，接續重跑及技術缺口盤點。 | [開發路線](docs/b-engineering-roadmap.md)、[編輯器](editor/README.md)、[真人驗收單](docs/development.md#真人驗收單) | 一份工作區獨立保存、不竄改原稿、cue 失效阻擋建置、跨平台實際驗收才計入完成。 |
+| B 遊戲技術開發部 | 進行中 | B33 作者手稿匯入及結構格式完整往返通過；雙平台 QA 執行中，續查可獨立的 IWT 玩法適配。 | [開發路線](docs/b-engineering-roadmap.md)、[編輯器](editor/README.md)、[真人驗收單](docs/development.md#真人驗收單) | 保留作者原稿、不推測角色／分支，結構錯誤阻擋匯入，修改後的 cue／條件需重新核對。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

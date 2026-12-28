@@ -1,4 +1,4 @@
-# IWT Editor 0.15｜離線劇本與遊戲製作工作台
+# IWT Editor 0.16｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -195,5 +195,39 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - Node 與 Chromium 已測跨工具資料流、不可靜默重綁、既有構圖不覆寫、多個譯表及工作區／建置出口往返、無外部請求。各工具維持可獨立運作。跨不同作品共用模式可沿用此合約，另一遊戲的專屬資料不會被自動合併。
 
 `node tools/test_workspace.cjs`、`python tools/test_workspace_browser.py`（Chromium/Playwright）。
+
+## B33｜編劇手稿匯入與匯出
+
+劇本工作台（亦可從統一工作區開啟）新增「手稿匯入」。可貼上文字或選擇 TXT/MD；純文字將空行之間段落作為各頁旁白，保留段內文字，不擅自判斷角色、Markdown 標題、選項或改寫作品。「檢查手稿」先顯示場數、頁數、選項及首段，明確按「採用獨立草稿」才取代工作中的副本。工作區仍須帶回資料，失效演出／條件依原規則拒絕建置。
+
+「手稿匯出」保存可人工修改的 IWT 結構手稿格式，完整保存正常 LF 台詞、角色 ID、場次、選項、接續和入口；CRLF 作換行標準化。例子（非正篇）：
+
+```text
+@iwt-manuscript 1
+@title "手稿示例"
+@entry start
+
+@scene start "第一場"
+@line narrator
+示例旁白。
+@end
+@line nora
+示例台詞。
+@end
+@choice ending
+繼續。
+@end
+@end-scene
+
+@scene ending "收尾"
+@line narrator
+示例結束。
+@end
+@end-scene
+```
+
+角色代碼沿用 narrator/nora/vera/mila/laurent/gideon/aurelia；不分支的場次可用 `@next scene_id`。正文若以 @ 開頭，加上一個 @ 即可保留；缺少結尾、未知角色、重複場次、無效跳轉或選項後追加台詞會阻擋匯入。輸入格式只處理稿件，不執行任意腳本。實際 04-B 72 頁結構手稿往返比對，Node 及 Chromium 匯入／預覽／拒絕／匯出通過；正式原稿未改。
+
+`node tools/test_manuscript.cjs`、`python tools/test_manuscript_browser.py`（Chromium/Playwright）。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
