@@ -2,6 +2,8 @@
 
 **I Wonder, Too · IWT**　／　繁體中文電波系心理視覺小說　／　Ren’Py 8　／　0.7-study
 
+[團隊交接與當前任務](HANDOFF.md#雙組並行任務)
+
 > 我想當那個開頭的人。
 >
 > 不過，如果哪天剛好被我撞見了。
@@ -12,7 +14,7 @@
 
 距離鎖門還有十分鐘。我想往舊校舍去。
 
-[讀 04-B 開場](writing/opening.md) · [主角 01](docs/protagonist.md) · [史坦因姊妹與三組關係](docs/stein.md) · [學院與人物](docs/world-and-cast.md) · [片名與創作](docs/creative.md) · [點線面](docs/interface.md)
+[讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md) · [片名與創作](docs/creative.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
@@ -36,10 +38,11 @@
 
 ## 創作與製作
 
+- [諾拉的第一人稱](docs/protagonist.md) · [史坦因姊妹的對戲](docs/stein.md) · [六人框線、游標與彩窗對照圖](art/dos-cast.svg)
 - [作者的 04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) · [Ren’Py 逐段稿](game/opening.rpy)
 - [三份靈感與融合素材](writing/source-notes.md) · [五個早期方向](writing/drafts/directions.md) · [偏執狂初稿](writing/drafts/obsession.md) · [融合初稿](writing/drafts/fusion.md)
 - [0.5 舊開場](writing/drafts/opening-05.md) · [四版歷史試作](renpy/) · [美術圖錄](art/README.md)
 
 開場保留作者的字句和演出提示。現階段為讀稿與介面試作，完整場景、聲音、人物事件、分支及結局仍待製作。〈頁邊〉與開場互相獨立。
 
-接手請先讀 [最新交接](HANDOFF.md)、[開發規則](AGENTS.md) 與 [製作說明](docs/development.md)。每次更新都要同步交接，在根目錄執行 `python3 tools/verify.py`。完整字型見 [還原方式](vendor/noto/README.md) 與 [Noto 授權](game/fonts/Noto-OFL.txt)。
+接手請讀[開發規則](AGENTS.md)與[製作說明](docs/development.md)。同版小改也要更新 [HANDOFF.md](HANDOFF.md)。提交前執行 `python3 tools/verify.py` 和 `python3 tools/verify.py --base HEAD`。完整字型見 [還原方式](vendor/noto/README.md) 與 [Noto 授權](game/fonts/Noto-OFL.txt)。

@@ -80,5 +80,5 @@ def check_project(base=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", help="升版前的 Git 提交，用來比對交接摘要")
+    parser.add_argument("--base", help="本次變更前的 Git 提交，用來比對交接摘要")
     check_project(parser.parse_args().base)

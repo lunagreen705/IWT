@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1220" height="788" viewBox="0 0 1220 788" role="img" aria-labelledby="title desc">
+  <title id="title">我也想知道／六人主場與彩窗</title>
+  <desc id="desc">六組彩窗、DOS 框線和翻頁游標。諾拉的透明窗、維拉的綠色水平線、米拉的紅色正方形、洛朗的藍色天文鐘、基甸的黃色稜鏡，以及奧蕾莉亞的橙紫覆寫提案。文字為構圖標註。</desc>
+  <defs>
+    <style>
+      text { font-family: 'Noto Sans Mono CJK TC','PingFang TC','Microsoft JhengHei',monospace; fill: #e0e6e6 }
+      .id { font-size: 20px; letter-spacing: 1.5px }
+      .label { font-size: 24px; font-weight: bold }
+      .note { font-size: 18px; fill: #c0c7ca; font-weight: normal }
+      .lead { stroke: #090d12; stroke-width: 3.5; stroke-linejoin: round; fill: none }
+      .fine { stroke-width: 1.3; fill: none }
+    </style>
+    <linearGradient id="clear" x2="0" y2="1">
+      <stop stop-color="#f8fcfc"/><stop offset=".58" stop-color="#bcc6c9"/><stop offset="1" stop-color="#828f98"/>
+    </linearGradient>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#0a503e"/><stop offset=".47" stop-color="#2bd494"/><stop offset="1" stop-color="#063932"/>
+    </linearGradient>
+    <radialGradient id="red">
+      <stop stop-color="#ff6660"/><stop offset=".43" stop-color="#ad1738"/><stop offset="1" stop-color="#3e0b1c"/>
+    </radialGradient>
+    <radialGradient id="blue">
+      <stop stop-color="#afdffc"/><stop offset=".5" stop-color="#215e9d"/><stop offset="1" stop-color="#0c224a"/>
+    </radialGradient>
+    <linearGradient id="amber" x2="1" y2="1">
+      <stop stop-color="#fffca7"/><stop offset=".52" stop-color="#ffcf1d"/><stop offset="1" stop-color="#9d470e"/>
+    </linearGradient>
+    <linearGradient id="violet" x2="1" y2="1">
+      <stop stop-color="#331365"/><stop offset=".47" stop-color="#a569f0"/><stop offset="1" stop-color="#45187c"/>
+    </linearGradient>
+    <path id="arch" d="M60 8 Q9 44 9 86 V181 H111 V86 Q111 44 60 8 Z"/>
+    <clipPath id="glass"><use xlink:href="#arch"/></clipPath>
+    <g id="stone" fill="none">
+      <use xlink:href="#arch" stroke="#05080b" stroke-width="4"/>
+      <path d="M60 2 Q4 41 4 86 V186 H116 V86 Q116 41 60 2 Z M0 190 H120" stroke="#65737b" stroke-width="1.6"/>
+      <path d="M0 185 H120 M2 83 H8 M112 83 H118" stroke="#bcc7cb" stroke-width="1.7"/>
+    </g>
+    <path id="star" d="M0 -11 2 -2 9 0 2 2 0 11 -2 2 -9 0 -2 -2 Z"/>
+    <g id="frame">
+      <rect width="400" height="138" fill="#06080a" stroke="#d3dbdb" stroke-width="1.6"/>
+      <path d="M0 6 H400 M21 57 H379" stroke="#677178"/>
+      <path d="M24 86 32 93 24 100" stroke="#87939b" fill="none" stroke-width="2"/>
+    </g>
+    <g id="anchor">
+      <path fill="#9e2138" d="M-9 -9 H9 V9 H-9Z"/><path fill="#21090e" d="M-5 -5 H5 V5 H-5Z"/>
+      <path fill="#f0535a" d="M-2 -2 H2 V2 H-2Z"/>
+    </g>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 13V0H13" stroke="#b078ff" stroke-width="1.15" fill="none"/>
+    </pattern>
+    <g id="cross" fill="none" stroke="#ff983f" stroke-width="1.5">
+      <circle r="6"/><path d="M-12 0 H12 M0 -12 V12"/>
+    </g>
+  </defs>
+
+  <rect width="1220" height="788" fill="#0d1116"/>
+  <path d="M34 77 H1186 M34 307 H1186 M34 537 H1186 M34 767 H1186 M610 99 V745" stroke="#34404a"/>
+  <path d="M34 77 H103 M34 767 H103 M1117 77 H1186 M1117 767 H1186" stroke="#86959c" stroke-width="2"/>
+  <text x="34" y="50" font-size="26" font-weight="bold" letter-spacing="4">IWT</text>
+  <path d="M105 26 V54" stroke="#6c7982"/>
+  <text x="130" y="50" font-size="25" letter-spacing="3">主場與彩窗</text>
+  <text x="1186" y="48" text-anchor="end" class="note" letter-spacing="2">DOS　/　框線與翻頁游標</text>
+
+  <!-- 01　Clear leaded glass -->
+  <g transform="translate(34 96)">
+    <g clip-path="url(#glass)">
+      <use xlink:href="#arch" fill="url(#clear)"/>
+      <path d="M11 88 99 44 M11 131 112 80 M10 142 112 91 M10 188 112 137" stroke="#fff" opacity=".34" stroke-width="5"/>
+      <g class="lead">
+        <path d="M60 5 V38 M3 60 Q60 81 60 120 Q60 81 117 60 M60 120 V184 M10 122 H110 M10 163 H110"/>
+        <circle cx="60" cy="61" r="26"/>
+        <path d="M49 50 A11 11 0 0 1 71 50 A11 11 0 0 1 71 72 A11 11 0 0 1 49 72 A11 11 0 0 1 49 50Z"/>
+        <path d="M17 181 V122 Q17 102 34 90 Q51 102 51 122 V181 M69 181 V122 Q69 102 86 90 Q103 102 103 122 V181"/>
+        <path d="M34 92 V183 M86 92 V183 M10 142 H110" stroke-width="1.7"/>
+      </g>
+      <use xlink:href="#star" x="60" y="61" fill="#19242d"/>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <text xml:space="preserve" class="id" x="23" y="41">01  N.WEISS</text>
+      <text class="label" x="48" y="102">諾拉<tspan dx="21" class="note">透明</tspan></text>
+      <path d="M359 106 H377" stroke="#e4e9e8" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- 02　Horizontal mullions -->
+  <g transform="translate(636 96)">
+    <g clip-path="url(#glass)">
+      <use xlink:href="#arch" fill="url(#green)"/>
+      <path d="M60 5 37 78 H83Z M10 114 H110 V136 H10Z" fill="#079464"/>
+      <path d="M24 36 V183 M96 36 V183" stroke="#084b39" stroke-width="16"/>
+      <path d="M10 95 H110 M10 138 H110" stroke="#92f8bc" stroke-width="5"/>
+      <path d="M60 23 79 64 60 78 41 64Z M37 99 H83 V115 H37Z" fill="#39dc97"/>
+      <g class="lead">
+        <path d="M10 63 H110 M10 78 H110 M10 94 H110 M10 115 H110 M10 137 H110 M10 159 H110" stroke-width="5"/>
+        <path d="M33 31 V182 M87 31 V182 M60 5 V183 M60 23 79 64 60 78 41 64 Z"/>
+        <path d="M19 46 V181 M101 46 V181" stroke-width="1.5"/>
+      </g>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <text xml:space="preserve" class="id" x="23" y="41">02  V.STEIN</text>
+      <text class="label" x="48" y="102">維拉<tspan dx="21" class="note">堅定意志</tspan></text>
+      <path d="M0 134 H400" stroke="#39b87e" stroke-width="4"/>
+      <path d="M341 105 H378" stroke="#50da98" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- 03　Nested square cuts -->
+  <g transform="translate(34 326)">
+    <g clip-path="url(#glass)">
+      <use xlink:href="#arch" fill="url(#red)"/>
+      <path fill="#a81a34" d="M60 5 85 53 58 41 35 53Z M8 152 H112 L84 177 H36Z"/>
+      <path d="M24 37 H96 V58 H24Z M24 150 H96 V174 H24Z" class="lead"/>
+      <path d="M60 0 V59 M60 148 V182 M7 26 H113 M8 164 H112 M7 101 H112" class="lead"/>
+      <g fill="url(#red)" stroke="#140911" stroke-width="5">
+        <rect x="12" y="55" width="96" height="96"/>
+        <rect x="24" y="67" width="72" height="72"/>
+        <rect x="36" y="79" width="48" height="48"/>
+        <rect x="46" y="89" width="28" height="28"/>
+      </g>
+      <path d="M13 56 46 89 M107 56 74 89 M13 150 46 117 M107 150 74 117" class="lead"/>
+      <path d="M18 145H102V61 M31 133V73H89 M42 121H78" stroke="#fd5653" class="fine"/>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <rect x="2" y="2" width="396" height="134" fill="none" stroke="#8e2033" stroke-width="6"/>
+      <rect x="9" y="9" width="382" height="120" fill="none" stroke="#c33848" stroke-width="2"/>
+      <use xlink:href="#anchor" x="9" y="9"/><use xlink:href="#anchor" x="391" y="9"/>
+      <use xlink:href="#anchor" x="9" y="129"/><use xlink:href="#anchor" x="391" y="129"/>
+      <text xml:space="preserve" class="id" x="23" y="41">03  M.STEIN</text>
+      <text class="label" x="48" y="102">米拉<tspan dx="21" class="note">憤怒</tspan></text>
+      <rect x="360" y="88" width="17" height="17" fill="#eb4753"/>
+    </g>
+  </g>
+
+  <!-- 04　An astrolabe inside the square terminal -->
+  <g transform="translate(636 326)">
+    <g clip-path="url(#glass)">
+      <use xlink:href="#arch" fill="url(#blue)"/>
+      <path class="lead" d="M60 6 V184 M8 102 H112 M10 47 110 157 M10 157 110 47 M12 171 Q60 129 108 171"/>
+      <g transform="translate(60 102)">
+        <circle r="48" fill="url(#blue)" stroke="#060e1c" stroke-width="4"/>
+        <circle r="42" stroke="#88c7f6" fill="none" stroke-dasharray="1.3 4.2" stroke-width="5"/>
+        <circle r="36" stroke="#101c31" fill="none" stroke-width="5"/>
+        <circle r="35" stroke="#bfe0ff" class="fine"/>
+        <circle r="25" stroke="#0a1c31" stroke-width="6" fill="none" stroke-dasharray="6 3.82"/>
+        <circle r="19" stroke="#1b457d" stroke-width="5" fill="none"/>
+        <ellipse rx="36" ry="15" stroke="#dce9ff" class="fine" transform="rotate(-28)"/>
+        <path d="M-29 0 H29 M0 -29 V29" stroke="#96b9dd"/>
+        <path d="M-19 -17 0 0 18 -34" stroke="#0a1822" stroke-width="3" fill="none"/>
+        <circle r="5" fill="#e7f7ff" stroke="#0c2542" stroke-width="2"/>
+      </g>
+      <use xlink:href="#star" x="60" y="34" fill="#ceeaff"/>
+      <use xlink:href="#star" x="60" y="167" fill="#77b5ef"/>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <g fill="none" stroke="#479aef" stroke-width="2">
+        <path d="M4 103 A33 33 0 0 1 37 136 M5 117 A18 18 0 0 1 23 135 M397 70 A62 62 0 0 1 335 8 M397 46 A38 38 0 0 1 359 8"/>
+        <path d="M5 110 A25 25 0 0 1 30 135 M396 58 A50 50 0 0 1 346 8" stroke-width="6" stroke-dasharray="1.5 5"/>
+      </g>
+      <text xml:space="preserve" class="id" x="23" y="41">04  T.LAURENT</text>
+      <text class="id" x="221" y="41" style="fill:#8bc6ff">00:00:07</text>
+      <text class="label" x="48" y="102">洛朗<tspan dx="21" class="note">希望</tspan></text>
+      <circle cx="368" cy="97" r="10" stroke="#78b9ff" fill="none" stroke-width="2"/>
+      <circle cx="368" cy="97" r="5" stroke="#87c8ff" fill="none" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- 05　Cracked prism and a sudden stop -->
+  <g transform="translate(34 556)">
+    <g clip-path="url(#glass)" stroke="#141110" stroke-width="3" stroke-linejoin="round">
+      <use xlink:href="#arch" fill="url(#amber)"/>
+      <path d="M60 5 33 57 57 49 71 90 79 28Z M9 103 45 134 22 178Z" fill="#f4de49"/>
+      <path d="M84 34 72 95 119 56Z M17 74 54 84 41 26Z M47 189 66 139 77 165 111 181Z" fill="#ab5a0b"/>
+      <path d="M112 62 66 114 110 93 87 136 111 175Z M10 102 40 97 7 49Z M23 180 64 142 43 184Z" fill="#fcf7ce"/>
+      <path d="M30 154 59 53 98 159Z" fill="url(#amber)" stroke-width="5"/>
+      <path d="M40 145 59 82 85 149Z" fill="#493319"/>
+      <path d="M61 104 77 142 50 137Z" fill="#fff365"/>
+      <path d="M-2 106 58 83 45 100 127 53 M110 185 57 137 70 162 6 126" fill="none"/>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <path id="bend" d="M1 113 V138 H103 L121 123 115 138 H284 L309 111 304 131 331 110 319 138 H400 V87 M224 1 H298 L312 21 311 0 H356 L398 36 V2" fill="none" stroke="#ffe058" stroke-width="2.8"/>
+      <use xlink:href="#bend" transform="translate(4 -5)" opacity=".32"/>
+      <path d="M380 2 399 2 399 20Z M0 118 0 138 13 138Z" fill="#ffcf34"/>
+      <text xml:space="preserve" class="id" x="23" y="41">05  G.VOSS</text>
+      <text class="label" x="48" y="102">基甸<tspan dx="21" class="note">恐懼</tspan></text>
+      <path d="M368 85 380 106 H356Z" fill="#ffe65b"/>
+    </g>
+  </g>
+
+  <!-- 06　Study only. The overwrite has no assigned dialogue. -->
+  <g transform="translate(636 556)">
+    <g clip-path="url(#glass)">
+      <use xlink:href="#arch" fill="#411358"/>
+      <g stroke="#1c0c24" stroke-width="3" stroke-linejoin="round">
+        <path d="M61 4 32 38 62 88 92 43Z M4 48 57 91 28 134 7 102Z M113 62 67 98 115 174Z M4 183 48 136 65 187Z" fill="#fb7c29"/>
+        <path d="M40 25 62 64 65 7Z M75 98 112 60 89 49Z M24 109 7 145 43 136Z M45 151 92 116 79 173Z" fill="#ffad38"/>
+        <path d="M29 7 17 52 83 132 110 175 93 184 35 121Z M100 9 49 97 33 190 49 176 60 103Z" fill="url(#violet)"/>
+        <path d="M9 61 25 80 6 120Z M113 92 75 109 115 155Z M7 182 75 162 56 181Z" fill="#d04618"/>
+        <path d="M25 73 59 51 94 77 85 121 49 156 30 120Z" fill="#722299"/>
+        <path d="M41 83 71 65 81 103 54 135Z" fill="#ff7621"/>
+      </g>
+      <path d="M88 25 C-18 57 27 184 83 136 S68 49 44 89 M107 155 Q17 116 61 92 Q97 115 33 176 M51 33 C124 36 94 147 62 165" fill="none" stroke="#250e3e" stroke-width="12"/>
+      <path d="M88 25 C-18 57 27 184 83 136 S68 49 44 89 M107 155 Q17 116 61 92 Q97 115 33 176 M51 33 C124 36 94 147 62 165" fill="none" stroke="#ab60ed" stroke-width="5" stroke-dasharray="77 8"/>
+    </g>
+    <use xlink:href="#stone"/>
+    <g transform="translate(150 27)">
+      <use xlink:href="#frame"/>
+      <path d="M0 0 H400 V138 H0Z M14 16 H386 V122 H14Z" fill-rule="evenodd" fill="url(#grid)"/>
+      <path d="M12 0 V138 M0 125 H400 M389 0 V138 M0 13 H400" stroke="#b96ef9" stroke-width="1.2" opacity=".9"/>
+      <path d="M1 62 V1 H81 M298 137 H400 V69" fill="none" stroke="#f38b3f" stroke-width="2"/>
+      <use xlink:href="#cross" x="12" y="13"/><use xlink:href="#cross" x="389" y="125"/>
+      <text xml:space="preserve" class="id" x="23" y="41">06  A.WEBER</text>
+      <text class="note" x="376" y="41" text-anchor="end" style="fill:#e5b6ff">覆寫提案</text>
+      <text class="label" x="48" y="102">奧蕾莉亞<tspan dx="21" class="note">愛與佔有</tspan></text>
+      <path d="M321 101 H363 M321 90 H363" stroke="#8961b1" opacity=".55" stroke-width="5" stroke-dasharray="7 4"/>
+      <path d="M317 96 H372" stroke="#ff9735" stroke-width="2.3"/>
+      <path d="M361 83 H369 V108 H361Z" fill="#ffa245"/>
+      <path d="M369 83 H377 V108 H369Z" fill="#b672f9"/>
+    </g>
+  </g>
+</svg>
