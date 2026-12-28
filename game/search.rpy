@@ -53,10 +53,10 @@ screen iwt_overlay():
     use iwt_trial_header("深夜    /    圖紙對照", "W-17    /    A.WEBER")
     text "舊翼西側立面圖" size 32 pos (81, 119)
     hbox:
-        pos (676, 115)
+        pos (526, 119)
         spacing 8
         for mode, caption in (("old", "原圖"), ("new", "修訂圖"), ("both", "疊圖")):
-            textbutton caption style "iwt_small" xsize 168 action [SetScreenVariable("view", mode), SetScreenVariable("hint", "")]
+            textbutton caption style "iwt_small" xsize 168 selected (view == mode) action [SetScreenVariable("view", mode), SetScreenVariable("hint", "")]
     fixed:
         pos (83, 210)
         xysize (1114, 300)

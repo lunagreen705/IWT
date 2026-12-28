@@ -14,7 +14,7 @@ from check_assets import check_ogg
 from fonts import NAME
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "archive audio cast catalog expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein traces".split()
+MODULES = "archive audio cast catalog expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein trace_art traces".split()
 
 
 def resources():

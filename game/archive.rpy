@@ -2,6 +2,8 @@
 init python:
     def iwt_begin(mode):
         store.iwt_mode = mode
+        store.iwt_current_card = None
+        store.iwt_day_waited = None
         store._autosave = (mode == "story")
         store.iwt_epoch = renpy.get_game_runtime()
         store.iwt_times = ()
@@ -102,6 +104,9 @@ init python:
             "黃昏 ／ 檢索結果": "iwt_resume_result",
             "深夜 ／ 舊翼": "iwt_night",
             "深夜 ／ 圖紙對照": "iwt_resume_overlay",
+            "深夜 ／ 借閱卡背面": "iwt_recall",
+            "深夜 ／ 回想": "iwt_resume_memory",
+            "翌晨 ／ 隨身筆記": "iwt_morning",
             "試玩結束": "iwt_resume_end",
         }.get(title)
 

@@ -94,6 +94,7 @@ screen iwt_studies():
     use iwt_stein_selector
     textbutton "學院與時段" style "iwt_small" xsize 214 pos (741,118) action ShowMenu("iwt_dispatch")
     textbutton "04-B 排演台" style "iwt_small" xsize 214 pos (969,118) action ShowMenu("iwt_rehearse")
+    textbutton "留痕    /    借閱卡背面" style "iwt_option" xsize 442 pos (741,183) action Start("iwt_trace_study")
     textbutton "六人主場與口氣" style "iwt_small" xsize 251 pos (880, 555) action ShowMenu("iwt_cast")
     use iwt_back
 
@@ -111,7 +112,7 @@ screen iwt_pause():
         textbutton "系統設定" style "iwt_option" action ShowMenu("preferences")
         textbutton "回主選單" style "iwt_option" action MainMenu(confirm=iwt_mode == "story", save=False)
         textbutton "離開遊戲" style "iwt_option" action Quit(confirm=True)
-    add Transform(iwt_card(), alpha=0.12) pos (734, 122)
+    use iwt_trace_window(quiet=True)
     vbox:
         pos (709, 215)
         spacing 10

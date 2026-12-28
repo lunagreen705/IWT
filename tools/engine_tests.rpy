@@ -161,6 +161,9 @@ testcase iwt_opening:
     assert eval FileLoadable(2, page=1) timeout 3.0
     click "返回"
     click "收起來"
+    click "翻開筆記"
+    assert screen "iwt_morning" timeout 3.0
+    assert eval (not iwt_traces and "window" not in iwt_clues)
     click "回主選單"
     click "讀取進度"
     click id "slot_2"
@@ -187,3 +190,108 @@ testcase iwt_original:
     assert screen "iwt_pause" timeout 3.0
     click "回主選單"
     assert screen "main_menu" timeout 5.0
+
+# One natural route per person, including the alternate way to hear Vera.
+testcase iwt_single_trace:
+    parameter person = ["vera", "mila", "laurent", "gideon", "aurelia"]
+    click "獨立試演"
+    click "借閱卡背面"
+    assert screen "iwt_card_index" timeout 3.0
+    assert eval (not iwt_traces and iwt_mode == "demo")
+    click id ("card_" + person)
+    assert screen "iwt_memory" timeout 3.0
+    assert eval (iwt_current_card == person and not iwt_traces)
+    click id "imitate"
+    assert screen "iwt_night" timeout 3.0
+    assert eval (iwt_traces == (person,))
+    assert text (iwt_stay_lines[person])
+    screenshot ("night_" + person)
+    click id "stay"
+    assert screen "iwt_overlay" timeout 3.0
+    click "疊圖"
+    click id "pane_5"
+    click "翻開筆記"
+    assert screen "iwt_morning" timeout 3.0
+    assert eval (renpy.get_displayable("iwt_morning", "note_" + person).get_all_text() == iwt_cards[person]["note"])
+    click "回主選單"
+    assert screen "main_menu" timeout 4.0
+
+testcase iwt_layers:
+    click "新遊戲"
+    advance until screen "iwt_chapter_one" timeout 48.0
+    click "進入試玩"
+    click "等一下"
+    click "抄下圖號"
+    click "帶入圖號"
+    click "檢索"
+    click "調出兩版圖紙"
+    assert text "再一分鐘就好" timeout 3.0
+    assert eval (iwt_last_auto == "night") timeout 5.0
+    click "翻看借閱卡"
+    click "放回借閱卡"
+    assert screen "iwt_night" timeout 3.0
+    assert eval (iwt_traces == ("vera",))
+    click "翻看借閱卡"
+    click id "card_mila"
+    assert eval (iwt_current_card == "mila") timeout 3.0
+    click id "put_back"
+    assert screen "iwt_night" timeout 3.0
+    assert eval (iwt_traces == ("vera",))
+    click "翻看借閱卡"
+    click id "card_mila"
+    click id "imitate"
+    assert text "你也想知道下一頁" timeout 3.0
+    assert eval (iwt_traces == ("vera","mila"))
+    keysym "rollback"
+    assert screen "iwt_memory" timeout 3.0
+    assert eval (iwt_traces == ("vera",) and iwt_current_card == "mila")
+    click id "imitate"
+    click "翻看借閱卡"
+    click id "card_laurent"
+    click id "imitate"
+    assert text "請容我再查一筆" timeout 3.0
+    click "翻看借閱卡"
+    click id "card_gideon"
+    click id "imitate"
+    assert text "數字對不上" timeout 3.0
+    click "翻看借閱卡"
+    screenshot "cards"
+    click id "card_aurelia"
+    screenshot "recall"
+    click id "imitate"
+    assert text "我們一起看完吧" timeout 3.0
+    assert eval (iwt_traces == ("vera","mila","laurent","gideon","aurelia"))
+    screenshot "five"
+    click "選單"
+    click "儲存進度"
+    click id "slot_3"
+    assert eval FileLoadable(3, page=1) timeout 3.0
+    pause 0.25
+    click "返回"
+    click "翻看借閱卡"
+    click id "card_mila"
+    click id "imitate"
+    assert text "你也想知道下一頁" timeout 3.0
+    assert eval (iwt_traces == ("vera","laurent","gideon","aurelia","mila"))
+    screenshot "five_mila"
+    keysym "rollback"
+    assert screen "iwt_memory" timeout 3.0
+    assert eval (iwt_traces == ("vera","mila","laurent","gideon","aurelia"))
+    click id "put_back"
+    assert text "我們一起看完吧" timeout 3.0
+    click id "stay"
+    click "疊圖"
+    screenshot "five_overlay"
+    click id "pane_5"
+    assert eval ("window" in iwt_clues) timeout 3.0
+    click "翻開筆記"
+    assert screen "iwt_morning" timeout 3.0
+    assert eval (iwt_phase == "翌晨" and len(iwt_traces) == 5)
+    assert eval (all(renpy.get_displayable("iwt_morning","note_" + k).get_all_text() == iwt_cards[k]["note"] for k in iwt_traces))
+    screenshot "notebook"
+    click "回主選單"
+    click "新遊戲"
+    assert screen "iwt_read" timeout 3.0
+    assert eval (not iwt_traces and not iwt_clues and iwt_current_card is None)
+    run MainMenu(confirm=False, save=False)
+    assert screen "main_menu" timeout 3.0

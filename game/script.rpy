@@ -1,7 +1,7 @@
 # I Wonder, Too ｜ 我也想知道
 # 主線與獨立試演。歷版試作在 renpy/，保留各自的儲存空間。
 define config.name = "我也想知道 ／ I Wonder, Too"
-define config.version = "0.10-study"
+define config.version = "0.11-study"
 define config.screen_width = 1280
 define config.screen_height = 720
 define config.save_directory = "IWT-Archive-08"

@@ -10,6 +10,7 @@ from check_handoff import verify_handoff
 from check_ink import check_ink
 from check_stein import check_stein
 from check_runtime import check_runtime
+from check_traces import check_traces
 from build_catalog import verify_catalog
 from fonts import NAME, FULL, FONTDIRS, original
 from build_opening import ROOT, TARGET, passages, render
@@ -72,6 +73,7 @@ def check_project(base=None):
     check_ink(check, cues)
     check_stein(check)
     check_runtime(check)
+    check_traces(check)
     verify_catalog(ROOT)
     for doc in [*ROOT.rglob("*.md"), *ROOT.glob("web/*.html")]:
         src = doc.read_text(encoding="utf-8")
