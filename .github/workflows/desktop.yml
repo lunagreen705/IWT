@@ -1,4 +1,4 @@
-name: Windows 桌面驗收
+name: Windows 與 Linux 桌面驗收
 on:
   workflow_dispatch:
   push:
@@ -9,27 +9,80 @@ permissions:
 
 jobs:
   desktop:
-    runs-on: windows-2025
-    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            platform: windows
+          - os: ubuntu-latest
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
     env:
       PYTHONUTF8: "1"
       SDL_AUDIO_DRIVER: dummy
-      RENPY_RENDERER: angle2
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: 檢查交接和資產
+      - name: 核對交接、素材與效能
+        shell: bash
         run: |
+          set -e
           python tools/verify.py
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python tools/test_assets.py
-      - name: 下載 Ren’Py 8.6.2 並核對 SHA-256
+          node tools/benchmark_editor.cjs
+          python tools/test_alpha_cache.py --real-source .
+      - name: 下載及核對 SDK（Windows）
+        if: matrix.platform == 'windows'
+        shell: pwsh
         run: |
           $archive = Join-Path $env:RUNNER_TEMP "sdk.tar.bz2"
           curl.exe --fail --location --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o $archive
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           if ((Get-FileHash -Path $archive -Algorithm SHA256).Hash -ne "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406") { throw "SDK verification failed" }
           tar.exe -xf $archive -C $env:RUNNER_TEMP
-      - name: 執行 SDK 與解壓版 IWT.exe
+      - name: 下載及核對 SDK（Linux）
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$RUNNER_TEMP/sdk.tar.bz2"
+          echo "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406  $RUNNER_TEMP/sdk.tar.bz2" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/sdk.tar.bz2" -C "$RUNNER_TEMP"
+      - name: 正式原型 SDK 及解壓版 Windows QA
+        if: matrix.platform == 'windows'
+        env:
+          RENPY_RENDERER: angle2
+        shell: pwsh
         run: python tools/test_engine.py "$env:RUNNER_TEMP/renpy-8.6.2-sdk" --pc "$env:RUNNER_TEMP/out"
+      - name: 正式原型 SDK 及解壓版 Linux QA
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -e
+          xvfb-run -a -s "-screen 0 1920x1080x24" python tools/test_engine.py "$RUNNER_TEMP/renpy-8.6.2-sdk" --pc "$RUNNER_TEMP/out" --audio
+      - name: 原生隔離編輯器與私人排演包（雙平台）
+        shell: bash
+        env:
+          RENPY_RENDERER: ${{ matrix.platform == 'windows' && 'angle2' || 'gl2' }}
+        run: |
+          set -e
+          sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
+          python tools/test_story_engine.py "$sdk"
+          python tools/test_directed_rehearsal.py "$sdk"
+          python tools/test_directed_opening.py "$sdk"
+          python tools/test_rehearsal_ui.py "$sdk"
+          python tools/test_localization_engine.py "$sdk"
+          python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
+          python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
+      - name: 保存私有驗收包（非正式發行）
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: iwt-private-qa-${{ matrix.platform }}
+          path: |
+            ${{ runner.temp }}/out/*-pc.zip
+            ${{ runner.temp }}/editor-out/*-pc.zip
+          if-no-files-found: error
+          retention-days: 7

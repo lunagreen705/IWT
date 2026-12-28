@@ -34,6 +34,13 @@ style iwt_rehearsal_button_text:
 style iwt_rehearsal_small is iwt_rehearsal_button
 style iwt_rehearsal_small_text is iwt_rehearsal_button_text:
     size 18
+style iwt_rehearsal_scroll:
+    bar_vertical True
+    bar_invert True
+    base_bar Solid("#2a342c")
+    thumb Solid("#b8b39c")
+    hover_thumb Solid("#f4e6b2")
+    unscrollable "hide"
 
 screen iwt_rehearsal_header(title):
     add Solid("#101511")
@@ -131,8 +138,9 @@ screen iwt_rehearsal_history():
     predict False
     use iwt_rehearsal_header("閱讀紀錄")
     viewport:
+        id "ed_history_scroll"
         pos (85, 178)
-        xysize (1110, 450)
+        xysize (1084, 450)
         mousewheel True
         draggable True
         vbox:
@@ -143,6 +151,11 @@ screen iwt_rehearsal_history():
                 text renpy.filter_text_tags(item.what,allow={"alt","noalt","rt","rb"}) substitute False font iwt_directed_font size 23 xmaximum 1040
             if not _history_list:
                 text "尚無閱讀紀錄" font iwt_directed_font size 22 color "#9a9e96"
+    vbar:
+        style "iwt_rehearsal_scroll"
+        pos (1175,180)
+        xysize (20,450)
+        value YScrollValue("ed_history_scroll")
     textbutton "返回" id "ed_history_back" style "iwt_rehearsal_button" pos (1050,650) action Return()
     key "game_menu" action Return()
 
@@ -150,8 +163,9 @@ screen iwt_rehearsal_review():
     tag menu
     use iwt_rehearsal_header("排演回顧｜已讀內容")
     viewport:
+        id "ed_review_scroll"
         pos (85,180)
-        xysize (1110,450)
+        xysize (1084,450)
         mousewheel True
         draggable True
         vbox:
@@ -170,6 +184,11 @@ screen iwt_rehearsal_review():
                     textbutton asset id ("ed_review_music_"+asset) style "iwt_rehearsal_small" action Play("iwt_ed_review",iwt_directed_media_path(asset))
             if not persistent.iwt_directed_seen_lines and not persistent.iwt_directed_seen_cg and not persistent.iwt_directed_seen_music:
                 text "尚無回顧內容；開始排演後解鎖。" font iwt_directed_font size 20 color "#a0a89d"
+    vbar:
+        style "iwt_rehearsal_scroll"
+        pos (1175,180)
+        xysize (20,450)
+        value YScrollValue("ed_review_scroll")
     textbutton "停止聆聽" id "ed_review_stop" style "iwt_rehearsal_small" pos (850,650) action Stop("iwt_ed_review")
     textbutton "返回" id "ed_review_exit" style "iwt_rehearsal_button" pos (1050,650) action [Stop("iwt_ed_review"),Return()]
     key "game_menu" action [Stop("iwt_ed_review"),Return()]
@@ -178,8 +197,9 @@ screen iwt_rehearsal_review_lines(scene):
     tag menu
     use iwt_rehearsal_header(iwt_ui_literal(iwt_directed_review_scenes.get(scene,scene)))
     viewport:
+        id "ed_review_lines_scroll"
         pos (85,180)
-        xysize (1110,450)
+        xysize (1084,450)
         mousewheel True
         draggable True
         vbox:
@@ -188,6 +208,11 @@ screen iwt_rehearsal_review_lines(scene):
                 if pair[0]==scene and pair in persistent.iwt_directed_seen_lines:
                     text iwt_ui_literal(value[0]) substitute False font iwt_directed_font size 19 color "#c4b48b"
                     text iwt_ui_literal(value[1]) substitute False font iwt_directed_font size 23 xmaximum 1040
+    vbar:
+        style "iwt_rehearsal_scroll"
+        pos (1175,180)
+        xysize (20,450)
+        value YScrollValue("ed_review_lines_scroll")
     textbutton "回顧目錄" id "ed_review_back" style "iwt_rehearsal_button" pos (1000,650) action ShowMenu("iwt_rehearsal_review")
     key "game_menu" action ShowMenu("iwt_rehearsal_review")
 

@@ -342,20 +342,43 @@ init python:
         renpy.hide("iwt_directed_fx")
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
 
+    def iwt_directed_panel_height(what, portrait, large):
+        # Conservative width estimate only sizes the panel; the native viewport
+        # handles actual glyph layout and arbitrarily longer lines.
+        import unicodedata
+        size = 35 if large else 31
+        width = 850 if portrait else 990
+        capacity = max(1, int(width / (size * .58)))
+        rows = sum(max(1, (sum(2 if unicodedata.east_asian_width(c) in ("W","F","A") else 1 for c in row)+capacity-1)//capacity) for row in str(what).split("\n"))
+        return max(188, min(520, 100+rows*(size+11)))
+
+    def iwt_directed_scroll_id():
+        scene, line = iwt_directed_page or ("unbound",0)
+        return "ed_dialogue_scroll_%s_%d" % (scene,line)
+
     iwt_directed_codes = {"nora": "N.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
 
 screen iwt_directed_say(who, what, actor_key="narrator"):
     $ portrait = iwt_directed_portrait(actor_key)
+    $ panel_height = iwt_directed_panel_height(what,portrait,persistent.iwt_directed_large_text)
+    $ scroll_id = iwt_directed_scroll_id()
+    $ text_width = 850 if portrait else 990
+    $ text_left = 246 if portrait else 110
     # Scope each timer to the current native say interaction and saved cue ID.
     for cue in iwt_directed_current():
         if cue["at"] > 0 and cue["id"] not in iwt_directed_fired:
             timer (cue["at"]/1000.) action Function(iwt_directed_fire, cue["id"])
+    # Preserve the original trace shapes, but lift the lower strip above the
+    # reading panel so no trace line crosses body text or the scroll thumb.
+    if iwt_logic_traces:
+        add Transform(IwtTraceFrame(iwt_logic_traces),crop=(0,0,1280,180)) pos (0,0)
+        add Transform(IwtTraceFrame(iwt_logic_traces),crop=(0,560,1280,100)) pos (0,620-panel_height)
     window:
         id "window"
-        pos (0, 532)
+        pos (0, 720-panel_height)
         xanchor 0
         yanchor 0
-        xysize (1280, 188)
+        xysize (1280, panel_height)
         padding (0, 0)
         margin (0, 0)
         background Solid("#060707")
@@ -363,19 +386,30 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
             pos (0, 0)
             xanchor 0
             yanchor 0
-            xysize (1280, 188)
+            xysize (1280, panel_height)
             add Solid("#e1e1e1") pos (0, 0) xysize (1280, 2)
             if portrait:
                 add Solid("#e1e1e1") pos (36, 24) xysize (142, 142)
                 add Solid("#080808") pos (37, 25) xysize (140, 140)
                 add portrait pos (40, 28)
             if who:
-                text who id "who" font iwt_directed_font size 24 color "#e1e1e1" pos ((208 if portrait else 75), 22)
-            text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos ((400 if portrait else 275), 26)
+                text who id "who" font iwt_directed_font size (20 if len(str(who))>25 else 24) color "#e1e1e1" xmaximum 700 pos ((208 if portrait else 75), 22)
+            text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos (1100,26) xanchor 1
             text ">" font iwt_directed_font size 32 color "#a1a9a6" pos ((208 if portrait else 76), 68)
-            text what id "what" font iwt_directed_font size (35 if persistent.iwt_directed_large_text else 31) color "#ffffff" xmaximum (970 if portrait else 1080) pos ((246 if portrait else 110), 66) language "unicode"
-    if iwt_logic_traces:
-        add IwtTraceFrame(iwt_logic_traces)
+            viewport:
+                id scroll_id
+                pos (text_left, 66)
+                xysize (text_width,panel_height-92)
+                mousewheel "change"
+                draggable True
+                arrowkeys True
+                text what id "what" font iwt_directed_font size (35 if persistent.iwt_directed_large_text else 31) color "#ffffff" xmaximum text_width language "unicode"
+            vbar:
+                style "iwt_rehearsal_scroll"
+                value YScrollValue(scroll_id)
+                pos (1110,66)
+                xysize (20,panel_height-92)
+                unscrollable "hide"
     key "K_F3" action ToggleScreen("iwt_directed_debug")
     textbutton "下一句" id "ed_next" text_font iwt_directed_font action Return() pos (1142, 674)
     hbox:
@@ -395,11 +429,24 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
     key "game_menu" action ShowMenu("iwt_rehearsal_pause")
 
 screen choice(items):
-    vbox:
-        pos (90, 340)
-        spacing 12
-        for item in items:
-            textbutton item.caption action item.action text_font iwt_directed_font text_size 27
+    $ top = 180 if len(items)>4 else 310
+    viewport:
+        id "ed_choice_scroll"
+        pos (90,top)
+        xysize (1060,690-top)
+        mousewheel True
+        draggable True
+        arrowkeys True
+        vbox:
+            spacing 12
+            for item in items:
+                textbutton item.caption action item.action style "iwt_rehearsal_button" text_size 27 xsize 1040 text_xmaximum 1000
+    vbar:
+        style "iwt_rehearsal_scroll"
+        pos (1160,top)
+        xysize (20,690-top)
+        value YScrollValue("ed_choice_scroll")
+        unscrollable "hide"
 
 label after_load:
     $ iwt_directed_restore()

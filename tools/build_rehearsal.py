@@ -1,6 +1,7 @@
 """Build a NEW isolated IWT Ren'Py rehearsal project (never the production game/)."""
 import argparse
 import csv
+from collections import OrderedDict
 import hashlib
 import json
 from pathlib import Path
@@ -18,8 +19,8 @@ def paeth(a,b,c):
     return a if pa<=pb and pa<=pc else b if pb<=pc else c
 
 
-def alpha_bounds(path, threshold=24, crop=None):
-    """PNG 8-bit direct RGBA or opaque RGB, non-interlaced; optionally clip to source crop."""
+def decode_png_alpha(path):
+    """Decode a bounded PNG once, retaining only its alpha plane."""
     data=Path(path).read_bytes()
     if data[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError('不是 PNG')
     offset=8;chunks=[];w=h=0;color=None;transparent=False
@@ -34,32 +35,65 @@ def alpha_bounds(path, threshold=24, crop=None):
         elif typ==b'IEND':break
     if not w or not h or not chunks:raise ValueError('PNG 沒有圖像資料')
     if color==2 and transparent:raise ValueError('RGB tRNS 裁切尚不支援，請用 RGBA PNG')
-    crop=crop or {'x':0,'y':0,'w':w,'h':h};cx,cy,cw,ch=(crop[k] for k in ('x','y','w','h'))
-    if not all(isinstance(v,int) and not isinstance(v,bool) for v in (cx,cy,cw,ch)) or min(cx,cy)<0 or min(cw,ch)<1 or cx+cw>w or cy+ch>h:raise ValueError('裁切超出原始像素')
     step=w*(4 if color==6 else 3)+1;expected=h*step;dec=zlib.decompressobj();raw=dec.decompress(b''.join(chunks),expected+1)
     if len(raw)!=expected or not dec.eof or dec.unconsumed_tail:raise ValueError('PNG 資料大小不符')
-    if color==2:return dict(w=cw,h=ch,left=0,top=0,right=cw,bottom=ch,anchorX=cw/2,anchorY=ch)
-    prev=bytearray(w);left=cw;right=-1;top=ch;bottom=-1;rows=[]
+    if color==2:return w,h,None
+    prev=bytearray(w);plane=bytearray(w*h)
     for y in range(h):
         start=y*step;kind=raw[start];row=bytearray(raw[start+4:start+step:4]);a=0
         if kind not in (0,1,2,3,4):raise ValueError('不支援 PNG 濾波')
-        if kind:
+        if kind==2:
+            row=bytearray((v+b)&255 for v,b in zip(row,prev))
+        elif kind:
             for x in range(w):
                 b=prev[x];c=prev[x-1] if x else 0
-                add=a if kind==1 else b if kind==2 else (a+b)//2 if kind==3 else paeth(a,b,c)
+                add=a if kind==1 else (a+b)//2 if kind==3 else paeth(a,b,c)
                 a=row[x]=(row[x]+add)&255
-        if cy<=y<cy+ch:
-            lo=cw;hi=-1
-            for x,alpha in enumerate(row[cx:cx+cw]):
-                if alpha>=threshold:lo=min(lo,x);hi=x
-            rows.append((lo,hi))
-            if hi>=0:left=min(left,lo);right=max(right,hi);top=min(top,y-cy);bottom=y-cy
+        plane[y*w:(y+1)*w]=row
         prev=row
+    return w,h,bytes(plane)
+
+
+def alpha_bounds_from_plane(decoded, threshold=24, crop=None):
+    w,h,plane=decoded
+    crop=crop or {'x':0,'y':0,'w':w,'h':h};cx,cy,cw,ch=(crop[k] for k in ('x','y','w','h'))
+    if not all(isinstance(v,int) and not isinstance(v,bool) for v in (cx,cy,cw,ch)) or min(cx,cy)<0 or min(cw,ch)<1 or cx+cw>w or cy+ch>h:raise ValueError('裁切超出原始像素')
+    if plane is None:return dict(w=cw,h=ch,left=0,top=0,right=cw,bottom=ch,anchorX=cw/2,anchorY=ch)
+    mask_table=bytes(1 if v>=threshold else 0 for v in range(256))
+    left=cw;right=-1;top=ch;bottom=-1;rows=[]
+    for y in range(cy,cy+ch):
+        start=y*w+cx;mask=plane[start:start+cw].translate(mask_table)
+        lo=mask.find(b"\x01");hi=mask.rfind(b"\x01")
+        rows.append((cw if lo<0 else lo,hi))
+        if hi>=0:left=min(left,lo);right=max(right,hi);top=min(top,y-cy);bottom=y-cy
     if right<0:raise ValueError('立繪沒有可見像素')
-    # JS Math.round for a nonnegative value = floor(v+0.5).
     band=max(1,int((bottom-top+1)*.02+.5));lowest=[r for r in rows[max(top,bottom-band+1):bottom+1] if r[1]>=0]
     ax=(min(r[0] for r in lowest)+max(r[1] for r in lowest)+1)/2
     return dict(w=cw,h=ch,left=left,top=top,right=right+1,bottom=bottom+1,anchorX=ax,anchorY=bottom+1)
+
+
+def alpha_bounds(path, threshold=24, crop=None):
+    """PNG alpha bounds independent of GUI or third-party Python packages."""
+    return alpha_bounds_from_plane(decode_png_alpha(path),threshold,crop)
+
+
+class AlphaCache:
+    """Per-build LRU of decoded alpha planes (not full RGB pixels)."""
+    def __init__(self,max_bytes=64*1024*1024):
+        self.max_bytes=max_bytes;self.data=OrderedDict();self.bytes=0;self.decodes=0
+
+    def bounds(self,path,crop=None,threshold=24):
+        key=Path(path)
+        if key in self.data:
+            decoded=self.data.pop(key);self.data[key]=decoded
+        else:
+            decoded=decode_png_alpha(path);self.decodes+=1
+            size=len(decoded[2]) if decoded[2] is not None else 0
+            if size<=self.max_bytes:
+                while self.data and (self.bytes+size>self.max_bytes or len(self.data)>=64):
+                    _,old=self.data.popitem(last=False);self.bytes-=len(old[2]) if old[2] is not None else 0
+                self.data[key]=decoded;self.bytes+=size
+        return alpha_bounds_from_plane(decoded,threshold,crop)
 
 
 def rect(slot, m):
@@ -98,7 +132,7 @@ def build(source, story_file, output, preview_assets=False):
         project=Path(tmp)/'project';game=project/'game';game.mkdir(parents=True);media_dir=game/'editor_media';media_dir.mkdir()
         # Node validates all IDs, typed conditions, asset categories, page anchors and bounded routes.
         subprocess.run(['node',str(ROOT/'tools/compile_directed.cjs'),str(story_file),str(catalog_file),str(game/'draft.rpy')],check=True)
-        media={};metrics={};paths={};copied=[]
+        media={};metrics={};paths={};copied=[];alpha_cache=AlphaCache()
         allowed={'.png','.webp','.jpg','.jpeg','.svg','.ogg','.oga','.wav','.mp3','.m4a','.flac'}
         for asset in sorted(used):
             r=catalog.get(asset)
@@ -110,7 +144,7 @@ def build(source, story_file, output, preview_assets=False):
             if not path or path.suffix.lower() not in allowed:
                 warnings.append(f'{asset}: 缺檔／不支援，靜音或替代底色');continue
             if asset in sprites:
-                try:metrics[(asset,None)]=alpha_bounds(path)
+                try:metrics[(asset,None)]=alpha_cache.bounds(path)
                 except ValueError as exc:warnings.append(f'{asset}: {exc}，略過立繪');continue
             dest=media_dir/(asset+path.suffix.lower());shutil.copyfile(path,dest)
             media[asset]=dest.relative_to(game).as_posix();paths[asset]=path;copied.append({'id':asset,'preview_only':not approved,'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'media_path':media[asset]})
@@ -121,12 +155,12 @@ def build(source, story_file, output, preview_assets=False):
                 asset=slot['asset'];crop=slot.get('crop');key=(asset,tuple(crop[k] for k in ('x','y','w','h')) if crop else None)
                 if asset in paths:
                     try:
-                        if key not in metrics:metrics[key]=alpha_bounds(paths[asset],crop=crop)
+                        if key not in metrics:metrics[key]=alpha_cache.bounds(paths[asset],crop=crop)
                         placement=rect(slot,metrics[key]);blink=slot.get('blink');blink_frame=None
                         if blink and blink['asset'] in paths:
                             bcrop=blink.get('crop');bkey=(blink['asset'],tuple(bcrop[k] for k in ('x','y','w','h')) if bcrop else None)
                             try:
-                                if bkey not in metrics:metrics[bkey]=alpha_bounds(paths[blink['asset']],crop=bcrop)
+                                if bkey not in metrics:metrics[bkey]=alpha_cache.bounds(paths[blink['asset']],crop=bcrop)
                                 if (metrics[key]['w'],metrics[key]['h'])!=(metrics[bkey]['w'],metrics[bkey]['h']):raise ValueError('眨眼幀尺寸與母圖不一致')
                                 blink_frame=(blink['asset'],tuple(bcrop[k] for k in ('x','y','w','h')) if bcrop else None,blink['interval'],blink['duration'])
                             except ValueError as exc:warnings.append(f'{blink["asset"]}: {exc}，眨眼停用')
@@ -160,7 +194,7 @@ def build(source, story_file, output, preview_assets=False):
         shutil.copyfile(ROOT/'tools/directed_runtime.rpy',game/'directed_runtime.rpy')
         shutil.copyfile(ROOT/'tools/rehearsal_ui.rpy',game/'rehearsal_ui.rpy')
         fingerprint=hashlib.sha256(raw).hexdigest()[:16]
-        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.13-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
+        (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.14-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr('IWT-Directed-v3-'+('preview-' if preview_assets else 'approved-')+fingerprint)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
         report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'asset_copies':copied,'warnings':warnings,'localization':story.get('localization',{}).get('targetLanguage')}
         (project/'rehearsal-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if output.exists():raise FileExistsError('輸出已存在，未覆寫')

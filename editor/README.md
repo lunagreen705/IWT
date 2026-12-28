@@ -1,4 +1,4 @@
-# IWT Editor 0.13｜離線劇本與遊戲製作工作台
+# IWT Editor 0.14｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -175,5 +175,14 @@ python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal
 - 正式 UI 系統文案翻譯、遊戲內即時切語系、長譯文畫面與實機字型、譯文內容尚待核定。目前只有各語系獨立排演，不聲稱已翻譯 04-B。
 
 `node tools/test_localization.cjs`、`python tools/test_localization_browser.py`（需 Chromium/Playwright）、`python tools/test_localization_engine.py <RenPy SDK 目錄>`。
+
+## B31｜長文視覺、效能與私人驗收包
+
+- 隔離原生排演對話框依長度／大字模式調整高度，原生捲動可查看超長台詞到底；換頁回到頂端，長選項亦可完整捲動。保留留痕圖形原始形狀，將原底部圖形條帶移至對話板上方，不壓正文。正式遊戲 UI 不覆寫。
+- PNG alpha 平面按來源解碼，單次建置最多快取 64 MiB，避免圖集不同裁切重複解壓；腳底錨點、透明範圍及尺寸一致。六張正式基礎圖與既有 scarf 三格本機實測 3.45 秒 → 1.61 秒，九個結果與舊版完全相同，為單次本機基準而非通用速度保證。
+- `node tools/benchmark_editor.cjs` 以 120 場次、4,800 頁、960 個規則測試驗證、路線、翻譯及 RPY。測試資料非正式劇本。
+- `python tools/test_alpha_cache.py --real-source .` 驗證真實核准圖與圖集裁切、LRU 上限；`python tools/test_rehearsal_visual.py <SDK> [--screens 新目錄]` 驗長文、大字、實際捲動範圍與長選項。
+- `python tools/test_rehearsal_package.py <SDK> --pc 新目錄` 將 04-B 作者原稿的演出副本建為私人包，排除候選、開發資料及 RPY 源碼，解壓後以原生執行檔重跑 Lint 與頁次驗收。候選音畫不補造，未核准即缺件提示。
+- `qa/windows-study` 分支觸發雙平台原型／隔離排演 QA。工作流通過後，GitHub Actions 提供限期私人驗收 ZIP（不是正式發布）；正式角色、CG、聲音、總監批准及實機真人仍待完成。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
