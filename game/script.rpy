@@ -48,12 +48,6 @@ label iwt_camera_study:
     scene iwt dark
     jump iwt_opening
 
-label iwt_duo:
-    $ iwt_begin("demo")
-    $ save_name = "試演 ／ 頁邊"
-    call margins from iwt_duo_end
-    return
-
 label iwt_faces:
     $ iwt_begin("demo")
     call screen iwt_expressions
@@ -119,28 +113,3 @@ screen iwt_chapter_one():
         textbutton "回主選單" xalign 0.5 ypos 605 style "iwt_small" action Return("end")
         key "dismiss" action Return("end")
 
-label margins:
-    scene lamp classroom
-    show screen lamp_sisters
-    # 句次、姊姊表情、妹妹表情。0 為平常，1 為遮掩，2 為笑。
-    $ lamp_step, classmate_pose, sister_pose = 1, 0, 0
-    sister "姊，這本妳怎麼又借了一次？"
-
-    $ lamp_step, classmate_pose, sister_pose = 2, 2, 0
-    classmate "我在等回信。"
-
-    $ lamp_step, classmate_pose, sister_pose = 3, 0, 0
-    sister "……在書裡？"
-
-    $ lamp_step, classmate_pose, sister_pose = 4, 0, 1
-    classmate "有人在這裡寫了「胡說」。我就在旁邊問，哪裡胡說？"
-
-    $ lamp_step, classmate_pose, sister_pose = 5, 1, 1
-    sister "妳把書倒過來看。"
-
-    $ lamp_step, classmate_pose, sister_pose = 6, 1, 0
-    classmate "……寫這麼小，誰看得見啊？"
-
-    $ lamp_step, classmate_pose, sister_pose = 7, 2, 2
-    sister "{color=#FFCA80}那妳下次多留一點空白給我嘛。{/color}"
-    return

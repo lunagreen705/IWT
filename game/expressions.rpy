@@ -38,7 +38,7 @@ screen iwt_expressions():
 
     add Solid("#060707f5") pos (240, 644) xysize (800, 76)
     add Solid("#cacbca") pos (240, 644) xysize (800, 1)
-    text "IWT   /   03     表情試看" pos (269, 667) font lamp_font size 21 color "#dbdfdc"
+    text "IWT   /   02     表情試看" pos (269, 667) font lamp_font size 21 color "#dbdfdc"
     hbox:
         pos (718, 656)
         spacing 12

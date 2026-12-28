@@ -95,7 +95,7 @@ screen lamp_say(who, what, actor_id=None):
                 color "#bbbbbb"
                 outlines []
             add Solid("#777777") pos (438, 42) xysize (679, 1)
-            text ("%02d / 07" % lamp_step):
+            text ("%02d" % lamp_step):
                 pos (1140, 24)
                 font lamp_font
                 size 23
@@ -118,7 +118,4 @@ screen lamp_say(who, what, actor_id=None):
                 outlines []
                 line_spacing 1
                 language "unicode"
-            if persistent.iwt_geometry and not persistent.iwt_reduced and lamp_step == 7 and actor == "sister":
-                # 原點為對話窗左上，換算圖集的全螢幕座標。
-                add DynamicDisplayable(iwt_ink_frame, "margin") pos (360, 52)
             use iwt_stein_frame

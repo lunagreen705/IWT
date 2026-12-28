@@ -49,11 +49,10 @@ footer a{padding:8px 0;color:var(--paper)}footer small{margin-left:auto}
 <header>
 <div><h1>我也想知道　<span style="color:var(--grey)">美術圖錄</span></h1><small>I WONDER, TOO　 /　 ART STUDIES</small></div>
 <nav aria-label="圖稿分類">
-<a href="#cg02" data-set="cg">姊妹 CG</a><a href="#prop" data-set="prop">道具</a><a href="#bg01" data-set="bg">學院場景</a>
+<a href="#prop" data-set="prop">道具</a><a href="#bg01" data-set="bg">學院場景</a>
 </nav>
 </header>
 <div class="bar">
-<nav id="versions" aria-label="切換構圖"><a href="#cg02">紙墨稿</a><a href="#cg01">第一稿</a></nav>
 <nav id="rooms" aria-label="切換場景" hidden>
 <button id="prev" type="button" aria-label="前一景">←</button>
 <select id="pick" aria-label="選擇背景"></select>
@@ -63,24 +62,14 @@ footer a{padding:8px 0;color:var(--paper)}footer small{margin-left:auto}
 </div>
 <div class="frame" id="stage">
 <img id="picture" alt="">
-<canvas id="dialogue" width="1280" height="720" hidden></canvas>
 <span id="status" role="status" hidden></span>
 </div>
 <div class="row">
 <h2 id="title" aria-live="polite"></h2>
-<div class="toggle" id="modes" role="group" aria-label="對話框位置">
-<button data-mode="plain" aria-pressed="true">原圖</button>
-<button data-mode="over" aria-pressed="false">疊框</button>
-<button data-mode="fit" aria-pressed="false">完整入框</button>
-</div>
 </div>
 <p id="caption"></p><p id="note" aria-live="polite"></p>
-<footer><a id="original" target="_blank" rel="noopener">開啟原尺寸圖 ↗</a>　<a href="07-bg01.html">試讀〈頁邊〉</a>　<a href="index.html">試演目錄</a><small id="size"></small></footer>
+<footer><a id="original" target="_blank" rel="noopener">開啟原尺寸圖 ↗</a>　<a href="index.html">試演目錄</a><small id="size"></small></footer>
 </main>
-<script src="ink/cues.js"></script>
-<script src="ink/scene.js"></script>
-<script src="ink/geometry.js"></script>
-<script src="stein/cues.js"></script>
 <script src="art.js"></script>
 </body>
 </html>

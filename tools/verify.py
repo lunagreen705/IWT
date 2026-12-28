@@ -77,18 +77,8 @@ def check_project(base=None):
     block = textwrap.dedent(ui.split("init python:")[1].split("\nscreen ", 1)[0])
     from check_expressions import check_expressions
     check_expressions(game, block)
-    web = (ROOT / "web/04.html").read_text(encoding="utf-8")
-    cues = json.loads(re.search(r"const lines=(\[.*?\]);", web, re.S)[1])
-    script = (game / "script.rpy").read_text(encoding="utf-8")
-    dialogue = re.findall(r'\$ lamp_step, classmate_pose, sister_pose = (\d+), (\d), (\d)\s+(classmate|sister) "([^"]+)"', script)
-    check(len(cues) == len(dialogue) == 7, "sisters")
-    for i, ((no, c, s, actor, text), cue) in enumerate(zip(dialogue, cues), 1):
-        check((int(no), int(c), int(s), actor) == (i, cue["classmate"], cue["sister"], cue["speaker"]), i)
-        expected = cue["s"]
-        if cue.get("color"):
-            expected = "{color=" + cue["color"].upper() + "}" + expected + "{/color}"
-        check(text == expected, i)
-    check_ink(check, cues)
+    check_ink(check)
+    check('iwt_duo' not in (game / 'menu.rpy').read_text(encoding='utf-8') and not (game / 'art/ink/margin.png').exists(), 'retired seven-line trial')
     check_stein(check)
     check_runtime(check)
     check_traces(check)
@@ -98,7 +88,7 @@ def check_project(base=None):
         for match in re.findall(r'(?:\]\(|src="|href=")([^)"]+)(?:\)|")', src):
             if "://" not in match:
                 check((doc.parent / match.split("#")[0]).exists(), str(doc) + " / " + match)
-    print("Sister dialogue and thumbnails, local links, asset references OK")
+    print("Sister expression thumbnails, local links, asset references OK")
     print("Distinct PNG files:", len({digest(p) for p in ROOT.rglob("*.png")}))
 
 

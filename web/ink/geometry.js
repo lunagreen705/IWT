@@ -2,7 +2,6 @@
 // A color alone still works as the original highlight. A form may only accompany a colored cue.
 function iwtRender(canvas,make,art,sections,mobile){
  const W=1280,H=canvas.height,C=canvas.getContext('2d'),P=Math.PI,TAU=P*2;
- const base=art && iwtClassroom(canvas,make,art,sections[2].lines,mobile);
  const cl=x=>Math.max(0,Math.min(1,x)),lift=x=>1-(1-cl(x))**3;
  const mix=(a,b,t)=>a+(b-a)*t, phase=(t,a,b)=>cl((t-a)/(b-a)),smooth=(x)=>cl(x)**2*(3-2*cl(x));
  const bright='#efefea',paper='#090c0e',mint='#a3e5c1',warm='#ffe383',amber='#ffca80';
@@ -48,7 +47,6 @@ function iwtRender(canvas,make,art,sections,mobile){
       if(t<1.39)return b.filter(a=>t>=a).length;
       return Math.min(cue.s.length,10+Math.floor((t-1.39-(t>2.37?Math.min(.2,t-2.37):0))*14))
    }
-   if(fx&&cue.form==='margin'&&t>.686)t-=Math.min(.29,t-.686);
    return Math.min(cue.s.length,1+Math.floor(t*14))
  }
  function monoHeader(i,num){
@@ -197,64 +195,12 @@ function iwtRender(canvas,make,art,sections,mobile){
    txt(cue.s.slice(0,n),x,y,fs,c);
    if(n<cue.s.length)caret(x+n*fs,y,fs,c,false,t,zap)
  }
- // The length of the unprinted part is anchored to the two actual glyphs 空白.
- function margin(cue,t,tx,ty,sz){
-   const m=mobile,y=ty+(m?46:28),l=tx+sz*8,r=tx+sz*10,amber=cue.color;
-   const a=lift((t-.36)/.39),b=lift((t-.973)/.4),f=lift((t-1.2)/.85);
-   const tail=tx+sz*14,first=tx+sz*4;
-   line(first,y,l,y,m?2.3:1.5,'#cc9457',a);
-   echoDot(l,y,m?7.8:4.2,t-.67,amber);
-   echoDot(r,y,m?7.8:4.2,t-.974,amber);
-   line(r,y,tail,y,m?2.3:1.5,'#d5a565',b);
-   if(f<=0)return;
-   const c=m?890:1000,cy=m?1326:684;
-   const span=m?1.8:1;
-   let sx=c-135*span,sy=cy-13*span;
-   if(m){
-     const p=lift((t-1.2)/.55);
-     C.beginPath();C.moveTo(tail,y);C.bezierCurveTo(tail+107*p,y,tail+28*p,y+(sy-y-24)*p,tail-85*p,y+(sy-y)*p);
-     C.strokeStyle='#eab570';C.lineWidth=2.5;C.stroke();
-     line(tail-85,sy,sx,sy,2.5,'#eab570',lift((t-1.63)/.46));
-   }else line(tail,y,sx,sy,1.6,'#daac6e',lift((t-1.2)/.3));
-   const u=m?t-1.82:t-1.35,v=smooth(u/.84),st=lift((u-.32)/.65);
-   if(u<0)return;
-   C.save();C.translate(c,cy);C.scale(span,span);
-   const openSize=58*lift((u-.22)/.76);
-   drawWith(v,()=>{
-      poly('#4a301b',[[-207,51],[-7,-74],[156,53]]);
-      poly('#a46b35',[[-124,48],[37,-82],[137,43]]);
-      poly('#e9ae63',[[0,-31],[94,-66],[110,44],[54,44]]);
-      poly('#5c3d23',[[61,5],[94,-66],[130,26]]);
-      circle(0,0,openSize,'#060707');
-      arc(0,0,70,-P,-P+P*st,1.3,'#ffcf87');
-      arc(0,0,83,-3.43,-3.43+2.8*st,1,'#bc8d59');
-      hatch(-117,-29,33,5,'#986c3f',-.62,st);
-      line(51,42,133,-93,1.2,'#ffd490',st);
-      line(57,42,139,-93,1,'#936d3e',st);
-      circle(119,-70,5*st,'#ffc780');circle(158,-70,2.8*st,'#fece7b');
-      circle(-101,24,6*st,'#120e09');
-   });
-   // End the horizontal rule before the blank and resume after it.
-   const end=-Math.sqrt(58*58-13*13);
-   line(-135,-13,end,-13,1.45,'#f9c980',lift(u/.38));
-   echoDot(end,-13,3.5,u-.23,amber);
-   line(-end,-13,208,-13,1.3,'#e6ae6e',st);
-   echoDot(-end,-13,3.5,u-.47,amber);
-   C.restore();
- }
  function frame(section,index,ms,opts={}){
-   const {effect=true,light=false,quiet=false}=opts;
+   const {effect=true,quiet=false}=opts;
    const cues=sections[section].lines,cue=cues[index],t=ms*.001,fx=!!(effect&&cue.color&&cue.form);
-   const n=count(cue,t,fx),isPage=section===2;
+   const n=count(cue,t,fx);
    const z=mobile?56:32,tc=cue.color||'#ffffff';
    C.save();
-   if(isPage){
-     base(index,Number(light),t,quiet);
-     let x=mobile?364:246,y=mobile?1111:643;
-     txt('>',mobile?305:208,y,z,'#aaa');
-     if(fx)margin(cue,t,x,y,z);
-     write(cue.s,n,x,y,z,mobile?88:48,mobile?15:29,tc,t,quiet,opts.turn);
-   }else{
      monoHeader(index,cues.length);
      if(fx&&cue.form==='seek')seek(cue,n,t,quiet);
      else if(fx&&cue.form==='rise')rise(cue,n,t,quiet);
@@ -263,9 +209,8 @@ function iwtRender(canvas,make,art,sections,mobile){
        txt('>',mobile?57:85,y,f,'#9da09e');
        write(cue.s,n,x,y,f,mobile?95:66,mobile?18:27,tc,t,quiet)
      }
-   }
-   if(!isPage)finish(0);else if(fx)finish(mobile?1152:665);C.restore();
-   return {full:n===cue.s.length,count:n,settled:t>=(fx?({rise:2.13,seek:3.86,margin:3.04})[cue.form]:cue.s.length/14+.15)};
+   finish(0);C.restore();
+   return {full:n===cue.s.length,count:n,settled:t>=(fx?({rise:2.13,seek:3.86})[cue.form]:cue.s.length/14+.15)};
  }
  // Atlas export uses the same paths as the player. Keep the text live in Ren’Py.
  if(!art)return function layer(cue,ms){
@@ -273,7 +218,6 @@ function iwtRender(canvas,make,art,sections,mobile){
    const t=ms*.001;
    if(cue.form==='seek')seek(cue,0,t,true);
    else if(cue.form==='rise')rise(cue,0,t,true);
-   else if(cue.form==='margin')margin(cue,t,246,643,32);
    else throw Error('Unknown geometry '+cue.form);
  };
  return frame;

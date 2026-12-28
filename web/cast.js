@@ -5,7 +5,7 @@
   const narrow=matchMedia('(max-aspect-ratio:11/10)'), motion=matchMedia('(prefers-reduced-motion: reduce)');
   const profiles=[
     ['諾拉','N.WEISS','透明','#d7dfdf','留下綠線','冷光穿過無色的窗格，落在石地上。'],
-    ['維拉','V.STEIN','堅定意志','#50da98','換米拉說話',sections[2].lines[1].s],
+    ['維拉','V.STEIN','堅定意志','#50da98','換米拉說話','綠線維持不動。'],
     ['米拉','M.STEIN','憤怒','#f04454','觸碰紅框','對方卸下心防。她臉上的笑紋絲不動。'],
     ['洛朗','T.LAURENT','希望','#80bbff','告辭倒數','聊得正投契，他低頭看了一眼懷錶。'],
     ['基甸','G.VOSS','恐懼','#ffe362','說出真相','他靠著管線，指間轉著一枚測壓針。'],
@@ -120,7 +120,7 @@
     const [name,,theme,color,action,body]=profiles[host];
     const speaker=host===1&&on?2:host;
     const w=W-48,h=H-top-22,font=small?33:30,x=small?60:70,y=small?156:140;
-    const alt=['換回諾拉，維拉的綠線還在。',sections[2].lines[0].s,null,null,
+    const alt=['換回諾拉，維拉的綠線還在。','已切換發言人。',null,null,
       '他說中了。重影收攏，折線驟停。'];
     const line=(on&&alt[host])||body;
     const tag=host===5?'覆寫提案・示例文字':host===1?'維拉主場':'主場・'+theme;

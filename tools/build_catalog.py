@@ -6,7 +6,7 @@ from check_assets import check_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = {"bg_04b_room", "bg_boiler_view", "bg_corridor", "bg_arch", "cg_clear_window", "bg_threshold"}
-ATLAS = {"bg_classroom", "window_card", "ink_rise", "ink_seek", "ink_margin"} | {
+ATLAS = {"bg_classroom", "window_card", "ink_rise", "ink_seek"} | {
     f"{who}_{poses}" for who in ("mila", "vera") for poses in ("01_03", "04_06", "07_08")
 }
 

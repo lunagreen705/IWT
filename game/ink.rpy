@@ -3,12 +3,11 @@ default iwt_motif = None
 default iwt_location = "04-B"
 
 init python:
-    iwt_ink_colors = {"seek": "#A3E5C1", "rise": "#FFE383", "margin": "#FFCA80"}
+    iwt_ink_colors = {"seek": "#A3E5C1", "rise": "#FFE383"}
     # 檔名、畫面左上角、單格寬高、欄數及張數。橫版以 1280 × 720 製作。
     iwt_sheets = {
         "seek": ("art/ink/seek.png", 170, 128, 1010, 452, 4, 28),
         "rise": ("art/ink/rise.png", 506, 116, 692, 466, 5, 26),
-        "margin": ("art/ink/margin.png", 360, 584, 856, 136, 4, 32),
     }
 
     def iwt_ink_frame(st, at, motif):

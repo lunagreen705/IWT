@@ -100,22 +100,9 @@ testcase iwt_green:
 testcase iwt_sisters:
     click "獨立試演"
     screenshot "studies"
-    click "維拉"
-    click "姊妹同場"
-    assert screen "lamp_say" timeout 3.0
-    assert eval (iwt_host == 2 and lamp_step == 1)
-    advance until eval (lamp_step == 7) timeout 10.0
-    pause 2.8
-    screenshot "sisters"
-    advance until screen "main_menu" timeout 8.0
-    click "獨立試演"
-    click "米拉"
-    click "姊妹同場"
-    assert screen "lamp_say" timeout 3.0
-    assert eval (iwt_host == 3)
-    advance until screen "main_menu" timeout 10.0
-    click "獨立試演"
+    assert screen "iwt_studies" timeout 3.0
     click "八種表情"
+    assert screen "iwt_expressions" timeout 3.0
     click "疑惑"
     click "沉思"
     click "重設"

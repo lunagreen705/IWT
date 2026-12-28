@@ -2,7 +2,7 @@
 
 [美術設定](art-direction.md) · [清單與 ID](assets.csv) · [開場原稿](../writing/opening-04-b.txt) · [技術事件](engineering.md#開場共用事件表) · [開啟圖錄](../web/art.html#bg01)
 
-這是獨立試作 0.7-bg01 的無字原畫與分鏡記錄。14 張原尺寸 1672 × 941 PNG 保留在 [game/art/backdrops/](../game/art/backdrops/)。現行主線 0.11-study 的 04-B 仍暫用暗底與透明窗紋；0.9 起原始碼版已有八鏡試看，B16 已驗換鏡與聲音觸發分離，候選底圖尚未核准接入主線。新教室在[〈頁邊〉網頁試演](../web/07-bg01.html)使用，原教室可在[舊入口](../web/07.html)比較。
+這是獨立試作 0.7-bg01 的無字原畫與分鏡記錄。14 張原尺寸 1672 × 941 PNG 保留在 [game/art/backdrops/](../game/art/backdrops/)。現行主線 0.11-study 的 04-B 仍暫用暗底與透明窗紋；0.9 起原始碼版已有八鏡試看，B16 已驗換鏡與聲音觸發分離，候選底圖尚未核准接入主線。製圖教室原圖保留為場景參考。
 
 ## 現行 0.11 事件對照
 
@@ -44,7 +44,7 @@
 
 ## 場景圖版
 
-圖號沿用背景試作包。01～06 供開場分鏡，10 為〈頁邊〉試景，其餘七張保留備選。點圖名可查閱原始 PNG。
+圖號沿用背景試作包。01～06 供開場分鏡，其餘八張保留備選。點圖名可查閱原始 PNG。
 
 | [01　舊終端機室](../game/art/backdrops/terminal.png) | [02　降壓時刻](../game/art/backdrops/landing.png) |
 | --- | --- |
@@ -69,7 +69,7 @@
 | [09　製圖教室・上課時](../game/art/backdrops/lecture.png) | [10　製圖教室・放學後](../game/art/backdrops/classroom.png) |
 | --- | --- |
 | ![製圖教室・上課時](../game/art/backdrops/lecture.png) | ![製圖教室・放學後](../game/art/backdrops/classroom.png) |
-| `bg_drafting_day`　與 BG 10 配對。投影幕放下。 | `bg_drafting_after`　web/07-bg01.html 試演。原有 bg_classroom 仍在引擎。 |
+| `bg_drafting_day`　與 BG 10 配對。投影幕放下。 | `bg_drafting_after`　放學後的製圖教室參考。原有 bg_classroom 仍在引擎。 |
 
 | [11　機械實習工場](../game/art/backdrops/workshop.png) | [12　宿舍值班窗](../game/art/backdrops/duty.png) |
 | --- | --- |

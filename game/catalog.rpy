@@ -2,7 +2,6 @@
 init -3 python:
     iwt_catalog = {
         'bg_classroom': 'art/classroom.png',
-        'ink_margin': 'art/ink/margin.png',
         'ink_rise': 'art/ink/rise.png',
         'ink_seek': 'art/ink/seek.png',
         'mila_01_03': 'art/book.png',

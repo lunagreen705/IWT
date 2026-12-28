@@ -1,5 +1,5 @@
 id,類別,審核,使用,路徑,規格,場景或事件,備註
-bg_classroom,背景,已完成,引擎,game/art/classroom.png,1672x941,頁邊,P0｜0.8｜專案圖／待核｜主選單、試段面板和〈頁邊〉原教室。BG 10 限網頁試景。
+bg_classroom,背景,已完成,引擎,game/art/classroom.png,1672x941,學院,P0｜0.8｜專案圖／待核｜主選單、試段面板與姊妹表情試看共用原教室。
 vera_01_03,立繪,已完成,引擎,game/art/scarf.png,1536x1024,維拉,P0｜0.5｜原圖對照／待核｜平常／遮掩／微笑。每格 512×1024。白天索引沿用 01、02。參照 ref_vera，核對改作與發行範圍。
 vera_04_06,立繪,已完成,引擎,game/art/scarf_04_06.png,1536x1024,維拉,P1｜0.5｜專案圖／待核｜疑惑／不滿／難過。每格 512×1024。
 vera_07_08,立繪,已完成,引擎,game/art/scarf_07_08.png,1254x1254,維拉,P1｜0.5｜專案圖／待核｜驚訝／沉思。每格 627×1254。
@@ -8,18 +8,15 @@ mila_04_06,立繪,已完成,引擎,game/art/book_04_06.png,1536x1024,米拉,P1�
 mila_07_08,立繪,已完成,引擎,game/art/book_07_08.png,1254x1254,米拉,P1｜0.5｜專案圖／待核｜驚訝／沉思。每格 627×1254。
 ink_rise,動效,已完成,引擎,game/art/ink/rise.png,3460x2796,op02_room,P0｜0.6｜程式繪製／內測｜第 28 頁欣喜。26 格 12 fps，淡金，前頁不顯色。
 ink_seek,動效,已完成,引擎,game/art/ink/seek.png,4040x3164,op03_corridor,P0｜0.6｜程式繪製／內測｜第 47 頁好奇。28 格 12 fps，四次間距遞減，留兩行。
-ink_margin,動效,已完成,引擎,game/art/ink/margin.png,3424x1088,頁邊第七句,P1｜0.6｜程式繪製／內測｜第七句琥珀色。32 格 12 fps，空白處斷線，主場框留在上層。
 window_card,扉頁,已完成,引擎,game/art/ink/clear-window.png,400x460,op05_return,P0｜0.6｜程式繪製／內測｜扉頁、選單與試玩結束。拱窗缺圖時作替代，非 BG 05。
 cast_overview,介面,已完成,網頁,art/dos-cast.svg,1220x788,六人主場,P1｜0.8｜程式繪製／內測｜web/cast.html 分切六窗。06 的彩窗與覆寫為提案。
-study_glass,概念,已完成,網頁,art/concept/classroom-glass.png,1672x941,頁邊,P2｜0.7｜專案圖／待核｜網頁切換比較。不可套成諾拉的首次染色。
+study_glass,概念,已完成,參考,art/concept/classroom-glass.png,1672x941,教室,P2｜0.7｜專案圖／待核｜彩窗教室概念參考。不可套成諾拉的首次染色。
 ref_vera,參考,已完成,參考,art/reference/classmate.webp,1536x1024,維拉,P1｜0.8｜作者／參考｜指定圖二。與圍巾、髮夾及前三格表情對照。不隨包發行。
 ref_mila,參考,已完成,參考,art/reference/sister.webp,1536x1024,米拉,P1｜0.8｜作者／參考｜指定圖一。與抱書、髮夾及前三格表情對照。不隨包發行。
 ref_campus,概念,已完成,參考,art/concept/campus.png,1672x941,校園,P2｜0.8｜專案圖／待核｜早期校園試色。僅看尺度和外露管線，與 BG 07 分檔。
 ref_library,概念,已完成,參考,art/concept/library.png,1672x941,圖書館,P2｜0.8｜專案圖／待核｜早期圖書館。只取書架、氣送筒與桌燈關係，另審 BG 08。
 ref_dormitory,概念,已完成,參考,art/concept/dormitory.png,1672x941,宿舍,P2｜0.8｜專案圖／待核｜早期黃昏房間試色。床位以 BG 13／14 配對另審。
 ref_lecture,概念,已完成,參考,art/concept/lecture-hall.png,1672x941,講堂,P2｜0.8｜專案圖／待核｜早期講堂。對照桌列尺度，勿當製圖教室。
-demo_ink,試演,已完成,參考,art/point-line-plane.mp4,1280x720,點線面,P1｜0.6｜試演／內測｜約 20.57 秒，無音軌。僅比動效節拍。
-demo_stein,試演,已完成,參考,art/stein.mp4,1280x720,姊妹主場,P1｜0.7｜試演／內測｜約 28.27 秒，無音軌。僅比姊妹主場，無正式配音。
 bg_04b_room,背景,需修正,待接入,game/art/backdrops/terminal.png,1672x941,op02_room,P0｜0.7-bg01｜專案圖／待核｜BG 01 舊終端機室。第 20 頁關機後。椅背酒紅織物疑指向維拉，提議改灰書袋，待裁示。
 bg_boiler_view,背景,已完成,待接入,game/art/backdrops/landing.png,1672x941,op02_room,P1｜0.7-bg01｜專案圖／待核｜BG 02 降壓時刻。第 22 頁側窗看煙囪，八鏡候選，無獨立聲音事件。
 bg_corridor,背景,需修正,待接入,game/art/backdrops/gallery.png,1672x941,op03_corridor,P0｜0.7-bg01｜專案圖／待核｜BG 03 半掩書庫。第 38 頁及 op05_return 共用，八鏡另見 21。長椅圍巾與 BG 01 連戲待決。
@@ -29,14 +26,12 @@ bg_threshold,背景,已完成,待接入,game/art/backdrops/threshold.png,1672x94
 bg_courtyard,背景,已完成,參考,game/art/backdrops/campus.png,1672x941,學院,P2｜0.7-bg01｜專案圖／待核｜BG 07 雨後中庭。圓頂、連橋、雙煙囪。
 bg_reading_room,背景,已完成,參考,game/art/backdrops/library.png,1672x941,舊校區,P1｜0.7-bg01｜專案圖／待核｜BG 08 舊書庫閱覽室。書架、氣送筒及桌燈。白天索引先供空間參考。
 bg_drafting_day,背景,已完成,參考,game/art/backdrops/lecture.png,1672x941,製圖教室,P2｜0.7-bg01｜專案圖／待核｜BG 09 製圖教室・上課時。與 BG 10 配對。投影幕放下。
-bg_drafting_after,背景,已完成,網頁,game/art/backdrops/classroom.png,1672x941,頁邊,P1｜0.7-bg01｜專案圖／待核｜BG 10 製圖教室・放學後。web/07-bg01.html 試演。原有 bg_classroom 仍在引擎。
+bg_drafting_after,背景,已完成,參考,game/art/backdrops/classroom.png,1672x941,製圖教室,P1｜0.7-bg01｜專案圖／待核｜BG 10 製圖教室・放學後，與 BG 09 配對。原有 bg_classroom 仍在引擎。
 bg_workshop,背景,已完成,參考,game/art/backdrops/workshop.png,1672x941,實習工場,P2｜0.7-bg01｜專案圖／待核｜BG 11 機械實習工場。沿窗排列的車床與半成品。
 bg_duty,背景,已完成,參考,game/art/backdrops/duty.png,1672x941,宿舍,P2｜0.7-bg01｜專案圖／待核｜BG 12 宿舍值班窗。鑰匙格、登記簿和入口樓梯。
 bg_dorm_dusk,背景,已完成,參考,game/art/backdrops/evening.png,1672x941,宿舍,P2｜0.7-bg01｜專案圖／待核｜BG 13 雙人宿舍・黃昏。與 BG 14 配對。室友身分留白。
 bg_dorm_night,背景,已完成,參考,game/art/backdrops/dorm.png,1672x941,宿舍,P2｜0.7-bg01｜專案圖／待核｜BG 14 雙人宿舍・入夜。同一間房，對樓僅有一扇亮窗。
 prop_stein,道具,已完成,參考,art/props/stein.png,1672x941,史坦因姊妹,P1｜0.8｜專案圖／待核｜合版風格樣張已定案。布面書、黃銅鑰匙與銀杏髮夾。未拆單件。
-cg_margin_01,劇情 CG,需修正,參考,art/cg/margin-01.png,1672x941,頁邊,P1｜0.8｜專案圖／待核｜第五句近景比較。滿版疊框遮指尖與小字，先試完整入框，待選稿。
-cg_margin_02,劇情 CG,需修正,參考,art/cg/margin-02.png,1672x941,頁邊第五句,P1｜0.8｜專案圖／待核｜第五句紙墨試作。指尖 y≈593 低於框頂 532，試收框或上移構圖，待選稿。
 amb_crt,環境音,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 循環 24s 立體聲,op01_terminal,P0｜0.8｜擬原創／未交｜第 01～19 頁。代碼 09 保持，20 退出。提議黃昏查圖重用。
 sfx_keys,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.65–1.10s 單聲道,op01_terminal,P0｜0.8｜擬原創／未交｜第 01 頁一小串，鍵聲自行停，不跟字逐播。
 sfx_error09,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.12–0.20s 單聲道,op01_error09,P0｜0.8｜擬原創／未交｜首樣。第 08 頁短鳴一次，停留與讀回無補鳴。

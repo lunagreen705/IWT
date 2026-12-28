@@ -12,8 +12,8 @@ const draw = renderer(canvas, createCanvas, null, scenes, false);
 const layouts = {
   // left, top, width, height, columns, frame count. The last frame holds.
   seek:   [170, 128, 1010, 452, 4, 28],
-  rise:   [506, 116,  692, 466, 5, 26],
-  margin: [360, 584,  856, 136, 4, 32]
+  rise:   [506, 116,  692, 466, 5, 26]
+
 };
 const output = path.join(root, "game/art/ink");
 fs.mkdirSync(output, {recursive:true});

@@ -85,12 +85,10 @@ screen iwt_studies():
         pos (84, 283)
         spacing 15
         textbutton "01     開場獨白    /    04-B" style "iwt_option" action Start("iwt_read_study")
-        textbutton "02     頁邊        /    姊妹同場" style "iwt_option" action Start("iwt_duo")
-        textbutton "03     姊妹        /    八種表情" style "iwt_option" action Start("iwt_faces")
-        textbutton "04     檢索        /    圖紙對照" style "iwt_option" action Start("iwt_search_study")
+        textbutton "02     姊妹        /    八種表情" style "iwt_option" action Start("iwt_faces")
+        textbutton "03     檢索        /    圖紙對照" style "iwt_option" action Start("iwt_search_study")
     if iwt_preview_available():
-        textbutton "05     八鏡試看    /    04-B" style "iwt_option" pos (84, 551) action Start("iwt_camera_study")
-    use iwt_stein_selector
+        textbutton "04     八鏡試看    /    04-B" style "iwt_option" pos (84, 484) action Start("iwt_camera_study")
     textbutton "學院與時段" style "iwt_small" xsize 214 pos (741,118) action ShowMenu("iwt_dispatch")
     textbutton "04-B 排演台" style "iwt_small" xsize 214 pos (969,118) action ShowMenu("iwt_rehearse")
     textbutton "留痕    /    借閱卡背面" style "iwt_option" xsize 442 pos (741,183) action Start("iwt_trace_study")

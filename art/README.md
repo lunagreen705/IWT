@@ -10,13 +10,10 @@
 
 ## 0.8　／　姊妹、道具與學院
 
-| [〈頁邊〉紙墨稿](cg/margin-02.png) | [〈頁邊〉第一稿](cg/margin-01.png) |
-| --- | --- |
-| ![米拉等著看姊姊的反應](cg/margin-02.png) | ![米拉已經瞇眼笑了](cg/margin-01.png) |
-| 第五句的視線與手勢，待選稿。 | 近景表情對照，待選稿。 |
 | [舊書、鑰匙與銀杏髮夾](props/stein.png) | [背景圖版與 04-B 分鏡](../docs/backgrounds.md) |
+| --- | --- |
 | ![道具畫風樣張](props/stein.png) | ![放學後的製圖教室](../game/art/backdrops/classroom.png) |
-| 道具畫風已定。合版保留材質與結構圖。 | 開場六張、[姊妹教室](../web/07-bg01.html)一張、備選七張，均待驗收。 |
+| 道具畫風已定。合版保留材質與結構圖。 | 開場六張、場景候選八張，待驗收。 |
 
 0.8 新增 17 張 PNG 原圖；現行倉庫保留場景、彩窗試景、三張透明動畫圖集、一張無色扉頁窗紋和作者提供的兩張 WebP。早期版本另見歷史快照。
 
@@ -54,15 +51,15 @@
 
 ## 0.7 史坦因姊妹
 
-[主場試演](../web/07.html) 共用上方兩組立繪與陰雨教室。[人物設定](../docs/stein.md) 收錄服裝、物件、動作與三組關係。維拉的綠色水平線和米拉的雙層紅框屬於介面層。〈頁邊〉的琥珀色屬於那一句話。[演出規格](../docs/interface.md) 另列 01 留痕及手動微震的使用條件。
+[人物設定](../docs/stein.md) 收錄服裝、物件、動作與三組關係。[演出規格](../docs/interface.md) 列 01 留痕及主場切換，遊戲保留雙人八表情試看。
 
 ## 0.6 顯色與窗紋
 
-[點線面試演](../web/06.html) · [無聲短片](point-line-plane.mp4) · [演出與重建](../docs/interface.md)
+[點線面試演](../web/06.html) · [演出與重建](../docs/interface.md)
 
-- [好奇](../game/art/ink/seek.png)、[欣喜](../game/art/ink/rise.png)、[頁邊](../game/art/ink/margin.png) 使用透明序列圖，文字由引擎排版。
+- [好奇](../game/art/ink/seek.png)、[欣喜](../game/art/ink/rise.png) 使用透明序列圖，文字由引擎排版。
 - [第一章無色窗紋](../game/art/ink/clear-window.png) 為扉頁試作。01 初期的玻璃保持透明。
-- [教室彩窗](concept/classroom-glass.png) 僅供網頁〈頁邊〉切換試看，未指定為 01 的精神層配色。
+- [教室彩窗](concept/classroom-glass.png) 供場景概念參考，未指定為 01 的精神層配色。
 
 ## 早期風格探索
 
