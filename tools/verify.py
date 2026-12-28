@@ -95,6 +95,7 @@ def check_project(base=None):
         subprocess.run(["node", str(ROOT / "tools/test_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_asset_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_timeline_editor.cjs")], cwd=ROOT, check=True)
+        subprocess.run(["node", str(ROOT / "tools/test_story_editor.cjs")], cwd=ROOT, check=True)
     else:
         print("SKIP IWT Editor Node regression: Node not installed")
     print("Sister expression thumbnails, local links, asset references OK")

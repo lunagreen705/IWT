@@ -21,11 +21,11 @@
 | E03 | Editor / character-editor | 優先 | 部分；B19 六人母圖、alpha 腳底、拖曳、圖層和畫面高度，表情／姿勢／服裝／頭像配置待擴。 |
 | E04 | Editor / asset-browser | 優先 | 部分；B19 直接讀取 assets.csv，依類別、審核、用途篩選並標示缺件；不另建立資產真相來源。 |
 | E05 | Editor / timeline | 中期 | 部分；B20 頁錨點、毫秒 cue、構圖／運鏡／淡接與四聲道試看及 04-B 副本；正式引擎接入待做。 |
-| E06 | Editor / node-editor | 中期 | 部分；B18 有文字式下一場和選項去向，視覺節點圖待做。 |
+| E06 | Editor / node-editor | 中期 | 部分；B18 文字式分支，B21 有旗標條件與狀態驗證；視覺節點圖待做。 |
 | C01 | Core / story | 優先 | 已有；B1/B2、build_opening.py、opening.rpy；擴編劇本資料。 |
 | C02 | Core / events | 優先 | 已有；stage.rpy、audio.rpy、inquiry.rpy；正式事件待作者核定。 |
-| C03 | Core / variables | 優先 | 已有；state.rpy 及本局狀態，旗標語意與編輯器管理待擴。 |
-| C04 | Core / branches | 優先 | 部分；W-17 固定試段及 B18 草稿分支，正式章節路線待核定。 |
+| C03 | Core / variables | 優先 | 已有；state.rpy 及本局狀態，B21 獨立布林／整數旗標編輯與原生存讀回退驗收；正式合併待做。 |
+| C04 | Core / branches | 優先 | 部分；W-17 固定試段及 B21 條件、效果和原生 Ren’Py 邏輯試演，正式章節待核定。 |
 | C05 | Core / save-system | 優先 | 已有；B1/B7 archive.rpy，版本及平台相容需續驗。 |
 | C06 | Core / rollback | 優先 | 已有；B1/B5/B15 回退同步留痕與線索，接入新故事重驗。 |
 | D01 | Direction / camera | 優先 | 部分；B6 stage.rpy 八鏡試看；B20 鏡頭中心、比例、時間與減少動態可在工作台試看，正式 ATL 接入、其他鏡頭待擴。 |
@@ -34,9 +34,9 @@
 | D04 | Direction / animation | 中期 | 部分；既有差分、顯色及動態，依故事補動作。 |
 | D05 | Direction / lighting | 中期 | 部分；明暗底圖、主場／顯色，正式照明規格待接入。 |
 | D06 | Direction / effects | 後期 | 部分；ink.rpy 和 trace_art.rpy，雨雪、膠片等按場次。 |
-| G01 | Gameplay / traces | 優先 | 已有；B15 五人多重留痕，正式人物節點待核定。 |
+| G01 | Gameplay / traces | 優先 | 已有；B15 五人多重留痕，B21 獨立邏輯可指定模仿效果，正式人物節點待核定。 |
 | G02 | Gameplay / stained-glass | 優先 | 已有；cast.rpy、trace_art.rpy，主場覆寫只供示範。 |
-| G03 | Gameplay / dialogue-tone | 優先 | 已有；B10/B15，選項口氣不強制玩家意圖。 |
+| G03 | Gameplay / dialogue-tone | 優先 | 已有；B10/B15，B21 選項口氣依最近匹配留痕，去向不變，正式接入待核定。 |
 | G04 | Gameplay / terminal | 優先 | 已有；開場 DOS、B12 檢索，按劇情擴充。 |
 | G05 | Gameplay / investigation | 中期 | 已有；W-17 圖紙對照及既有線索，非正式通用解謎系統。 |
 | G06 | Gameplay / schedule | 中期 | 部分；B11 三區、九處、三時段，非每日必跑循環。 |
@@ -54,11 +54,11 @@
 | A06 | Audio / dynamic-audio | 後期 | 部分；按頁與事件播放，依正式劇情決定動態策略。 |
 | T01 | Tools / asset-validator | 優先 | 已有 check_assets.py、build_catalog.py、test_assets.py。 |
 | T02 | Tools / script-validator | 優先 | 部分；verify.py、build_opening.py 和 B18 資料檢查；正式腳本 Lint 不可省。 |
-| T03 | Tools / route-validator | 優先 | 部分；B18 重複 ID／缺目標／不可達／無收尾循環檢查，正式全路線待擴。 |
+| T03 | Tools / route-validator | 優先 | 部分；B21 有限狀態探索最多一萬狀態，檢查條件死路／不可達／無收尾路徑，正式全路線待原稿。 |
 | T04 | Tools / sprite-viewer | 優先 | 部分；B19 已能檢視與定位單張透明立繪及六人同框；圖集拆格和正式差分管理待做。 |
 | T05 | Tools / debugger | 優先 | 部分；rehearsal.rpy、獨立試演、本局線索，變數及事件檢視待擴。 |
 | T06 | Tools / localization | 後期 | 待做；保留繁中源稿，未決定翻譯範圍。 |
-| Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18／B19／B20 純邏輯及離線 Chromium 煙霧測試。 |
+| Q01 | QA/Release / automated-tests | 優先 | 已有 B4～B17 回測及 B18～B21 純邏輯與離線 Chromium；B21 獨立 SDK Lint、存讀／回退及跨程序讀回。 |
 | Q02 | QA/Release / visual-tests | 中期 | 已有 sheet_pixels、resize_probe、Canvas 比對；新圖需重驗。 |
 | Q03 | QA/Release / performance | 中期 | 部分；現有桌面驗收，完整場景資產效能基準待做。 |
 | Q04 | QA/Release / compatibility | 中期 | 部分；Linux／Windows、解壓測試、縮放；最新實機及中文輸入待驗。 |
@@ -72,7 +72,7 @@
 | B18｜劇本草稿編輯器 | 離線瀏覽器、編輯場次／台詞／去向、閱讀預覽、JSON 儲存與載入、獨立草稿 RPY。 | 同一份草稿往返不丟失；重新命名時更新引用；缺失去向阻止匯出；循環提示；無網路呼叫。 |
 | B19｜素材與角色（0.2 原型已實作） | 讀取既有 assets.csv，選擇場景、人物、表情及腳底，保持母圖、差分與素材審核分離。 | 六人不變形，素材 ID 可追溯，未核准檔只供編輯器預覽。 |
 | B20｜構圖與演出（0.3 排演原型已實作） | 1280×720 預覽、站位與畫面遮擋、鏡頭和聲音 cue。 | 以 04-B 對照頁次、六事件及八鏡；維持閱讀節奏及靜音回退。 |
-| B21｜劇本接入 | 原稿與場次資料的合約，加入分支條件、留痕及對話 UI，編譯時保留正式原稿。 | 選項的語意獨立於措辭；不覆寫舊檔；Ren’Py Lint、回退及存讀測試。 |
+| B21｜劇本接入（0.4 邏輯試演先驗） | 原稿與場次資料的合約，加入分支條件、留痕及對話 UI，編譯時保留正式原稿。 | 選項的語意獨立於措辭；不覆寫舊檔；Ren’Py Lint、回退及存讀測試。 |
 | B22｜除錯與完整工作流 | 視覺分支、告警、素材缺失、測試／建置入口。 | 同一份總監核准劇本可離線試玩、打包；輸出可審查、可重現。 |
 
 投入原則：編輯器 35%、核心 20%、工具 15%、專屬玩法 15%、電影化演出 10%、其他 5%。各階段不是硬性時程；遊戲劇本與核准素材的實際需求優先於擴充平台。

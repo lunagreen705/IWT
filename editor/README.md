@@ -1,4 +1,4 @@
-# IWT Editor 0.3｜劇本、素材、構圖與分鏡工作台
+# IWT Editor 0.4｜劇本、素材、分鏡與劇情邏輯
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -21,7 +21,7 @@
 - 構圖 JSON 只存素材 ID、畫面位置、腳底、可見高度、偏移及順序，不存本機路徑或圖檔。可載入並修改；PNG 預覽為 1280×720、標註 DRAFT，供總監審視。
 - 候選、參考與定稿待接入圖片可見，但不得直接當正式引擎素材；缺失的本機檔案或清單 ID 會阻止輸出預覽。正式接入另循 A/B 組流程。
 
-`asset-core.js` 是獨立資料與構圖計算模組；IWT 專屬六人預設留在介面層，日後其他遊戲可沿用清單與座標介面。B19 構圖 JSON 尚未與 B18 劇本 JSON 或引擎演出綁定；B20 已提供兩種草稿的匯入與頁次演出預覽；正式引擎接入仍待 B21。
+`asset-core.js` 是獨立資料與構圖計算模組；IWT 專屬六人預設留在介面層，日後其他遊戲可沿用清單與座標介面。B19 構圖 JSON 尚未與 B18 劇本 JSON 或引擎演出綁定；B20 已提供兩種草稿的匯入與頁次演出預覽；B21 已提供獨立邏輯試演匯出，音畫與正式主線接入仍待。
 
 ## B20 分鏡與時間軸
 
@@ -35,6 +35,19 @@
 
 生成既有 04-B 排演參照：`python3 tools/build_editor_opening.py`，檢查：`--check`。只讀取 `writing/opening-04-b.txt` 和原有生成稿／引擎聲畫表，不重寫作者文件。後續修改 04-B 原稿、stage.rpy 或 audio.rpy 應同步重建。
 
+## B21 劇情條件與留痕（第一階段：邏輯試演）
+
+開啟 `story.html`，匯入 B20 時間軸保存檔。編輯資料是獨立的 `IWT-story-logic.json`，保有 B20 劇本、構圖與 cue 副本，不會變更原作者文件。
+
+- 旗標支援布林與限定範圍整數；旗標重新命名保留規則引用。增減會限制在設定範圍，不用任意程式碼。
+- 台詞可指定效果；選項可設多條「全部成立」條件、選後效果與角色口氣版本。五人模仿保留最近一次順序，同一人不重複累積。口氣選用最近符合的留痕，選項語意／去向不變。
+- 試讀顯示旗標和五人痕跡，能回退到上一步快照；正式玩家介面不應顯示這些除錯數值。修改劇本後逐項重綁失效錨點。
+- 路線檢查探索最多 10,000 個場次與旗標／留痕狀態組合，提示無可用選項、不可達場次及無收尾路徑。達上限會明示未走完，不宣稱完整覆蓋。
+- 匯出「邏輯試演 RPY」使用 `iwt_logic_entry` 及隔離命名的旗標／留痕、原生 Ren’Py 條件和選單。檢查出現錯誤或可達無選項死路會阻止匯出。CLI：`node tools/compile_story.cjs IWT-story-logic.json output-draft.rpy`，不覆寫既有檔案或正式 game/。
+- 這第一階段的 RPY 是**邏輯試演，不含 B20 音畫 cue、不接 IWT 正式對話 UI、不自動加入主線**；使用者需先在獨立 Ren’Py 試演專案測試。音畫 cue 仍完整保存在 JSON，正式引擎適配是接續工作。
+
+驗收：官方 SHA-256 核對的 Ren’Py 8.6.2 SDK 已在獨立非正篇測試專案通過 Lint、原生條件選單與口氣、旗標／留痕、回退、存檔及重新起程序讀回 20 項斷言；不代表正式 IWT 遊戲重新建包。
+
 ## 輸出限制
 
 - 生成物使用 `iwt_editor_entry` 入口及 `iwt_ed_` 前綴。不替換正式 `start`，只在總監核准後另行接入。以 Ren’Py Lint 與實際試玩確認後，才可用作故事製作。
@@ -44,7 +57,7 @@
 
 ## 驗收
 
-2026-12-29：B18、B19、B20 Node 及 Chromium 離線煙霧測試通過；B20 另測 04-B 54／55 不重送音效、延遲 cue、畫布、靜音音訊測試檔、JSON 往返與重綁定，並實際載入六人原圖。另核對六張原圖 Git blob 後，以現行 60 項清單載入六人、拖曳並輸出 1280×720 PNG。測試只使用六張原圖的本機試驗目錄，未驗證完整素材庫、Windows 實體螢幕或 Ren’Py 接入。
+2026-12-29：B18、B19、B20、B21 Node 及 Chromium 離線煙霧測試通過；B20 另測 04-B 54／55 不重送音效、延遲 cue、畫布、靜音音訊測試檔、JSON 往返與重綁定，並實際載入六人原圖。另核對六張原圖 Git blob 後，以現行 60 項清單載入六人、拖曳並輸出 1280×720 PNG。測試只使用六張原圖的本機試驗目錄，未驗證完整素材庫、Windows 實體螢幕或 Ren’Py 接入。
 
 - `node tools/test_editor.cjs`：無外部依賴的資料檢查、轉義、分支、匯出及 JSON 往返回歸。
 - `node tools/test_asset_editor.cjs`：核對現行素材清單、CSV、相對路徑、審核邊界、alpha 腳底定位、構圖 JSON。
@@ -52,6 +65,9 @@
 - `python tools/test_editor_browser.py`：選用的 Chromium/Playwright 離線瀏覽器煙霧測試；需先準備可用的 Chromium，必要時用 `CHROMIUM_PATH` 指定執行檔。
 - `node tools/test_timeline_editor.cjs`：頁錨點、同時序、循環還原、現行 04-B 八鏡／聲音事件核對。
 - `python tools/test_timeline_browser.py`：選用 Chromium／Playwright 測試 04-B、匯入、播放、時間、畫布、聲音 cue、JSON 和重新綁定。
+- `node tools/test_story_editor.cjs`：有限狀態、旗標／留痕、口氣、死路、不變更目標及 RPY 生成測試。
+- `python tools/test_story_browser.py`：選用的條件編輯、試讀回退、路線、JSON／RPY 輸出與缺引用測試。
+- `python tools/test_story_engine.py <RenPy SDK 目錄>`：使用獨立測試專案 Lint、原生路線、回退、存讀及跨程序讀檔；不包入正式遊戲。
 - `python3 tools/verify.py`：沿用整倉庫交接與原稿驗證。完成真正接入後，另跑 Ren’Py Lint 和桌面測試。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)

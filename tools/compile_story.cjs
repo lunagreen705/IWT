@@ -1,0 +1,4 @@
+/* Explicit offline logic-only export. Does not write into game/ or replace existing files. */
+const fs=require('node:fs'),path=require('node:path'),L=require('../editor/story-core.js');
+const [input,output]=process.argv.slice(2);if(!input||!output){console.error('Usage: node tools/compile_story.cjs story-logic.json output-draft.rpy');process.exit(2);}
+try{const p=L.parse(fs.readFileSync(input,'utf8')),out=path.resolve(output),game=path.resolve(__dirname,'../game');if(out===game||out.startsWith(game+path.sep)||path.extname(out).toLowerCase()!=='.rpy')throw Error('Choose a draft .rpy file outside the formal game/ directory.');const code=L.compile(p);fs.writeFileSync(out,code,{encoding:'utf8',flag:'wx'});console.log('Logic rehearsal exported; B20 audiovisual cues are preserved in JSON and not compiled. Review/Lint before use.');}catch(e){console.error(e.message);process.exitCode=1;}
