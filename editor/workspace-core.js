@@ -44,6 +44,6 @@
   for(const t of w.translations){try{const v=T.validate(w.logic,t);warnings.push(...v.errors.map(e=>t.targetLanguage+' 過期｜'+e));if(v.missing.length)warnings.push(t.targetLanguage+'｜'+v.missing.length+' 條未譯');}catch(e){warnings.push(t.targetLanguage+'｜原稿先修正：'+e.message);}}
   return {errors,warnings,logicErrors:l.errors};
  }
- function buildable(w,catalog=[]){const v=L.validate(w.logic,catalog);if(v.errors.length)throw Error(v.errors.join('\n'));const r=L.scan(w.logic);if(r.dead.length)throw Error('條件死路，不能輸出排演');if(r.continuity.some(x=>x.severity==='error'&&x.failures))throw Error('作者指定的敘事檢核未通過，請到劇情條件工具查看路線');if(r.truncated)throw Error('路線探索達上限，需人工縮小或核對狀態');return clone(w.logic);}
+ function buildable(w,catalog=[]){const v=L.validate(w.logic,catalog);if(v.errors.length)throw Error(v.errors.join('\n'));const r=L.scan(w.logic);if(r.dead.length)throw Error('條件死路，不能輸出排演');if(r.fixedEnding&&(r.fixedEnding.missing||r.fixedEnding.unexpected.length))throw Error('作者指定固定終點未通過');if(r.continuity.some(x=>x.severity==='error'&&x.failures))throw Error('作者指定的敘事檢核未通過，請到劇情條件工具查看路線');if(r.truncated)throw Error('路線探索達上限，需人工縮小或核對狀態');return clone(w.logic);}
  return {KIND,SCHEMA,TOOL,fresh,parse,snapshot,accept,mergeProfiles,applyProportions,addLayout,validate,buildable};
 });

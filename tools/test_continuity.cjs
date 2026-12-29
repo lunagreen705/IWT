@@ -6,12 +6,13 @@ p.lineRules=[{scene:'end',index:0,anchor:L.lineAnchor(p,'end',0),effects:[{kind:
 const f=(flag,value)=>({kind:'flag',flag,op:'eq',value});
 const rule=(id,phase,scene,severity,when,require)=>({id,title:id,phase,scene,kind:'knowledge',severity,when,require,index:['before','after'].includes(phase)?0:null,anchor:['before','after'].includes(phase)?L.lineAnchor(p,scene,0):null});
 p.continuityRules=[rule('before_reveal','before','end','error',[],[f('known',true)]),rule('after_reveal','after','end','error',[],[f('known',true)]),rule('end_check','ending','*','warning',[],[f('other',true)]),rule('conditional','entry','end','error',[f('other',true)],[f('known',true)])];
-A.deepEqual(L.validate(p).errors,[]);A.deepEqual(L.parse(JSON.stringify(p)),p);const r=L.scan(p),get=id=>r.continuity.find(x=>x.id===id);
-A.equal(r.visited,3);A.equal(get('before_reveal').checked,2);A.equal(get('before_reveal').failures,1);A.deepEqual(get('before_reveal').witness.path,[{scene:'start',viaChoice:null},{scene:'end',viaChoice:1}]);A.equal(get('before_reveal').witness.flags.known,false);A.equal(get('after_reveal').failures,0);A.equal(get('end_check').failures,2);A.equal(get('conditional').checked,0);
+p.fixedEnding='end';A.deepEqual(L.validate(p).errors,[]);A.deepEqual(L.parse(JSON.stringify(p)),p);const r=L.scan(p),get=id=>r.continuity.find(x=>x.id===id);
+A.equal(r.visited,3);A.deepEqual(r.fixedEnding,{expected:'end',reached:['end'],unexpected:[],missing:false,unknown:false});A.equal(get('before_reveal').checked,2);A.equal(get('before_reveal').failures,1);A.deepEqual(get('before_reveal').witness.path,[{scene:'start',viaChoice:null},{scene:'end',viaChoice:1}]);A.equal(get('before_reveal').witness.flags.known,false);A.equal(get('after_reveal').failures,0);A.equal(get('end_check').failures,2);A.equal(get('conditional').checked,0);
 A.throws(()=>L.compile(p,{directed:true}),/敘事檢核/);A(L.compile(p).includes('Reveal.'));A(L.scan(p,1).truncated);
 const warning=T.clone(p);warning.continuityRules[0].severity='warning';A(L.compile(warning,{directed:true}).includes('Reveal.'));
 const stale=T.clone(p);stale.direction.script.scenes[1].lines[0].text='Rewritten';A(L.validate(stale).errors.some(e=>e.includes('敘事檢核 before_reveal')&&e.includes('重新綁定')));
-const renamed=T.clone(p);G.rename(renamed,'end','finish');A.equal(renamed.continuityRules[0].scene,'finish');A.deepEqual(L.validate(renamed).errors,[]);
+const renamed=T.clone(p);G.rename(renamed,'end','finish');A.equal(renamed.continuityRules[0].scene,'finish');A.equal(renamed.fixedEnding,'finish');A.deepEqual(L.validate(renamed).errors,[]);
+const multiple=T.clone(warning);multiple.direction.script.scenes.push({id:'other_end',title:'Other exit',lines:[{speaker:'narrator',text:'Other.'}],choices:[],next:''});multiple.direction.script.scenes[0].choices[1].target='other_end';A.deepEqual(L.scan(multiple).fixedEnding.unexpected,['other_end']);A.throws(()=>L.compile(multiple,{directed:true}),/固定終點/);
 let bad=T.clone(p);bad.continuityRules[0].require=[];A(L.validate(bad).errors.length);
 bad=T.clone(p);bad.continuityRules[0].require[0].flag='absent';A(L.validate(bad).errors.length);
 bad=T.clone(p);bad.continuityRules[0].index=99;A(L.validate(bad).errors.length);

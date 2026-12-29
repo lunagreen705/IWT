@@ -5,7 +5,7 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B52 Editor 0.30 作者敘事檢核，沿可達狀態顯示知情、伏筆、旗標與結局的人工約束、未觸發、失敗及重現路線；B51 四層對話仍分離；[神韻優先的角色差分提案](docs/character-performance-standard.md)仍待總監拍板。正式 0.11、劇本及素材不變。
+- 本版變更：B52 Editor 0.30 作者敘事檢核，沿可達狀態顯示知情、伏筆、旗標與結局的人工約束、未觸發、失敗及重現路線，另由作者指定唯一固定終點；B51 四層對話仍分離；[神韻優先的角色差分提案](docs/character-performance-standard.md)仍待總監拍板。正式 0.11、劇本及素材不變。
 - 測試結果：B50 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52431041372) 通過，[Windows／Linux 雙平台原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過；[角色比例 CI](https://github.com/lunagreen705/IWT/actions/runs/52431813681) 與[瀏覽器驗收](https://github.com/lunagreen705/IWT/actions/runs/52431819128) 通過。B51 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52433256250) 與[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52433267057)通過，原生待驗。B52 Node、Chromium、工作區及 B50 預檢本機通過，遠端待驗。
 - 未完成：V6 三部曲的中段事件、02～05 去向、W-17 具體遺物與 06 保護手法、逐場正文、正式素材及實機。04-B 四處校對之一文字與現稿不一致，已記待核對；不擅改原文。
 - 下一步：A 依[詳細角色美術規範](docs/character-art-standard.md)審稿，不上傳新差分；B 等待 B51／B52 驗收，接續素材管線、存檔遷移與效能。B50 雙平台驗收已通過。

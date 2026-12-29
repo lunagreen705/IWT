@@ -10,7 +10,8 @@ try{
  for(const adapter of p.interactions||[])for(const e of adapter.evidence||[])ref(e.asset,'evidence:'+adapter.scene);
  const check=L.validate(p,catalog);out.errors.push(...check.errors);out.warnings.push(...check.warnings);
  const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length,cueRules:(p.cueRules||[]).length,continuityRules:(p.continuityRules||[]).length};
- if(!check.errors.length){const scan=L.scan(p);out.route={visited:scan.visited,cap:10000,truncated:scan.truncated,dead:scan.dead.map(d=>d.scene),unreachable:scan.unreachable,cycles:scan.cycles,continuity:scan.continuity};
+ if(!check.errors.length){const scan=L.scan(p);out.route={visited:scan.visited,cap:10000,truncated:scan.truncated,dead:scan.dead.map(d=>d.scene),unreachable:scan.unreachable,cycles:scan.cycles,continuity:scan.continuity,fixedEnding:scan.fixedEnding};
+  if(scan.fixedEnding&&(scan.fixedEnding.missing||scan.fixedEnding.unexpected.length))out.errors.push('作者指定固定終點未通過：'+scan.fixedEnding.expected);
   for(const r of scan.continuity){if(r.failures)(r.severity==='error'?out.errors:out.warnings).push('敘事檢核未通過：'+r.id+'（'+r.failures+' 個狀態）');else if(!r.checked)out.warnings.push('敘事檢核尚未觸發：'+r.id);}
   if(scan.dead.length)out.errors.push('可達狀態有無選項死路');
   if(scan.truncated)out.errors.push('路線探索達上限，未完成全路線驗證');
