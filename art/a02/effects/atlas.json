@@ -1,0 +1,90 @@
+{
+  "screen": [
+    1280,
+    720
+  ],
+  "origin": [
+    0,
+    532
+  ],
+  "frame": [
+    1280,
+    188
+  ],
+  "fps": 12,
+  "layout": "row-major",
+  "tracks": [
+    {
+      "id": "nora",
+      "file": "nora_fx.png",
+      "still": "nora_still.png",
+      "frames": 24,
+      "cols": 3,
+      "rows": 8,
+      "fps": 12,
+      "duration_seconds": 2,
+      "loop": true,
+      "trigger": "idle"
+    },
+    {
+      "id": "vera",
+      "file": "vera_fx.png",
+      "still": "vera_still.png",
+      "frames": 24,
+      "cols": 3,
+      "rows": 8,
+      "fps": 12,
+      "duration_seconds": 2,
+      "loop": true,
+      "trigger": "idle"
+    },
+    {
+      "id": "mila",
+      "file": "mila_fx.png",
+      "still": "mila_still.png",
+      "frames": 1,
+      "cols": 1,
+      "rows": 1,
+      "fps": 12,
+      "duration_seconds": 0,
+      "loop": false,
+      "trigger": "hold"
+    },
+    {
+      "id": "laurent",
+      "file": "laurent_fx.png",
+      "still": "laurent_still.png",
+      "frames": 28,
+      "cols": 2,
+      "rows": 14,
+      "fps": 4,
+      "duration_seconds": 7,
+      "loop": false,
+      "trigger": "farewell_only"
+    },
+    {
+      "id": "gideon",
+      "file": "gideon_fx.png",
+      "still": "gideon_still.png",
+      "frames": 24,
+      "cols": 3,
+      "rows": 8,
+      "fps": 12,
+      "duration_seconds": 2,
+      "loop": false,
+      "trigger": "truth_stop_at_15"
+    },
+    {
+      "id": "aurelia",
+      "file": "aurelia_fx.png",
+      "still": "aurelia_still.png",
+      "frames": 24,
+      "cols": 3,
+      "rows": 8,
+      "fps": 12,
+      "duration_seconds": 2,
+      "loop": false,
+      "trigger": "enter_once"
+    }
+  ]
+}

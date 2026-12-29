@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IWT｜視聽素材審查</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:22px;background:#f4eddf;color:#38302b;font:16px/1.55 system-ui}h1{font:700 27px serif;margin-top:0}h2{font:700 20px serif;margin:10px 0}a{color:#744c3a}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}section{min-width:0}button,select{font:inherit;color:inherit;background:#fffaf1;border:1px solid #c6b69e;padding:7px 12px;border-radius:5px}button{cursor:pointer}button[aria-pressed=true]{background:#754b3d;color:#fff}canvas{display:block;width:100%;background:#20292f;border-radius:4px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}small{color:#705c4b}label{font-size:14px}audio{max-width:100%;width:100%;margin-top:8px}#soundList button{font-size:14px;min-width:100px}#soundList{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cue{font-size:14px;color:#725b46;min-height:3em}#fxStatus{font-size:14px}#links{display:flex;gap:12px;flex-wrap:wrap}@media(max-width:800px){body{padding:12px}main{grid-template-columns:1fr}}
+</style>
+<h1>我也想知道 ／ 視聽素材審查</h1>
+<p><small>A01／A02 原始交件 · 僅供審稿，不啟用到正式遊戲</small></p>
+<div id="links"><a href="source-import.md">合併說明</a><a href="sprites/index.html">立繪組合工具</a><a href="a05/index.html">選片</a><a href="a06/index.html">校正版</a></div>
+<main><section>
+<h2>音效與環境音</h2>
+<nav><button id="a01" aria-pressed="true">A01　13 組</button><button id="a02" aria-pressed="false">A02　3 組</button></nav>
+<div id="soundList"></div><h2 id="soundName"></h2><audio id="player" controls preload="none"></audio>
+<nav><a id="wav" download>WAV 母帶</a><a id="ogg" download>OGG 遊戲格式</a></nav>
+<p id="soundInfo"></p><p><label><input id="loop" type="checkbox"> 循環試聽</label></p><small>切換音檔不自動播放；試聽時請先調設備音量。環境音可整檔循環。</small>
+</section><section>
+<h2>特效圖集</h2>
+<nav><select id="family" aria-label="特效組"><option>A01 場景特效</option><option>A02 人物主場</option></select><select id="fx" aria-label="特效"></select></nav>
+<canvas id="stage" width="1280" height="720" aria-label="透明特效試看"></canvas>
+<nav><button id="play">播放一次</button><button id="pause">暫停</button><button id="still">靜幀</button></nav>
+<p><label for="frame">逐幀檢視</label> <input id="frame" type="range" min="0" max="0" value="0"> <output id="counter">0 / 0</output></p>
+<p id="fxStatus" aria-live="polite"></p><a id="atlas" download>下載原圖集</a><p id="cue"></p>
+<small>原圖集依自身尺寸與 fps 裁切；A02 位於 (0,532)，預設無其他 UI 疊加。減少動態偏好不會自動播放。</small>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), audio=$('player'),ctx=$('stage').getContext('2d')
+const SOUND=[[
+['amb_crt','終端機低鳴',24,2,true],['amb_boiler','鍋爐',36,2,true],['amb_archive','舊書庫',30,2,true],['amb_attic','閣樓風聲',32,2,true],['sfx_keys','鍵盤',1,1,false],['sfx_error09','錯誤 09',.16,1,false],['sfx_tube','氣送筒',.6,1,false],['sfx_glass','玻璃',.7,1,false],['sfx_bell','預備鐘',3,2,false],['sfx_capsule','銅膠囊',.75,1,false],['sfx_paper_align','圖紙對齊',.48,1,false],['sfx_ui_confirm','確認',.09,1,false],['sfx_ui_back','返回',.12,1,false]
+],[['sfx_watch','銀錶',.68,1,false],['sfx_rivet','鉚釘',1.32,1,false],['sfx_cup','茶杯',1.95,1,false]]]
+let soundGroup=0,soundIndex=0
+function setSoundGroup(i){soundGroup=i;soundIndex=0;showSounds()}
+function setSound(j){soundIndex=j;showSounds()}
+function showSounds(){
+ const s=SOUND[soundGroup][soundIndex],dir='a0'+(soundGroup+1)
+ for(const [i,id] of ['a01','a02'].entries())$(id).setAttribute('aria-pressed',String(i===soundGroup))
+ $('soundList').replaceChildren(...SOUND[soundGroup].map((row,j)=>{let b=document.createElement('button');b.textContent=row[1];b.setAttribute('aria-pressed',String(j===soundIndex));b.onclick=()=>setSound(j);return b}))
+ audio.pause();let p=dir+'/game/audio/'+s[0].split('_')[0]+'/'+s[0]+'.ogg';audio.src=p;audio.loop=s[4];$('loop').checked=audio.loop
+ $('soundName').textContent=s[1];$('soundInfo').textContent=s[0]+' · '+s[2]+' 秒 · '+(s[3]===2?'立體聲':'單聲道')+' · 48 kHz / 24-bit 原始母帶'
+ $('ogg').href=p;$('wav').href=dir+'/audio/master/'+s[0]+'.wav'
+}
+$('a01').onclick=()=>setSoundGroup(0);$('a02').onclick=()=>setSoundGroup(1);$('loop').onchange=e=>audio.loop=e.target.checked
+const FX=[
+[['crt','終端熄屏',4,12,12],['dissolve','石牆隱沒',6,24,12],['light','窗光顯影',8,48,12],['brass','銅件反光',4,12,12],['motes','浮塵',8,48,12],['latch','門檻漏光',6,24,12]],
+[['nora','諾拉',3,24,12],['vera','維拉',3,24,12],['mila','米拉',1,1,12],['laurent','洛朗',2,28,4],['gideon','基甸',3,24,12],['aurelia','奧蕾莉亞',3,24,12]]
+]
+let group=0,index=0,frame=0,atlas=null,still=null,epoch=0,timer=0
+const loadImage=src=>new Promise((res,rej)=>{let im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})
+function pause(){if(timer)clearInterval(timer);timer=0}
+function draw(useStill=false){
+ if(!atlas)return;let d=FX[group][index],w=group?1280:640,h=group?188:360
+ ctx.clearRect(0,0,1280,720)
+ if(useStill&&still)ctx.drawImage(still,0,532)
+ else ctx.drawImage(atlas,frame%d[2]*w,Math.floor(frame/d[2])*h,w,h,0,group?532:0,1280,group?188:720)
+ $('frame').value=frame;$('counter').textContent=useStill&&still?'靜幀':(frame+1)+' / '+d[3]
+}
+async function pick(i){
+ pause();index=i;frame=0;let serial=++epoch,d=FX[group][i],dir='a0'+(group+1)+'/effects/',path=dir+d[0]+(group?'_fx':'')+'.png'
+ atlas=null;still=null;$('atlas').href=path;$('fxStatus').textContent='讀取圖集';$('frame').max=d[3]-1
+ try{let [a,b]=await Promise.all([loadImage(path),group?loadImage(dir+d[0]+'_still.png'):null]);if(serial!==epoch)return;atlas=a;still=b;draw()
+ $('fxStatus').textContent=d[1]+' · '+d[3]+' 格 / '+d[4]+' fps'
+ $('cue').textContent=group?(d[0]==='laurent'?'告辭才播七秒，數字另由程式呈現。':d[0]==='gideon'?'真相情境在第 15 格停住。':'保持角色表演限制，不疊加既有引擎主場框。'):(d[0]==='motes'?'正式使用時可循環。':'正式使用時只觸發一次。')
+ }catch(e){if(serial===epoch)$('fxStatus').textContent='讀取失敗；請保留原目錄結構。'}
+}
+function setFamily(i){group=i;$('fx').replaceChildren(...FX[group].map((f,j)=>{let o=document.createElement('option');o.value=j;o.textContent=f[1];return o}));pick(0)}
+$('family').onchange=e=>setFamily(e.target.selectedIndex);$('fx').onchange=e=>pick(Number(e.target.value))
+$('play').onclick=()=>{if(!atlas)return;pause();frame=0;draw();const d=FX[group][index];timer=setInterval(()=>{if(frame+1>=d[3]||(group&&d[0]==='gideon'&&frame>=15)){pause();return}frame++;draw()},1000/d[4])}
+$('pause').onclick=pause;$('still').onclick=()=>{pause();frame=FX[group][index][3]-1;draw(true)}
+$('frame').oninput=e=>{pause();frame=Number(e.target.value);draw()}
+showSounds();setFamily(0)
+</script></html>

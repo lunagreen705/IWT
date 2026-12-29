@@ -2,6 +2,12 @@
 
 [美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [A06 美術統一](a06/README.md) · [視聽清單](../docs/assets.csv) · [原始 ZIP 保存](../docs/repository-guide.md#原始附件) · [在本機試看](../web/art.html)
 
+## 原件合併　／　A01、A02、Sprites
+
+[總索引](source-import.md) · [A01 原畫與音效](a01/README.md) · [A02 PSD、特效與音效](a02/README.md) · [立繪組合工具](sprites/index.html) · [視聽審查](source-preview.html)
+
+原附件 148 個原件已合併，108 格分層原圖精確重建；歷史未選格不等同正式採用。
+
 ## A06　／　美術統一第一輪
 
 [六人校色對照](a06/sprite-proof.jpg) · [原版與修整版試鏡](a06/index.html) · [九張 CG](a06/cg-review.md)

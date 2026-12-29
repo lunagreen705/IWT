@@ -4,12 +4,14 @@ import re
 import zlib
 import xml.etree.ElementTree as ET
 import struct
+import io
+import wave
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = "id,類別,審核,使用,路徑,規格,場景或事件,備註".split(",")
-MEDIA = {".png", ".webp", ".jpg", ".jpeg", ".svg", ".mp4", ".wav", ".ogg", ".flac", ".mp3"}
+MEDIA = {".png", ".webp", ".jpg", ".jpeg", ".svg", ".mp4", ".wav", ".ogg", ".flac", ".mp3", ".psd"}
 
 
 def png_size(data):
@@ -82,6 +84,24 @@ def check_media(path, row):
             raise ValueError("MP4 檔頭錯誤")
     elif ext == ".ogg":
         check_ogg(data, spec)
+    elif ext == ".wav":
+        try:
+            with wave.open(io.BytesIO(data)) as stream:
+                channels, rate, bits = stream.getnchannels(), stream.getframerate(), stream.getsampwidth()*8
+                expected = 1 if "單聲道" in spec else (2 if "立體聲" in spec else channels)
+                frames = stream.getnframes()
+                if (channels not in (1, 2) or channels != expected or rate != 48000 or bits != 24
+                        or not frames or len(stream.readframes(frames)) != frames * channels * (bits//8)):
+                    raise ValueError("WAV 母帶聲道、格式或長度不符")
+        except (wave.Error, EOFError) as exc:
+            raise ValueError("WAV 母帶無法讀取") from exc
+    elif ext == ".psd":
+        if len(data) < 26 or data[:6] != b"8BPS\x00\x01":
+            raise ValueError("PSD 檔頭錯誤")
+        channels, height, width, depth, mode = struct.unpack_from(">HIIHH", data, 12)
+        if (channels, depth, mode) != (4, 8, 3):
+            raise ValueError("PSD 需 8-bit RGBA")
+        size = width, height
     elif ext not in MEDIA or not data:
         raise ValueError("空檔或不支援的格式")
     if size:

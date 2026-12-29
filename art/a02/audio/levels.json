@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sfx_watch",
+    "master": "audio/master/sfx_watch.wav",
+    "game": "game/audio/sfx/sfx_watch.ogg",
+    "loop": false,
+    "seconds": 0.68,
+    "peakdb": -17.083277572497376,
+    "peak": 0.03991666666666667,
+    "start": 0.035020833333333334,
+    "end": 0.24383333333333335,
+    "vorbisPeakDb": -17.08955122940223
+  },
+  {
+    "id": "sfx_rivet",
+    "master": "audio/master/sfx_rivet.wav",
+    "game": "game/audio/sfx/sfx_rivet.ogg",
+    "loop": false,
+    "seconds": 1.32,
+    "peakdb": -17.509640211569902,
+    "peak": 0.051895833333333335,
+    "start": 0.035,
+    "end": 0.7899583333333333,
+    "vorbisPeakDb": -17.602788065250564
+  },
+  {
+    "id": "sfx_cup",
+    "master": "audio/master/sfx_cup.wav",
+    "game": "game/audio/sfx/sfx_cup.ogg",
+    "loop": false,
+    "seconds": 1.95,
+    "peakdb": -16.946072556379516,
+    "peak": 0.18708333333333332,
+    "start": 0.035,
+    "end": 0.7335,
+    "vorbisPeakDb": -16.899347875408004
+  }
+]

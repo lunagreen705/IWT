@@ -5,23 +5,23 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：整理倉庫首頁、保存導覽和美術／接入狀態；依現行清單校正 302 項及 55 個引擎素材，核對三份原始 ZIP 保留，不刪除、移動或覆寫任何原始素材、劇本、程式、測試。12/29 19:07 總監最新序章已逐字接入（87 行原文、72 頁、六事件、八鏡、三行扉頁題字）。A06 是 70 格神韻校色及九張 CG 的審稿庫（原檔保留）；B61～B63 差分、A03/A04 原型角色與 11 種純程式 VFX 已驗收。完整歷次變更保存於[整理前交接快照](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/HANDOFF.md)，不再逐次堆疊於本頁。
-- 測試結果：整理前 565 個追蹤檔，283 個現行媒體檔均有素材清單路徑、302 筆清單之非空路徑全部存在。49 組重複 blob 為正式母圖／來源／遊戲接入映射，不擅刪。沒有 ZIP、PSD、編譯快取、存檔或暫存檔位於工作樹。新版 04-B [整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52508127517)、[Windows/Linux 原生與隔離排演](https://github.com/lunagreen705/IWT/actions/runs/52508122978) 全過；[Windows 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443)／[Linux 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254) 有效至 2027-01-05 晚間。B61 [94 格四景瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52480744754)、[B62/B63 雙平台原生](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 已通過。本次僅文件整理；整庫驗收交 GitHub 交接工作流。
-- 未完成：正式正篇逐場正文、夜裝、獨立特寫（總監另定）、事件 CG／背景審稿與實機及正式音效與混音仍待交件。A06 的跨版本比例、頭形與墨線差異尚需視覺核對，9 張 CG 候選需總監核定。V6 中段事件、02～05 去向、W-17 遺物與 06 保護方法未定，不擅自補寫。
-- 下一步：A 依 [A06 校色審稿](art/a06/README.md) 選片並補交序章聲景；B 完成本次倉庫整理與整庫資料核對，維持 0.11-study 私人試玩，待總監正篇與 A 核准交付逐場接入。B58 的[通用編輯器](https://github.com/lunagreen705/Universal-Game-Editor)屬獨立專案，兩個遊戲的既有工具不搬遷。
+- 本版變更：依總監指示合併 A01/A02/Sprites 原附件 148 個原檔（逐位元核對）：A01 13 組 OGG/WAV、六套場景特效、三視圖／細節／色票／光影；A02 原 12 份十層 PSD、三組音效、六套主場框、五人彩窗、W-17 圖紙、標題及背景；原版 Sprites 完整 108 格組合及匯出工具；九張 CG 原 PNG。新增[視聽審查](art/source-preview.html)及[合併來源清單](art/source-import.md)。既有需求 17 個從未交轉為待審，另新增 117 個媒體列。沒有覆寫 A05/A06、B 組技術、最新版 04-B 或改正式白名單；全部是原件入庫及待接入，非已核准發行。保留最新倉庫導覽、原始三 ZIP 保存及 B 組工作。12/29 19:07 總監最新序章已逐字接入（87 行原文、72 頁、六事件、八鏡、三行扉頁題字）。A06 是 70 格神韻校色及九張 CG 的審稿庫（原檔保留）；B61～B63 差分、A03/A04 原型角色與 11 種純程式 VFX 已驗收。完整歷次變更保存於[整理前交接快照](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/HANDOFF.md)，不再逐次堆疊於本頁。
+- 測試結果：本機 148 個來源與 ZIP SHA-256 一致；12 PSD 真實通道解碼共 120 層、預設可見性、108 格 RGBA 遮罩重組與原圖一致；16 組 WAV／OGG 格式及長度、六套場景圖集、六套主場圖集、五人彩窗、W-17 5204 個差異像素（限第 05 格含外框）均核對。視聽頁 Node 模擬驗證 16 音檔配對、293 格取樣、50 個真實路徑；134 個本次變更的媒體列檔頭／尺寸通過，原 55 引擎列與六鏡原清單不變。新增標準庫來源雜湊檢查納入整庫。未在本機跑實際 Chromium 或 Ren’Py，本機無完整 Git 工作樹，整庫驗收交由 GitHub 工作流。新版 04-B [整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52508127517)、[Windows/Linux 原生與隔離排演](https://github.com/lunagreen705/IWT/actions/runs/52508122978) 全過；[Windows 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443)／[Linux 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254) 有效至 2027-01-05 晚間。B61 [94 格四景瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52480744754)、[B62/B63 雙平台原生](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 已通過。
+- 未完成：正式正篇逐場正文、夜裝、獨立特寫（總監另定）、事件 CG／背景審稿與實機及正式音效已有原件待審，混音與正式接入尚待核准；遠處翻頁與配樂未製作。A06 的跨版本比例、頭形與墨線差異尚需視覺核對，9 張 CG 候選需總監核定。V6 中段事件、02～05 去向、W-17 遺物與 06 保護方法未定，不擅自補寫。
+- 下一步：A 依 [A06 校色審稿](art/a06/README.md) 選片與試聽已入庫序章聲景，核對圖紙、特效與缺件；B 完成本次倉庫整理與整庫資料核對，維持 0.11-study 私人試玩，待總監正篇與 A 核准交付逐場接入。B58 的[通用編輯器](https://github.com/lunagreen705/Universal-Game-Editor)屬獨立專案，兩個遊戲的既有工具不搬遷。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
-| A 創意內容製作部 | 進行中 | [A06 校色審稿](art/a06/README.md)已完成第一輪；續核跨版身份與比例、挑定必要的局部重繪及九張 CG 的敘事價值。04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [A06 對照](art/a06/index.html)、[CG 審稿](art/a06/cg-review.md)、[聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[事件 CG 規範](docs/cg-art-standard.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲；CG 核對原立繪身份、繪本媒材、連戲及 720p 疊框。 |
+| A 創意內容製作部 | 進行中 | [A06 校色審稿](art/a06/README.md)已完成第一輪；續核跨版身份與比例、挑定必要的局部重繪及九張 CG 的敘事價值。04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。`sfx_error09`、`sfx_glass` 與兩張圖紙已入庫，接續聽審與疊圖審查、補翻頁聲。 | [原件合併](art/source-import.md)、[視聽審查](art/source-preview.html)、[A06 對照](art/a06/index.html)、[CG 審稿](art/a06/cg-review.md)、[聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[事件 CG 規範](docs/cg-art-standard.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲；CG 核對原立繪身份、繪本媒材、連戲及 720p 疊框。 |
 | B 遊戲技術開發部 | 進行中 | 倉庫導覽、原始附件保存索引與現行素材／引擎狀態同步；B60–B63 及最新 04-B 雙平台已驗收，維持正式接入準備。 | [倉庫導覽](docs/repository-guide.md)、[第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 不搬移或刪除依賴檔、三份原始 ZIP 保留；清單路徑與文件一致。正式正篇、夜裝與特寫待總監及 A 組交付。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
 ## 第一輪製作範圍
 
-以下 302 項為倉庫現行 `docs/assets.csv`；已完成不等於已接入。待審合計 198（A06 81、A05 116、早期三姿 1）。
+以下 419 項為倉庫現行 `docs/assets.csv`；已完成不等於已接入。待審合計 332（A06 81、A05 116、早期三姿 1、本次原件 134）。
 
 | 清單狀態 | 本輪判讀 | 後續處理 |
 | --- | --- | --- |
@@ -30,13 +30,16 @@ A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engi
 | 待審 116 | [A05](art/a05/README.md) 分層試鏡素材 | 94 格狀態與輔助頭像共 116 個 PNG，非引擎圖集。 |
 | 待審 1 | 諾拉舊三姿參考 `ref_nora_01` | 平常、看鑰匙、插袋微笑。與已定稿 `spr_nora_01` 分開，僅保留歷史參考。 |
 | 需修正 2 | `bg_04b_room`、`bg_corridor` 的酒紅織物重複。 | 建議機室改灰書袋、長椅保留原狀；原圖均保留。 |
-| 尚未製作 19 | P0 含開場 9 件環境與音效、2 張正式圖紙提案。P1 有 1 首候選配樂與 3 件試段聲音。P2 有 2 件介面音、標誌與主視覺。五名互動人物差分及諾拉頭像／CG 另依 V6 正式場次開單。 | 這些是需求及備選。實際交付前路徑留空，沒有新增遊戲事件。兩張圖紙未採用前沿用程式線稿。 |
+| 待審 134 | [原件合併](art/source-import.md)：17 個原未製作需求到稿，117 個媒體列新增。 | 音效 OGG、圖紙、字標及主視覺待接入；PSD、圖層及其他原稿參考。 |
+| 尚未製作 2 | `sfx_page` 遠處翻頁、`bgm_old_wing` 候選配樂。 | 保留缺件靜音策略；正式 V6 差分另按場次開單。 |
 
 - **聲音**　先驗 `sfx_error09` 和 `sfx_glass`。長廊甲案保留鍋爐與遠處翻頁，乙案只加 `bgm_old_wing`。第 54 頁撤去所有循環，55 若換圖不重播。68 遠鐘與銅膠囊分道，70 不重觸發。設定頁依實際可載入音檔顯示靜音狀態。
 - **畫面**　現況第 68 頁回用長廊。A 組提案回到蒙塵拱窗，第 70 頁再轉門縫。試片比較主線 30% 與八鏡各自的不透明度，避免重複壓暗。提示文字完成後單色游標閃動，減少動態時保留靜態底線。
 - **試段**　深夜先出現帶或不帶留痕的選項，選擇留下才可疊圖。兩路不靠聲音提示正確窗位，先收起圖紙也能結束。試用圖號不推定開場禁用字元。[創作規範](docs/art-direction.md)記錄 1114 × 300 工作台與七格點選位置。
 
 ## 美術交接
+
+- **A01／A02／Sprites**　[原始素材索引](art/source-import.md)、[Sprites](art/sprites/index.html) 與 12 份 PSD 可供歷史差分修改，原始 ZIP 仍留檔案庫；不取代 A05/A06 或 A03/A04 原型。
 
 - **A06 美術統一**　[半身對照試鏡](art/a06/index.html)預設原版與校正版，也可對照 A03。色彩與墨線已有第一輪修整，不等於重畫五官或角色定稿；[CG 候選](art/a06/cg-review.md)適用保留構圖及局部材質審查。
 

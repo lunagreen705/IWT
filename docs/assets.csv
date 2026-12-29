@@ -32,23 +32,23 @@ bg_duty,背景,已完成,參考,game/art/backdrops/duty.png,1672x941,宿舍,P2�
 bg_dorm_dusk,背景,已完成,參考,game/art/backdrops/evening.png,1672x941,宿舍,P2｜0.7-bg01｜專案圖／待核｜BG 13 雙人宿舍・黃昏。與 BG 14 配對。室友身分留白。
 bg_dorm_night,背景,已完成,參考,game/art/backdrops/dorm.png,1672x941,宿舍,P2｜0.7-bg01｜專案圖／待核｜BG 14 雙人宿舍・入夜。同一間房，對樓僅有一扇亮窗。
 prop_stein,道具,已完成,參考,art/props/stein.png,1672x941,史坦因姊妹,P1｜0.8｜專案圖／待核｜合版風格樣張已定案。布面書、黃銅鑰匙與銀杏髮夾。未拆單件。
-amb_crt,環境音,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 循環 24s 立體聲,op01_terminal,P0｜0.8｜擬原創／未交｜第 01～19 頁。代碼 09 保持，20 退出。提議黃昏查圖重用。
-sfx_keys,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.65–1.10s 單聲道,op01_terminal,P0｜0.8｜擬原創／未交｜第 01 頁一小串，鍵聲自行停，不跟字逐播。
-sfx_error09,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.12–0.20s 單聲道,op01_error09,P0｜0.8｜擬原創／未交｜首樣。第 08 頁短鳴一次，停留與讀回無補鳴。
-sfx_tube,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.35–0.65s 單聲道,op02_room,P0｜0.8｜擬原創／未交｜第 20 頁頭頂氣送筒悶撞，與銅膠囊區分。
-amb_boiler,環境音,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 循環 36s 立體聲,op02_room,P0｜0.8｜擬原創／未交｜第 20 頁進，op03_corridor 續，54 抽空，op05_return 恢復，扉頁停。
+amb_crt,環境音,待審,待接入,art/a01/game/audio/amb/amb_crt.ogg,48kHz / Vorbis OGG 24s 立體聲 循環,op01_terminal,P0｜0.8｜A01/A02 到稿／待核｜第 01～19 頁。代碼 09 保持，20 退出。提議黃昏查圖重用。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_keys,音效,待審,待接入,art/a01/game/audio/sfx/sfx_keys.ogg,48kHz / Vorbis OGG 1s 單聲道 單次,op01_terminal,P0｜0.8｜A01/A02 到稿／待核｜第 01 頁一小串，鍵聲自行停，不跟字逐播。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_error09,音效,待審,待接入,art/a01/game/audio/sfx/sfx_error09.ogg,48kHz / Vorbis OGG 0.16s 單聲道 單次,op01_error09,P0｜0.8｜A01/A02 到稿／待核｜首樣。第 08 頁短鳴一次，停留與讀回無補鳴。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_tube,音效,待審,待接入,art/a01/game/audio/sfx/sfx_tube.ogg,48kHz / Vorbis OGG 0.6s 單聲道 單次,op02_room,P0｜0.8｜A01/A02 到稿／待核｜第 20 頁頭頂氣送筒悶撞，與銅膠囊區分。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+amb_boiler,環境音,待審,待接入,art/a01/game/audio/amb/amb_boiler.ogg,48kHz / Vorbis OGG 36s 立體聲 循環,op02_room,P0｜0.8｜A01/A02 到稿／待核｜第 20 頁進，op03_corridor 續，54 抽空，op05_return 恢復，扉頁停。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
 sfx_page,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.75–1.30s 立體聲,op03_corridor,P0｜0.8｜擬原創／未交｜第 38 頁遠處翻頁，與玩家按鍵無關。
 bgm_old_wing,原創配樂,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 候選循環 64s 立體聲,op03_corridor,P1｜0.8｜擬原創／未交｜乙案 60 BPM、16 小節。第 38 頁入，54 即止。甲案只留環境與翻頁。
-sfx_glass,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.45–0.80s 單聲道,op04_window,P0｜0.8｜擬原創／未交｜首樣。第 54 頁其餘聲道抽空，玻璃一下，55～67 保持安靜。
-sfx_bell,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 2.0–3.0s 立體聲,op05_return,P0｜0.8｜擬原創／未交｜第 68 頁遠處熄燈預備鐘，走 sound，與膠囊同次送出。
-sfx_capsule,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.55–0.90s 單聲道,op05_return,P0｜0.8｜擬原創／未交｜第 68 頁近處銅件落座，走 iwt_detail，必要時檔首留 0.12 秒。
-sheet_w17_old,道具,尚未製作,待接入,,1114x300 透明 PNG,深夜／圖紙對照,P0｜A1｜擬原創／未交｜W-17 原圖。七窗。第 05 格左緣 x=661。正式替換提案，保留程式線稿與點選區。
-sheet_w17_new,道具,尚未製作,待接入,,1114x300 透明 PNG,深夜／圖紙對照,P0｜A1｜擬原創／未交｜W-17 修訂圖。少第 05 格，另六格須與原圖重合。正式替換提案，保留程式線稿與點選區。
-amb_archive,環境音,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 循環 30s 立體聲,白天／借閱索引,P1｜A1｜擬原創／未交｜試段提案，未接事件。兩路共用書庫底音，離開去機房時退。
-amb_attic,環境音,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 循環 32s 立體聲,深夜／舊翼,P1｜A1｜擬原創／未交｜試段提案，未接事件。窗風與木板。兩種口氣維持相同聲景，結束停。
-sfx_paper_align,音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.30–0.55s 單聲道,深夜／圖紙對照,P1｜A1｜擬原創／未交｜試段提案，未接事件。從單圖切入疊圖時壓住紙角，同模式重按無聲，不提示答案。
-sfx_ui_confirm,介面音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.06–0.10s 單聲道,介面／確認,P2｜A1｜擬原創／未交｜試段提案，未接事件。操作成立才發聲。遇敘事音或實物音讓位。
-sfx_ui_back,介面音效,尚未製作,待接入,,48kHz/24-bit WAV → Vorbis 單次 0.08–0.14s 單聲道,介面／返回,P2｜A1｜擬原創／未交｜試段提案，未接事件。返回時輕放，回退與讀檔無聲。
+sfx_glass,音效,待審,待接入,art/a01/game/audio/sfx/sfx_glass.ogg,48kHz / Vorbis OGG 0.7s 單聲道 單次,op04_window,P0｜0.8｜A01/A02 到稿／待核｜首樣。第 54 頁其餘聲道抽空，玻璃一下，55～67 保持安靜。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_bell,音效,待審,待接入,art/a01/game/audio/sfx/sfx_bell.ogg,48kHz / Vorbis OGG 3s 立體聲 單次,op05_return,P0｜0.8｜A01/A02 到稿／待核｜第 68 頁遠處熄燈預備鐘，走 sound，與膠囊同次送出。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_capsule,音效,待審,待接入,art/a01/game/audio/sfx/sfx_capsule.ogg,48kHz / Vorbis OGG 0.75s 單聲道 單次,op05_return,P0｜0.8｜A01/A02 到稿／待核｜第 68 頁近處銅件落座，走 iwt_detail，必要時檔首留 0.12 秒。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sheet_w17_old,道具,待審,待接入,art/a02/props/sheet_w17_old.png,1114x300 RGBA PNG,深夜／圖紙對照,P0｜A1｜A01/A02 到稿／待核｜W-17 原圖。七窗。第 05 格左緣 x=661。正式替換提案，保留程式線稿與點選區。 A02 原附件逐位元合併，未接入；正式權利待核。七窗圖紙成對到稿，保留引擎程式線稿直到核准。
+sheet_w17_new,道具,待審,待接入,art/a02/props/sheet_w17_new.png,1114x300 RGBA PNG,深夜／圖紙對照,P0｜A1｜A01/A02 到稿／待核｜W-17 修訂圖。少第 05 格，另六格須與原圖重合。正式替換提案，保留程式線稿與點選區。 A02 原附件逐位元合併，未接入；正式權利待核。七窗圖紙成對到稿，保留引擎程式線稿直到核准。
+amb_archive,環境音,待審,待接入,art/a01/game/audio/amb/amb_archive.ogg,48kHz / Vorbis OGG 30s 立體聲 循環,白天／借閱索引,P1｜A1｜A01/A02 到稿／待核｜試段提案，未接事件。兩路共用書庫底音，離開去機房時退。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+amb_attic,環境音,待審,待接入,art/a01/game/audio/amb/amb_attic.ogg,48kHz / Vorbis OGG 32s 立體聲 循環,深夜／舊翼,P1｜A1｜A01/A02 到稿／待核｜試段提案，未接事件。窗風與木板。兩種口氣維持相同聲景，結束停。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_paper_align,音效,待審,待接入,art/a01/game/audio/sfx/sfx_paper_align.ogg,48kHz / Vorbis OGG 0.48s 單聲道 單次,深夜／圖紙對照,P1｜A1｜A01/A02 到稿／待核｜試段提案，未接事件。從單圖切入疊圖時壓住紙角，同模式重按無聲，不提示答案。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_ui_confirm,介面音效,待審,待接入,art/a01/game/audio/sfx/sfx_ui_confirm.ogg,48kHz / Vorbis OGG 0.09s 單聲道 單次,介面／確認,P2｜A1｜A01/A02 到稿／待核｜試段提案，未接事件。操作成立才發聲。遇敘事音或實物音讓位。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_ui_back,介面音效,待審,待接入,art/a01/game/audio/sfx/sfx_ui_back.ogg,48kHz / Vorbis OGG 0.12s 單聲道 單次,介面／返回,P2｜A1｜A01/A02 到稿／待核｜試段提案，未接事件。返回時輕放，回退與讀檔無聲。 A01 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
 ref_nora_01,概念,待審,參考,art/design/nora-01.png,1536x1024,諾拉,P2｜0.11｜總監概念圖與姊妹同場為參照的生成試稿／待核｜平常、看鑰匙、插袋微笑。僅供選稿。
 spr_nora_01,立繪,已完成,待接入,art/design/approved/nora-base.png,1024x1536 透明 PNG,諾拉,P2｜0.11｜總監已定稿 2026-12-29｜短裙版 v002；灰帽、灰褲襪、舊鞋與證件夾；第一人稱開場不畫正臉。腳底點與頭像框及引擎接入另驗。
 spr_mila_01,立繪,已完成,待接入,art/design/approved/mila-base.png,1024x1536 透明 PNG,米拉,P2｜0.11｜總監已定稿 2026-12-29｜v002；磚紅針織衫、舊書、深色膝上襪、瑪莉珍鞋。腳底點與頭像框及引擎接入另驗。
@@ -57,8 +57,8 @@ spr_laurent_01,立繪,已完成,待接入,art/design/approved/laurent-base.png,1
 spr_gideon_01,立繪,已完成,待接入,art/design/approved/gideon-base.png,1024x1536 透明 PNG,基甸,P2｜0.11｜總監已定稿 2026-12-29｜v003；半垂眼、黃銅護目鏡、卡其工裝、工具腰包與工作靴。腳底點與頭像框及引擎接入另驗。
 spr_aurelia_01,立繪,已完成,待接入,art/design/approved/aurelia-base.png,1024x1536 透明 PNG,奧蕾莉亞,P2｜0.11｜總監已定稿 2026-12-29｜日間版；盤髮、深紫黑外套、暗橙領結與製圖卷；夜間差分另開單。腳底點與頭像框及引擎接入另驗。
 ref_cast_lineup,參考,已完成,參考,art/design/approved/cast-lineup.png,3120x1360,六人,P2｜0.11｜以六張定稿原圖同幅同比率排列｜造型與畫風對照；不代表設定身高。
-title_lockup,標題,尚未製作,待接入,,向量原稿＋透明 PNG,正式中英片名,P2｜A1｜擬原創／未交｜雙語字標提案。現版以程式排唯一正式片名。
-key_visual,宣傳,尚未製作,待接入,,16:9 無字底＋疊字預覽,宣傳主視覺,P2｜A1｜擬原創／未交｜無色窗與空椅提案。避開圖紙答案、初遇、門後人。
+title_lockup,標題,待審,待接入,art/a02/title/title_lockup.png,2400x1300 RGBA PNG,正式中英片名,P2｜A1｜A01/A02 到稿／待核｜雙語字標提案。現版以程式排唯一正式片名。 A02 原附件逐位元合併，未接入；正式權利待核。原版候選未核准。
+key_visual,宣傳,待審,待接入,art/a02/title/key_visual.png,1672x941 RGB PNG,宣傳主視覺,P2｜A1｜A01/A02 到稿／待核｜無色窗與空椅提案。避開圖紙答案、初遇、門後人。 A02 原附件逐位元合併，未接入；正式權利待核。原版候選未核准。
 a05_a01_aurelia_01_neutral,立繪,待審,參考,art/a05/A01/aurelia/01_neutral.png,1024x1536 PNG,奧蕾莉亞,P2｜A05｜美術試鏡｜依 cast.js 還原。未接入引擎。
 a05_a01_aurelia_02_avert,差分,待審,參考,art/a05/A01/aurelia/02_avert.png,177x154 PNG,奧蕾莉亞,P2｜A05｜美術試鏡｜依 cast.js 還原。未接入引擎。
 a05_a01_aurelia_07_surprise,差分,待審,參考,art/a05/A01/aurelia/07_surprise.png,176x154 PNG,奧蕾莉亞,P2｜A05｜美術試鏡｜依 cast.js 還原。未接入引擎。
@@ -301,3 +301,120 @@ a06_sprites_vera_a02_01,立繪差分,待審,參考,art/a06/sprites/vera/a02-01.p
 a06_sprites_vera_a02_02,立繪差分,待審,參考,art/a06/sprites/vera/a02-02.png,144x136 RGBA PNG,A06 美術統一,A06 校色候選；不接入引擎
 a06_sprites_vera_a02_04,立繪差分,待審,參考,art/a06/sprites/vera/a02-04.png,144x135 RGBA PNG,A06 美術統一,A06 校色候選；不接入引擎
 a06_sprites_vera_a02_06,立繪差分,待審,參考,art/a06/sprites/vera/a02-06.png,145x135 RGBA PNG,A06 美術統一,A06 校色候選；不接入引擎
+a01_cg_cg_capsule,CG 原畫,待審,參考,art/a01/CG/cg_capsule.png,1672x941 RGB PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_cg_cg_vera,CG 原畫,待審,參考,art/a01/CG/cg_vera.png,1672x941 RGB PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_cg_cg_window,CG 原畫,待審,參考,art/a01/CG/cg_window.png,1672x941 RGB PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+amb_archive_master,音源母帶,待審,參考,art/a01/audio/master/amb_archive.wav,48kHz / 24-bit PCM WAV 30s 立體聲 循環,白天／借閱索引,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+amb_attic_master,音源母帶,待審,參考,art/a01/audio/master/amb_attic.wav,48kHz / 24-bit PCM WAV 32s 立體聲 循環,深夜／舊翼,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+amb_boiler_master,音源母帶,待審,參考,art/a01/audio/master/amb_boiler.wav,48kHz / 24-bit PCM WAV 36s 立體聲 循環,op02_room,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+amb_crt_master,音源母帶,待審,參考,art/a01/audio/master/amb_crt.wav,48kHz / 24-bit PCM WAV 24s 立體聲 循環,op01_terminal,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_bell_master,音源母帶,待審,參考,art/a01/audio/master/sfx_bell.wav,48kHz / 24-bit PCM WAV 3s 立體聲 單次,op05_return,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_capsule_master,音源母帶,待審,參考,art/a01/audio/master/sfx_capsule.wav,48kHz / 24-bit PCM WAV 0.75s 單聲道 單次,op05_return,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_error09_master,音源母帶,待審,參考,art/a01/audio/master/sfx_error09.wav,48kHz / 24-bit PCM WAV 0.16s 單聲道 單次,op01_error09,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_glass_master,音源母帶,待審,參考,art/a01/audio/master/sfx_glass.wav,48kHz / 24-bit PCM WAV 0.7s 單聲道 單次,op04_window,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_keys_master,音源母帶,待審,參考,art/a01/audio/master/sfx_keys.wav,48kHz / 24-bit PCM WAV 1s 單聲道 單次,op01_terminal,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_paper_align_master,音源母帶,待審,參考,art/a01/audio/master/sfx_paper_align.wav,48kHz / 24-bit PCM WAV 0.48s 單聲道 單次,深夜／圖紙對照,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_tube_master,音源母帶,待審,參考,art/a01/audio/master/sfx_tube.wav,48kHz / 24-bit PCM WAV 0.6s 單聲道 單次,op02_room,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_ui_back_master,音源母帶,待審,參考,art/a01/audio/master/sfx_ui_back.wav,48kHz / 24-bit PCM WAV 0.12s 單聲道 單次,介面／返回,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_ui_confirm_master,音源母帶,待審,參考,art/a01/audio/master/sfx_ui_confirm.wav,48kHz / 24-bit PCM WAV 0.09s 單聲道 單次,介面／確認,A01 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+a01_details_aurelia,美術參考,待審,參考,art/a01/details/aurelia.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_details_gideon,美術參考,待審,參考,art/a01/details/gideon.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_details_laurent,美術參考,待審,參考,art/a01/details/laurent.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_details_mila,美術參考,待審,參考,art/a01/details/mila.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_details_nora,美術參考,待審,參考,art/a01/details/nora.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_details_vera,美術參考,待審,參考,art/a01/details/vera.png,1620x1210 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_brass,特效,待審,參考,art/a01/effects/brass.png,2560x1080 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_crt,特效,待審,參考,art/a01/effects/crt.png,2560x1080 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_dissolve,特效,待審,參考,art/a01/effects/dissolve.png,3840x1440 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_latch,特效,待審,參考,art/a01/effects/latch.png,3840x1440 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_light,特效,待審,參考,art/a01/effects/light.png,5120x2160 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_effects_motes,特效,待審,參考,art/a01/effects/motes.png,5120x2160 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_lighting_04b,美術參考,待審,參考,art/a01/lighting/04B.png,1860x1590 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_palette_palette,美術參考,待審,參考,art/a01/palette/palette.png,1800x1375 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_aurelia,美術參考,待審,參考,art/a01/turnaround/aurelia.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_gideon,美術參考,待審,參考,art/a01/turnaround/gideon.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_laurent,美術參考,待審,參考,art/a01/turnaround/laurent.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_mila,美術參考,待審,參考,art/a01/turnaround/mila.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_nora,美術參考,待審,參考,art/a01/turnaround/nora.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a01_turnaround_vera,美術參考,待審,參考,art/a01/turnaround/vera.png,1660x1890 RGBA PNG,A01/A02 歷史原稿,A01 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_attic_tea,CG 原畫,待審,參考,art/a02/CG/cg_attic_tea.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_gideon,CG 原畫,待審,參考,art/a02/CG/cg_gideon.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_laurent,CG 原畫,待審,參考,art/a02/CG/cg_laurent.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_lens,CG 原畫,待審,參考,art/a02/CG/cg_lens.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_mila,CG 原畫,待審,參考,art/a02/CG/cg_mila.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_cg_cg_stein,CG 原畫,待審,參考,art/a02/CG/cg_stein.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+sfx_cup_master,音源母帶,待審,參考,art/a02/audio/master/sfx_cup.wav,48kHz / 24-bit PCM WAV 1.95s 單聲道 單次,閣樓／茶杯,A02 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_rivet_master,音源母帶,待審,參考,art/a02/audio/master/sfx_rivet.wav,48kHz / 24-bit PCM WAV 1.32s 單聲道 單次,基甸／鉚釘,A02 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+sfx_watch_master,音源母帶,待審,參考,art/a02/audio/master/sfx_watch.wav,48kHz / 24-bit PCM WAV 0.68s 單聲道 單次,洛朗／銀錶,A02 原附件逐位元合併，未接入；正式權利待核。48 kHz／24-bit 原母帶。
+a02_backgrounds_bg_04b_room,美術參考,待審,參考,art/a02/backgrounds/bg_04b_room.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_backgrounds_bg_attic,美術參考,待審,參考,art/a02/backgrounds/bg_attic.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_backgrounds_bg_corridor,美術參考,待審,參考,art/a02/backgrounds/bg_corridor.png,1672x941 RGB PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_aurelia_fx,特效,待審,參考,art/a02/effects/aurelia_fx.png,3840x1504 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_aurelia_still,特效,待審,參考,art/a02/effects/aurelia_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_gideon_fx,特效,待審,參考,art/a02/effects/gideon_fx.png,3840x1504 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_gideon_still,特效,待審,參考,art/a02/effects/gideon_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_laurent_fx,特效,待審,參考,art/a02/effects/laurent_fx.png,2560x2632 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_laurent_still,特效,待審,參考,art/a02/effects/laurent_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_mila_fx,特效,待審,參考,art/a02/effects/mila_fx.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_mila_still,特效,待審,參考,art/a02/effects/mila_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_nora_fx,特效,待審,參考,art/a02/effects/nora_fx.png,3840x1504 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_nora_still,特效,待審,參考,art/a02/effects/nora_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_vera_fx,特效,待審,參考,art/a02/effects/vera_fx.png,3840x1504 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_effects_vera_still,特效,待審,參考,art/a02/effects/vera_still.png,1280x188 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+sfx_cup,音效,待審,待接入,art/a02/game/audio/sfx/sfx_cup.ogg,48kHz / Vorbis OGG 1.95s 單聲道 單次,閣樓／茶杯,A02 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_rivet,音效,待審,待接入,art/a02/game/audio/sfx/sfx_rivet.ogg,48kHz / Vorbis OGG 1.32s 單聲道 單次,基甸／鉚釘,A02 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+sfx_watch,音效,待審,待接入,art/a02/game/audio/sfx/sfx_watch.ogg,48kHz / Vorbis OGG 0.68s 單聲道 單次,洛朗／銀錶,A02 原附件逐位元合併，未接入；正式權利待核。音檔齊備，聽感與使用權核准前不啟用。
+a02_glass_aurelia_glow,特效,待審,參考,art/a02/glass/aurelia_glow.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_aurelia_pane,特效,待審,參考,art/a02/glass/aurelia_pane.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_gideon_glow,特效,待審,參考,art/a02/glass/gideon_glow.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_gideon_pane,特效,待審,參考,art/a02/glass/gideon_pane.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_laurent_glow,特效,待審,參考,art/a02/glass/laurent_glow.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_laurent_pane,特效,待審,參考,art/a02/glass/laurent_pane.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_lead,特效,待審,參考,art/a02/glass/lead.png,400x460 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_mila_glow,特效,待審,參考,art/a02/glass/mila_glow.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_mila_pane,特效,待審,參考,art/a02/glass/mila_pane.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_vera_glow,特效,待審,參考,art/a02/glass/vera_glow.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_glass_vera_pane,特效,待審,參考,art/a02/glass/vera_pane.png,800x920 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_props_sheet_w17_new_svg,美術參考,待審,參考,art/a02/props/sheet_w17_new.svg,1114x300 SVG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_props_sheet_w17_old_svg,美術參考,待審,參考,art/a02/props/sheet_w17_old.svg,1114x300 SVG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_reference_w17,美術參考,待審,參考,art/a02/reference/W17.png,1280x1248 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_reference_glass_layers,美術參考,待審,參考,art/a02/reference/glass_layers.png,920x353 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_psd_a01_aurelia,分層原檔,待審,參考,art/a02/source/A01/aurelia.psd,1024x1536 RGBA PSD 10 層,A01 aurelia,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a01_gideon,分層原檔,待審,參考,art/a02/source/A01/gideon.psd,1024x1536 RGBA PSD 10 層,A01 gideon,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a01_laurent,分層原檔,待審,參考,art/a02/source/A01/laurent.psd,1024x1536 RGBA PSD 10 層,A01 laurent,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a01_mila,分層原檔,待審,參考,art/a02/source/A01/mila.psd,1024x1536 RGBA PSD 10 層,A01 mila,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a01_nora,分層原檔,待審,參考,art/a02/source/A01/nora.psd,1024x1536 RGBA PSD 10 層,A01 nora,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a01_vera,分層原檔,待審,參考,art/a02/source/A01/vera.psd,1024x1536 RGBA PSD 10 層,A01 vera,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_aurelia,分層原檔,待審,參考,art/a02/source/A02/aurelia.psd,1024x1536 RGBA PSD 10 層,A02 aurelia,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_gideon,分層原檔,待審,參考,art/a02/source/A02/gideon.psd,1024x1536 RGBA PSD 10 層,A02 gideon,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_laurent,分層原檔,待審,參考,art/a02/source/A02/laurent.psd,1024x1536 RGBA PSD 10 層,A02 laurent,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_mila,分層原檔,待審,參考,art/a02/source/A02/mila.psd,1024x1536 RGBA PSD 10 層,A02 mila,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_nora,分層原檔,待審,參考,art/a02/source/A02/nora.psd,1024x1536 RGBA PSD 10 層,A02 nora,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_psd_a02_vera,分層原檔,待審,參考,art/a02/source/A02/vera.psd,1024x1536 RGBA PSD 10 層,A02 vera,A02 原附件逐位元合併，未接入；正式權利待核。原身體與九個互斥表情層；非 A06。
+a02_title_preview_1280,美術參考,待審,參考,art/a02/title/preview_1280.png,1280x720 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_title_preview_320,美術參考,待審,參考,art/a02/title/preview_320.png,320x180 RGBA PNG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+a02_title_title_lockup_svg,美術參考,待審,參考,art/a02/title/title_lockup.svg,1200x650 SVG,A01/A02 歷史原稿,A02 原附件逐位元合併，未接入；正式權利待核。
+sprites_a01_aurelia_body,立繪圖層,待審,參考,art/sprites/A01/aurelia_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_aurelia_faces,立繪圖層,待審,參考,art/sprites/A01/aurelia_faces.png,564x492 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_gideon_body,立繪圖層,待審,參考,art/sprites/A01/gideon_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_gideon_faces,立繪圖層,待審,參考,art/sprites/A01/gideon_faces.png,489x420 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_laurent_body,立繪圖層,待審,參考,art/sprites/A01/laurent_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_laurent_faces,立繪圖層,待審,參考,art/sprites/A01/laurent_faces.png,525x450 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_mila_body,立繪圖層,待審,參考,art/sprites/A01/mila_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_mila_faces,立繪圖層,待審,參考,art/sprites/A01/mila_faces.png,606x558 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_nora_body,立繪圖層,待審,參考,art/sprites/A01/nora_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_nora_faces,立繪圖層,待審,參考,art/sprites/A01/nora_faces.png,600x534 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_vera_body,立繪圖層,待審,參考,art/sprites/A01/vera_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a01_vera_faces,立繪圖層,待審,參考,art/sprites/A01/vera_faces.png,561x534 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_aurelia_body,立繪圖層,待審,參考,art/sprites/A02/aurelia_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_aurelia_faces,立繪圖層,待審,參考,art/sprites/A02/aurelia_faces.png,462x444 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_gideon_body,立繪圖層,待審,參考,art/sprites/A02/gideon_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_gideon_faces,立繪圖層,待審,參考,art/sprites/A02/gideon_faces.png,435x393 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_laurent_body,立繪圖層,待審,參考,art/sprites/A02/laurent_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_laurent_faces,立繪圖層,待審,參考,art/sprites/A02/laurent_faces.png,453x396 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_mila_body,立繪圖層,待審,參考,art/sprites/A02/mila_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_mila_faces,立繪圖層,待審,參考,art/sprites/A02/mila_faces.png,528x369 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_nora_body,立繪圖層,待審,參考,art/sprites/A02/nora_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_nora_faces,立繪圖層,待審,參考,art/sprites/A02/nora_faces.png,501x438 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_vera_body,立繪圖層,待審,參考,art/sprites/A02/vera_body.png,1024x1536 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。
+sprites_a02_vera_faces,立繪圖層,待審,參考,art/sprites/A02/vera_faces.png,453x432 RGBA PNG,A01/A02 歷史原稿,SPRITES 原附件逐位元合併，未接入；正式權利待核。原版工具，可重建原 A01/A02；不表示正式選號。

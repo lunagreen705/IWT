@@ -20,13 +20,13 @@
 
 | 已有內容 | 待完成 |
 | --- | --- |
-| 12/29 19:07 作者新版 04-B 序章，72 閱讀頁、六音畫事件、八鏡獨立試看及 PROLOGUE END 扉頁 | 正式背景、音效與配樂 |
+| 12/29 19:07 作者新版 04-B 序章，72 閱讀頁、六音畫事件、八鏡獨立試看及 PROLOGUE END 扉頁 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
 | 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
 | B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
 | B63：七組共用 VFX＋四種角色變體，皆程式化 | 依總監指定正式場次安排效果 |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單現有 **302 項**：已完成 83、待審 198、需修正 2、尚未製作 19。實際引擎使用 55 項，另有網頁 1、參考 215、待接入 31。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
+素材清單現有 **419 項**：已完成 83、待審 332、需修正 2、尚未製作 2。實際引擎使用 55 項，另有網頁 1、參考 329、待接入 34。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
 最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52508127517) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52508122978)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
 
@@ -51,6 +51,7 @@
 | --- | --- |
 | 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [諾拉](docs/protagonist.md) · [人物關係](docs/relationships.md) |
 | A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
+| 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
 | B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX](docs/b-vfx.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
 | 日常開發 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
@@ -58,4 +59,4 @@
 
 總監負責原作、編劇和最終審核。A 組製作內容、B 組維護引擎和工具。請勿把候選素材或技術試段當成正式敘事。
 
-提交前執行 `python3 tools/verify.py` 與 `python3 tools/verify.py --base HEAD`，每次提交更新 HANDOFF。原始三份 ZIP 留在檔案庫，倉庫只管理選用素材與程式；歷史版本和未採用草稿見[保存規則](docs/repository-guide.md)。
+提交前執行 `python3 tools/verify.py` 與 `python3 tools/verify.py --base HEAD`，每次提交更新 HANDOFF。原始三份 ZIP 留在檔案庫，倉庫保存選用素材、原件編輯庫與程式；歷史版本和未採用草稿見[保存規則](docs/repository-guide.md)。

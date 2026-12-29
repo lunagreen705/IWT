@@ -87,6 +87,8 @@ def check_project(base=None):
     check_runtime(check)
     check_traces(check)
     verify_catalog(ROOT)
+    from check_source_import import verify_source_import
+    verify_source_import(ROOT)
     from check_character_art import check_character_art
     check_character_art(ROOT)
     for doc in [*ROOT.rglob("*.md"), *ROOT.glob("web/*.html")]:
@@ -95,6 +97,7 @@ def check_project(base=None):
             if "://" not in match:
                 check((doc.parent / match.split("#")[0]).exists(), str(doc) + " / " + match)
     if shutil.which("node"):
+        subprocess.run(["node", str(ROOT / "art/test_source_preview.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_asset_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_timeline_editor.cjs")], cwd=ROOT, check=True)
@@ -142,4 +145,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", help="本次變更前的 Git 提交，用來比對交接摘要")
     check_project(parser.parse_args().base)
-

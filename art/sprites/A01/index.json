@@ -1,0 +1,182 @@
+{
+  "screen": [
+    1024,
+    1536
+  ],
+  "format": "RGBA8",
+  "atlas": [
+    3,
+    3
+  ],
+  "composite": "source-over",
+  "actors": [
+    {
+      "id": "nora",
+      "body": "nora_body.png",
+      "faces": "nora_faces.png",
+      "dest": [
+        420,
+        156
+      ],
+      "tile": [
+        200,
+        178
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        509,
+        1521
+      ]
+    },
+    {
+      "id": "vera",
+      "body": "vera_body.png",
+      "faces": "vera_faces.png",
+      "dest": [
+        420,
+        111
+      ],
+      "tile": [
+        187,
+        178
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        500,
+        1520
+      ]
+    },
+    {
+      "id": "mila",
+      "body": "mila_body.png",
+      "faces": "mila_faces.png",
+      "dest": [
+        409,
+        127
+      ],
+      "tile": [
+        202,
+        186
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        500,
+        1523
+      ]
+    },
+    {
+      "id": "laurent",
+      "body": "laurent_body.png",
+      "faces": "laurent_faces.png",
+      "dest": [
+        401,
+        103
+      ],
+      "tile": [
+        175,
+        150
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        504,
+        1526
+      ]
+    },
+    {
+      "id": "gideon",
+      "body": "gideon_body.png",
+      "faces": "gideon_faces.png",
+      "dest": [
+        424,
+        133
+      ],
+      "tile": [
+        163,
+        140
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        490,
+        1523
+      ]
+    },
+    {
+      "id": "aurelia",
+      "body": "aurelia_body.png",
+      "faces": "aurelia_faces.png",
+      "dest": [
+        389,
+        122
+      ],
+      "tile": [
+        188,
+        164
+      ],
+      "order": [
+        "01_neutral",
+        "02_avert",
+        "03_smile",
+        "04_question",
+        "05_annoyed",
+        "06_sad",
+        "07_surprise",
+        "08_pensive",
+        "09_signature"
+      ],
+      "anchor": [
+        487,
+        1524
+      ]
+    }
+  ]
+}

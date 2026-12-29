@@ -212,3 +212,7 @@ B17 已驗暫存圖成對、缺件及七格互動；A 待交兩層正式圖和�
 盤點範圍為 `art/`、`game/art/`、`game/audio/` 的媒體。字型和[授權檔](../game/fonts/Noto-OFL.txt)由 B 組另行隨包附上，歷版已移出工作樹，依[封存清單](../tools/archive.json)與[歷史快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)核對。介面程式、重用圖層及靜音測試檔不另造素材列。
 
 [查看美術圖錄](../art/README.md) · [開啟互動圖錄](../web/art.html) · [14 張背景與分鏡](backgrounds.md)
+
+## 12/29 原件合併
+
+[A01/A02/Sprites 原件索引](../art/source-import.md)收錄場景特效、主場框、彩窗、W-17 向量與透明圖、角色分層 PSD、舊設定圖、九張 CG 原畫及標題提案，皆與 A05/A06 及已接入素材分檔。圖紙差異已核對為第 05 格含外框 5204 個像素，未修改正式答案或命中區。來源與 SHA-256 見[清單](../art/source-import.json)。時序仍以 B 組原生及現有 V6 cue 為準。

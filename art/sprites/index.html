@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我也想知道　／　六人的立繪差分</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10181e;color:#efebdf;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:2vw}figure{margin:0;position:relative;width:100%;background:#e9e3d7;overflow:hidden}canvas{width:100%;display:block}figure.dark{background:#222f3b}figure.close canvas{width:180%;margin:0 -40% -120%}h1{font:32px Georgia,"Noto Serif CJK TC",serif;letter-spacing:.15em;margin:.45em 0}small{color:#dabc8c;letter-spacing:.25em}section{margin-top:1.1em}div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}button,a{background:#1b2934;color:inherit;border:1px solid #41505a;font:inherit;padding:9px 2px;border-radius:3px;cursor:pointer;text-decoration:none;text-align:center}button[aria-pressed=true]{background:#e3cfac;color:#14212a}button:hover,a:hover{border-color:#e3cfac}#outfit{grid-template-columns:1fr 1fr;margin:16px 0}p{color:#acb9bf;font-size:14px}b{font-weight:400;color:#e0c593}#status{font-size:18px}button:disabled{opacity:.5}
+@media(max-width:740px){main{display:flex;flex-direction:column;gap:12px;padding:12px}figure{width:min(31vh,100%)}article{width:100%}h1{font-size:22px;margin:0}small{display:none}button,a{font-size:14px;padding:8px 1px}section,#outfit{margin:10px 0}p{margin:8px 0}}
+</style>
+<main><figure id="preview"><canvas width="1024" height="1536" id="body"></canvas></figure>
+<article><small>I WONDER, TOO　 /　 SPRITES</small><h1>我也想知道</h1>
+<p id="status" aria-live="polite"></p><div id="who"></div><div id="outfit"></div><div id="face"></div>
+<section><div><button id="dark">深色底</button><button id="close">近看</button><button id="save">另存 PNG</button></div></section>
+<p>左右鍵切表情，上下鍵換人。輸出保留 1024 × 1536 透明畫布，背景和縮放僅用來檢查。請先解壓縮，讓兩個資料夾與本頁放在一起。</p>
+<p id="info"></p></article></main>
+<script>
+const sets=[[{"id":"nora","body":"nora_body.png","faces":"nora_faces.png","dest":[420,156],"tile":[200,178],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[509,1521]},{"id":"vera","body":"vera_body.png","faces":"vera_faces.png","dest":[420,111],"tile":[187,178],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[500,1520]},{"id":"mila","body":"mila_body.png","faces":"mila_faces.png","dest":[409,127],"tile":[202,186],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[500,1523]},{"id":"laurent","body":"laurent_body.png","faces":"laurent_faces.png","dest":[401,103],"tile":[175,150],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[504,1526]},{"id":"gideon","body":"gideon_body.png","faces":"gideon_faces.png","dest":[424,133],"tile":[163,140],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[490,1523]},{"id":"aurelia","body":"aurelia_body.png","faces":"aurelia_faces.png","dest":[389,122],"tile":[188,164],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[487,1524]}],[{"id":"nora","body":"nora_body.png","faces":"nora_faces.png","dest":[412,188],"tile":[167,146],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[509,1521]},{"id":"vera","body":"vera_body.png","faces":"vera_faces.png","dest":[451,141],"tile":[151,144],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[500,1520]},{"id":"mila","body":"mila_body.png","faces":"mila_faces.png","dest":[413,146],"tile":[176,123],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[500,1523]},{"id":"laurent","body":"laurent_body.png","faces":"laurent_faces.png","dest":[418,118],"tile":[151,132],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[504,1526]},{"id":"gideon","body":"gideon_body.png","faces":"gideon_faces.png","dest":[428,141],"tile":[145,131],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[490,1523]},{"id":"aurelia","body":"aurelia_body.png","faces":"aurelia_faces.png","dest":[405,133],"tile":[154,148],"order":["01_neutral","02_avert","03_smile","04_question","05_annoyed","06_sad","07_surprise","08_pensive","09_signature"],"anchor":[487,1524]}]], $=k=>document.getElementById(k), canvas=$('body'),c=canvas.getContext('2d')
+const names=['諾拉','維拉','米拉','洛朗','基甸','奧蕾莉亞'],actions=['提鑰','攔下','噤聲','告辭','示警','夜讀'],labels=['原姿','迴避','微笑','疑惑','不滿','難過','驚訝','沉思','個人表演']
+let i=0,j=1,k=0,serial=0
+function buttons(key,list,func){list.forEach((s,n)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{func(n);refresh()};$(key).append(b)})}
+buttons('who',names,n=>i=n);buttons('outfit',['A01　基礎','A02　動作'],n=>j=n);buttons('face',labels,n=>k=n)
+function load(f){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=f})}
+function press(b,on){b.setAttribute('aria-pressed',String(on))}
+async function refresh(){
+let version=++serial,d=sets[j][i],folder='A0'+(j+1)+'/'
+$('save').disabled=true
+for(let [key,v] of [['who',i],['outfit',j],['face',k]])Array.from($(key).children).forEach((b,n)=>press(b,n===v))
+$('status').textContent=names[i]+'　／　'+(j?actions[i]:'基礎')+'　／　0'+(k+1)+' '+labels[k]
+try{
+let [a,b]=await Promise.all([load(folder+d.body),load(folder+d.faces)])
+if(serial!==version)return
+let [x,y]=d.dest,[w,h]=d.tile
+c.clearRect(0,0,1024,1536);c.drawImage(a,0,0);c.drawImage(b,k%3*w,Math.floor(k/3)*h,w,h,x,y,w,h)
+$('info').textContent='腳底 ('+d.anchor.join(', ')+')　　臉部圖層 ('+x+', '+y+')　　'+w+' × '+h+' px'
+$('save').disabled=false
+}catch(e){$('info').textContent='讀不到圖層，請先解壓縮。'} }
+$('dark').onclick=()=>press($('dark'),$('preview').classList.toggle('dark'))
+$('close').onclick=()=>press($('close'),$('preview').classList.toggle('close'))
+$('save').onclick=()=>{let filename='A0'+(j+1)+'_'+sets[j][i].id+'_'+sets[j][i].order[k]+'.png';try{canvas.toBlob(blob=>{if(!blob)return;let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)},'image/png')}catch(e){$('info').textContent='瀏覽器限制本機匯出。可取用完整包 expressions 內的同名立繪。'}}
+document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;switch(e.key){case 'ArrowLeft':k=(k+8)%9;break;case 'ArrowRight':k=(k+1)%9;break;case 'ArrowUp':i=(i+5)%6;break;case 'ArrowDown':i=(i+1)%6;break;default:return}e.preventDefault();refresh()}
+refresh()
+</script></html>

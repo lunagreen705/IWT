@@ -1,0 +1,128 @@
+[
+  {
+    "id": "nora",
+    "name": "諾拉",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      509,
+      1521
+    ],
+    "head": [
+      294,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/nora_key.png",
+    "notes": "往畫面左側看黃銅鑰匙，食指在鑰匙環前。",
+    "pose": "key"
+  },
+  {
+    "id": "vera",
+    "name": "維拉",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      500,
+      1520
+    ],
+    "head": [
+      307,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/vera_stop.png",
+    "notes": "看向右側，攔人的手伸到畫面右側，另手扣包帶。",
+    "pose": "stop"
+  },
+  {
+    "id": "mila",
+    "name": "米拉",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      500,
+      1523
+    ],
+    "head": [
+      312,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/mila_hush.png",
+    "notes": "目光向左，食指置於唇前，書本抱在胸前。",
+    "pose": "hush"
+  },
+  {
+    "id": "laurent",
+    "name": "洛朗",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      504,
+      1526
+    ],
+    "head": [
+      290,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/laurent_farewell.png",
+    "notes": "目光向左，手掌向上邀請，銀錶留在畫面右側。",
+    "pose": "farewell"
+  },
+  {
+    "id": "gideon",
+    "name": "基甸",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      490,
+      1523
+    ],
+    "head": [
+      310,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/gideon_wrench.png",
+    "notes": "看向正前，扳手斜舉至肩前，護目鏡未放下。",
+    "pose": "wrench"
+  },
+  {
+    "id": "aurelia",
+    "name": "奧蕾莉亞",
+    "frame": [
+      1024,
+      1536
+    ],
+    "foot": [
+      487,
+      1524
+    ],
+    "head": [
+      306,
+      0,
+      400,
+      400
+    ],
+    "action": "poses/aurelia_night.png",
+    "notes": "夜間散髮，脫去外套、皮鞋，左側透鏡靠近臉，視線望向透鏡。",
+    "pose": "night"
+  }
+]
