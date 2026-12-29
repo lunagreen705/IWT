@@ -105,6 +105,7 @@ jobs:
           "${runner[@]}" python tools/test_mixer_engine.py "$sdk"
           "${runner[@]}" python tools/test_cue_conditions_engine.py "$sdk"
           "${runner[@]}" python tools/test_performance_engine.py "$sdk"
+          "${runner[@]}" python tools/test_fx_engine.py "$sdk"
           "${runner[@]}" python tools/test_dialogue_layers_engine.py "$sdk"
           "${runner[@]}" python tools/test_save_compat.py "$sdk"
           "${runner[@]}" python tools/test_native_checkpoint.py "$sdk"

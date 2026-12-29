@@ -102,6 +102,7 @@ def check_project(base=None):
         subprocess.run(["node", str(ROOT / "tools/test_checkpoints.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_save_compat.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_native_checkpoint.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/test_fx_geometry.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_sprite_variant_review.py")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_visual_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_audio_editor.cjs")], cwd=ROOT, check=True)

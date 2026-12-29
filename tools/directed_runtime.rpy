@@ -86,36 +86,63 @@ init python:
         x = ((x ^ (x >> 15))*0x846ca68b) & 0xffffffff
         return (x ^ (x >> 16))/4294967296.
 
+    def iwt_fx_seeds(count):
+        return tuple((iwt_fx_rand(i*11+3)*1280, iwt_fx_rand(i*11+5)*720, iwt_fx_rand(i*11+7)) for i in range(count))
+
+    def iwt_fx_primitives(mode, particles, t):
+        # Geometry is identical to the original effect. No rendered surfaces or
+        # engine objects are cached: only small numeric tuples.
+        ops = []
+        for i, (x0, y0, v) in enumerate(particles):
+            if mode == "rain":
+                x, y = (x0+t*(24+v*28))%1280, (y0+t*(175+v*120))%720
+                ops.append(("line","#a7b9c3",(int(x),int(y)),(int(x-6-v*8),int(y+12+v*16)),1))
+            elif mode == "snow":
+                x, y = (x0+iwt_fx_math.sin(t*.8+v*6)*18)%1280, (y0+t*(22+v*26))%720
+                ops.append(("circle","#dfe4e2",(int(x),int(y)),max(1,int(1+v*2))))
+            elif mode == "grain":
+                tick=int(t*8);x=iwt_fx_rand(i*19+tick*953+17)*1280;y=iwt_fx_rand(i*19+tick*953+31)*720
+                ops.append(("rect","#d8d5c8" if i%2 else "#6c6960",(int(x),int(y),max(1,int(1+v*2)),max(1,int(1+v*2)))))
+            elif mode == "anomaly":
+                tick=int(t*2);x=iwt_fx_rand(i*31+tick*71+9)*1280*.6;y=iwt_fx_rand(i*31+tick*71+15)*720
+                ops.append(("rect","#9cb4ad",(int(x),int(y),int(60+v*280),max(1,int(1+v*3)))))
+        return tuple(ops)
+
+    def iwt_fx_tick(mode,t,reduced):
+        if reduced:
+            return ("static",0)
+        frequency={"grain":8,"anomaly":2}.get(mode)
+        return (mode,int(t*frequency)) if frequency else None
+
+    def iwt_fx_delay(mode,t,reduced,count):
+        if reduced or not count:
+            return None
+        frequency={"grain":8,"anomaly":2}.get(mode)
+        return max(.001,(int(t*frequency)+1)/float(frequency)-t) if frequency else 1./24
+
     class IwtDirectedFx(renpy.Displayable):
         def __init__(self, mode, intensity, **kwargs):
             super().__init__(**kwargs)
             self.mode, self.intensity = mode, intensity
+            strength = min(1., max(0., intensity))
+            self.particles = iwt_fx_seeds(int({"rain":90,"snow":55,"grain":220,"anomaly":6}.get(mode,0)*strength+.5))
+            self.last_tick = None
+            self.last_ops = ()
 
         def render(self, width, height, st, at):
             rv = renpy.Render(1280, 720)
             c = rv.canvas()
             reduced = iwt_directed_low_motion()
             t = 0.0 if reduced else st
-            strength = min(1., max(0., self.intensity))
-            count = int({"rain": 90, "snow": 55, "grain": 220, "anomaly": 6}.get(self.mode, 0)*strength+.5)
-            def tint(color, alpha):
-                return color  # Apply opacity once on the outer displayable, not both canvas and compositor.
-            for i in range(count):
-                x0, y0, v = iwt_fx_rand(i*11+3)*1280, iwt_fx_rand(i*11+5)*720, iwt_fx_rand(i*11+7)
-                if self.mode == "rain":
-                    x, y = (x0+t*(24+v*28))%1280, (y0+t*(175+v*120))%720
-                    c.line(tint("#a7b9c3", .08+.14*strength), (int(x),int(y)), (int(x-6-v*8),int(y+12+v*16)), 1)
-                elif self.mode == "snow":
-                    x, y = (x0+iwt_fx_math.sin(t*.8+v*6)*18)%1280, (y0+t*(22+v*26))%720
-                    c.circle(tint("#dfe4e2", .12+.16*strength), (int(x),int(y)), max(1,int(1+v*2)))
-                elif self.mode == "grain":
-                    tick=int(t*8);x=iwt_fx_rand(i*19+tick*953+17)*1280;y=iwt_fx_rand(i*19+tick*953+31)*720
-                    c.rect(tint("#d8d5c8" if i%2 else "#6c6960", .07+.10*strength), (int(x),int(y),max(1,int(1+v*2)),max(1,int(1+v*2))))
-                elif self.mode == "anomaly":
-                    tick=int(t*2);x=iwt_fx_rand(i*31+tick*71+9)*1280*.6;y=iwt_fx_rand(i*31+tick*71+15)*720
-                    c.rect(tint("#9cb4ad", .06+.13*strength), (int(x),int(y),int(60+v*280),max(1,int(1+v*3))))
-            if not reduced and count:
-                renpy.redraw(self, 1./24)
+            tick = iwt_fx_tick(self.mode,t,reduced)
+            if tick is None or tick != self.last_tick:
+                self.last_ops = iwt_fx_primitives(self.mode,self.particles,t)
+                self.last_tick = tick
+            for kind,*args in self.last_ops:
+                getattr(c,kind)(*args)
+            delay=iwt_fx_delay(self.mode,t,reduced,len(self.particles))
+            if delay is not None:
+                renpy.redraw(self,delay)
             return rv
 
     def iwt_directed_draw_fx():
