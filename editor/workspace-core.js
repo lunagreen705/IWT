@@ -36,6 +36,7 @@
   for(const role of incoming.characters){if(known.has(role.id)){skipped.push(role.id);continue;}next.profiles.characters.push(clone(role));known.add(role.id);added.push(role.id);}
   return {workspace:next,added,skipped};
  }
+ function applyProportions(w,seed){const next=clone(w),byId=new Map(P.parse(JSON.stringify(seed)).characters.map(c=>[c.id,c]));const updated=[];for(const c of next.profiles.characters){const s=byId.get(c.id);if(!s||s.heightCm===null||!Array.isArray(s.headRatios))continue;c.heightCm=s.heightCm;c.headRatios=clone(s.headRatios);updated.push(c.id);}return {workspace:next,updated};}
  function addLayout(w,id){if(typeof id!=='string'||!/^[a-z][a-z0-9_]{0,39}$/.test(id))throw Error('請指定小寫構圖 ID');const next=clone(w);if(next.logic.direction.compositions.some(c=>c.id===id))throw Error('構圖 ID 已存在，不覆寫');next.logic.direction.compositions.push({id,layout:clone(next.layoutDraft)});return next;}
  function validate(w,catalog=[]){
   const errors=[],warnings=[],l=L.validate(w.logic,catalog),p=P.validate(w.profiles,catalog),a=A.validateScene(w.layoutDraft,catalog);
@@ -44,5 +45,5 @@
   return {errors,warnings,logicErrors:l.errors};
  }
  function buildable(w,catalog=[]){const v=L.validate(w.logic,catalog);if(v.errors.length)throw Error(v.errors.join('\n'));const r=L.scan(w.logic);if(r.dead.length)throw Error('條件死路，不能輸出排演');if(r.truncated)throw Error('路線探索達上限，需人工縮小或核對狀態');return clone(w.logic);}
- return {KIND,SCHEMA,TOOL,fresh,parse,snapshot,accept,mergeProfiles,addLayout,validate,buildable};
+ return {KIND,SCHEMA,TOOL,fresh,parse,snapshot,accept,mergeProfiles,applyProportions,addLayout,validate,buildable};
 });

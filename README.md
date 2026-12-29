@@ -12,7 +12,7 @@
 
 距離鎖門還有十分鐘。我想往舊校舍去。
 
-[V6 最新設定（含主線劇透）](docs/narrative-v6.md) · [讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
+[V6 最新設定（含主線劇透）](docs/narrative-v6.md) · [讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [角色美術詳細規範](docs/character-art-standard.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 

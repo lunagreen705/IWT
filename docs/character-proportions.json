@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "source": "總監 2026-12-29 10:10、10:12 確定六人角色基準",
+  "ratio_columns": ["頭身欄一", "頭身欄二"],
+  "ratio_column_meanings_confirmed": false,
+  "preview_reference": {"height_cm": 168, "visible_px": 440},
+  "characters": {
+    "nora": {"heightCm": 162, "headRatios": [6.8, 5.7]},
+    "vera": {"heightCm": 168, "headRatios": [7.2, 6.2]},
+    "mila": {"heightCm": 156, "headRatios": [6.5, 5.9]},
+    "laurent": {"heightCm": 180, "headRatios": [7.5, 7.3]},
+    "gideon": {"heightCm": 185, "headRatios": [7.5, 6.3]},
+    "aurelia": {"heightCm": 174, "headRatios": [7.5, 6.2]}
+  }
+}

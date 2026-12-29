@@ -71,6 +71,7 @@
  $('save').onclick=()=>flush(()=>{download('IWT-workspace.json',w);dirty=false;persist('手動匯出');msg('已匯出目前完整工作區資料。');});
  $('build').onclick=()=>flush(()=>{try{download('IWT-story-logic.json',W.buildable(w,catalog));msg('已匯出獨立可建置副本，正式遊戲未改。');}catch(e){msg(e.message);}});
  $('seed-profiles').onclick=()=>{if(['characters','assets'].includes(tool)){msg('請先切離目前角色或構圖工具，避免覆蓋本機配置。');return;}try{const merged=W.mergeProfiles(w,IWTApprovedProfiles);w=merged.workspace;if(merged.added.length)changed('角色配置');update();msg('加入 '+merged.added.length+' 角色配置；保留 '+merged.skipped.length+' 個既有角色。未核定的差分或頭像不會補造。');}catch(e){msg(e.message);}};
+ $('apply-proportions').onclick=()=>{if(tool==='characters'||tool==='assets'){msg('請先切離角色或構圖工具，再套用總監基準。');return;}if(!confirm('只更新已存在六人身高及兩欄頭身原值？原圖、筆記、差分、構圖像素和腳底不改。'))return;const r=W.applyProportions(w,IWTApprovedProfiles);w=r.workspace;if(r.updated.length)changed('總監比例基準');update();msg('身高／頭身已套用 '+r.updated.length+' 角色；其他配置保留。');};
  $('catalog').onclick=()=>$('catalog-file').click();$('catalog-file').onchange=()=>read($('catalog-file'),s=>{catalog=A.parseCatalog(s);update();msg('唯讀素材清單已載入，不會寫回或保存在工作區。');});
  $('attach-layout').onclick=()=>{if(['timeline','story','graph'].includes(tool)){msg('請先切到其他工具，避免開啟的劇情或時間軸覆蓋新的構圖。');return;}flush(()=>{try{w=W.addLayout(w,$('layout-id').value.trim());changed('加入構圖');update();msg('構圖已加入共同時間軸；尚未插入任何正式鏡頭。');}catch(e){msg(e.message);}});};
  $('checkpoint').onclick=()=>flush(()=>persist('作者快照'));

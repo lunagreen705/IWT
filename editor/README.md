@@ -385,3 +385,7 @@ python tools/chapter_review.py stage ../review-ch01 ../approved-ch01 --sdk /path
 ```
 
 本機審閱包內含原文、差異及作者操作記錄，應保持私人，不提交候選資料。B50 增加純 Python 及雙平台原生 Lint 測試，測試文件使用技術假資料。
+
+## 總監角色比例基準（2026-12-29）
+
+新加入六人配置由 [character-proportions.json](../docs/character-proportions.json) 讀取核定 cm 與兩欄頭身原值（欄義尚待命名）；以 168 cm＝440 px 等比設定初始可見高度，原始 PNG 不縮放、不覆寫。既有工作區可在離開角色／構圖工具後按「套用總監身高／頭身」，確認後僅更新六人身高及兩欄原值，保留圖片 ID、差分、筆記、既有預覽高度與構圖。查看[完整角色美術規範](../docs/character-art-standard.md)。
