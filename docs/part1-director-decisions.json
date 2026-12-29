@@ -11,6 +11,23 @@
       "source": "第一部第 5 章作者正文；總監選定「以最新劇本：舊圖多出窗格」",
       "meaning": "舊圖北翼走廊最內側多出一扇窗；現行圖該處沒有窗格。",
       "scope": "敘事設定；不代表成對圖紙、素材或正式發行核准。"
+    },
+    "w17_pair": {
+      "status": "approved",
+      "authority": "director",
+      "decided_at": "2026-12-29T23:39:58+08:00",
+      "source": "總監選定「核准這兩張正式接入」",
+      "scope": "第一部第 5 章兩張 A02 圖紙；不涵蓋其他素材或發行核准。",
+      "assets": [
+        {
+          "path": "art/a02/props/sheet_w17_old.png",
+          "sha256": "6e77a21cf09d0094ee3e5352ca498702f113a29755bd12959fe96c06b28effe0"
+        },
+        {
+          "path": "art/a02/props/sheet_w17_new.png",
+          "sha256": "0395f4391223425d2a2b91bb627e3b98f1afcf5b99f03a61cb261869093766ec"
+        }
+      ]
     }
   }
 }

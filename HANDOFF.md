@@ -5,23 +5,23 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：總監 12/29 23:37 拍板 W-17 正式以第一部第 5 章為準：舊圖有多出的窗格，現行圖無該格。同步設定、圖紙驗收、接入與閱讀文件；原稿、引擎、已核准素材及原型不變。正式第一部發行候選製作已啟動，仍須聲畫、UI/UX、實機驗收及總監最終審核。此前的測試修正、離線工作中心及 215 條 cue 核准綁定見 [上一版完整交接](https://github.com/lunagreen705/IWT/blob/215192eacae21ce0ed6b6e8bbfe71f6f0d016529/HANDOFF.md)。
-- 測試結果： 215192e 已通過[整庫](https://github.com/lunagreen705/IWT/actions/runs/52548305721)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52548320154)、[Windows/Linux 原生及解壓包](https://github.com/lunagreen705/IWT/actions/runs/52548327228)；已交付 Windows 私人文字試讀包。此次變更為總監設定文件同步，未變更程式、正文、媒體，整合版待再驗。
-- 未完成：第一部正文已接入文字試讀；正式聲畫逐場接入、夜裝、獨立特寫（總監另定）、事件 CG／背景審稿與實機及正式音效已有原件待審，混音與正式接入尚待核准；遠處翻頁與配樂未製作。A06 的跨版本比例、頭形與墨線差異尚需視覺核對，9 張 CG 候選需總監核定。V6 中段事件、02～05 去向、W-17 遺物與 06 保護方法未定，不擅自補寫。
-- 下一步：B 組回歸離線工作流全套、正式原型相容、第一部存讀與核准媒體安全接入；依平台 CI 結果修正。A 組繼續獨立製作／審核，B 提供安全候選入庫、核准、綁定及私人試玩，不改正文或 A 原件。文件及入口集中見 [離線操作手冊](docs/offline-production.md)。W-17 方向已拍板，待核定成對正式圖稿、A 組素材與實機演出。
+- 本版變更：依總監指示製作第一部私人發行候選，23:37 W-17 舊圖多格決議、23:39 核准實體成對圖、23:46 核准 19 個非人聲音效＋4 張場景圖；23:51 核准增加拱窗、教室及同一閣樓的三組連戲調光／構圖。保全原件及 SHA-256，29 條指定媒體 cue 用 v2 見證對接，W-17 兩條專用成對顯示獨立處理；DOS 游標、框線、明示轉場、短停留、局部幾何 VFX、慢推依原稿觸發。第一部優先入口、已核准上半身立繪與背景連續構圖、閱讀介面、快轉、大字、隱藏文字、鍵盤選擇與原型分離；新增 Windows 私人發行候選門檻及原生／解壓驗收，絕不自動正式公開發行。原作者 610 blocks／9 組選項／18 flags 保留。詳見[候選發行驗收](docs/part1-release.md)、[素材核准](docs/part1-asset-approval.md)、[程序演出](docs/part1-performance.md)、[對話介面](docs/part1-ui-rc.md)。
+- 測試結果：先前 215192e [整庫](https://github.com/lunagreen705/IWT/actions/runs/52548305721)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52548320154)、[Windows/Linux 原生](https://github.com/lunagreen705/IWT/actions/runs/52548327228)均通過，057cae 設定文件[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52554593743)通過。本次局部工作樹已驗作者全文／512 靜態路線、程序化演出與核准 W-17 原件 SHA、29 媒體見證、介面靜態、發行門檻與模擬 SDK 離線 QA；整庫及 Windows/Linux 實際原生與解壓候選待新提交 CI，不能以合成或靜態測試冒充實機。
+- 未完成：第一部可全章試玩；29 條可綁媒體 cue、2 條 W-17 專用成對與程序化演出已接入，其他場景、CG、夜裝、獨立特寫、聲音等仍需 A 組補件／最終審稿。候選私人包尚須原生、真人讀完及權利／總監核定，未正式發行。第二部上下冊（14–25 章）已收到，未納入本次第一部執行稿。
+- 下一步：完整 CI 回歸與私人 Windows RC 產包，實際驗收原生對話、快轉、W-17 兩路、存讀、混音及缺件報告；由總監核准最終聲畫、全篇實機與確切封包。A 組繼續補正式缺件，B 組保全原件及無 AI 離線流程。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | [A06 校色審稿](art/a06/README.md)已完成第一輪；續核跨版身份與比例、挑定必要的局部重繪及九張 CG 的敘事價值。04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。`sfx_error09`、`sfx_glass` 與兩張圖紙已入庫，接續聽審與疊圖審查、補翻頁聲。 | [原件合併](art/source-import.md)、[視聽審查](art/source-preview.html)、[A06 對照](art/a06/index.html)、[CG 審稿](art/a06/cg-review.md)、[聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[事件 CG 規範](docs/cg-art-standard.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲；CG 核對原立繪身份、繪本媒材、連戲及 720p 疊框。 |
-| B 遊戲技術開發部 | 進行中 | 離線製作中心整合、候選→核准→演出→驗收→備份；原生第一部讀檔與隔離試玩回歸。 | [操作手冊](docs/offline-production.md)、[作者台](editor/part1-author.html)、[演出](editor/part1-cues.html)、[核准](docs/asset-adoption.md)、[品質](docs/part1-quality.md)、[獨立存讀](docs/part1-saves.md) | 離線可編輯、可驗證、可重新產出；正式原稿與核准媒體不變；桌面 QA 及原型存檔相容。 |
+| B 遊戲技術開發部 | 進行中 | 第一部私人正式候選、29 條核准聲畫 cue、成對 W-17、程序化演出、閱讀與快轉、發行門檻。 | [發行驗收](docs/part1-release.md)、[介面](docs/part1-ui-rc.md)、[資產工作表](docs/part1-asset-approval.md)、[離線操作手冊](docs/offline-production.md) | 無未核准素材、完整原稿與分支、原生及解壓驗收、總監最終審核。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
 ## 第一輪製作範圍
 
-以下 419 項為倉庫現行 `docs/assets.csv`；已完成不等於已接入。待審合計 332（A06 81、A05 116、早期三姿 1、本次原件 134）。
+現行 `docs/assets.csv` 為 461 項：已完成 109（81 引擎）、待審 348、需修正 2、尚未製作 2。本輪保全兩張 W-17 及 24 個核准媒體的正式複本、原檔與 16 個外部 ZIP 來源原件。下表保留 419 項時點的歷史範圍，非本版統計；核准與實際引用以 [29 條 v2 見證](writing/part1-bindings.json) 及[缺件工作表](docs/part1-asset-approval.md)為準。
 
 | 清單狀態 | 本輪判讀 | 後續處理 |
 | --- | --- | --- |

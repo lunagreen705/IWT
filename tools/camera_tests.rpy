@@ -39,7 +39,7 @@ testcase iwt_cut_preview:
     click "排演台"
     click id "anchor_54"
     click "試鏡底圖"
-    assert eval (renpy.get_screen_variable("live",screen="iwt_rehearse") == iwt_studies_art["bg_arch"])
+    assert eval (renpy.get_screen_variable("live",screen="iwt_rehearse") == (iwt_studies_art.get("bg_arch") or iwt_catalog["bg_arch"]))
     click "下一頁"
     assert eval (renpy.get_screen_variable("live",screen="iwt_rehearse") == iwt_studies_art["cg_clear_window"])
     screenshot "cue_art"

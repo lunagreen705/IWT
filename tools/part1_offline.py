@@ -31,11 +31,13 @@ STEP_NAMES = {
     'source': '核對作者原稿與生成稿', 'revision': '驗證作者修訂稿並產生隔離劇本', 'catalog': '核准資產、字型與程式白名單',
     'stage': '隔離複製與檔案雜湊', 'lint': 'Ren’Py Lint', 'play': '本機遊玩啟動與退出',
     'route_a': '全選 A 原生路線', 'route_b': '全選 B 原生路線',
+    'ui_rc': '第一部候選版 UI 實機', 'performance_w17': 'W-17 成對圖紙實機',
     'save_route': '第一部獨立存讀／回退', 'reopen_route': '第一部跨程序讀回',
     'package': '私人跨平台 PC ZIP', 'package_audit': '封包安全及資產雜湊',
     'binary_lint': '解壓版原生 Lint', 'binary_route_a': '解壓版全選 A 原生路線',
     'binary_route_b': '解壓版全選 B 原生路線', 'binary_save_route': '解壓版獨立存讀／回退',
-    'binary_reopen_route': '解壓版跨程序讀回', 'unchanged': '來源未變更',
+    'binary_reopen_route': '解壓版跨程序讀回', 'binary_ui_rc': '解壓版 UI 實機',
+    'binary_performance_w17': '解壓版 W-17 成對圖紙實機', 'unchanged': '來源未變更',
 }
 
 
@@ -123,6 +125,7 @@ def source_inputs(revision=False):
     # Source and generator/config checks plus the tested release policy. Only trusted repo code is used.
     rels = {'writing/part1-source.json', 'docs/part1-cues.tsv', 'docs/assets.csv',
             'tools/build_part1.py', 'tools/test_part1.py', 'tools/part1_tests.rpy',
+            'tools/part1_performance.py', 'tools/part1_performance_tests.rpy',
             'tools/build_catalog.py', 'tools/check_assets.py', 'tools/test_engine.py',
             'vendor/noto/subset.sha256', 'tools/part1_offline.py', 'tools/local_launcher.py', 'tools/fonts.py',
             'tools/build_opening.py', 'tools/check_runtime.py', 'tools/sheet_fixture.py'}
@@ -374,6 +377,22 @@ class Workflow:
             (project / 'log.txt').unlink()
         self.step(key, lambda: self.process(key, [binary, *args], cwd, env, timeout=timeout,
                                            test=test, engine_project=project))
+        # Keep actual QA screenshots outside the shipped game, with exact hashes.
+        if key in ('ui_rc', 'performance_w17', 'binary_ui_rc', 'binary_performance_w17'):
+            prefix = 'part1_rc_' if key.endswith('ui_rc') else 'part1_w17_'
+            files = sorted((project / 'tests/screenshots').glob(prefix + '*.png'))
+            if files:
+                dest = self.out / 'screenshots' / key
+                dest.mkdir(parents=True, exist_ok=True)
+                shots = {}
+                for path in files:
+                    if path.is_symlink() or not path.is_file() or path.stat().st_size > 16 * 1024 * 1024:
+                        raise ValueError('Invalid QA screenshot file')
+                    target = dest / path.name
+                    shutil.copyfile(path, target)
+                    shots[str(target.relative_to(self.out).as_posix())] = digest(target)
+                self.report.setdefault('qa_screenshots', {}).update(shots)
+                self.save_report()
 
     def run(self):
         # User chooses only the SDK folder; never accepts arbitrary .rpy or executable code from an import.
@@ -421,6 +440,10 @@ class Workflow:
                         artifact = self.step('package_audit', lambda: audit_package(zip_path, {p: staged[p] for p in assets}))
                     # Dedicated test file added AFTER package, never enters delivered artifact.
                     shutil.copyfile(ROOT / 'tools/part1_tests.rpy', project / 'game/part1_tests.rpy')
+                    shutil.copyfile(ROOT / 'tools/part1_performance_tests.rpy', project / 'game/part1_performance_tests.rpy')
+                    for case in ('ui_rc', 'performance_w17'):
+                        self.native(case, exe, [project, 'test', 'iwt_part1_' + case, '--nopersist', '--report-detailed'], work,
+                                    project, self.env(work / (case + '-saves'), headless=True), test=True)
                     for letter in ['a', 'b']:
                         self.native('route_' + letter, exe,
                                     [project, 'test', 'iwt_part1_' + letter, '--nopersist', '--report-detailed'], work,
@@ -433,6 +456,10 @@ class Workflow:
                         desktop, binary = safe_extract(zip_path, work / 'unpacked')
                         self.native('binary_lint', binary, ['.', 'lint', '--error-code'], desktop, desktop, qaenv)
                         shutil.copyfile(ROOT / 'tools/part1_tests.rpy', desktop / 'game/part1_tests.rpy')
+                        shutil.copyfile(ROOT / 'tools/part1_performance_tests.rpy', desktop / 'game/part1_performance_tests.rpy')
+                        for case in ('ui_rc', 'performance_w17'):
+                            self.native('binary_' + case, binary, ['.', 'test', 'iwt_part1_' + case, '--nopersist', '--report-detailed'], desktop,
+                                        desktop, self.env(work / ('binary-' + case + '-saves'), headless=True), test=True)
                         for letter in ['a', 'b']:
                             self.native('binary_route_' + letter, binary,
                                         ['.', 'test', 'iwt_part1_' + letter, '--nopersist', '--report-detailed'], desktop,

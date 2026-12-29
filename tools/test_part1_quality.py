@@ -126,7 +126,7 @@ class QualityTests(unittest.TestCase):
         # validator on an isolated copy of current source/catalog. Synthetic
         # fixture image bytes never enter the real game.
         project=HERE.parent
-        needed=("tools/part1_bindings.py","tools/build_part1.py","tools/build_part1_bindings.py",
+        needed=("tools/part1_bindings.py","tools/build_part1.py","tools/build_part1_bindings.py","tools/part1_performance.py",
                 "tools/test_part1.py","writing/part1-source.json","docs/assets.csv","game/catalog.rpy",
                 "game/part1_ui.rpy","game/menu.rpy")
         if not all((project/x).is_file() for x in needed):

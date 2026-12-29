@@ -9,7 +9,7 @@ import sys
 import tempfile
 from build_part1 import SOURCE, render, cue_inventory
 from build_part1_bindings import TARGET, render_ref
-from part1_bindings import ROOT, reference, empty, validate, cue_rows, read_mapping
+from part1_bindings import ROOT, reference, empty, validate, cue_rows, read_mapping, PAIR_PROP_CUES, PAIR_ASSETS, classify
 
 data=json.loads(SOURCE.read_text(encoding="utf8"))
 ref=reference(data)
@@ -17,6 +17,19 @@ assert len(ref["rows"])==215
 assert TARGET.read_text(encoding="utf8")==render_ref(ref)
 assert len(ref["assets"])>=1
 assert all(a["id"] != "unregistered_test_asset" for a in ref["assets"])
+pair_rows=[r for r in ref["rows"] if any(r["text"].startswith("show "+name+" ") for name in PAIR_PROP_CUES)]
+assert len(pair_rows)==2 and all(r["kind"] is None for r in pair_rows)
+assert not PAIR_ASSETS & {a["id"] for a in ref["assets"]}
+assert classify("show prop_w17_dual_blueprints at center with dissolve") is None
+assert classify("show prop_w17_highlighted at center with dissolve") is None
+assert classify("show prop_copper_capsule at center with dissolve") == "prop"
+for row in pair_rows:
+    blocked=empty(ref);blocked["bindings"][row["id"]]="bg_classroom"
+    try:validate(blocked,ref,verify_files=False)
+    except ValueError:pass
+    else:raise AssertionError("single-image binding accepted at dedicated W-17 cue")
+# Reject even a registered prop asset assigned to either dedicated scene and
+# hide approved pair asset IDs from generic prop selection (checked with fixture below).
 # Prose revisions do not alter cue identities; direction changes do.
 changed=copy.deepcopy(data)
 changed["chapters"][0]["blocks"].insert(0,{"kind":"narration","text":"測試非方向文字"})
@@ -49,16 +62,29 @@ with tempfile.TemporaryDirectory() as tmp:
     (root/"game/art").mkdir(parents=True)
     (root/"game/audio").mkdir()
     (root/"docs").mkdir()
-    ids={"bg_test":"art/test.png","amb_test":"audio/a.wav","sfx_test":"audio/b.wav","prop_test":"art/prop.png"}
+    ids={"bg_test":"art/test.png","amb_test":"audio/a.wav","sfx_test":"audio/b.wav","prop_test":"art/prop.png","sheet_w17_old":"art/sheets/old.png","sheet_w17_new":"art/sheets/new.png"}
     (root/"game/catalog.rpy").write_text("init -3 python:\n    iwt_catalog = "+repr(ids)+"\n",encoding="utf8")
     with (root/"docs/assets.csv").open("w",encoding="utf8",newline="") as f:
         w=csv.writer(f);w.writerow(["id","類別","審核","使用","路徑","規格","場景或事件","備註"])
-        for aid,cat in zip(ids,("背景","環境音","音效","道具")):
+        for aid,cat in zip(ids,("背景","環境音","音效","道具","道具","道具")):
             w.writerow([aid,cat,"已完成","引擎","game/"+ids[aid],"fixture","fixture",""])
     png=base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgaPj/HwAEggJ/59habAAAAABJRU5ErkJggg==")
     for aid,path in ids.items():
+        (root/"game"/path).parent.mkdir(parents=True,exist_ok=True)
         (root/"game"/path).write_bytes(png if path.endswith(".png") else b"RIFF\x00\x00\x00\x00WAVEfmt ")
     fixture=reference(data,root)
+    assert not PAIR_ASSETS & {a["id"] for a in fixture["assets"]}
+    generic_prop=next(r for r in fixture["rows"] if r["kind"]=="prop")
+    for row in pair_rows:
+        blocked=empty(fixture);blocked["bindings"][row["id"]]="prop_test"
+        try:validate(blocked,fixture,root)
+        except ValueError:pass
+        else:raise AssertionError("any single prop incorrectly accepted for pair")
+    for aid in PAIR_ASSETS:
+        blocked=empty(fixture);blocked["bindings"][generic_prop["id"]]=aid
+        try:validate(blocked,fixture,root)
+        except ValueError:pass
+        else:raise AssertionError("dedicated pair asset incorrectly included in generic binding")
     m=empty(fixture)
     for kind,aid in [("background","bg_test"),("ambient","amb_test"),("sound","sfx_test"),("prop","prop_test")]:
         r=next(r for r in fixture["rows"] if r["kind"]==kind)
@@ -90,7 +116,7 @@ with tempfile.TemporaryDirectory() as directory:
     temp=Path(directory)
     # Copy only the exact tool and data closure; never copy the full art
     # warehouse, editor fixture archive, or production audio for a unit test.
-    for name in ("tools/build_part1.py","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/test_part1.py",
+    for name in ("tools/build_part1.py","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py","tools/test_part1.py",
                  "game/catalog.rpy","game/menu.rpy","game/part1_ui.rpy","game/archive.rpy","docs/assets.csv","writing/part1-source.json"):
         dest=temp/name
         dest.parent.mkdir(parents=True,exist_ok=True)
@@ -119,7 +145,7 @@ print("OK actual validate/apply/check CLI and stale transaction refusal (isolate
 from part1_bindings import witness_mapping, migrate_catalog
 with tempfile.TemporaryDirectory() as directory:
     temp=Path(directory)
-    for name in ("tools/build_part1.py","tools/part1_bindings.py","tools/build_part1_bindings.py",
+    for name in ("tools/build_part1.py","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py",
                  "game/catalog.rpy","docs/assets.csv","writing/part1-source.json"):
         dest=temp/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,dest)
     (temp/"game/art").mkdir(exist_ok=True)

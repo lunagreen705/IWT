@@ -1,0 +1,649 @@
+{
+  "kind": "iwt-approved-first-part-media-v1",
+  "approval_at_taipei": "2026-12-29T23:46:03+08:00",
+  "approval_scope": "總監明確選擇「兩批都核准接入」：19非人聲聲景及4場景圖；私人正式接入，最終視聽／原生驗收仍未完成。",
+  "formal_release_approved": false,
+  "final_visual_audio_review_completed": false,
+  "plan_sha256": "ecc11a43f28461b65bdad3735899bc066ca4d75ccd7d2eb6b0a6a48060825f1c",
+  "archives_sha256": {
+    "IWT-A07-A09.zip": "ebeabad74a6fa76772bfe7b4febf69719d4966b0bfd9a87058cb570308b15907",
+    "IWT-A10.zip": "cfe3cc98ac2fc4e94956571ba59035c41f9d30457bd6a2e6bea4fda052ad9af8"
+  },
+  "sourceRevision": "af87dbe3353886920467725a2b569eff4ec3d11d4585f3a70a69729d60c05dd0",
+  "catalogRevision": "46966727c89f6f28e4b56b9e512c6f153101d8d8b25b2329c7efffee34f93d9c",
+  "entries": [
+    {
+      "source_id": "amb_boiler",
+      "source_preservation_id": "source_amb_boiler",
+      "source_repo_path": "art/a01/game/audio/amb/amb_boiler.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/amb/amb_boiler.ogg",
+      "source_sha256": "1c0e7ebc0a1856f9449b65f6b960e4ea808d133804f1271337e58bf24c4db449",
+      "target_sha256": "1c0e7ebc0a1856f9449b65f6b960e4ea808d133804f1271337e58bf24c4db449",
+      "target_id": "amb_boiler",
+      "target_repo_path": "game/audio/amb/amb_boiler.ogg",
+      "bytes": 534232,
+      "git_blob_sha": "4777f20376bcf638ad5b2e5e770f8736036cbbd6",
+      "group": "amb",
+      "cues": [
+        {
+          "id": "cue_ba2f3e35409925780842a5062a19c149",
+          "chapter": "prologue_terminal_04b",
+          "block": 46,
+          "cue": "play ambient \"audio/boiler_low_rumble.ogg\" fadein 2.0"
+        },
+        {
+          "id": "cue_f9b139c75c5dc16f9c4a417647e80808",
+          "chapter": "prologue_terminal_04b",
+          "block": 118,
+          "cue": "play ambient \"audio/boiler_low_rumble.ogg\" fadein 1.0"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_84022cebc090770a7423",
+      "source_preservation_id": "intake_a09_84022cebc090770a7423",
+      "source_repo_path": "art/intake/a09/intake_a09_84022cebc090770a7423.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/audio/boiler_and_rain.ogg",
+      "source_sha256": "84022cebc090770a7423139b192a6cfc17ada7468487ae2242eaee09d4dae0f8",
+      "target_sha256": "84022cebc090770a7423139b192a6cfc17ada7468487ae2242eaee09d4dae0f8",
+      "target_id": "amb_boiler_and_rain",
+      "target_repo_path": "game/audio/amb/amb_boiler_and_rain.ogg",
+      "bytes": 277686,
+      "git_blob_sha": "57878917461233bad73da15ace9e662243923f8f",
+      "group": "amb",
+      "cues": [
+        {
+          "id": "cue_2df98589f0d55158634f2e83e8c50a46",
+          "chapter": "ch01_accidental_catch",
+          "block": 1,
+          "cue": "play ambient \"audio/boiler_and_rain.ogg\" fadein 1.2"
+        }
+      ]
+    },
+    {
+      "source_id": "amb_crt",
+      "source_preservation_id": "source_amb_crt",
+      "source_repo_path": "art/a01/game/audio/amb/amb_crt.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/amb/amb_crt.ogg",
+      "source_sha256": "8880b1dc0e5870a0dfb0d512ab3d86209c696b65db6ab6573a1f08f66068afb6",
+      "target_sha256": "8880b1dc0e5870a0dfb0d512ab3d86209c696b65db6ab6573a1f08f66068afb6",
+      "target_id": "amb_crt",
+      "target_repo_path": "game/audio/amb/amb_crt.ogg",
+      "bytes": 416331,
+      "git_blob_sha": "5d864a99be3a6db1c0f2647aa3bec77f5464f5ec",
+      "group": "amb",
+      "cues": [
+        {
+          "id": "cue_5212f3d62ec4b39f320d38841f64a99e",
+          "chapter": "prologue_terminal_04b",
+          "block": 4,
+          "cue": "play ambient \"audio/crt_hum.ogg\" fadein 1.5"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a10_e33841cf754a3207d116",
+      "source_preservation_id": "intake_a10_e33841cf754a3207d116",
+      "source_repo_path": "art/intake/a10/intake_a10_e33841cf754a3207d116.ogg",
+      "source_archive": "IWT-A10.zip",
+      "source_archive_member": "A10/audio/rain_on_tin_roof.ogg",
+      "source_sha256": "e33841cf754a3207d11642de3c1a5c9a9375ade1e264512330f9ac5c1345cec9",
+      "target_sha256": "e33841cf754a3207d11642de3c1a5c9a9375ade1e264512330f9ac5c1345cec9",
+      "target_id": "amb_rain_on_tin_roof",
+      "target_repo_path": "game/audio/amb/amb_rain_on_tin_roof.ogg",
+      "bytes": 357496,
+      "git_blob_sha": "301949dce12405377e3954485eeaea5c97c167a6",
+      "group": "amb",
+      "cues": [
+        {
+          "id": "cue_504dc0d103aabe681be51dcc9e5eb37f",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 1,
+          "cue": "play ambient \"audio/rain_on_tin_roof.ogg\" fadein 1.5"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_eb1834a267517e217436",
+      "source_preservation_id": "intake_a09_eb1834a267517e217436",
+      "source_repo_path": "art/intake/a09/intake_a09_eb1834a267517e217436.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/audio/rain_soft_loop.ogg",
+      "source_sha256": "eb1834a267517e21743635686bfef13ea4f133601fc6acfdb870370a5ef75b6e",
+      "target_sha256": "eb1834a267517e21743635686bfef13ea4f133601fc6acfdb870370a5ef75b6e",
+      "target_id": "amb_rain_soft_loop",
+      "target_repo_path": "game/audio/amb/amb_rain_soft_loop.ogg",
+      "bytes": 281260,
+      "git_blob_sha": "15bc8f3b7e3cb3fb1a1a4fc03504fdd3ef395fd2",
+      "group": "amb",
+      "cues": [
+        {
+          "id": "cue_199cd9367c4d778b75381ed8fbd6a8ab",
+          "chapter": "ch01_accidental_catch",
+          "block": 36,
+          "cue": "play ambient \"audio/rain_soft_loop.ogg\" fadein 1.5"
+        }
+      ]
+    },
+    {
+      "source_id": "bg_arch",
+      "source_preservation_id": "source_bg_arch",
+      "source_repo_path": "game/art/backdrops/arch.png",
+      "source_archive": null,
+      "source_archive_member": null,
+      "source_sha256": "7aa9132729a6883b96b747fa1fb90b3e25a8bbf27f37e015e72e392220901108",
+      "target_sha256": "7aa9132729a6883b96b747fa1fb90b3e25a8bbf27f37e015e72e392220901108",
+      "target_id": "bg_arch",
+      "target_repo_path": "game/art/stage/bg_arch.png",
+      "bytes": 2628718,
+      "git_blob_sha": "d99bdc7358114e91c4a5ca7bc022e39830a89b8f",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_4517fc0b401fd64f2e2bec7df28915e0",
+          "chapter": "prologue_terminal_04b",
+          "block": 119,
+          "cue": "scene bg_old_wing_corridor_night with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "普通拱窗回到現實；保留原畫未改"
+        }
+      ],
+      "intake_note": "新核准同位元引擎複本"
+    },
+    {
+      "source_id": "bg_classroom",
+      "source_preservation_id": "bg_classroom",
+      "source_repo_path": "game/art/classroom.png",
+      "source_archive": null,
+      "source_archive_member": null,
+      "source_sha256": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "target_sha256": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+      "target_id": "bg_classroom",
+      "target_repo_path": "game/art/classroom.png",
+      "bytes": 2336441,
+      "git_blob_sha": "975abfd83c71e56063ad687cd6609ec347c161d0",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_ffcb5a4e521bba39820e91761ecf028e",
+          "chapter": "ch03_morning_vera_and_gloves",
+          "block": 1,
+          "cue": "scene bg_archive_classroom_morning with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "總監認可此教室示意；程式取景處理可見壁鐘非7:55，原圖不改"
+        }
+      ],
+      "intake_note": "已有引擎原件，本輪僅核准正篇場次"
+    },
+    {
+      "source_id": "intake_a08_e356b77cf72b8ef0abde",
+      "source_preservation_id": "intake_a08_e356b77cf72b8ef0abde",
+      "source_repo_path": "art/intake/a08/intake_a08_e356b77cf72b8ef0abde.webp",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A08/art/cg_window.webp",
+      "source_sha256": "e356b77cf72b8ef0abdeefcf9f135d0fd53d29a954643283d8c9154d81b4b82e",
+      "target_sha256": "e356b77cf72b8ef0abdeefcf9f135d0fd53d29a954643283d8c9154d81b4b82e",
+      "target_id": "bg_gothic_clear_window",
+      "target_repo_path": "game/art/stage/bg_gothic_clear_window.webp",
+      "bytes": 261586,
+      "git_blob_sha": "0b14e6a2661f9a6bcb90de820afbfd2febeecef8",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_2d5d816812391bb4523d7714e1f3facb",
+          "chapter": "prologue_terminal_04b",
+          "block": 97,
+          "cue": "scene bg_gothic_clear_window with dissolve"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_79595272a732a4d32cc5",
+      "source_preservation_id": "intake_a09_79595272a732a4d32cc5",
+      "source_repo_path": "art/intake/a09/intake_a09_79595272a732a4d32cc5.png",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/art/door.png",
+      "source_sha256": "79595272a732a4d32cc56bff9cd573e230b8dc3d7440c0f0d8061b09c60e94fb",
+      "target_sha256": "79595272a732a4d32cc56bff9cd573e230b8dc3d7440c0f0d8061b09c60e94fb",
+      "target_id": "bg_old_archive_door_night",
+      "target_repo_path": "game/art/stage/bg_old_archive_door_night.png",
+      "bytes": 703348,
+      "git_blob_sha": "f8ab269c096dbb2b2632e8133c8c2ceaad6aab25",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_3a16ab2266e7eb964e8cfde987094f0a",
+          "chapter": "ch01_accidental_catch",
+          "block": 1,
+          "cue": "scene bg_old_archive_door_night with dissolve"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a08_e457be55ca2acf5d6453",
+      "source_preservation_id": "intake_a08_e457be55ca2acf5d6453",
+      "source_repo_path": "art/intake/a08/intake_a08_e457be55ca2acf5d6453.png",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A08/art/bg_attic.png",
+      "source_sha256": "e457be55ca2acf5d645391dd27e43edce166f154dcfe9ac8cee39f8af4e8dc25",
+      "target_sha256": "e457be55ca2acf5d645391dd27e43edce166f154dcfe9ac8cee39f8af4e8dc25",
+      "target_id": "bg_old_attic_night_lamp",
+      "target_repo_path": "game/art/stage/bg_old_attic_night_lamp.png",
+      "bytes": 2971937,
+      "git_blob_sha": "0a76f1cb7823c652e6e03a6135ad9d0f4fb7cd69",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_1a5c9a5f343cbb5377e07abce3eb5eb9",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 1,
+          "cue": "scene bg_old_attic_night_lamp with dissolve"
+        },
+        {
+          "id": "cue_a94170e3f83d26d2f9dc0c3112f479fb",
+          "chapter": "ch13_optics_clash_and_early_notice",
+          "block": 20,
+          "cue": "scene bg_old_attic_night_lamp with dissolve"
+        },
+        {
+          "id": "cue_02e14d4c667ad1309f29c63877955c84",
+          "chapter": "ch05_attic_blueprint_overlay",
+          "block": 1,
+          "cue": "scene bg_old_attic_dusk_sun with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "同一閣樓背景的黃昏時段；程式調光／取景必要，原圖不改"
+        },
+        {
+          "id": "cue_169d2d8b31b69a3ffe50cab29d903619",
+          "chapter": "ch13_optics_clash_and_early_notice",
+          "block": 46,
+          "cue": "scene bg_old_attic_dark_alone with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "同閣樓在燈熄後的深夜；程式調光／取景必要，原圖不改"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a08_8918de2dd8b94b229f1c",
+      "source_preservation_id": "intake_a08_8918de2dd8b94b229f1c",
+      "source_repo_path": "art/intake/a08/intake_a08_8918de2dd8b94b229f1c.png",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A08/art/archive_door.png",
+      "source_sha256": "8918de2dd8b94b229f1cd4caf7e1c5d4ab0b935b8f3a31caf4e6b6c967dbd655",
+      "target_sha256": "8918de2dd8b94b229f1cd4caf7e1c5d4ab0b935b8f3a31caf4e6b6c967dbd655",
+      "target_id": "bg_old_wing_archive_hall",
+      "target_repo_path": "game/art/stage/bg_old_wing_archive_hall.png",
+      "bytes": 1405683,
+      "git_blob_sha": "7635b9984152c677d070db5d841a33da96a5b62d",
+      "group": "background",
+      "cues": [
+        {
+          "id": "cue_8d48b0b55f6198d05b02a66eaba3e20f",
+          "chapter": "prologue_terminal_04b",
+          "block": 73,
+          "cue": "scene bg_old_wing_archive_hall with dissolve"
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a10_43f1ad9acfc857095558",
+      "source_preservation_id": "intake_a10_43f1ad9acfc857095558",
+      "source_repo_path": "art/intake/a10/intake_a10_43f1ad9acfc857095558.ogg",
+      "source_archive": "IWT-A10.zip",
+      "source_archive_member": "A10/audio/alcohol_lamp_ignite.ogg",
+      "source_sha256": "43f1ad9acfc857095558d12004cd15746c18a009e985fb339e88b64e66df3768",
+      "target_sha256": "43f1ad9acfc857095558d12004cd15746c18a009e985fb339e88b64e66df3768",
+      "target_id": "sfx_alcohol_lamp_ignite",
+      "target_repo_path": "game/audio/sfx/sfx_alcohol_lamp_ignite.ogg",
+      "bytes": 45693,
+      "git_blob_sha": "3c63e88289ac3ae151639cc55c492853502f42fe",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_b3fc292a662a9d26e467f1ab94e8cd52",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 1,
+          "cue": "play sound \"audio/alcohol_lamp_ignite.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "sfx_bell",
+      "source_preservation_id": "source_sfx_bell",
+      "source_repo_path": "art/a01/game/audio/sfx/sfx_bell.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/sfx/sfx_bell.ogg",
+      "source_sha256": "91c176de4ba091ac7a0eb2d30c8eec82c31efd7422de98caae60920f825f742e",
+      "target_sha256": "91c176de4ba091ac7a0eb2d30c8eec82c31efd7422de98caae60920f825f742e",
+      "target_id": "sfx_bell",
+      "target_repo_path": "game/audio/sfx/sfx_bell.ogg",
+      "bytes": 49658,
+      "git_blob_sha": "2f601b93ce3b526c41c9e058f88b97faa42bf90a",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_e2d67a54b63abaafa2192a1efef01440",
+          "chapter": "prologue_terminal_04b",
+          "block": 116,
+          "cue": "play sound \"audio/curfew_bell_distant.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a10_87cc91d0c4a1915e1697",
+      "source_preservation_id": "intake_a10_87cc91d0c4a1915e1697",
+      "source_repo_path": "art/intake/a10/intake_a10_87cc91d0c4a1915e1697.ogg",
+      "source_archive": "IWT-A10.zip",
+      "source_archive_member": "A10/audio/blueprint_unroll.ogg",
+      "source_sha256": "87cc91d0c4a1915e1697187edbd3870b37d50ae42f633e9c280e8be41c8edcea",
+      "target_sha256": "87cc91d0c4a1915e1697187edbd3870b37d50ae42f633e9c280e8be41c8edcea",
+      "target_id": "sfx_blueprint_unroll",
+      "target_repo_path": "game/audio/sfx/sfx_blueprint_unroll.ogg",
+      "bytes": 71095,
+      "git_blob_sha": "25dfac03e45ebb09bb366c19586df5cfab0d922e",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_b7c2d133d61a1162beb1f71481fe5662",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 26,
+          "cue": "play sound \"audio/blueprint_unroll.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "sfx_capsule",
+      "source_preservation_id": "source_sfx_capsule",
+      "source_repo_path": "art/a01/game/audio/sfx/sfx_capsule.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/sfx/sfx_capsule.ogg",
+      "source_sha256": "730265caff755ae989749b52d28c1d2fcca186431088752594f51496a402c6f3",
+      "target_sha256": "730265caff755ae989749b52d28c1d2fcca186431088752594f51496a402c6f3",
+      "target_id": "sfx_capsule",
+      "target_repo_path": "game/audio/sfx/sfx_capsule.ogg",
+      "bytes": 11067,
+      "git_blob_sha": "987fe81b6b4fcec4bef7ba914ca10704a1f8b1e5",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_54b0a95237652f5002753cc6e416448f",
+          "chapter": "prologue_terminal_04b",
+          "block": 117,
+          "cue": "play sound \"audio/pneumatic_thud.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_afcac87cc12440d85313",
+      "source_preservation_id": "intake_a09_afcac87cc12440d85313",
+      "source_repo_path": "art/intake/a09/intake_a09_afcac87cc12440d85313.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/audio/capsule_roll.ogg",
+      "source_sha256": "afcac87cc12440d8531394bdd409c0feca323c394a0e734f97b5903a56a49104",
+      "target_sha256": "afcac87cc12440d8531394bdd409c0feca323c394a0e734f97b5903a56a49104",
+      "target_id": "sfx_capsule_roll",
+      "target_repo_path": "game/audio/sfx/sfx_capsule_roll.ogg",
+      "bytes": 53587,
+      "git_blob_sha": "2563e66a601f7fc1b54b1501d36362fe6eed5412",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_2dd08363f598689e630dba63039942bb",
+          "chapter": "ch01_accidental_catch",
+          "block": 7,
+          "cue": "play sound \"audio/capsule_roll.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a08_0a903b18882fd35ac372",
+      "source_preservation_id": "intake_a08_0a903b18882fd35ac372",
+      "source_repo_path": "art/intake/a08/intake_a08_0a903b18882fd35ac372.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A08/audio/crt_power_off.ogg",
+      "source_sha256": "0a903b18882fd35ac372a3cb7ce1a24fbbd86ff3f1c7f1adca8739fcd7113cc0",
+      "target_sha256": "0a903b18882fd35ac372a3cb7ce1a24fbbd86ff3f1c7f1adca8739fcd7113cc0",
+      "target_id": "sfx_crt_power_off",
+      "target_repo_path": "game/audio/sfx/sfx_crt_power_off.ogg",
+      "bytes": 6854,
+      "git_blob_sha": "5a10fb65906aa2178df9c024c5ae4165c57df0d9",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_43435085452c6ca94aa1ca4f5c66e284",
+          "chapter": "prologue_terminal_04b",
+          "block": 43,
+          "cue": "play sound \"audio/crt_power_off.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a08_266fd7c6a09d07fa9df2",
+      "source_preservation_id": "intake_a08_266fd7c6a09d07fa9df2",
+      "source_repo_path": "art/intake/a08/intake_a08_266fd7c6a09d07fa9df2.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A08/audio/distant_page_turn.ogg",
+      "source_sha256": "266fd7c6a09d07fa9df29cf7235b525426ecbcdd629070c8556a03919e7a15a5",
+      "target_sha256": "266fd7c6a09d07fa9df29cf7235b525426ecbcdd629070c8556a03919e7a15a5",
+      "target_id": "sfx_distant_page_turn",
+      "target_repo_path": "game/audio/sfx/sfx_distant_page_turn.ogg",
+      "bytes": 26029,
+      "git_blob_sha": "2783a79cb112f5b3a1a59d0109a5007e69a3a6e2",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_2d859e203b0510f4c8f6271cd7912216",
+          "chapter": "prologue_terminal_04b",
+          "block": 74,
+          "cue": "play sound \"audio/distant_page_turn.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_d51e08602eb5428787d5",
+      "source_preservation_id": "intake_a09_d51e08602eb5428787d5",
+      "source_repo_path": "art/intake/a09/intake_a09_d51e08602eb5428787d5.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/audio/door_swing_sudden.ogg",
+      "source_sha256": "d51e08602eb5428787d571706f84a13f9a43d01bb9274ff705d87e71cddbca33",
+      "target_sha256": "d51e08602eb5428787d571706f84a13f9a43d01bb9274ff705d87e71cddbca33",
+      "target_id": "sfx_door_swing_sudden",
+      "target_repo_path": "game/audio/sfx/sfx_door_swing_sudden.ogg",
+      "bytes": 39989,
+      "git_blob_sha": "a4122ff6ee95e2fd4e35e0c368046279570be710",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_f68da7d10b5650584eaf3514ffa7069e",
+          "chapter": "ch01_accidental_catch",
+          "block": 7,
+          "cue": "play sound \"audio/door_swing_sudden.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a10_a9b004f0f536300f25e2",
+      "source_preservation_id": "intake_a10_a9b004f0f536300f25e2",
+      "source_repo_path": "art/intake/a10/intake_a10_a9b004f0f536300f25e2.ogg",
+      "source_archive": "IWT-A10.zip",
+      "source_archive_member": "A10/audio/dorm_lock_click.ogg",
+      "source_sha256": "a9b004f0f536300f25e2a23afe126b02b6bc7cae2b4ed94d94ca739892bdd791",
+      "target_sha256": "a9b004f0f536300f25e2a23afe126b02b6bc7cae2b4ed94d94ca739892bdd791",
+      "target_id": "sfx_dorm_lock_click",
+      "target_repo_path": "game/audio/sfx/sfx_dorm_lock_click.ogg",
+      "bytes": 38860,
+      "git_blob_sha": "4c758119e69203ef4db8f58fe423e86b2752d267",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_16cbed7af249bc11153163c7d62b2fe1",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 41,
+          "cue": "play sound \"audio/dorm_lock_click.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "sfx_error09",
+      "source_preservation_id": "source_sfx_error09",
+      "source_repo_path": "art/a01/game/audio/sfx/sfx_error09.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/sfx/sfx_error09.ogg",
+      "source_sha256": "a0296ddbdd73e63d0d3802dee04f2f68c07d84f40f914b092e328e386b21997e",
+      "target_sha256": "a0296ddbdd73e63d0d3802dee04f2f68c07d84f40f914b092e328e386b21997e",
+      "target_id": "sfx_error09",
+      "target_repo_path": "game/audio/sfx/sfx_error09.ogg",
+      "bytes": 5283,
+      "git_blob_sha": "20d684200d440e58b50f72edb2062660aa322a45",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_4b50c096396be4ab90821344336e0d1b",
+          "chapter": "prologue_terminal_04b",
+          "block": 22,
+          "cue": "play sound \"audio/dos_error_beep.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "sfx_glass",
+      "source_preservation_id": "source_sfx_glass",
+      "source_repo_path": "art/a01/game/audio/sfx/sfx_glass.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/sfx/sfx_glass.ogg",
+      "source_sha256": "86d5faab6ca3f71cf6efd0712d5c14eca90d9d4ce8df512261f9a55edb8afb68",
+      "target_sha256": "86d5faab6ca3f71cf6efd0712d5c14eca90d9d4ce8df512261f9a55edb8afb68",
+      "target_id": "sfx_glass",
+      "target_repo_path": "game/audio/sfx/sfx_glass.ogg",
+      "bytes": 8799,
+      "git_blob_sha": "f5e4b568d36aa3823265b1d552cd6355d69acb56",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_44002398e50b0cf4e1c9c093c266efd4",
+          "chapter": "prologue_terminal_04b",
+          "block": 96,
+          "cue": "play sound \"audio/glass_chime_clear.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "sfx_keys",
+      "source_preservation_id": "source_sfx_keys",
+      "source_repo_path": "art/a01/game/audio/sfx/sfx_keys.ogg",
+      "source_archive": "IWT-A01.zip",
+      "source_archive_member": "game/audio/sfx/sfx_keys.ogg",
+      "source_sha256": "62ef0a701fda45da63cfc50339db400f53331c0b62bfa8920a9a75b59d493282",
+      "target_sha256": "62ef0a701fda45da63cfc50339db400f53331c0b62bfa8920a9a75b59d493282",
+      "target_id": "sfx_keys",
+      "target_repo_path": "game/audio/sfx/sfx_keys.ogg",
+      "bytes": 15298,
+      "git_blob_sha": "a516491f8e8fed70c60f30742b98346c9bb65699",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_92d23de19308d7aa92dded0aa381c917",
+          "chapter": "prologue_terminal_04b",
+          "block": 9,
+          "cue": "play sound \"audio/mech_key_stop.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a10_4b5af527644274615e32",
+      "source_preservation_id": "intake_a10_4b5af527644274615e32",
+      "source_repo_path": "art/intake/a10/intake_a10_4b5af527644274615e32.ogg",
+      "source_archive": "IWT-A10.zip",
+      "source_archive_member": "A10/audio/wax_scrape_and_twist.ogg",
+      "source_sha256": "4b5af527644274615e3252140de2ecd7ed404dc1b6d2fe8f32a05b7f19bbd662",
+      "target_sha256": "4b5af527644274615e3252140de2ecd7ed404dc1b6d2fe8f32a05b7f19bbd662",
+      "target_id": "sfx_wax_scrape_and_twist",
+      "target_repo_path": "game/audio/sfx/sfx_wax_scrape_and_twist.ogg",
+      "bytes": 80512,
+      "git_blob_sha": "f188c32dee6f5cb053f6491d2cef5f669ee624b5",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_e4fa1beae4ff0f2e9abdccc85ff6257f",
+          "chapter": "ch02_attic_tea_and_capsule",
+          "block": 14,
+          "cue": "play sound \"audio/wax_scrape_and_twist.ogg\""
+        }
+      ]
+    },
+    {
+      "source_id": "intake_a09_92f573e9f87e46a61fc0",
+      "source_preservation_id": "intake_a09_92f573e9f87e46a61fc0",
+      "source_repo_path": "art/intake/a09/intake_a09_92f573e9f87e46a61fc0.ogg",
+      "source_archive": "IWT-A07-A09.zip",
+      "source_archive_member": "A09/audio/wooden_stairs_creak.ogg",
+      "source_sha256": "92f573e9f87e46a61fc0162d819375f0d8c5c4129d0394a60aca6920629c935d",
+      "target_sha256": "92f573e9f87e46a61fc0162d819375f0d8c5c4129d0394a60aca6920629c935d",
+      "target_id": "sfx_wooden_stairs_creak",
+      "target_repo_path": "game/audio/sfx/sfx_wooden_stairs_creak.ogg",
+      "bytes": 50326,
+      "git_blob_sha": "51fb43e6f4579a2d1a5bb7cd2eb7fcd4ebea44f8",
+      "group": "sfx",
+      "cues": [
+        {
+          "id": "cue_a6161c7d6063024d3c15a9fe0c7c8616",
+          "chapter": "ch01_accidental_catch",
+          "block": 42,
+          "cue": "play sound \"audio/wooden_stairs_creak.ogg\""
+        }
+      ]
+    }
+  ],
+  "additional_approvals": [
+    {
+      "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+      "scope": "總監明確選擇「全部採用並處理連戲」，追加 4 個 cue：普通拱窗、教室早課示意、黃昏閣樓、熄燈閣樓；指定程式取景/調光而不改 A 原圖；仍待原生視覺驗收。",
+      "plan_sha256": "b777c847b81ee097f464de7cdff9773062516ecff9bb9654fd379480ad468e3b",
+      "cues": [
+        {
+          "target_id": "bg_arch",
+          "sha256": "7aa9132729a6883b96b747fa1fb90b3e25a8bbf27f37e015e72e392220901108",
+          "id": "cue_4517fc0b401fd64f2e2bec7df28915e0",
+          "chapter": "prologue_terminal_04b",
+          "block": 119,
+          "cue": "scene bg_old_wing_corridor_night with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "普通拱窗回到現實；保留原畫未改"
+        },
+        {
+          "target_id": "bg_classroom",
+          "sha256": "e53e37abfaf4f030ee85cbaf215192f10944d01a5cebb58dbc87fee6a6f8092f",
+          "id": "cue_ffcb5a4e521bba39820e91761ecf028e",
+          "chapter": "ch03_morning_vera_and_gloves",
+          "block": 1,
+          "cue": "scene bg_archive_classroom_morning with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "總監認可此教室示意；程式取景處理可見壁鐘非7:55，原圖不改"
+        },
+        {
+          "target_id": "bg_old_attic_night_lamp",
+          "sha256": "e457be55ca2acf5d645391dd27e43edce166f154dcfe9ac8cee39f8af4e8dc25",
+          "id": "cue_02e14d4c667ad1309f29c63877955c84",
+          "chapter": "ch05_attic_blueprint_overlay",
+          "block": 1,
+          "cue": "scene bg_old_attic_dusk_sun with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "同一閣樓背景的黃昏時段；程式調光／取景必要，原圖不改"
+        },
+        {
+          "target_id": "bg_old_attic_night_lamp",
+          "sha256": "e457be55ca2acf5d645391dd27e43edce166f154dcfe9ac8cee39f8af4e8dc25",
+          "id": "cue_169d2d8b31b69a3ffe50cab29d903619",
+          "chapter": "ch13_optics_clash_and_early_notice",
+          "block": 46,
+          "cue": "scene bg_old_attic_dark_alone with dissolve",
+          "approval_at_taipei": "2026-12-29T23:51:24+08:00",
+          "continuity_treatment": "同閣樓在燈熄後的深夜；程式調光／取景必要，原圖不改"
+        }
+      ]
+    }
+  ]
+}

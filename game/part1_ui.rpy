@@ -1,6 +1,7 @@
 # First Part rehearsal: independent from prototype save/trace progression.
 default iwt_part1_ambient = None
 default iwt_part1_restore_pending = False
+default persistent.iwt_part1_large = False
 init python:
     def iwt_part1_audio(kind, asset, fade):
         # Only approved catalog assets are looked up at runtime, not user paths.
@@ -24,12 +25,47 @@ init python:
         # Start after the loaded say/choice interaction is restored. One-shot
         # sound effects are not played again on load.
         if iwt_mode == "part1" and iwt_part1_restore_pending:
+            if store.iwt_part1_motion == "push":
+                store.iwt_part1_motion = "pushed"
             store.iwt_part1_restore_pending = False
             renpy.music.stop(channel="sound")
             renpy.music.stop(channel="iwt_detail")
             iwt_part1_audio("ambient", iwt_part1_ambient, 0.0)
 
     config.start_interact_callbacks.append(iwt_part1_resume_audio)
+
+    def iwt_part1_stop_fast_skip():
+        # Session-only previous preferences survive rollback/main-menu reset;
+        # do not leave prototype or future reading in an unread-skip mode.
+        previous = renpy.session.pop("iwt_part1_fast_skip_previous", None)
+        if previous is not None:
+            preferences.skip_unseen, preferences.skip_after_choices = previous
+            config.skipping = None
+
+    def iwt_part1_start_fast_skip():
+        if iwt_mode != "part1" or main_menu:
+            return
+        if "iwt_part1_fast_skip_previous" in renpy.session:
+            iwt_part1_stop_fast_skip()
+            renpy.restart_interaction()
+            return
+        renpy.session["iwt_part1_fast_skip_previous"] = (preferences.skip_unseen, preferences.skip_after_choices)
+        preferences.afm_enable = False
+        # Ren'Py's native Skip action also checks seen-current for fast=True,
+        # so enable unseen only for this explicit trip to the next choice.
+        preferences.skip_unseen = True
+        preferences.skip_after_choices = False
+        action = Skip(fast=True, confirm=False)
+        if action.get_sensitive():
+            action()
+        else:
+            iwt_part1_stop_fast_skip()
+
+    def iwt_part1_fast_skip_interact():
+        if "iwt_part1_fast_skip_previous" in renpy.session and (main_menu or iwt_mode != "part1" or not renpy.is_skipping()):
+            iwt_part1_stop_fast_skip()
+
+    config.start_interact_callbacks.append(iwt_part1_fast_skip_interact)
 
     def iwt_part1_slot(kind, number=1):
         if kind == "manual" and 1 <= number <= 6:
@@ -80,87 +116,261 @@ init python:
                "洛朗": "laurent", "基甸": "gideon", "奧蕾莉亞": "aurelia"}.get(who)
         return iwt_media("a05_engine_a04_portraits_" + key + "_base") if key else None
 
-screen iwt_part1_say(who, what):
-    # All authored paragraphs are shown in full without paging outside the script.
+# Readability policy for current CJK prose and future revised long paragraphs.
+# Conservative full-width estimate: a longer paragraph scrolls instead of being
+# clipped, even if the actual font could fit more characters on one line.
+init python:
+    def iwt_part1_layout(what, large=False):
+        size = 33 if large else 27
+        top = 304 if large else 356
+        width = 1056
+        body_height = 560 - top
+        capacity = max(1, width // size - 2)
+        plain = renpy.filter_text_tags(str(what), allow=[])
+        lines = sum(max(1, (len(row) + capacity - 1) // capacity) for row in plain.split("\n"))
+        overflow = lines * (size + 8) > body_height
+        return top, size, width, body_height, overflow
+
+    def iwt_part1_speaker_code(who):
+        return {"埃斯特": "01 / E.WEISS", "維拉": "02 / V.STEIN",
+                "米拉": "03 / M.STEIN", "洛朗": "04 / T.LAURENT",
+                "基甸": "05 / G.VOSS", "奧蕾莉亞": "06 / A.WEBER"}.get(who, "")
+
+    def iwt_part1_visible_cast(scene, view, stage, known, special=None):
+        # Reviewed scene contexts, not names mentioned in narration. CG and
+        # black cues remain distinct; no daylight replacement for night attire.
+        if not scene or scene == "black" or scene.startswith("cg_"):
+            return ()
+        scene_positions = {
+            "bg_archive_classroom_morning": (("vera", "left"),),
+            "bg_old_attic_dusk_sun": (("aurelia", "center"),),
+            "bg_basement_zone_c_dim": (("aurelia", "left"), ("gideon", "center")),
+            "bg_old_wing_corner_sunset": (("vera", "left"), ("mila", "center"), ("aurelia", "right")),
+            "bg_dining_hall_evening": (("vera", "left"), ("mila", "right")),
+            "bg_courtyard_greenhouse_afternoon": (("laurent", "center"),),
+            "bg_optics_room_outside_morning": (("aurelia", "left"), ("mila", "right")),
+        }
+        eligible = scene_positions.get(scene, ())
+        aliases = {"mira": "mila", "esther": "nora"}
+        revealed = {aliases.get(actor, actor) for actor in known}
+        pov = {"01": "nora", "02": "vera", "03": "mila", "04": "laurent",
+               "05": "gideon", "06": "aurelia"}.get(view[:2])
+        allowed = {actor for actor, _ in eligible} - {"nora", pov, special}
+        allowed &= revealed
+        result, used = [], set()
+        # Authored positions take precedence. Keep named, directly present
+        # actors through replies and narration, but never a new unnamed actor.
+        for actor, position in stage:
+            actor = aliases.get(actor, actor)
+            if actor in allowed and position in ("left", "center", "right") and position not in used:
+                result.append((actor, position))
+                used.add(position)
+        for actor, preferred in eligible:
+            if actor not in allowed or any(a == actor for a, _ in result):
+                continue
+            free = next((p for p in (preferred, "center", "left", "right") if p not in used), None)
+            if free:
+                result.append((actor, free))
+                used.add(free)
+        return tuple(result)
+
+    def iwt_part1_crop_height(reading_top):
+        return max(248, min(350, reading_top - 101 + 54))
+
+    def iwt_part1_half_body(actor, height):
+        if actor == "nora" or not iwt_character_ready(actor, "base"):
+            return None
+        rect = iwt_character_crop(actor, "base", 2)
+        if rect is None:
+            return None
+        x, y, w, h = rect
+        tile = Transform(iwt_character_raw(actor, "base"), crop=rect)
+        return Transform(tile, xysize=(int(round(w * height / float(h))), height))
+
+style iwt_p1_tool is iwt_small:
+    xysize (90, 42)
+style iwt_p1_tool_text is iwt_small_text:
+    size 18
+style iwt_p1_choice is button:
+    xsize 1048
+    yminimum 84
+    padding (26, 18)
+    background Solid("#253338")
+    hover_background Solid("#c5d1ce")
+    insensitive_background Solid("#182124")
+style iwt_p1_choice_text is button_text:
+    font lamp_font
+    size 27
+    color "#f1f4ef"
+    hover_color "#101719"
+    insensitive_color "#81908e"
+    xmaximum 996
+    line_spacing 5
+
+screen iwt_part1_stage_layer(cast=(), reading_top=356):
     add Solid("#11191c")
     $ background = iwt_media(iwt_part1_bg) if iwt_part1_bg else None
     if background:
-        add Transform(background, xysize=(1280, 720), fit="cover")
-        add Solid("#11191c88")
-    add Solid("#57656d") pos (72, 102) xysize (1136, 1)
-    text "第一部試讀    /    NARROW ISLANDS" pos (72, 28) size 18 color "#aeb9bb"
-    text iwt_part1_title pos (72, 58) size 27 color "#e5e9e8"
-    text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 32) size 18 color "#aeb9bb"
-    for actor, position in iwt_part1_stage:
-        if iwt_character_ready(actor, "base"):
-            add iwt_character_staged(actor, "base", height=218) xcenter ({"left": 320, "center": 640, "right": 960}[position]) ypos 108
+        add iwt_part1_background_display(background)
+        add Solid("#11191c35")
+    for actor, position in cast:
+        $ half_body = iwt_part1_half_body(actor, iwt_part1_crop_height(reading_top))
+        if half_body:
+            add half_body id ("p1_stage_" + actor) xcenter ({"left": 320, "center": 640, "right": 960}[position]) ypos 101
     $ prop = iwt_media(iwt_part1_prop) if iwt_part1_prop else None
     if prop:
-        add Transform(prop, xysize=(240, 210), fit="contain") xcenter 640 ypos 110
+        add Transform(prop, xysize=(260, 215), fit="contain") xcenter 640 ypos 110
+    use iwt_part1_performance_layer
+
+screen iwt_part1_header():
+    add Solid("#10171ae8") pos (0, 0) xysize (1280, 101)
+    add Solid("#758381") pos (72, 100) xysize (1136, 1)
+    add Solid("#c7d1ce") pos (72, 96) xysize (1, 9)
+    add Solid("#c7d1ce") pos (1207, 96) xysize (1, 9)
+    text "IWT    /    NARROW ISLANDS    /    RC" pos (72, 21) size 17 color "#b8c4c1"
+    text iwt_part1_title pos (72, 51) size 25 color "#f2f3ef" xmaximum 1085
+    text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 20) size 18 color "#dce5e1"
+
+screen iwt_part1_say(who, what):
+    default art_only = False
+    $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, persistent.iwt_part1_large)
+    $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
+    use iwt_part1_stage_layer(cast, top)
+    key "hide_windows" action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", not art_only)]
+    if not art_only:
+        use iwt_part1_header
     $ portrait = iwt_part1_portrait(who)
-    if portrait:
-        add Transform(portrait, fit="contain", xysize=(144, 144)) pos (1040, 115)
+    $ speaker_on_stage = any(iwt_character_registry[a]["name"] == who and iwt_character_ready(a, "base") for a, _ in cast)
+    if portrait and not speaker_on_stage and not art_only and not iwt_part1_sheet_pair():
+        add Solid("#bac5c2") pos (92, top - 79) xysize (80, 80)
+        add Transform(portrait, fit="contain", xysize=(76, 76)) pos (94, top - 77)
     window:
         id "window"
-        background Solid("#0c1114")
-        pos (72, 328)
-        xysize (1136, 304)
-        padding (34, 21)
-        vbox:
-            spacing 10
+        at Transform(alpha=(0.0 if art_only else 1.0))
+        background Solid("#0b1216fa")
+        pos (72, top)
+        xysize (1136, 636 - top)
+        padding (0, 0)
+        fixed:
+            add Solid("#a7b6b4") pos (0, 0) xysize (1136, 2)
+            add Solid("#536765") pos (0, 52) xysize (1136, 1)
+            add Solid("#a7b6b4") pos (0, 0) xysize (1, 12)
+            add Solid("#a7b6b4") pos (1135, 0) xysize (1, 12)
             if who is not None:
-                text who id "who" size 25 color "#b4ded9"
-            text what id "what" size 24 line_spacing 5
-    text "SPACE 繼續 ｜ F5 / F9 快速存讀" pos (72, 665) size 18 color "#aeb9bb"
-    use iwt_part1_controls
+                text who id "who" pos (34, 13) size 24 color "#dce8e4" substitute False
+            else:
+                text "旁白" pos (34, 13) size 24 color "#dce8e4"
+            $ speaker_code = iwt_part1_speaker_code(who)
+            if speaker_code:
+                text speaker_code pos (270, 16) size 18 color "#a5b7b3"
+            if overflowing:
+                text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100, 17) size 17 color "#d4dfd9"
+                $ scroll_id = "p1_text_scroll_" + str(hash(str(what)))
+                viewport:
+                    id scroll_id
+                    pos (34, 59)
+                    xysize (reading_width, body_height)
+                    mousewheel True
+                    draggable True
+                    arrowkeys True
+                    text what:
+                        id "what"
+                        size reading_size
+                        color "#f1f3ef"
+                        xmaximum reading_width
+                        line_spacing 5
+                        slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
+                vbar:
+                    pos (1100, 59)
+                    xysize (8, body_height)
+                    value YScrollValue(scroll_id)
+                    top_bar Solid("#334441")
+                    bottom_bar Solid("#334441")
+                    thumb Solid("#c0cbc5")
+            else:
+                text what:
+                    id "what"
+                    pos (34, 59)
+                    size reading_size
+                    color "#f1f3ef"
+                    xmaximum reading_width
+                    line_spacing 5
+                    slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
+    if art_only:
+        key "dismiss" action SetScreenVariable("art_only", False)
+        key "game_menu" action SetScreenVariable("art_only", False)
+        textbutton "返回文字  /  H" id "p1_art_return" style "iwt_option" xsize 230 pos (977, 650) action SetScreenVariable("art_only", False)
+    else:
+        use iwt_part1_controls
+        textbutton "隱藏文字  /  H" id "p1_art_only" style "iwt_small" xsize 188 pos (210, 649) action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", True)]
 
 screen iwt_part1_choices(items):
     modal True
-    add Solid("#11191c")
-    text iwt_part1_title pos (72, 48) size 30 color "#e5e9e8"
-    text ("敘事視角｜" + iwt_part1_view) pos (72, 90) size 20 color "#aeb9bb"
-    vbox:
-        pos (72, 160)
-        spacing 25
-        for index, item in enumerate(items):
-            textbutton item.caption:
-                id ("p1_choice_" + str(index))
-                action item.action
-                xsize 1136
-                yminimum 130
-                padding (28, 20)
-                background Solid("#27373b")
-                hover_background Solid("#435b61")
-                text_font lamp_font
-                text_size 25
-                text_color "#e5e9e8"
-
-    use iwt_part1_controls
+    on "show" action Function(iwt_part1_stop_fast_skip, _update_screens=False)
+    $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
+    $ choice_top = 304 if iwt_part1_sheet_pair() else 330
+    use iwt_part1_stage_layer(cast, choice_top)
+    use iwt_part1_header
+    add Solid("#0b1216eF") pos (72, choice_top) xysize (1136, 626 - choice_top)
+    add Solid("#a7b6b4") pos (72, choice_top) xysize (1136, 1)
+    text "請選擇回應    /    1、2 或方向鍵" pos (100, choice_top + 14) size 20 color "#dce8e4"
+    if len(items) >= 1:
+        key "K_1" action items[0].action
+    if len(items) >= 2:
+        key "K_2" action items[1].action
+    viewport:
+        id "p1_choice_view"
+        pos (100, choice_top + 48)
+        xysize (1056, 604 - choice_top - 48)
+        mousewheel True
+        vbox:
+            spacing 18
+            for index, item in enumerate(items):
+                textbutton (("A  /  " if index == 0 else "B  /  ") + item.caption):
+                    id ("p1_choice_" + str(index))
+                    action item.action
+                    style "iwt_p1_choice"
+                    text_size (31 if persistent.iwt_part1_large else 27)
+    vbar:
+        pos (1174, choice_top + 48)
+        xysize (8, 604 - choice_top - 48)
+        value YScrollValue("p1_choice_view")
+        top_bar Solid("#334441")
+        bottom_bar Solid("#334441")
+        thumb Solid("#c0cbc5")
+    use iwt_part1_controls(choosing=True)
 
 screen iwt_part1_storage_keys():
     if iwt_mode == "part1":
         key "K_F5" action iwt_part1_quicksave_action()
         key "K_F9" action iwt_part1_quickload_action()
 
-screen iwt_part1_controls():
+screen iwt_part1_controls(choosing=False):
     use iwt_part1_storage_keys
     key "K_l" action ShowMenu("history")
-    key "K_a" action Preference("auto-forward", "toggle")
+    if not choosing:
+        key "K_a" action Preference("auto-forward", "toggle")
+        key "K_TAB" action Function(iwt_part1_start_fast_skip)
+    else:
+        key "K_TAB" action NullAction()
     key "game_menu" action ShowMenu("iwt_pause")
+    text ("1 / 2 選擇｜F5 / F9 存讀" if choosing else "TAB 快轉") pos (72, 664) size 17 color "#aeb9bb"
     hbox:
-        pos (548, 650)
+        pos (424, 650)
         spacing 8
-        textbutton "回退" id "p1_rollback" style "iwt_tool" action Rollback()
-        textbutton "紀錄" id "p1_history" style "iwt_tool" action ShowMenu("history")
-        textbutton "自動" id "p1_auto" style "iwt_tool" action Preference("auto-forward", "toggle")
-        textbutton "存檔" id "p1_save" style "iwt_tool" action ShowMenu("iwt_part1_save")
-        textbutton "讀檔" id "p1_load" style "iwt_tool" action ShowMenu("iwt_part1_load")
-        textbutton "選單" id "p1_pause" style "iwt_tool" action ShowMenu("iwt_pause")
+        textbutton "回退" id "p1_rollback" style "iwt_p1_tool" action Rollback()
+        textbutton "紀錄" id "p1_history" style "iwt_p1_tool" action ShowMenu("history")
+        textbutton "自動" id "p1_auto" style "iwt_p1_tool" action Preference("auto-forward", "toggle") sensitive (not choosing)
+        textbutton "快轉" id "p1_skip" style "iwt_p1_tool" action Function(iwt_part1_start_fast_skip) sensitive (not choosing)
+        textbutton "大字" id "p1_size" style "iwt_p1_tool" action SetField(persistent, "iwt_part1_large", not persistent.iwt_part1_large) selected persistent.iwt_part1_large
+        textbutton "存檔" id "p1_save" style "iwt_p1_tool" action ShowMenu("iwt_part1_save")
+        textbutton "讀檔" id "p1_load" style "iwt_p1_tool" action ShowMenu("iwt_part1_load")
+        textbutton "選單" id "p1_pause" style "iwt_p1_tool" action ShowMenu("iwt_pause")
 
 screen iwt_part1_pause_contents():
     use iwt_panel("第一部暫停", "NARROW ISLANDS  /  SYSTEM")
     text iwt_part1_title pos (86, 120) size 30
-    text "第一部存檔與原型分開；試讀從目前段落繼續。" pos (87, 165) style "iwt_note"
+    text "第一部正式候選版｜獨立存檔，從目前段落繼續。" pos (87, 165) style "iwt_note"
     vbox:
         pos (85, 215)
         spacing 10
@@ -176,6 +386,7 @@ screen iwt_part1_pause_contents():
         textbutton "閱讀紀錄" style "iwt_option" action ShowMenu("history")
         textbutton "快速存檔    /    F5" style "iwt_option" action iwt_part1_quicksave_action()
         textbutton "快速讀取    /    F9" style "iwt_option" action iwt_part1_quickload_action()
+        textbutton "閱讀大字" id "p1_pause_size" style "iwt_option" action SetField(persistent, "iwt_part1_large", not persistent.iwt_part1_large) selected persistent.iwt_part1_large
         textbutton "操作說明" style "iwt_option" action ShowMenu("iwt_help")
     use iwt_part1_storage_keys
     use iwt_back

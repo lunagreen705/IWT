@@ -55,26 +55,45 @@ screen iwt_back():
     text ("ESC    /    返回主選單" if main_menu else "ESC    /    繼續閱讀") style "iwt_note" pos (66, 662)
     textbutton "返回" style "iwt_small" pos (1041, 652) action Return()
 
+# First Part is the visible review-candidate entry. Existing prototype and
+# independent rehearsal tools remain explicit, separate routes.
+style iwt_rc_primary is iwt_option:
+    xysize (498, 56)
+    background Solid("#c1d2cc")
+    hover_background Solid("#eef5ef")
+style iwt_rc_primary_text is iwt_option_text:
+    color "#172725"
+    hover_color "#0b1214"
+style iwt_rc_secondary is iwt_option:
+    xysize (242, 46)
+style iwt_rc_secondary_text is iwt_option_text:
+    size 19
+
 screen main_menu():
     tag menu
     use iwt_panel("中央教務終端", "E.WEISS    /    01")
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
-    vbox:
-        pos (84, 248)
-        spacing 10
-        textbutton "01     新遊戲" style "iwt_option" action Start()
-        textbutton "第一部試讀    /    Narrow Islands" style "iwt_option" action Start("iwt_part1_reading")
-        textbutton "02     讀取進度" style "iwt_option" action ShowMenu("load")
-        textbutton "03     系統設定" style "iwt_option" action ShowMenu("preferences")
-        textbutton "04     獨立試演" style "iwt_option" action ShowMenu("iwt_studies")
-        textbutton "00     離開遊戲" style "iwt_option" action Quit(confirm=True)
+    text ("第一部｜NARROW ISLANDS") pos (84, 231) size 19 color "#aebcb8"
+    textbutton "第一部試讀    /    Narrow Islands" id "p1_main_start" style "iwt_rc_primary" pos (84, 260) action Start("iwt_part1_reading")
+    textbutton "第一部讀檔" id "p1_main_load" style "iwt_option" pos (84, 326) action ShowMenu("iwt_part1_load")
+    text ("原型與製作工具    /    DEVELOPMENT") style "iwt_note" pos (84, 397)
+    grid 2 3:
+        pos (84, 428)
+        spacing 14
+        textbutton "原型新遊戲" style "iwt_rc_secondary" action Start()
+        textbutton "原型讀取進度" style "iwt_rc_secondary" action ShowMenu("load")
+        textbutton "系統設定" style "iwt_rc_secondary" action ShowMenu("preferences")
+        textbutton "獨立試演" style "iwt_rc_secondary" action ShowMenu("iwt_studies")
+        textbutton "回顧" style "iwt_rc_secondary" action ShowMenu("iwt_memories")
+        textbutton "離開遊戲" style "iwt_rc_secondary" action Quit(confirm=True)
     add Solid("#526065") pos (649, 115) xysize (1, 482)
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
     add iwt_card() pos (735, 105)
-    textbutton "回顧" style "iwt_small" xcenter 850 ypos 559 action ShowMenu("iwt_memories")
-    textbutton "第一部讀檔" id "p1_main_load" style "iwt_small" xcenter 1040 ypos 559 action ShowMenu("iwt_part1_load")
+    add Solid("#10171aeF") pos (724, 563) xysize (485, 65)
+    text ("正式候選版｜待總監驗收") pos (741, 571) size 23 color "#dde9e4"
+    text ("RELEASE CANDIDATE  /  PRIVATE REVIEW") pos (741, 599) size 16 color "#aeb9bb"
     text "國立高等工業預科學院    /    檔案檢索與系統編目科" style "iwt_note" pos (65, 662)
     text ("IWT    " + config.version) style "iwt_note" xanchor 1.0 pos (1215, 662)
 

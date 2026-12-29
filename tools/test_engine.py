@@ -15,7 +15,7 @@ from fonts import NAME
 from sheet_fixture import sheet_png
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "archive audio cast catalog character_art_data character_art expressions ink inquiry lamp_ui media memories menu opening part1_reading part1_ui reading rehearsal script search stage state stein trace_art traces".split()
+MODULES = "archive audio cast catalog character_art_data character_art expressions ink inquiry lamp_ui media memories menu opening part1_performance part1_reading part1_ui reading rehearsal script search stage state stein trace_art traces".split()
 
 
 def resources():
@@ -160,7 +160,9 @@ def main():
         # Never package the test scripts, original candidate art, logs or fixtures.
         add_tests(project, "engine_tests", "review_tests")
         test(project)
-        add_tests(project, "part1_tests")
+        add_tests(project, "part1_tests", "part1_performance_tests")
+        test(project, "iwt_part1_ui_rc")
+        test(project, "iwt_part1_performance_w17")
         test(project, "iwt_part1_a")
         test(project, "iwt_part1_b")
         env["RENPY_PATH_TO_SAVES"] = str(root / "part1-saves")
@@ -222,7 +224,9 @@ def main():
             test(".", binary=binary, directory=desktop)
             add_tests(desktop, "resume_tests")
             test(".", "iwt_reopen", binary=binary, directory=desktop)
-            add_tests(desktop, "part1_tests")
+            add_tests(desktop, "part1_tests", "part1_performance_tests")
+            test(".", "iwt_part1_ui_rc", binary=binary, directory=desktop)
+            test(".", "iwt_part1_performance_w17", binary=binary, directory=desktop)
             env["RENPY_PATH_TO_SAVES"] = str(root / "pc-part1-saves")
             test(".", "iwt_part1_save_route", binary=binary, directory=desktop)
             test(".", "iwt_part1_reopen_route", binary=binary, directory=desktop)

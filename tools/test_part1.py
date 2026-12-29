@@ -16,7 +16,10 @@ assert CUES.read_text(encoding="utf-8")==cue_inventory(source,compiled)
 assert script.count("$ iwt_part1_stage = iwt_part1_place(")==6
 assert script.count("$ iwt_part1_stage = iwt_part1_hide(")==2
 assert 'iwt_part1_place(iwt_part1_stage, "mila", "center")' in script
-assert "iwt_character_staged" in (ROOT/"game/part1_ui.rpy").read_text(encoding="utf8")
+stage_ui=(ROOT/"game/part1_ui.rpy").read_text(encoding="utf8")
+assert "iwt_part1_half_body" in stage_ui and 'iwt_character_crop(actor, "base", 2)' in stage_ui
+assert "iwt_part1_scene_speakers" in stage_ui and script.count("$ iwt_part1_scene_speakers = ()") == 57
+assert script.count('$ iwt_part1_special_actor = "aurelia"') == 1
 # Independent occurrence verification, not just generator equality:
 # source direction lines all remain as comments; all readable prose/dialogue is present.
 from collections import Counter

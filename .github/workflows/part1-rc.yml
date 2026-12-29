@@ -1,0 +1,40 @@
+name: 第一部私人 RC Windows 驗收
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/part1-rc]
+permissions:
+  contents: read
+jobs:
+  private-rc:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+      SDL_AUDIO_DRIVER: dummy
+      RENPY_RENDERER: angle2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: 核對正式原稿與完整素材
+        shell: pwsh
+        run: python tools/verify.py
+      - name: 下載固定 SHA 官方 SDK
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "sdk.tar.bz2"
+          curl.exe --fail --location --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o $archive
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Path $archive -Algorithm SHA256).Hash -ne "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406") { throw "SDK verification failed" }
+      - name: 建立私人候選，核對原生與解壓版
+        shell: pwsh
+        run: python tools/part1_release.py build --sdk-archive "$env:RUNNER_TEMP/sdk.tar.bz2" --output "$env:RUNNER_TEMP/IWT-Part1-RC"
+      - name: 保存私人候選與真實驗收證據
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: IWT-Part1-private-RC-windows
+          path: ${{ runner.temp }}/IWT-Part1-RC
+          retention-days: 7
+          if-no-files-found: ignore

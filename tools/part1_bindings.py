@@ -16,6 +16,10 @@ MEDIA_PATH = re.compile(r"(?:art|audio)/[A-Za-z0-9_.\-/]+")
 SCENE = re.compile(r"scene ((?:bg|cg)_[a-z0-9_]+)(?: with [a-z]+)?$")
 PROP = re.compile(r"show (prop_[a-z0-9_]+) at (?:left|center|right)(?: with [a-z]+)?$")
 PLAY = re.compile(r'play (ambient|sound) "audio/[A-Za-z0-9_.-]+\.ogg"(?: fadein ([0-9]+(?:\.[0-9]+)?))?$')
+# W-17 is a dedicated two-layer renderer at its exact author cues.
+# Neither sheet nor either cue can enter the generic single-image selector.
+PAIR_PROP_CUES = {"prop_w17_dual_blueprints", "prop_w17_highlighted"}
+PAIR_ASSETS = {"sheet_w17_old", "sheet_w17_new"}
 STOP = re.compile(r"stop (ambient|sound)(?: fadeout ([0-9]+(?:\.[0-9]+)?))?$")
 
 
@@ -32,7 +36,7 @@ def classify(line):
     if scene:
         return "background" if scene[1].startswith("bg_") else "cg"
     if prop:
-        return "prop"
+        return None if prop[1] in PAIR_PROP_CUES else "prop"
     if play:
         return play[1]
     return None
@@ -89,6 +93,8 @@ def registry(root=ROOT, verify_files=False):
             path=catalog[aid]
             if not ID.fullmatch(aid) or not path_safe(path) or row["路徑"]!="game/"+path:
                 raise ValueError("核准素材與引擎白名單不一致："+aid)
+            if aid in PAIR_ASSETS:
+                continue
             category=row["類別"]
             suffix=PurePosixPath(path).suffix.lower()
             kind=None

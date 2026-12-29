@@ -47,6 +47,8 @@ def fixture(root):
     write(root, 'tools/build_part1.py', 'from pathlib import Path\nassert "fixture_only" in Path("writing/part1-source.json").read_text()\nassert Path("game/part1_reading.rpy").read_text()=="# fixture script\\n"\nprint("Fixture source matches")\n')
     write(root, 'tools/test_part1.py', 'print("Fixture static checks ONLY")\n')
     write(root, 'tools/part1_tests.rpy', '# fixture test file (not actual RenPy)\n')
+    write(root, 'tools/part1_performance.py', '# synthetic helper fixture\n')
+    write(root, 'tools/part1_performance_tests.rpy', '# synthetic native fixture\n')
     # A mock author importer controls this workflow test; the real author helper has independent tests.
     write(root, 'tools/part1_author.py', '''import json, pathlib, sys, hashlib
 assert sys.argv[1]=='revision' and sys.argv[3]=='--output'
@@ -228,7 +230,7 @@ def main():
             blocked=launch(root,top/'play-link','play',sdk=sdk,revision=good,revision_env=True,expect=1)
             assert blocked['steps']['play']['status']=='not-run'; bad_link.unlink()
             built=launch(root,top/'build','build',sdk=sdk)
-            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','unchanged'))
+            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','performance_w17','binary_ui_rc','binary_performance_w17','unchanged'))
             archive=top/'build'/built['artifact']['file'];assert digest(archive)==built['artifact']['sha256']
             with zipfile.ZipFile(archive) as z:
                 assert not any('candidate' in x or 'part1_tests' in x or x.endswith('.rpy') for x in z.namelist())
