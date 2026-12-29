@@ -2,6 +2,7 @@
 # Unapproved stage/audio cues remain comments. Never run source commands.
 default iwt_part1_title = ""
 default iwt_part1_view = ""
+default iwt_part1_stage = ()
 default flag_ch01_tea_bold = False
 default flag_ch01_hair_tease = False
 default flag_ch01_toast_w17 = False
@@ -68,11 +69,13 @@ label iwt_part1_reading:
     jump iwt_p1_prologue_terminal_04b
 
 label iwt_p1_prologue_terminal_04b:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "中央教務終端 04-B"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜【畫面｜黑白 DOS 終端機】
     # 原演出備忘｜（純黑畫面。單色游標在左上角規律閃爍，伴隨陰極射線管的微弱電流聲。）
     # 原演出備忘｜scene bg_dos_terminal_black with fade
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/crt_hum.ogg" fadein 1.5
     iwt_p1_system "國立高等工業預科學院｜中央教務終端 04-B"
     iwt_p1_system "項目：寄宿生學期分流志願填報"
@@ -114,6 +117,7 @@ label iwt_p1_prologue_terminal_04b:
     # 原演出備忘｜（螢幕熄滅，玻璃面短暫映出模糊輪廓。鏡頭拉開，切入黃昏後的舊終端機室與高聳石造長廊。低飽和灰藍與鐵鏽色的建築裡，暖黃檯燈照亮桌面一角；窗外鍋爐煙囪緩緩吐出白霧，頭頂的氣送筒傳來沉悶撞擊聲。）
     # 原演出備忘｜play sound "audio/crt_power_off.ogg"
     # 原演出備忘｜scene bg_old_wing_corridor_dusk with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜show esther_key at mirror_ghost_left
     # 原演出備忘｜play ambient "audio/boiler_low_rumble.ogg" fadein 2.0
     iwt_p1_narrator "螢光綠收縮成一粒白點。"
@@ -143,6 +147,7 @@ label iwt_p1_prologue_terminal_04b:
     # 原演出備忘｜【畫面｜舊校舍長廊行進】
     # 原演出備忘｜（鏡頭緩慢推進，經過半掩的舊書庫木門、堆滿廢棄講義的轉角長椅與老舊壁燈。遠處傳來零碎的翻頁聲。）
     # 原演出備忘｜scene bg_old_wing_archive_hall with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play sound "audio/distant_page_turn.ogg"
     iwt_p1_narrator "話說回來，要在這座規矩森嚴的寄宿學院裡找那樣的人，比想像中容易得多。"
     iwt_p1_narrator "只要別盯著那些忙著修補履歷的超級優等生，往沒人願意多待的舊校區看一眼就行了。"
@@ -167,6 +172,7 @@ label iwt_p1_prologue_terminal_04b:
     # 原演出備忘｜stop ambient fadeout 0.6
     # 原演出備忘｜play sound "audio/glass_chime_clear.ogg"
     # 原演出備忘｜scene bg_gothic_clear_window with dissolve
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "我站在這扇空窗底下。"
     iwt_p1_narrator "伸手接住一小塊蒼白的光。"
     iwt_p1_narrator "多數人都會替自己挑好一種顏色，而我恰好討厭任何人替我決定該長成什麼模樣。"
@@ -189,6 +195,7 @@ label iwt_p1_prologue_terminal_04b:
     # 原演出備忘｜play sound "audio/pneumatic_thud.ogg"
     # 原演出備忘｜play ambient "audio/boiler_low_rumble.ogg" fadein 1.0
     # 原演出備忘｜scene bg_old_wing_corridor_night with dissolve
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "這聽起來確實有點蠢。"
     iwt_p1_narrator "不過沒關係。"
     iwt_p1_narrator "反正這裡又沒有評審委員在打分數。"
@@ -203,15 +210,18 @@ label iwt_p1_prologue_terminal_04b:
     iwt_p1_narrator "今天晚上，我會先踩到哪位親愛的地雷呢？"
     # 原演出備忘｜（開場白結束／畫面淡出，進入第一章彩繪玻璃扉頁）
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "I Wonder, Too"
     iwt_p1_narrator "我也想知道"
     iwt_p1_narrator "PROLOGUE END"
     jump iwt_p1_ch01_accidental_catch
 
 label iwt_p1_ch01_accidental_catch:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第1章 錯誤代碼與意外的物理緩衝"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜scene bg_old_archive_door_night with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/boiler_and_rain.ogg" fadein 1.2
     iwt_p1_narrator "那枚從頭頂掉下來的銅質膠囊比預料中沉手。接縫處卡著一圈早就乾硬發脆的棕褐色火漆，我隔著掌心輕輕晃了兩下，裡頭傳來細微而清脆的撞擊聲——絕非單純的紙卷。"
     iwt_p1_narrator "內心｜按照《寄宿生財物與公文管理條例》第四十七條，拾獲未登錄編碼之氣送件，應於十五分鐘內送交失物招領處。但這裡存在一個無可挽回的邏輯漏洞：失物招領處在十分鐘前就拉下鐵捲門了，而距離宿舍大門落鎖只剩下九分鐘。況且，前方舊翼檔案室門縫裡漏出來的這道暖光，實在太過公然地挑釁我的好奇心了。"
@@ -227,6 +237,7 @@ label iwt_p1_ch01_accidental_catch:
     iwt_p1_narrator "風衣外袋裡的銅質膠囊率先叛逃，啪嗒一聲砸在石地上，沿著門後木櫃的腳邊骨碌碌滾了兩圈。"
     iwt_p1_narrator "我已經做好了鼻樑與硬石磚親密接觸的心理準備，甚至在腦中飛快盤算起明天醫務室的冰敷會不會耽誤早課。然而預想中的悶響並未到來。一雙溫熱而穩定的手臂搶先一步繞過我的肩膀兩側，往內一收，將我整個人結結實實地攬進了懷裡。"
     # 原演出備忘｜scene cg_ch01_aurelia_catch with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# CG #01（電影劇照型）：暖黃檯燈斜切出門檻光影，06 奧蕾莉亞主動伸手接住跌進懷裡的埃斯特；她白天的盤髮被撞散半截，一縷長髮滑過立領白襯衫肩頭，雙手穩穩托住埃斯特後背。
     iwt_p1_narrator "撲面而來的不是舊書庫那種令人打噴嚏的霉味。是乾爽、微苦的橙花氣息，混雜著高級製圖墨水與削尖木頭鉛筆的味道。緊接著，某樣藏在她胸前口袋裡的冰冷硬物，毫不留情地磕了我額頭一下。"
     iwt_p1_unknown "「……哎呀。抓住了。」"
@@ -274,12 +285,15 @@ label iwt_p1_ch01_accidental_catch:
     iwt_p1_narrator "內心｜平心而論，倘若十分鐘前我乖乖填了「按期升學」，沒有在透明的哥德空窗底下發呆，這條長廊今晚本該與過去兩年的任何一個週二毫無區別。然而時間就是這麼古怪地錯開又重合——我不僅沒踩到預料中的麻煩，反而一腳踩進了一場完全不在菜單上的意外裡。"
     # 原演出備忘｜play sound "audio/wooden_stairs_creak.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch02_attic_tea_and_capsule
 
 label iwt_p1_ch02_attic_tea_and_capsule:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第2章 違禁紅茶、蠟封與不存在的窗"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜scene bg_old_attic_night_lamp with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/rain_on_tin_roof.ogg" fadein 1.5
     # 原演出備忘｜play sound "audio/alcohol_lamp_ignite.ogg"
     iwt_p1_narrator "舊翼四樓的閣樓比樓下長廊更冷，斜頂的深色木樑上用舊夾子掛著幾張已經晾乾的測量草圖。這地方空氣裡浮動著淡淡的松木與陳年紙張氣味，頭頂那扇窄小的斜天窗外，細密的秋雨開始敲打生鏽的鐵皮屋簷，滴滴答答地織成一張隔絕外界的網。"
@@ -335,19 +349,23 @@ label iwt_p1_ch02_attic_tea_and_capsule:
     iwt_p1_narrator "內心｜回到狹小的宿舍單間，我把風衣掛上門鉤，從口袋裡摸出那片還帶著一點體溫的彩色玻璃。今天晚上之前，奧蕾莉亞・韋伯在我心目中只是一個印在公告欄最頂端的冷淡符號。可現在我莫名有種預感：明天早上在走廊遠遠擦肩而過時，我們大概會忍不住隔著人群，對彼此暗暗眨一下眼睛。"
     # 原演出備忘｜play sound "audio/dorm_lock_click.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch03_morning_vera_and_gloves
 
 label iwt_p1_ch03_morning_vera_and_gloves:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第3章 左邊的筆記、酒紅圍巾與轉角手套"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜show esther_hat at slide_right_to_left_cool with dissolve
     # 原演出備忘｜# 演出：特殊立繪「扶帽子」微冷晨光，由右向左緩慢平移淡出，配清晨風聲與遠處早課預備鐘
     # 原演出備忘｜play sound "audio/morning_wind_bell.ogg"
     # 原演出備忘｜scene bg_archive_classroom_morning with dissolve
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "只睡四個小時便試圖在清晨七點五十五分穿越整座中庭，這項壯舉的代價，是我差點在早課鐘響前三秒鐘把自己絆倒在教室後門的門檻上。"
     iwt_p1_narrator "我把微涼的帽簷壓低半吋，趁著講台上的老講師正背身擦拭黑板，以一種近乎貓科動物的靜默溜進最後一排靠窗的空位。剛把風衣搭上椅背、連呼吸都還沒調勻，一本攤開的雙欄線裝筆記本便從左側安安靜靜推過了桌面中線，剛好停在我右手肘前兩吋的位置。"
     iwt_p1_unknown "「……左邊那欄。我先抄完了。」"
     # 原演出備忘｜show vera_default at left with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "vera", "left")
     # 原演出備忘｜# 主場框切換：02 V.STEIN 鼠尾草綠框
     iwt_p1_narrator "聲音很輕，尾音略微遲疑，伸手幫忙的速度卻永遠比開口快上半拍。坐在隔壁的維拉・史坦因此刻正低著頭整理鉛筆盒，耳側別著一枚洗得發亮的金色銀杏髮夾，一條厚實的酒紅色針織圍巾繞在頸間兩圈，把她半截下巴都埋了進去。她身上帶著舊書頁與極淡的乾草藥氣息。"
     iwt_p1_esther "「（雙手合十，朝她壓低聲音誠懇致意）救命之恩，沒齒難忘。維拉，昨晚那個十進位文獻分類表我背到第三頁時，大腦就果斷宣布罷工了。」"
@@ -380,6 +398,7 @@ label iwt_p1_ch03_morning_vera_and_gloves:
             iwt_p1_narrator "我沒有再多嘴追問。只是看著她急匆匆收起鉛筆盒、幾乎是低著頭快步離開教室的背影，我順手把這股淡淡的草藥味，收進了記憶抽屜裡那個標著「暫時別碰」的角落。"
     # 原演出備忘｜stop ambient fadeout 0.8
     # 原演出備忘｜scene bg_main_hall_corridor_noon with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/distant_hall_footsteps.ogg" fadein 1.0
     iwt_p1_narrator "午休前二十分鐘，我抱著過期的館際借閱卡去主樓教務窗台歸還。接近正午的陽光難得穿透厚重的雲層，斜斜穿過高聳的走廊拱窗，在灰白的石磚地上切出明暗分明的幾何色塊。"
     iwt_p1_narrator "就在我走過主樓二樓的寬闊轉角時，對面走來一道腳步從容的身影。我下意識往石牆邊讓開半步。"
@@ -390,12 +409,15 @@ label iwt_p1_ch03_morning_vera_and_gloves:
     iwt_p1_narrator "內心｜真是莫名其妙。我敢以我那慘不忍睹的記憶力發誓，這是我入學以來頭一次在這條走廊上撞見他。可剛才那一聲極輕的金屬滴答，還有那雙戴著薄棉手套的手，卻讓我胸口無端端空了一小格——那是一種莫名其妙的熟悉感——胸口突然空出一格，總覺得我曾在某個灑滿斜陽的下午，離那雙手套很近地說過一段話。"
     iwt_p1_narrator "內心｜……大概真的是昨晚睡太少，大腦開始自己編造廉價的即視感了。走吧，先去北廊買兩顆肉桂捲要緊。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch04_aurelia_collar_button
 
 label iwt_p1_ch04_aurelia_collar_button:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第4章 衣領最頂端的那顆扣子"
     $ iwt_part1_view = "06 奧蕾莉亞・韋伯"
     # 原演出備忘｜scene bg_core_drafting_hall_day with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜06 奧蕾莉亞・韋伯】
     # 原演出備忘｜# 主場框線：06 A.WEBER（冷紫邊框）
     # 原演出備忘｜play ambient "audio/core_hall_clock_tick.ogg" fadein 1.2
@@ -413,6 +435,7 @@ label iwt_p1_ch04_aurelia_collar_button:
     iwt_p1_assistant "「（眼神沉了一瞬，隨即乾笑兩聲收回手）韋伯學妹還真是滴水不漏啊。行，那改天再約。」"
     iwt_p1_narrator "同桌的兩名女生交換了一個意味深長的眼神，低聲附和了幾句「韋伯真是自律到讓人佩服」。我朝教授微微頷首致意，抱起圖筒轉身離開評議室，步伐不疾不徐，每一步的間距都跟平日無異。"
     # 原演出備忘｜scene bg_core_washroom_cold with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play sound "audio/faucet_cold_water.ogg"
     iwt_p1_narrator "直到身後厚重的磨砂玻璃門咔嗒落鎖，確認隔間裡空無一人，我才鬆開緊抿的牙關。"
     iwt_p1_narrator "我把圖筒擱在冰涼的大理石台邊，擰開冷水龍頭。刺骨的自來水嘩地衝上雙手。剛才其實根本沒被碰到——連衣角都沒被擦過——可我的右肩隔著兩層布料還是泛起一陣令人反胃的發涼。右手無名指與小指緊緊攥進掌心，在皮膚上掐出四道淺紅色的月牙印。"
@@ -427,18 +450,22 @@ label iwt_p1_ch04_aurelia_collar_button:
     iwt_p1_narrator "內心｜埃斯特・魏斯。她的眼神裡沒有評核分數，沒有打量價碼的算計，也沒有那種黏膩的、想從你身上佔點便宜的試探。她盯著我散下來的長髮看的時候，就真的只是在好奇「核心區第一名怎麼會出現在這裡」而已。"
     # 原演出備忘｜play sound "audio/paper_shuffle_desk.ogg"
     # 原演出備忘｜scene bg_core_corridor_window with dissolve
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "推開洗手間的門回到光線明亮的長廊，我從大衣內袋裡摸出早上路過收發室時順手多印的一份舊校舍防火描圖紙，指尖沿著折線輕輕壓實。"
     iwt_p1_narrator "內心｜其實我本來沒必要答應幫她查那張二十六年前的舊單子。學期末的評核就快到了，多沾一件校方封存的舊事只會徒增風險。可昨晚在閣樓上，點著酒精燈、聽著雨點敲打屋頂鐵皮、把那雙硬得磨腳的皮鞋脫掉的那兩個小時，是我這半年來頭一次覺得這棟石頭建築裡有空氣可以呼吸。"
     iwt_p1_narrator "我停在核心區三樓的落地長窗前，往下望向遠處灰藍色的舊翼屋頂。幾縷白霧正從北側鍋爐煙囪緩緩飄過斜頂天窗。"
     iwt_p1_aurelia "「（對著空無一人的走廊，極輕地自言自語）……明天下午沒實驗課。得記得多帶一罐茶葉過去，她昨天確實嫌泡得太濃了。」"
     iwt_p1_narrator "我重新抱緊圖筒，把表情調回那副平靜妥帖的模範生角度，邁步走向下一間製圖教室。只不過這一回，口袋裡那捲剛印好的描圖紙貼著掌心，竟讓人覺得這漫長無聊的白天，總算有了個值得熬過去的盡頭。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch05_attic_blueprint_overlay
 
 label iwt_p1_ch05_attic_blueprint_overlay:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第5章 雨後閣樓與兩張對不齊的圖紙"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜scene bg_old_attic_dusk_sun with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜01 埃斯特・魏斯】
     # 原演出備忘｜# 主場框線：06 A.WEBER（暖橙框）
     # 原演出備忘｜play ambient "audio/after_rain_dripping.ogg" fadein 1.5
@@ -507,12 +534,15 @@ label iwt_p1_ch05_attic_blueprint_overlay:
     iwt_p1_narrator "遠處傳來晚點名前十五分鐘的預備鐘聲。我們手忙腳亂地捲起藍圖、吹滅燭火，趁著暮色徹底落黑前溜出了舊翼閣樓。"
     # 原演出備忘｜play sound "audio/evening_bell_chime.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch06_vera_shoes_and_ointment
 
 label iwt_p1_ch06_vera_shoes_and_ointment:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第6章 草藥味與不敢抬頭的鞋尖"
     $ iwt_part1_view = "02 維拉・史坦因"
     # 原演出備忘｜scene bg_archive_back_corridor_overcast with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜02 維拉・史坦因】
     # 原演出備忘｜# 主場框線：02 V.STEIN（鼠尾草綠框）
     # 原演出備忘｜play ambient "audio/overcast_corridor_hum.ogg" fadein 1.2
@@ -555,16 +585,19 @@ label iwt_p1_ch06_vera_shoes_and_ointment:
     iwt_p1_narrator "內心｜剛才面對走廊那兩個核心區女生時，我連頭都不敢抬起來。可面對埃斯特那雙直白得讓人沒處躲的眼睛時，哪怕被她踩到了秘密的邊緣，心裡卻沒有那種被嘲笑的窒息感。……只是，如果米拉知道我把人介紹去了地下丙區，還把藥膏帶給了基甸，她大概又要氣得好幾天不肯好好吃飯了吧。"
     iwt_p1_narrator "我把酒紅圍巾重新拉好，抱緊懷裡的舊報紙冊，深吸一口氣，繼續朝安靜的閱覽室走去。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 第一部上冊（序章＋第1～6章）至此結束，下冊承接地下維運層丙區
     jump iwt_p1_ch07_basement_gideon_steam
 
 label iwt_p1_ch07_basement_gideon_steam:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第7章 丙區的蒸氣、四道機油印與燙傷藥膏"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜show esther_hat at slide_left_to_right_amber with dissolve
     # 原演出備忘｜# 演出：特殊立繪「扶帽子」冷灰藍轉微黃暗調，由左向右緩移，疊合厚鐵門推開軋軋聲與地下蒸氣低鳴
     # 原演出備忘｜play sound "audio/heavy_iron_door_creak.ogg"
     # 原演出備忘｜scene bg_basement_zone_c_dim with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/steam_hiss_and_pump.ogg" fadein 1.5
     iwt_p1_narrator "我把帽簷往下壓了半吋，用右肩頂開標著「地下二層維運丙區｜閒人止步」的厚重鐵門。一股混雜著熱機油、潮濕鐵鏽與陳年煤煙的溫熱氣流立刻迎面撲上來，把舊翼樓梯間殘留在衣領上的秋涼沖得一乾二淨。"
     iwt_p1_narrator "奧蕾莉亞跟在我身後兩步。她左手提起深駝色大衣的下擺避開地坪反光的冷凝水，右手極順手地從胸前口袋抽出一支六角製圖木鉛筆，將才剛在樓上散開的長髮俐落挽成一個偏高的髮髻，免得髮尾蹭上生鏽管壁的油灰。頭頂防爆壁燈嵌在潮濕磚牆裡，發出昏黃而微弱的光，把縱橫交錯的粗大鑄鐵管道拉出長短不一的暗影。"
@@ -575,6 +608,7 @@ label iwt_p1_ch07_basement_gideon_steam:
     iwt_p1_narrator "繞過一根漆著紅白警告條紋的主壓力管，前方拐角擺著一張布滿敲擊凹痕的長鐵工作台。一名身穿洗得泛白深灰連身工裝的男人，正背靠著溫熱的主管線坐在矮圓凳上。他的左邊袖口隨意捲到手肘上方，露出前臂內側一道顏色偏淡的舊燙傷長疤，以及疤痕邊緣剛添不久的兩塊暗紅水泡印。額頭架著一副擦得發亮的黃銅護目鏡，右手食指與中指之間正百無聊賴地轉著一根細長的金屬測壓針。"
     iwt_p1_narrator "在滿桌油膩扳手、生鏽螺帽與沾黑抹布的最邊角裡，卻突兀地擺著兩樣與整個地下室格格不入的物件——一隻被擦拭得一塵不染的銀灰保溫杯，以及半管已經被擠扁尾端的白色軟管藥膏。"
     # 原演出備忘｜show gideon_default at center with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "gideon", "center")
     # 原演出備忘｜# 主場框切換：05 GIDEON 暗赭黃框
     iwt_p1_unknown "「（眼皮連抬都沒抬，抄起手邊那把沉甸甸的活動扳手朝鐵門方向點了兩下，嗓音乾啞得帶著煤灰味）樓上迷路的大小姐走錯樓層了吧。要借書右轉上三樓，要喝下午茶去中庭玻璃溫室。這底下只有漏水的老閥門，跟隨時準備把天花板掀翻的破鍋爐。」"
     iwt_p1_esther "「（停在距離工作台三步遠的乾燥磚面上，雙手插進風衣口袋，直白報上來意）維拉・史坦因叫我來找丙區的基甸。」"
@@ -616,12 +650,15 @@ label iwt_p1_ch07_basement_gideon_steam:
     iwt_p1_narrator "推開厚鐵門重新踏上冰涼的樓梯間，晚秋微冷的空氣灌進肺葉。我和奧蕾莉亞停在台階上互相打量了一秒——她潔白的大衣裙襬蹭上了一道灰黑的鐵鏽印，我淺灰的風衣袖口則掛著四條醒目的機油指印。兩個人同時沒忍住，靠著扶手壓低聲音笑個不停。"
     # 原演出備忘｜play sound "audio/iron_door_shut_and_steps.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch08_gideon_pipes_and_thermos
 
 label iwt_p1_ch08_gideon_pipes_and_thermos:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第8章 比人老實的鐵管與那隻保溫杯"
     $ iwt_part1_view = "05 基甸"
     # 原演出備忘｜scene bg_basement_zone_c_dim with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜05 基甸】
     # 原演出備忘｜# 主場框線：05 GIDEON（暗赭黃框）
     # 原演出備忘｜play ambient "audio/boiler_pump_steady.ogg" fadein 1.2
@@ -649,12 +686,15 @@ label iwt_p1_ch08_gideon_pipes_and_thermos:
     iwt_p1_narrator "內心｜不管樓上那場分流評核最後會把我們這群人掃到哪個角落去，反正我已經習慣一個人守著鍋爐房了。……不過，只要這張髒鐵桌的角落裡還放著這隻乾淨保溫杯，不管是誰想把維拉拖進爛泥裡，還是想把樓上那兩個笨蛋逼進死胡同，至少在丙區這一層，沒那麼容易。"
     iwt_p1_narrator "我把護目鏡重新拉回額頭，坐回矮圓凳，在鍋爐低沉而誠實的轟鳴聲中，開始檢查下一條老舊管線的壓力表。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch09_patrol_hide_and_mira
 
 label iwt_p1_ch09_patrol_hide_and_mira:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第9章 破書櫃的暗縫與兩枚銀杏髮夾"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜scene bg_old_wing_corner_sunset with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜01 埃斯特・魏斯】
     # 原演出備忘｜# 主場框線：06 A.WEBER（暖橙框）
     # 原演出備忘｜play ambient "audio/sunset_corridor_creak.ogg" fadein 1.0
@@ -679,18 +719,21 @@ label iwt_p1_ch09_patrol_hide_and_mira:
     iwt_p1_esther "「（邊笑邊拍平風衣下擺的灰塵，轉身正打算拉她往主樓岔口走）請改口稱之為「課外體能與空間應變實習」——哇啊！」"
     # 原演出備忘｜play sound "audio/crisp_shoes_stop.ogg"
     # 原演出備忘｜show mira_default at center with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "mila", "center")
     # 原演出備忘｜# 主場框切換：03 M.STEIN 磚紅雙層框
     iwt_p1_narrator "我剛拍著灰轉過長廊拐角，差點又跟迎面而來的人撞個滿懷。好在這回我及時剎住了車。"
     iwt_p1_narrator "站在橘紅斜光裡的是個身材纖細的少女。她穿著剪裁服貼的核心區深灰制服，外面罩著一件乾淨無塵的磚紅色針織毛衣，深色領結打得端正無比，雙手將三本精裝原文書安穩地抱在胸前。而她左耳側別著的那枚金色銀杏髮夾，在暮光裡閃著讓人瞬間聯想到某個人的熟稔光澤。"
     iwt_p1_unknown "「（微微歪過頭，視線先在奧蕾莉亞沾了一道鐵鏽印的大衣裙襬上輕輕停頓，接著不著痕跡地滑向我袖口那四道顯眼的機油印，臉上隨即綻開一個乖巧無害、挑不出半點毛病的標準笑容）哎呀。韋伯學姊，真巧呢。還有……這位就是姊姊常提起的那位檔案科同學吧？」"
     # 原演出備忘｜play sound "audio/fast_footsteps_vera.ogg"
     # 原演出備忘｜show vera_default at left with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "vera", "left")
     iwt_p1_narrator "話音剛落，後方樓梯口傳來一陣急促微亂的腳步聲。維拉抱著那只舊斜背包匆匆趕了上來，一眼撞見我們三個人面對面僵在走廊拐角，腳步猛地釘死在原地。"
     iwt_p1_vera "「（呼吸還帶著微喘，眼神略顯慌亂地在我和妹妹之間來回掃了一眼）米拉？我午休不是已經留紙條說今晚我自己回宿舍嗎，妳怎麼又跑到舊翼來了……」"
     iwt_p1_narrator "下一秒，走廊裡出現了一個奇妙到令人忍不住想拿相機拍下來的對稱畫面——維拉下意識伸手把酒紅圍巾往上拉高半吋，遮住自己的嘴角與下巴；而站在她對面的米拉，幾乎在同一拍將懷裡那三本精裝書往上抱高了半吋，只露出一雙清亮、彎得恰到好處、卻藏著尖銳戒備的眼睛。"
     iwt_p1_narrator "一左一右兩枚如出一轍的金色銀杏髮夾，在濃重的黃昏光影下各自反著冷亮的光。"
     iwt_p1_mira "「（語氣軟綿綿的，字句卻精準鎖定在我抬起一半的右手袖口上）怕姊姊整理報廢書目整理到又忘了吃晚飯，特地過來接妳呀。只是我剛才走上來時，走廊裡怎麼飄著一股很重的煤油跟鐵鏽味呢——維拉姊姊，妳這位同學該不會剛剛才從地下二層丙區回來吧？」"
     # 原演出備忘｜scene cg_ch09_corridor_standoff with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# CG #02（紙墨圖像小說型／走廊斜光對峙）：前景 03 米拉抱高書本笑得溫和帶刺，中景 02 維拉手攥背包背帶微微緊繃，背景 06 奧蕾莉亞神色平靜地向前擋開半步。
     iwt_p1_narrator "剛才還滿是笑聲的走廊，空氣一瞬間繃緊了兩分。我用餘光清清楚楚看見，站在我身旁的奧蕾莉亞雖然仍維持著溫和的微笑，原本放鬆的脊背卻悄無聲息地挺直了起來，指尖順手把剛才插在髮髻上的製圖鉛筆抽下藏進掌心，不動聲色往前挪了半步。"
     iwt_p1_vera "「（攥緊背包背帶，深吸一口氣，硬著頭皮往側邊挪了半步，隔開妹妹盯著我袖口的視線，聲音不大卻沒退縮）米拉，別管我同學去哪裡。她只是去幫講師找舊資料，跟我沒關係，我們回主樓吧。」"
@@ -707,8 +750,11 @@ label iwt_p1_ch09_patrol_hide_and_mira:
             iwt_p1_mira "「（略微歪頭打量了我兩秒，沒再繼續追問，轉身自然地挽住維拉的臂彎）那是當然，姊姊總是把別人的事排在自己前面。走吧，姊姊，再晚去肉湯要涼了。」"
             iwt_p1_narrator "維拉被妹妹半拉半帶地轉過身時，回頭飛快地瞥了我一眼，微垂的眼尾裡藏著點無奈，以及一句沒說出口的「謝謝」。"
     # 原演出備忘｜scene bg_old_wing_corner_sunset with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜hide mira_default
+    $ iwt_part1_stage = iwt_part1_hide(iwt_part1_stage, "mila")
     # 原演出備忘｜hide vera_default
+    $ iwt_part1_stage = iwt_part1_hide(iwt_part1_stage, "vera")
     # 原演出備忘｜show aurelia_evening at center with dissolve
     iwt_p1_narrator "看著史坦因姊妹一前一後走進灑滿暗橘餘暉的樓梯井，直到米拉那件顯眼的磚紅色針織衫徹底消失在拐角下方，我才長長吐出一口憋在胸口的氣。"
     iwt_p1_esther "「（偏過頭，看著身旁重新放鬆肩膀的奧蕾莉亞，表情嚴肅）……請問一下，你們核心區的人平常打招呼，都需要先把刀片藏在棉花糖裡面嗎？」"
@@ -718,12 +764,15 @@ label iwt_p1_ch09_patrol_hide_and_mira:
     iwt_p1_narrator "遠處中庭的晚餐鐘聲悶沉地響了起來。我們拍淨彼此大衣上最後幾粒灰塵，分頭走進暮色四合的校園。"
     # 原演出備忘｜play sound "audio/dinner_bell_ring.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch10_mira_cliff_ledger
 
 label iwt_p1_ch10_mira_cliff_ledger:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第10章 懸崖邊的記帳本"
     $ iwt_part1_view = "03 米拉・史坦因"
     # 原演出備忘｜scene bg_dining_hall_evening with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜03 米拉・史坦因】
     # 原演出備忘｜# 主場框線：03 M.STEIN（磚紅雙層框）
     # 原演出備忘｜play ambient "audio/dining_hall_murmur.ogg" fadein 1.2
@@ -757,14 +806,17 @@ label iwt_p1_ch10_mira_cliff_ledger:
     iwt_p1_narrator "內心｜對不起，姊姊。嘴上答應妳不管，這件事我大概還是做不到。既然沒辦法把妳鎖進安全屋裡，那我至少得親自去看看——那位核心區第一名的韋伯學姊，究竟打著什麼算盤，才會在熄燈後還把燈亮在舊翼的閣樓上。"
     iwt_p1_narrator "我微笑著把盤裡剩下的麵包撕成小塊，心裡已經在悄悄排定明天上午去光學製圖室遞交耗材清單的時間。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch11_greenhouse_laurent_seven_seconds
 
 label iwt_p1_ch11_greenhouse_laurent_seven_seconds:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第11章 午後陽光、冷茶與那七秒鐘"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜show esther_key at right_narrow_window_sun with dissolve
     # 原演出備忘｜# 演出：特殊立繪「拿著鑰匙看著」右側細長垂直窗格框切入，微暖午後日光，Slow Zoom 1.00→1.04
     # 原演出備忘｜scene bg_courtyard_greenhouse_afternoon with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/wind_chime_leaves_autumn.ogg" fadein 1.5
     iwt_p1_narrator "週五的午後放了個徹底的晴。奧蕾莉亞被結構科教授扣在核心區交實作模型，維拉則去幫閱覽室盤點期刊。我趁著兩節空堂，獨自晃到學院中庭北角那座半廢棄的玻璃溫室旁邊曬太陽。"
     iwt_p1_narrator "斑駁的石牆上爬滿已經轉褐的常春藤，細小的銅風鈴在微涼的秋風裡偶爾輕磕一聲。我靠著矮石欄，把氣送膠囊裡掉出來的那片暗色手工彩色玻璃從風衣口袋摸出來，迎著斜射的太陽高高舉到眉眼前方。"
@@ -775,6 +827,7 @@ label iwt_p1_ch11_greenhouse_laurent_seven_seconds:
     iwt_p1_narrator "我連「完蛋」兩個字都還沒來得及在喉嚨裡成形，一隻戴著潔白薄棉手套的手已經從斜前方平穩地探進視野。五指收攏得乾脆而從容，不偏不倚將下墜的彩色玻璃穩穩託進掌心中央。"
     iwt_p1_unknown "「小心點。這種舊窯燒的手工玻璃邊角最容易崩口，萬一摔碎了，割傷手可就得不償失了。」"
     # 原演出備忘｜show laurent_default at center with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "laurent", "center")
     # 原演出備忘｜# 主場框切換：04 LAURENT 冷鋼藍框
     iwt_p1_narrator "站在溫室藤架陰影邊緣的人身形修長，剪裁妥帖的深藍色長外套在微涼的陽光下泛著乾淨的毛料光澤。領口下方垂著一條細巧的銀質懷錶鍊，隨著他站直身體輕輕晃了一下。空氣裡隨之漫開那股我在主樓轉角聞過一次的氣味——乾冷的茶葉，混著陳年羊皮紙的清苦。"
     iwt_p1_narrator "原來這就是全校女生下課都在小聲議論的那位貴族交換生，洛朗。"
@@ -806,11 +859,13 @@ label iwt_p1_ch11_greenhouse_laurent_seven_seconds:
     iwt_p1_esther "「（下意識往前跨半步想叫住他）等一下！你剛才說北側那扇訂製窗格——當年建築委員會到底是為了什麼把它整個砌起來的？」"
     iwt_p1_laurent "「（退開一步站回陽光與藤影交界線上，並不直接回答，而是從西裝內襯夾層抽出一張夾著一枚壓乾灰葉的舊紙書籤，雙手遞過來）與其聽我這個外來客轉述二手傳聞，不如去查查那些曾經站在這棟大樓裡、卻沒有照著標準清單畢業的人吧。……還有，魏斯小姐。」"
     # 原演出備忘｜scene cg_ch11_laurent_hat_brim with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# CG #03（電影劇照型／中庭日光微風）：04 洛朗微微傾身，以戴著薄棉白手套的食指與中指輕輕替埃斯特撥正微歪的帽簷；眼神溫柔而克制，始終保持著一步之外的禮貌距離。
     iwt_p1_narrator "他微微傾身，戴著潔白薄棉手套的兩根手指輕輕搭上我被風吹歪半吋的帽簷邊緣，力道輕巧而乾脆地替我撥正。那雙手套沒有碰到我的額角，也沒有多停留半秒，帶著一點乾爽冷茶的氣味迅速收回。"
     iwt_p1_laurent "「這次，可別再那麼早把好東西忘掉了喔。」"
     # 原演出備忘｜play sound "audio/watch_lid_snap_close.ogg"
     # 原演出備忘｜scene bg_courtyard_greenhouse_afternoon with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜play ambient "audio/wind_chime_leaves_autumn.ogg" fadein 1.0
     iwt_p1_narrator "銀質懷錶蓋啪嗒一聲清脆合攏。他微微頷首，轉身沿著鋪滿枯葉的石磚小徑從容離去，步伐平穩得每一腳都踏在節拍上。"
     menu (screen="iwt_part1_choices"):
@@ -825,12 +880,15 @@ label iwt_p1_ch11_greenhouse_laurent_seven_seconds:
     iwt_p1_narrator "我捏著被太陽曬得微溫的暗色彩色玻璃，以及夾著乾葉的舊書籤，在漸漸起風的溫室旁邊站了很久。明明剛才既沒有遇到訓導處查房，也沒有差點被蒸氣管燙到，胸口卻無端沉甸甸的——心底空出一小格，無論怎麼用力回想，都補不上去年開放日那個午後的空白。"
     # 原演出備忘｜play sound "audio/wind_chime_single.ogg"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch12_laurent_breathing_by_seconds
 
 label iwt_p1_ch12_laurent_breathing_by_seconds:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第12章 掐著秒針呼吸的人"
     $ iwt_part1_view = "04 洛朗"
     # 原演出備忘｜scene bg_main_office_corridor_afternoon with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜04 洛朗】
     # 原演出備忘｜# 主場框線：04 LAURENT（冷鋼藍框）
     # 原演出備忘｜play ambient "audio/pocket_watch_steady_loop.ogg" fadein 1.0
@@ -853,16 +911,20 @@ label iwt_p1_ch12_laurent_breathing_by_seconds:
     iwt_p1_narrator "內心｜我已經把舊藏書室缺頁附錄的線索留給她了。以她的好奇心，再加上核心區那位絕不簡單的韋伯小姐，她們一定能推開那堵磚牆。至於我——在秒針徹底走完之前，能替她多擋開幾陣不必要的冷風，就已經足夠值回這趟遠行了。"
     # 原演出備忘｜play sound "audio/hallway_steps_approach.ogg"
     # 原演出備忘｜scene bg_main_stair_landing_light with dissolve
+    $ iwt_part1_stage = ()
     iwt_p1_narrator "收好懷錶轉過主樓的樓梯平台，迎面走來抱著一疊耗材核銷單的米拉・史坦因。她穿著那件顯眼的磚紅色針織毛衣，看見我時腳步並未停頓，只是在彼此錯開五六步距離的陽光裡，略微揚起下巴，露出一個心照不宣的淺淡笑容。"
     iwt_p1_narrator "我也禮貌地停駐半秒，朝她輕輕頷首致意。不需要交談半句——在這座階層分明的學院裡，站在高處的人向來懂得辨認彼此的籌碼。我知道她在提防誰，她也清楚我對舊翼那樁舊事睜一隻眼閉一隻眼。"
     iwt_p1_narrator "擦身而過後，我重新握緊口袋裡冰涼的銀懷錶，沿著灑滿斜陽的長廊，平穩地走向下一堂早已被排進日程表裡的課。"
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     jump iwt_p1_ch13_optics_clash_and_early_notice
 
 label iwt_p1_ch13_optics_clash_and_early_notice:
+    $ iwt_part1_stage = ()
     $ iwt_part1_title = "第13章 暖氣、熱茶，以及提前三週的冷風"
     $ iwt_part1_view = "01 埃斯特・魏斯"
     # 原演出備忘｜scene bg_optics_room_outside_morning with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜01 埃斯特・魏斯】
     # 原演出備忘｜# 主場框線：03 M.STEIN（磚紅雙層框）
     # 原演出備忘｜play ambient "audio/muffled_glass_pen_scratch.ogg" fadein 1.0
@@ -885,10 +947,12 @@ label iwt_p1_ch13_optics_clash_and_early_notice:
     iwt_p1_narrator "內心｜站在玻璃窗外頭的我忍不住伸手摸了摸發涼的後頸。就某種令人嘆為觀止的語言藝術而言，這兩個人全程都在微笑、全程都在關心對方會不會著涼，可聽在耳朵裡，卻硬生生讓我產生了一種「她們正在平靜商量該把誰埋進溫室花圃裡」的錯覺。"
     # 原演出備忘｜play sound "audio/wood_door_open_close.ogg"
     # 原演出備忘｜show mira_default at right with dissolve
+    $ iwt_part1_stage = iwt_part1_place(iwt_part1_stage, "mila", "right")
     iwt_p1_narrator "製圖室木門輕響一聲，米拉抱著蓋好章的表單步出長廊，正好看見僵在窗邊發呆的我。她這回既沒有停下來挖苦，也沒有多問半句，只是禮貌地朝我點了一下頭，轉身邁開輕快的步伐離開。"
     iwt_p1_narrator "就在米拉經過前方樓梯轉角時，我順著她的背影往前多看了一眼——站在轉角窗前翻看筆記的洛朗剛好抬起頭，兩個人隔著五六步遠的距離，默契十足地朝彼此無聲頷首了一拍。"
     iwt_p1_narrator "內心｜……好吧。看來這幾天我確實把整件事想得太單純了。這座學院裡站在高處的聰明人們，表面上各自守著互不干涉的領地，暗地裡卻早就把彼此的底牌看得一清二楚。只有我跟晚上會在閣樓赤腳煮紅茶的那個人，還傻呼呼地把一切當成一場躲避巡邏幹事的校園尋寶。"
     # 原演出備忘｜scene bg_old_attic_night_lamp with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 主場框線：06 A.WEBER（暖橙框）
     # 原演出備忘｜play ambient "audio/night_wind_and_lamp.ogg" fadein 1.5
     iwt_p1_narrator "週日深夜，舊翼閣樓裡依舊亮著那盞溫暖的檯燈與淡藍色的酒精燈。窗外的烏雲壓得很低，遠處傳來悶沉的夜風，但在這四面木牆圍起來的小小空間裡，卻依然飄散著令人安心的紅茶苦香。"
@@ -928,6 +992,7 @@ label iwt_p1_ch13_optics_clash_and_early_notice:
     iwt_p1_narrator "內心｜明天一早，提前三週的分流名單與評核表就要貼滿主樓公告欄了。那扇被磚牆封住的窗、幾個各自守著秘密的怪人，還有這場還沒來得及慢慢長大的深夜茶會——接下來，這座依靠鐘聲運轉的學院，終於要開始對我們認真算帳了。"
     # 原演出備忘｜hide esther_key with fade
     # 原演出備忘｜scene bg_old_attic_dark_alone with dissolve
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# 【視角切換｜06 奧蕾莉亞・韋伯】
     # 原演出備忘｜# 主場框線：06 A.WEBER（深紫冷框）
     # 原演出備忘｜play ambient "audio/cold_wind_attic_alone.ogg" fadein 1.5
@@ -943,6 +1008,7 @@ label iwt_p1_ch13_optics_clash_and_early_notice:
     # 原演出備忘｜play sound "audio/attic_bolt_lock.ogg"
     # 原演出備忘｜stop ambient fadeout 1.0
     # 原演出備忘｜scene black with fade
+    $ iwt_part1_stage = ()
     # 原演出備忘｜# Title Card: CD /Narrow Islands — END  //  NEXT DIRECTORY: /Forgotten Ruins
     iwt_p1_narrator "CD /Narrow Islands — END"
     iwt_p1_narrator "NEXT DIRECTORY: /Forgotten Ruins"

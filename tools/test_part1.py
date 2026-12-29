@@ -2,13 +2,34 @@
 from pathlib import Path
 import json
 import re
-from build_part1 import SOURCE, TARGET, render, menu_parts, VIEW, quote, ACTORS
+from build_part1 import SOURCE, TARGET, render, menu_parts, VIEW, quote, ACTORS, cue_inventory, CUES
 
 ROOT = SOURCE.parents[1]
 source = json.loads(SOURCE.read_text(encoding="utf-8"))
 chapters = source["chapters"]
 script = TARGET.read_text(encoding="utf-8")
 assert script == render(source)
+assert CUES.read_text(encoding="utf-8")==cue_inventory(source)
+assert script.count("$ iwt_part1_stage = iwt_part1_place(")==6
+assert script.count("$ iwt_part1_stage = iwt_part1_hide(")==2
+assert 'iwt_part1_place(iwt_part1_stage, "mila", "center")' in script
+assert "iwt_character_staged" in (ROOT/"game/part1_ui.rpy").read_text(encoding="utf8")
+# Independent occurrence verification, not just generator equality:
+# source direction lines all remain as comments; all readable prose/dialogue is present.
+from collections import Counter
+expected = Counter()
+for c in chapters:
+    for b in c["blocks"]:
+        text=b["text"]
+        if b["kind"]=="direction":
+            for line in text.splitlines():
+                assert "# 原演出備忘｜"+line in script
+        elif b["kind"]=="dialogue":
+            expected[quote("「"+text.split("「",1)[1])] += 1
+        elif b["kind"]!="menu":
+            expected[quote(text)] += 1
+actual = Counter(re.findall(r"^    iwt_p1_\w+ (.+)$",script,re.M))
+assert not (expected-actual), expected-actual
 assert len(chapters) == 14
 assert sum(len(c["blocks"]) for c in chapters) == 610
 labels = re.findall(r"^label iwt_p1_(\w+):", script, re.M)
