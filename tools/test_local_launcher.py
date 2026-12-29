@@ -18,13 +18,13 @@ def main():
     with patch('local_launcher.webbrowser.open',return_value=True) as opener:
         open_editor(ROOT);opener.assert_called_once_with((ROOT/'editor/workspace.html').as_uri())
     with tempfile.TemporaryDirectory(prefix='iwt-offline-launcher-') as t:
-        root=Path(t);source=root/'source';story=root/'draft.json';fixture(source,story);original=story.read_bytes()
+        root=Path(t).resolve();source=root/'source';story=root/'draft.json';fixture(source,story);original=story.read_bytes()
         exe='renpy.exe' if os.name=='nt' else 'renpy.sh'
         sibling=root/SDK_NAME;sibling.mkdir();(sibling/exe).touch()
         explicit=root/'chosen SDK';explicit.mkdir();(explicit/exe).touch()
-        assert discover_sdk(source,environ={})==sibling
-        assert discover_sdk(source,environ={'IWT_RENPY_SDK':str(explicit)})==explicit
-        assert discover_sdk(source,explicit,{'IWT_RENPY_SDK':str(sibling)})==explicit
+        assert discover_sdk(source,environ={})==sibling.resolve()
+        assert discover_sdk(source,environ={'IWT_RENPY_SDK':str(explicit)})==explicit.resolve()
+        assert discover_sdk(source,explicit,{'IWT_RENPY_SDK':str(sibling)})==explicit.resolve()
         assert discover_sdk(source,root/'missing',{}) is None
         assert discover_sdk(source,environ={'IWT_RENPY_SDK':str(root/'missing')}) is None
         assert diagnostics(source,explicit)['sdk']['launcher_present']
