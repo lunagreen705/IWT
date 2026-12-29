@@ -403,3 +403,15 @@ python tools/chapter_review.py stage ../review-ch01 ../approved-ch01 --sdk /path
 檢查全部可達狀態（上限 10,000）會列出符合適用條件的次數、失敗次數、第一條最短見證路線（場次 ID、選項順序、旗標、留痕），並標示尚未觸發；達上限時不表示完整通過。可在「固定終點（可不指定）」明確選擇唯一結局場，任何其他可達結局或該場未能抵達均阻止接入；未指定則不預設唯一終點。每個規則可設定阻止接入或只提醒，嚴重失敗阻擋工作區的可建置匯出、原生隔離編譯及 B50 接入預檢。草稿仍能修改／試讀。台詞重寫後舊錨點必須明確重綁；場次改名與作者翻譯依現有機制同步。
 
 驗收：`node tools/test_continuity.cjs`、`python tools/test_continuity_browser.py`，不含正篇故事假設；機器報告不含台詞正文。
+
+## B53｜私人差分技術驗收
+
+Studio「私人差分驗收」或 `python tools/sprite_review_gui.py` 選倉庫外的候選資料夾，逐張選角色、用途（expression 局部表情、pose 姿勢、outfit 換裝、portrait 頭像）、PNG 與角色表演意圖。檢核只讀候選與 `spr_<角色>_01` 已批准母圖。檢查 PNG CRC、透明有效區、畫布、腳底座標與局部輪廓差、母圖及候選 SHA-256、重複內容。局部表情需同畫布及嚴格腳底對齊；姿勢及換裝可另行配置；頭像不比較腳底。沒有生成時母圖指紋只能證明對照了現行母圖，不能證明衍生自它。
+
+批次 CLI：`python tools/sprite_variant_review.py 外部候選資料夾 manifest.json --output 倉庫及候選資料夾之外的新報告.json`。清單結構如下，實際圖片、檔名及意圖由作者填寫：
+
+```json
+{"kind":"iwt-sprite-review-v1","entries":[{"id":"candidate_vera_1","role":"vera","kind":"expression","path":"example.png","intent":"待作者填寫角色神韻","motherSha256":"由作者填寫原母圖實際 SHA-256；未知時移除此欄"}]}
+```
+
+只產生可供作者審查的文字 JSON，絕不新增、改圖、移圖、上傳、覆寫清單或認定正式接入。機器通過只代表技術條件，不代表角色神韻、臉部、比例、衣裝與紙墨畫風符合規範；請先參考[角色差分與表演提案](../docs/character-performance-standard.md)，再由總監核准。驗收：`python tools/test_sprite_variant_review.py`；完整倉庫時另以已存在的母圖私人複本確認重複提示。
