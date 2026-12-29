@@ -31,7 +31,7 @@ screen iwt_read_controls():
 screen history():
     tag menu
     predict False
-    use iwt_panel("閱讀紀錄", "HISTORY    /    %03d" % len(_history_list))
+    use iwt_panel("第一部閱讀紀錄" if iwt_mode == "part1" else "閱讀紀錄", "HISTORY    /    %03d" % len(_history_list))
     if not _history_list:
         text "還沒有閱讀紀錄。" align (0.5, 0.5)
     else:
@@ -48,7 +48,7 @@ screen history():
                 spacing 17
                 for n, entry in enumerate(_history_list, 1):
                     $ line = renpy.filter_text_tags(entry.what, allow=[])
-                    $ speaker = entry.who or ("04-B" if line.startswith(">") else "埃斯特")
+                    $ speaker = entry.who or ("旁白" if iwt_mode == "part1" else ("04-B" if line.startswith(">") else "埃斯特"))
                     hbox:
                         spacing 25
                         text ("%03d" % n) style "iwt_note" xsize 53 ypos 6
@@ -76,7 +76,7 @@ screen iwt_help():
     vbox:
         pos (85, 205)
         spacing 21
-        for shortcut, note in (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "主線快速存讀。快速與自動存檔各保留六份。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。")):
+        for shortcut, note in (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "第一部獨立快速存讀；原型快速與自動存檔各保留六份。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。")):
             hbox:
                 text shortcut size 23 xsize 273 color "#aac0c4"
                 text note size 22 xmaximum 804

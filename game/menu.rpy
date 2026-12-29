@@ -73,7 +73,8 @@ screen main_menu():
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
     add iwt_card() pos (735, 105)
-    textbutton "回顧" style "iwt_small" xcenter 935 ypos 559 action ShowMenu("iwt_memories")
+    textbutton "回顧" style "iwt_small" xcenter 850 ypos 559 action ShowMenu("iwt_memories")
+    textbutton "第一部讀檔" id "p1_main_load" style "iwt_small" xcenter 1040 ypos 559 action ShowMenu("iwt_part1_load")
     text "國立高等工業預科學院    /    檔案檢索與系統編目科" style "iwt_note" pos (65, 662)
     text ("IWT    " + config.version) style "iwt_note" xanchor 1.0 pos (1215, 662)
 
@@ -99,37 +100,46 @@ screen iwt_studies():
 
 screen iwt_pause():
     tag menu
-    use iwt_panel("暫停", "SYSTEM    /    04-B")
-    text save_name pos (86, 125) size 35
-    vbox:
-        pos (85, 215)
-        spacing 10
-        textbutton "繼續閱讀" style "iwt_option" action Return()
-        if iwt_mode == "story":
-            textbutton "儲存進度" style "iwt_option" action ShowMenu("save")
-            textbutton "讀取進度" style "iwt_option" action ShowMenu("load")
-        textbutton "系統設定" style "iwt_option" action ShowMenu("preferences")
-        textbutton "回主選單" style "iwt_option" action MainMenu(confirm=iwt_mode == "story", save=False)
-        textbutton "離開遊戲" style "iwt_option" action Quit(confirm=True)
-    use iwt_trace_window(quiet=True)
-    vbox:
-        pos (709, 215)
-        spacing 10
-        textbutton "閱讀紀錄" style "iwt_option" action ShowMenu("history")
-        if iwt_mode == "story":
-            textbutton "快速存檔    /    F5" style "iwt_option" action QuickSave("已快速存檔")
-            textbutton "快速讀取    /    F9" style "iwt_option" sensitive iwt_quick_loadable() action QuickLoad()
-        textbutton "操作說明" style "iwt_option" action ShowMenu("iwt_help")
-    use iwt_storage_keys
-    use iwt_back
+    if iwt_mode == "part1":
+        use iwt_part1_pause_contents
+    else:
+        use iwt_panel("暫停", "SYSTEM    /    04-B")
+        text save_name pos (86, 125) size 35
+        vbox:
+            pos (85, 215)
+            spacing 10
+            textbutton "繼續閱讀" style "iwt_option" action Return()
+            if iwt_mode == "story":
+                textbutton "儲存進度" style "iwt_option" action ShowMenu("save")
+                textbutton "讀取進度" style "iwt_option" action ShowMenu("load")
+            textbutton "系統設定" style "iwt_option" action ShowMenu("preferences")
+            textbutton "回主選單" style "iwt_option" action MainMenu(confirm=iwt_mode == "story", save=False)
+            textbutton "離開遊戲" style "iwt_option" action Quit(confirm=True)
+        use iwt_trace_window(quiet=True)
+        vbox:
+            pos (709, 215)
+            spacing 10
+            textbutton "閱讀紀錄" style "iwt_option" action ShowMenu("history")
+            if iwt_mode == "story":
+                textbutton "快速存檔    /    F5" style "iwt_option" action QuickSave("已快速存檔")
+                textbutton "快速讀取    /    F9" style "iwt_option" sensitive iwt_quick_loadable() action QuickLoad()
+            textbutton "操作說明" style "iwt_option" action ShowMenu("iwt_help")
+        use iwt_storage_keys
+        use iwt_back
 
 screen save():
     tag menu
-    use iwt_files(True)
+    if iwt_mode == "part1" and not main_menu:
+        use iwt_part1_file_contents(True)
+    else:
+        use iwt_files(True)
 
 screen load():
     tag menu
-    use iwt_files(False)
+    if iwt_mode == "part1" and not main_menu:
+        use iwt_part1_file_contents(False)
+    else:
+        use iwt_files(False)
 
 screen preferences():
     tag menu

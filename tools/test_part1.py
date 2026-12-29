@@ -8,8 +8,11 @@ ROOT = SOURCE.parents[1]
 source = json.loads(SOURCE.read_text(encoding="utf-8"))
 chapters = source["chapters"]
 script = TARGET.read_text(encoding="utf-8")
-assert script == render(source)
-assert CUES.read_text(encoding="utf-8")==cue_inventory(source)
+from part1_bindings import reference, read_mapping, validate
+installed = ROOT / "writing/part1-bindings.json"
+compiled = validate(read_mapping(installed), reference(source)) if installed.exists() else {}
+assert script == render(source,compiled)
+assert CUES.read_text(encoding="utf-8")==cue_inventory(source,compiled)
 assert script.count("$ iwt_part1_stage = iwt_part1_place(")==6
 assert script.count("$ iwt_part1_stage = iwt_part1_hide(")==2
 assert 'iwt_part1_place(iwt_part1_stage, "mila", "center")' in script
@@ -70,3 +73,32 @@ assert "因本年度外部評核期程調整" in end
 # No source-authored audio/image loads or unapproved paths executed.
 assert not re.search(r"^\s*(?:play|show|hide|stop) ",script,re.M)
 print("Part1: 14 chapters, 610 blocks, 9 menus, 18 flags, 512 static routes, viewpoint and safe media fallback OK")
+
+
+# Independent save namespace: a text change or bound cue cannot consume an
+# earlier native save. The revision is an exact generated script fingerprint.
+from copy import deepcopy
+from hashlib import sha256
+revision_line = next(line for line in script.splitlines() if line.startswith("define iwt_part1_save_revision = "))
+revision = json.loads(revision_line.split(" = ",1)[1])
+payload = script.replace(revision_line + "\n", "", 1)
+assert revision == sha256(payload.encode("utf-8")).hexdigest()
+assert 'iwt_begin("part1")' in script and 'iwt_begin("demo")' not in script
+assert script.count('$ save_name = "第一部 ／ ')==14
+edited=deepcopy(source)
+next(b for c in edited["chapters"] for b in c["blocks"] if b["kind"]=="narration")["text"] += "（測試修訂）"
+changed=render(edited,compiled)
+assert next(line for line in changed.splitlines() if line.startswith("define iwt_part1_save_revision = ")) != revision_line
+assert next(line for line in render(json.loads(json.dumps(source,ensure_ascii=False)),compiled).splitlines() if line.startswith("define iwt_part1_save_revision = ")) == revision_line
+ui=(ROOT/"game/part1_ui.rpy").read_text(encoding="utf8")
+archive=(ROOT/"game/archive.rpy").read_text(encoding="utf8")
+assert 'return "iwt-part1-" + iwt_part1_save_revision + "-" + suffix' in ui
+assert 'FileSave(slot, slot=True' in ui and 'FileLoad(slot, slot=True)' in ui
+assert 'iwt_part1_compatible(FileJson(slot, slot=True))' in ui
+assert 'if not info or "iwt_part1_format" in info:' in archive
+assert 'store._autosave = (mode == "story")' in archive
+assert 'store.iwt_part1_restore_pending = True' in archive
+assert 'key "K_F5" action iwt_part1_quicksave_action()' in ui
+assert 'key "K_F9" action iwt_part1_quickload_action()' in ui
+assert 'id "p1_main_load"' in (ROOT/"game/menu.rpy").read_text(encoding="utf8")
+print("Part1: deterministic separate revision saves, prototype compatibility separation and safe controls checked (static)")

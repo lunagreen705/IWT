@@ -93,6 +93,8 @@ jobs:
           if [[ "$RUNNER_OS" == "Linux" ]]; then
             runner=(xvfb-run -a -s "-screen 0 1920x1080x24")
           fi
+          # Verify the actual new offline launcher through the same SDK.
+          "${runner[@]}" python tools/part1_offline.py lint --sdk "$sdk" --output "$RUNNER_TEMP/part1-offline-lint"
           "${runner[@]}" python tools/test_story_engine.py "$sdk"
           "${runner[@]}" python tools/test_directed_rehearsal.py "$sdk"
           "${runner[@]}" python tools/test_directed_opening.py "$sdk"

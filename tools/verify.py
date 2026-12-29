@@ -37,6 +37,20 @@ def check_project(base=None):
     check(TARGET.read_bytes() == render().encode("utf-8"), "opening.rpy")
     check(EDITOR_OPENING.read_bytes() == render_editor_opening().encode("utf-8"), "editor/opening-reference.js")
     subprocess.run([sys.executable, str(ROOT / "tools/test_part1.py")], cwd=ROOT, check=True)
+    # Zero-AI production workflow checks are standard-library and do not use a model.
+    for tool, args in (
+        ("build_part1_bindings.py", ["--check"]),
+        ("part1_author.py", ["build", "--check"]),
+        ("test_part1_bindings.py", []),
+        ("test_part1_author.py", []),
+        ("test_asset_intake.py", []),
+        ("test_asset_adoption.py", []),
+        ("test_part1_quality.py", []),
+        ("test_project_backup.py", []),
+        ("test_part1_offline.py", []),
+        ("test_production_center.py", []),
+    ):
+        subprocess.run([sys.executable, str(ROOT / "tools" / tool), *args], cwd=ROOT, check=True)
     chunks = passages()
     check(chunks and max(map(len, chunks)) <= 110, "opening length")
     print("Opening lines:", len(chunks))

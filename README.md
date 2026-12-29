@@ -20,7 +20,7 @@
 
 | 已有內容 | 待完成 |
 | --- | --- |
-| 第一部 Narrow Islands：14 章、9 組 A/B 選項與旗標、切換視角、全篇文字及6次原稿明示基礎立繪排演 | 正式 CG、音效、VFX 與畫面導演接入；[試讀說明](docs/part1-reading.md) |
+| 第一部 Narrow Islands：14 章、9 組 A/B 選項與旗標、切換視角、全篇文字及6次原稿明示基礎立繪排演 | 依總監核准逐場接入正式 CG、音效、VFX；獨立存讀及本機製作工具已實作，原生驗收見交接；[試讀說明](docs/part1-reading.md) |
 | 12/29 19:07 作者新版 04-B 序章，72 閱讀頁、六音畫事件、八鏡獨立試看及 PROLOGUE END 扉頁 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
 | 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
 | B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
@@ -32,6 +32,8 @@
 最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52536744486) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52536770312) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52536763534)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
 
 ## 快速開始
+
+**零 AI 用量的首選入口：Windows 雙擊 [IWT-Start.cmd](IWT-Start.cmd)，Linux／macOS 執行 `sh IWT-Start.sh`。** [離線製作中心](editor/production.html) 與 [操作手冊](docs/offline-production.md) 集中第一部寫稿、候選素材接收、逐場演出對接、核准媒體、品質檢查、本機私人試玩及備份還原。工具不呼叫模型、不需 GitHub Actions；本機建置需自行備妥開發環境。
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
 - **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。

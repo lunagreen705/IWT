@@ -47,6 +47,10 @@
 - 大型 ZIP、建置包、存檔、暫存和憑證維持 [忽略規則](../.gitignore)；不使用 force 或改寫歷史清除物件。
 - 已有紀錄的歷史與工程明細不重複堆疊到首頁；[整理前 README](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/README.md)、[整理前 HANDOFF](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/HANDOFF.md) 保留完整脈絡。
 
+## 離線自主管理
+
+使用 [IWT-Start.cmd](../IWT-Start.cmd) 進入統一製作中心；[操作手冊](offline-production.md) 說明文字、素材、演出、私人試玩與 QA。完整來源快照由 [備份工具](project-backup.md) 建立並驗證；原始外部 ZIP 仍需另外保存。品質報告落在本機 `local/`，不提交。
+
 ## 維護順序
 
 1. 讀 [README](../README.md)、[HANDOFF](../HANDOFF.md) 及必要規範；核對最新 main。

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="IWT 離線製作中心，不需要帳號、AI 或網路。">
+<title>IWT｜離線製作中心</title>
+<style>
+:root{color-scheme:dark;--paper:#e9e2d4;--muted:#b3b9bd;--line:#414b53;--accent:#cff0d9;--panel:#222b31;--bg:#131a20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:32px 22px}h1{font-size:clamp(32px,5vw,46px);line-height:1.2;margin:.35em 0}h2{margin-top:36px;font-size:1.2rem;letter-spacing:.06em}h3{font-size:1.1rem;margin:0 0 .3em;font-weight:700}p{margin:.35em 0 1em;color:var(--muted)}.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:19px;background:var(--panel);min-width:0}.card p{font-size:.95rem;min-height:3em}.card a{display:inline-block;margin:4px 5px 3px 0}.cta,a.secondary{padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:700}.cta{background:var(--accent);color:#19241d}.secondary{color:var(--paper);border:1px solid var(--line)}.label{font-size:.8rem;color:var(--accent);letter-spacing:.1em}.banner{padding:14px 16px;border-left:3px solid #8fa6ae;background:#1b252b;margin:22px 0}code{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid #f8d08b;outline-offset:3px}.foot{font-size:.9rem;opacity:.85;margin-top:28px}a{color:var(--accent)}@media(max-width:630px){main{padding:24px 14px}.grid{grid-template-columns:1fr}.card p{min-height:0}}
+</style></head>
+<body><main>
+<div class="eyebrow">I Wonder, Too · B 組遊戲技術開發部</div>
+<h1>離線製作中心</h1>
+<p>寫稿、安排演出、試玩與保存。先完成你的工作，不必理解整套引擎。</p>
+<div class="banner"><strong>Windows 使用者：</strong>雙擊專案根目錄的 <code>IWT-Start.cmd</code>，桌面選單會替你開啟各工具。若只裝了瀏覽器，也可以從本頁開始寫稿及分鏡。原作、美術核准及正式發行，由總監決定。</div>
+<h2>第一部 Narrow Islands｜日常流程</h2>
+<div class="grid">
+<section class="card"><span class="label">01 · 劇本</span><h3>寫稿、校對、保存修改</h3><p>直接編輯序章＋13章文字，保留原有章節與選項結構；另存可編輯版本。</p><a class="cta" href="part1-author.html">開啟第一部工作台</a></section>
+<section class="card"><span class="label">02 · 素材</span><h3>A 組交件與審稿</h3><p>先讀取新的交件包、驗證與審閱，再建立候選素材匯入計畫。候選不等於正式核准；總監確認後才能採用。</p><a class="secondary" href="../docs/asset-intake.md">交件流程</a><a class="secondary" href="../docs/asset-adoption.md">正式核准</a><a class="secondary" href="../art/source-preview.html">既有素材審查</a></section>
+<section class="card"><span class="label">03 · 演出</span><h3>逐場安排背景、CG、聲音</h3><p>按章節查找原文演出指示，選用已核准素材；未綁定的演出保留暗底或靜音。</p><a class="cta" href="part1-cues.html">開啟演出對接</a></section>
+<section class="card"><span class="label">04 · 驗收</span><h3>私人試玩與打包</h3><p>使用本機 Ren’Py SDK 檢查、試玩、打包；不需要 GitHub Actions，不會自動發布。</p><a class="secondary" href="../docs/part1-offline.md">本機驗收操作</a></section>
+</div>
+<h2>維護與恢復</h2>
+<div class="grid">
+<section class="card"><h3>品質與缺件總覽</h3><p>分清程式錯誤、待核准素材與尚未製作項目；不把候選圖當正式完成。</p><a class="secondary" href="../docs/part1-quality.md">品質檢查說明</a></section>
+<section class="card"><h3>備份／還原</h3><p>保存專案快照並檢查 SHA-256。還原只寫到新目錄，保留原專案。</p><a class="secondary" href="../docs/project-backup.md">備份操作</a></section>
+<section class="card"><h3>進階編輯器</h3><p>場景、角色、時間軸、分支、檢索與留痕，維持原有編輯器流程。</p><a class="secondary" href="workspace.html">進階工作區</a><a class="secondary" href="vfx.html">程式特效試看</a></section>
+<section class="card"><h3>完整操作手冊</h3><p>工具不需網路；一次備妥 Python、Node.js 與 Ren’Py SDK，保留安裝包。</p><a class="secondary" href="../docs/offline-production.md">離線操作手冊</a></section>
+</div>
+<p class="foot">B 組只維護工具、接入及測試；文字和 A 組原件不會因技術優化而被改寫。未核准素材與發行版本請勿公開。</p>
+</main></body></html>

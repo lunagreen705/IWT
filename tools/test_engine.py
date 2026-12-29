@@ -163,6 +163,10 @@ def main():
         add_tests(project, "part1_tests")
         test(project, "iwt_part1_a")
         test(project, "iwt_part1_b")
+        env["RENPY_PATH_TO_SAVES"] = str(root / "part1-saves")
+        test(project, "iwt_part1_save_route")
+        test(project, "iwt_part1_reopen_route")
+        env["RENPY_PATH_TO_SAVES"] = str(root / "saves")
         add_tests(project, "resume_tests")
         test(project, "iwt_reopen")
 
@@ -218,6 +222,10 @@ def main():
             test(".", binary=binary, directory=desktop)
             add_tests(desktop, "resume_tests")
             test(".", "iwt_reopen", binary=binary, directory=desktop)
+            add_tests(desktop, "part1_tests")
+            env["RENPY_PATH_TO_SAVES"] = str(root / "pc-part1-saves")
+            test(".", "iwt_part1_save_route", binary=binary, directory=desktop)
+            test(".", "iwt_part1_reopen_route", binary=binary, directory=desktop)
             args.pc.mkdir(parents=True, exist_ok=True)
             dest = args.pc / archive.name
             with archive.open("rb") as source, dest.open("xb") as output:

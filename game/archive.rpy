@@ -33,11 +33,14 @@ init python:
         data["iwt_format"] = iwt_save_format
         data["iwt_page"] = iwt_page
         data["iwt_phase"] = iwt_phase
+        if iwt_mode == "part1":
+            data["iwt_part1_format"] = 1
+            data["iwt_part1_revision"] = iwt_part1_save_revision
 
     config.save_json_callbacks.append(iwt_add_metadata)
 
     def iwt_compatible(info):
-        if not info:
+        if not info or "iwt_part1_format" in info:
             return False
         if "iwt_format" in info:
             return info["iwt_format"] == 1
@@ -85,6 +88,11 @@ init python:
         store._autosave = iwt_mode == "story"
         preferences.afm_enable = False
         preferences.skip_unseen = False
+        if iwt_mode == "part1":
+            # Prototype restore callback must never replace the Part 1 soundscape.
+            store.iwt_audio_pending = False
+            store.iwt_part1_restore_pending = True
+            return
         if iwt_event:
             page = int(save_name.split()[1]) if save_name.startswith("開場 ") else iwt_page
             iwt_set_page(page, restore=True)

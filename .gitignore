@@ -26,3 +26,6 @@ __pycache__/
 .idea/
 dist/
 build/
+
+# Local reports and private working data (not source files)
+/local/
