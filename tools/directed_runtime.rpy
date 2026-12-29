@@ -1,5 +1,8 @@
 # IWT B21 temporary-project adapter. Copied by build_rehearsal.py only; not part of production game/.
 default iwt_directed_page = None
+default iwt_directed_scene = None
+default iwt_directed_host = "nora"
+default iwt_directed_line_color = "#ffffff"
 default iwt_directed_fired = ()
 default iwt_directed_comp = ""
 default iwt_directed_opacity = 1.0
@@ -310,6 +313,10 @@ init python:
         elif kind == "effect":
             store.iwt_directed_effect = dict(d)
             iwt_directed_draw_fx()
+        elif kind == "dialogue":
+            if d["host"] != "keep":
+                store.iwt_directed_host = d["host"]
+            store.iwt_directed_line_color = d.get("color") or "#ffffff"
         elif kind == "audio":
             channel = d["channel"]
             loops = dict(iwt_directed_loops)
@@ -344,6 +351,12 @@ init python:
         iwt_directed_note(cue_id, "restore" if suppress else "apply")
 
     def iwt_directed_enter(scene, line):
+        # Host persists across interjections in the same scene. The author can
+        # explicitly override it; a new scene begins in neutral Nora host.
+        if iwt_directed_scene != scene or line == 0:
+            store.iwt_directed_host = "nora"
+        store.iwt_directed_scene = scene
+        store.iwt_directed_line_color = "#ffffff"
         store.iwt_directed_page = (scene, line)
         store.save_name = iwt_directed_review_scenes.get(scene,scene) + " / " + str(line+1)
         store.iwt_directed_fired = ()
@@ -384,6 +397,7 @@ init python:
 
     def iwt_directed_reset():
         store.iwt_directed_page, store.iwt_directed_fired = None, ()
+        store.iwt_directed_scene, store.iwt_directed_host, store.iwt_directed_line_color = None, "nora", "#ffffff"
         store.iwt_directed_comp, store.iwt_directed_opacity = "", 1.0
         store.iwt_directed_camera = (640., 360., 1.)
         store.iwt_directed_effect = {"mode":"off","intensity":0.0}
@@ -424,6 +438,56 @@ init python:
         scene, line = iwt_directed_page or ("unbound",0)
         return "ed_dialogue_scroll_%s_%d" % (scene,line)
 
+    # Static host geometry drawn in the panel margin, separate from traces
+    # and from speaker/portrait. Palette uses the original IWT cast study.
+    iwt_directed_host_styles = {
+        "nora": ("#d7dfdf", "_"), "vera": ("#50da98", "—"),
+        "mila": ("#f04454", "■"), "laurent": ("#80bbff", "◎"),
+        "gideon": ("#ffe362", "▲"), "aurelia": ("#c387ff", "╫")
+    }
+    def iwt_directed_host_style():
+        return iwt_directed_host_styles.get(iwt_directed_host, iwt_directed_host_styles["nora"])
+
+    class IwtDirectedHostFrame(renpy.Displayable):
+        def __init__(self, host, height):
+            super().__init__()
+            self.host, self.height = host, int(height)
+
+        def render(self, width, height, st, at):
+            import math
+            w, h = 1280, self.height
+            result = renpy.Render(w, h)
+            pen = result.canvas()
+            colour = iwt_directed_host_styles.get(self.host, iwt_directed_host_styles["nora"])[0]
+            # Compact margin geometry, intentionally never crosses dialogue.
+            pen.rect("#d7dfdf", (1,1,w-2,h-2),2)
+            if self.host == "vera":
+                pen.rect("#39b87e",(0,h-6,w,5))
+            elif self.host == "mila":
+                pen.rect("#8e2033",(3,3,w-6,h-6),4)
+                pen.rect(colour,(10,10,w-20,h-20),2)
+                for x in (10,w-10):
+                    for y in (10,h-10):
+                        pen.rect(colour,(x-4,y-4,8,8))
+            elif self.host == "laurent":
+                for x,y,sign in ((w-2,2,-1),(2,h-2,1)):
+                    for radius in (18,26):
+                        pts=[(x+sign*int(radius*math.cos(math.pi*j/48)),y-sign*int(radius*math.sin(math.pi*j/48))) for j in range(25)]
+                        pen.lines(colour,False,pts,2)
+            elif self.host == "gideon":
+                pen.lines(colour,False,[(0,5),(70,5),(84,15),(100,5),(w-100,5),(w-82,15),(w-70,5),(w,5)],2)
+                pen.lines(colour,False,[(0,h-5),(w-100,h-5),(w-84,h-15),(w-70,h-5),(w,h-5)],3)
+            elif self.host == "aurelia":
+                pen.rect(colour,(7,7,w-14,h-14),2)
+                for x in range(10,w,18):
+                    pen.line("#ff943e",(x,1),(x,6),1)
+                    pen.line("#ff943e",(x,h-8),(x,h-2),1)
+                for x in (15,w-15):
+                    for y in (15,h-15):
+                        pen.rect("#ff943e",(x-9,y-1,18,2))
+                        pen.rect("#ff943e",(x-1,y-9,2,18))
+            return result
+
     iwt_directed_codes = {"nora": "N.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
 
 screen iwt_directed_say(who, what, actor_key="narrator"):
@@ -432,6 +496,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
     $ scroll_id = iwt_directed_scroll_id()
     $ text_width = 850 if portrait else 990
     $ text_left = 246 if portrait else 110
+    $ host_color, host_cursor = iwt_directed_host_style()
     # Scope each timer to the current native say interaction and saved cue ID.
     for cue in iwt_directed_current():
         if cue["at"] > 0 and cue["id"] not in iwt_directed_fired:
@@ -455,7 +520,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
             xanchor 0
             yanchor 0
             xysize (1280, panel_height)
-            add Solid("#e1e1e1") pos (0, 0) xysize (1280, 2)
+            add IwtDirectedHostFrame(iwt_directed_host, panel_height) pos (0, 0)
             if portrait:
                 add Solid("#e1e1e1") pos (36, 24) xysize (142, 142)
                 add Solid("#080808") pos (37, 25) xysize (140, 140)
@@ -463,7 +528,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
             if who:
                 text who id "who" font iwt_directed_font size (20 if len(str(who))>25 else 24) color "#e1e1e1" xmaximum 700 pos ((208 if portrait else 75), 22)
             text iwt_directed_codes.get(actor_key, "") font iwt_directed_font size 19 color "#b7b9b6" pos (1100,26) xanchor 1
-            text ">" font iwt_directed_font size 32 color "#a1a9a6" pos ((208 if portrait else 76), 68)
+            text host_cursor font iwt_directed_font size 32 color host_color pos ((208 if portrait else 76), 68)
             viewport:
                 id scroll_id
                 pos (text_left, 66)
@@ -471,7 +536,7 @@ screen iwt_directed_say(who, what, actor_key="narrator"):
                 mousewheel "change"
                 draggable True
                 arrowkeys True
-                text what id "what" font iwt_directed_font size (35 if persistent.iwt_directed_large_text else 31) color "#ffffff" xmaximum text_width language "unicode"
+                text what id "what" font iwt_directed_font size (35 if persistent.iwt_directed_large_text else 31) color iwt_directed_line_color xmaximum text_width language "unicode"
             vbar:
                 style "iwt_rehearsal_scroll"
                 value YScrollValue(scroll_id)

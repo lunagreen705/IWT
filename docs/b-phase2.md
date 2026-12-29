@@ -7,7 +7,7 @@
 | B48 | 工作區自動帶回及復原 | 0.27 已實作：未手按帶回可切換及匯出、12 份容量受限歷史、重載選擇復原、失敗保留前次資料；Node 與本機 Chromium 通過；[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52429427751) 與 [22/22 瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52429438235) 通過。 |
 | B49 | Word 手稿匯入 | 0.28 已實作：離線 DOCX 正文、明確 V6 場次／角色／舞台備忘、人工採用、CRC／宏／DTD 拒絕；Node、真 Chromium DOCX 與原手稿回歸通過；[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52430443480) 與 [23/23 Chromium](https://github.com/lunagreen705/IWT/actions/runs/52430447687) 通過。 |
 | B50 | 正式接入管線 | 已實作章節審閱 GUI／CLI，候選／基準／完整差異／正式來源／資產指紋、明確作者核准和隔離 Lint，不改正式 game/；本機安全測試及 [Windows／Linux 原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過。 |
-| B51 | V6 四層 UI | 待做：發言人、主場、單句顯色、長期留痕分離；切換、存讀及回退測試，使用非正篇測試資料。 |
+| B51 | V6 四層 UI | 0.29：時間軸 0 ms 主場／單句顯色 cue，發言人／代碼／頭像獨立、主場同場延續、新場重置、長期留痕獨立；Node、真 Chromium 及隔離組裝通過；雙平台原生存讀回退待遠端驗收。 |
 | B52 | 敘事連貫性 | 待做：作者宣告的知情、伏筆、旗標、終點等狀態約束；不由工具自己決定劇情。 |
 | 後續 | 素材、存檔遷移、效能、共用核心、安裝與打包 | 依序實作驗收；需正式素材、作者決策或實機的部份明確保留。 |
 

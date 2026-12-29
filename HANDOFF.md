@@ -5,8 +5,8 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：新增[角色差分與表演規範（提案）](docs/character-performance-standard.md)，以角色神韻優先、對戲其次，提出有限成本第一批配額；原核准母圖、正式素材與劇本不變。六人正式身高與兩欄頭身仍按比例基準。
-- 測試結果：B50 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52431041372) 通過，[Windows／Linux 雙平台原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過；[角色比例 CI](https://github.com/lunagreen705/IWT/actions/runs/52431813681) 與[瀏覽器驗收](https://github.com/lunagreen705/IWT/actions/runs/52431819128) 通過。本次僅文字提案。
+- 本版變更：B51 Editor 0.29 四層對話控制，瀏覽器與隔離排演以 0 ms 主場／句色指令分開發言人、長期留痕；[神韻優先的角色差分提案](docs/character-performance-standard.md)仍待總監拍板。正式 0.11、劇本及素材不變。
+- 測試結果：B50 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52431041372) 通過，[Windows／Linux 雙平台原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過；[角色比例 CI](https://github.com/lunagreen705/IWT/actions/runs/52431813681) 與[瀏覽器驗收](https://github.com/lunagreen705/IWT/actions/runs/52431819128) 通過。B51 本機 Node、Chromium 及隔離組裝通過；雙平台原生存讀回退待 CI。
 - 未完成：V6 三部曲的中段事件、02～05 去向、W-17 具體遺物與 06 保護手法、逐場正文、正式素材及實機。04-B 四處校對之一文字與現稿不一致，已記待核對；不擅改原文。
 - 下一步：A 依[詳細角色美術規範](docs/character-art-standard.md)審稿，不上傳新差分；B 繼續 V6 四層 UI、敘事連貫性。B50 雙平台驗收已通過。
 
@@ -15,7 +15,7 @@
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B50 審閱／核准與來源 lease 本機及雙平台原生通過；接續四層 UI。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 作者明確確認指紋、素材與差異，未核准不接入，隔離 Lint 非正式發行。 |
+| B 遊戲技術開發部 | 進行中 | B51 四層 UI 本機通過，等雙平台原生驗收；接續 B52 敘事連貫性。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 作者明確確認指紋、素材與差異，未核准不接入，隔離 Lint 非正式發行。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

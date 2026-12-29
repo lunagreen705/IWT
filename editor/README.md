@@ -1,4 +1,4 @@
-# IWT Editor 0.28｜離線劇本與遊戲製作工作台
+# IWT Editor 0.29｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -389,3 +389,9 @@ python tools/chapter_review.py stage ../review-ch01 ../approved-ch01 --sdk /path
 ## 總監角色比例基準（2026-12-29）
 
 新加入六人配置由 [character-proportions.json](../docs/character-proportions.json) 讀取核定 cm 與兩欄頭身原值（欄義尚待命名）；以 168 cm＝440 px 等比設定初始可見高度，原始 PNG 不縮放、不覆寫。既有工作區可在離開角色／構圖工具後按「套用總監身高／頭身」，確認後僅更新六人身高及兩欄原值，保留圖片 ID、差分、筆記、既有預覽高度與構圖。查看[完整角色美術規範](../docs/character-art-standard.md)。
+
+## B51｜四層對話排演（0.29）
+
+在演出時間軸選一頁，新增「四層對話」指令；設定主場角色或延續，及本句六位色碼（空白＝白色）。此 cue 限 0 ms。發言人及 DOS 代碼仍由台詞決定；主場在同場延續但換場重置；句色每頁重新決定；長期留痕只由劇情旗標／留痕規則更新。既有 04-B 沒有新 cue 時維持預設。隔離引擎包含六人的靜態簡化框型、游標、灰階頭像與獨立留痕；動態專屬造型與正式章節演出不在此批修改範圍。
+
+本機 Node `node tools/test_dialogue_layers.cjs` 及 Chromium `python tools/test_dialogue_layers_browser.py` 驗證；`python tools/test_dialogue_layers_engine.py <SDK>` 檢查真正 Ren’Py 翻頁、存讀、回退和留痕。正式遊戲 `game/` 不變。
