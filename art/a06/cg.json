@@ -1,0 +1,101 @@
+[
+  {
+    "name": "cg_laurent",
+    "source": "CG/cg_laurent.png",
+    "sourceSHA256": "31f868cba206362647e2cb0b4d516820762f5b2cb67d8f28558f61b88839180f",
+    "file": "cg/cg_laurent.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_gideon",
+    "source": "CG/cg_gideon.png",
+    "sourceSHA256": "2150a728b64b4167c8f0d2ea3fae86813d178229cce4e3c908d8285b9dcafdbd",
+    "file": "cg/cg_gideon.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_stein",
+    "source": "CG/cg_stein.png",
+    "sourceSHA256": "4b03b22f14902bcb13fc0a89ec2057deae606d3ca280df3773d1fe5ffb195eb9",
+    "file": "cg/cg_stein.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_attic_tea",
+    "source": "CG/cg_attic_tea.png",
+    "sourceSHA256": "170ec9ff60a9267a98cce60293f63ec733ad72aa8d650e2735a3d9cc13558198",
+    "file": "cg/cg_attic_tea.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_lens",
+    "source": "CG/cg_lens.png",
+    "sourceSHA256": "90000c86a6c50cc4e213875eba80f8b6c12075cb1fcb2d88097d621a252f9226",
+    "file": "cg/cg_lens.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_mila",
+    "source": "CG/cg_mila.png",
+    "sourceSHA256": "06ff6d5ff26b19d2e36573867cdd262a00a7033b52976d21ba006d837f743348",
+    "file": "cg/cg_mila.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_window",
+    "source": "first/CG/cg_window.png",
+    "sourceSHA256": "0ce36d2aa05c6d71ac1c1b946699b0c2fcfc19f10e3ce493bb037e115b0b0ce3",
+    "file": "cg/cg_window.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_vera",
+    "source": "first/CG/cg_vera.png",
+    "sourceSHA256": "714e3cc7d5e6b7a9cc50799082cdf6cf2fe43a4b0526839b23844b730913c7a6",
+    "file": "cg/cg_vera.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  },
+  {
+    "name": "cg_capsule",
+    "source": "first/CG/cg_capsule.png",
+    "sourceSHA256": "cb9229040dc01f12c551d3a07b0dbea92f67daf38283d48aa26d0d22dd62bae1",
+    "file": "cg/cg_capsule.webp",
+    "size": [
+      1672,
+      941
+    ],
+    "status": "候選"
+  }
+]

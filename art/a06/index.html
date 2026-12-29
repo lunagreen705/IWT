@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IWT · A06 美術對照</title>
+<style>
+*{box-sizing:border-box}body{max-width:1200px;margin:auto;background:#f5efdf;color:#342c29;padding:16px;font:16px/1.55 system-ui}h1{font:700 26px serif;margin:0}p{margin:.5em 0}small{color:#765539}header{margin:8px 0 18px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}button,select{font:inherit;color:inherit;padding:7px 11px;background:#fffbf1;border-radius:5px;border:1px solid #c8baa2;cursor:pointer}button[aria-pressed=true]{background:#704439;color:#fff}button:disabled{opacity:.4;cursor:default}main{display:grid;grid-template-columns:1fr 240px;gap:15px}section{min-width:0}canvas{width:100%;display:block;background:#dcd0b7;border-radius:7px}aside{background:#e9dfcb;border-radius:7px;padding:12px}aside nav button{font-size:14px}#headings{display:flex;text-align:center;gap:2px}#headings span{flex:1;padding:8px 2px;background:#e9dfcb;border-radius:5px 5px 0 0;font-size:13px}#status{flex:1;text-align:center;align-self:center}a{color:#704439}#hint{min-height:3em}button:focus-visible,select:focus-visible{outline:2px solid #704439;outline-offset:2px}@media(max-width:810px){main{display:block}button{padding:6px 8px}nav{font-size:14px}}
+</style>
+<header><h1>我也想知道 ／ 美術統一試鏡</h1><small>A06 · 審稿用，不覆蓋正式素材</small></header>
+<nav id="actors" aria-label="角色"></nav>
+<main><section>
+<div id="headings"></div><canvas id="stage" width="1280" height="720" aria-label="立繪對照"></canvas>
+<nav><button id="prev" aria-label="上一格">←</button><span id="status" aria-live="polite"></span><button id="next" aria-label="下一格">→</button></nav>
+<nav id="views" aria-label="對照模式"></nav><nav id="shots" aria-label="景別"></nav>
+<p id="hint" aria-live="polite"></p>
+</section><aside>
+<label for="group">素材組</label><select id="group"><option>A01 表情與動作</option><option>A02 特殊姿勢</option><option>A03／A04 已接入組</option></select>
+<nav id="frames" aria-label="差分選號"></nav>
+<small>預設半身，左右鍵換格。A03／A04 不重新校色；A06 不重畫五官與頭身，因此不同組不能直接混搭。</small>
+<p><a href="README.md">交件說明</a> · <a href="cg-review.md">CG 審稿</a></p>
+</aside></main>
+<script src="../a05/cast.js"></script><script src="cast.js"></script><script>
+const $=id=>document.getElementById(id),ctx=$('stage').getContext('2d');
+let who=0,group=0,index=0,view=0,shot=2,serial=0;
+const cache=new Map();
+function get(path){if(!cache.has(path)){const im=new Image();im.src=path;cache.set(path,im.decode().then(()=>im));}return cache.get(path)}
+function rows(){return group===2?A05[who].frames.filter(f=>!f.key.startsWith('A0')):A06[who].frames.filter(f=>f.key.startsWith('A0'+(group+1)))}
+async function restore(a,f,root){
+ if(f.file)return get(root+f.file);
+ const [p,g]=await Promise.all([restore(a,a.frames.find(x=>x.key===f.parent),root),get(root+f.patch)]);
+ const c=document.createElement('canvas');c.width=1024;c.height=1536;const t=c.getContext('2d');
+ t.drawImage(p,0,0);t.clearRect(...f.rect);t.drawImage(g,...f.rect);return c;
+}
+function buttons(id,labels,active,act,disabled=()=>false){$(id).replaceChildren(...labels.map((s,i)=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',i===active);b.disabled=disabled(i);b.onclick=()=>{act(i);render()};return b}))}
+async function render(){
+ const n=++serial;const a=A05[who],b=A06[who];if(!rows().length){group=0;index=0}
+ const fs=rows(),f=fs[index];if(f.maxView==='half'&&shot<2)shot=2;
+ buttons('actors',A05.map(a=>a.name),who,i=>{who=i;index=0;cache.clear()});
+ $('group').options[1].disabled=!b.frames.some(f=>f.key.startsWith('A02'));$('group').selectedIndex=group;
+ buttons('frames',fs.map(f=>f.key.startsWith('A0')?f.key+' '+f.title:f.title),index,i=>index=i);
+ buttons('views',['校正版／原版','繪本母圖／校正','單獨試看'],group===2?2:view,i=>view=i,()=>group===2);
+ buttons('shots',['全身','中景','半身','近景'],shot,i=>shot=i,i=>f.maxView==='half'&&i<2);
+ let cols=group===2?[{a,f,root:'../a05/',title:'A03／A04 '+f.title}]:[{a:b,f,root:'',title:'A06 校正版'}];
+ if(group!==2&&view<2){const old=view===0?a.frames.find(x=>x.key===f.key):a.frames[0];cols=[{a,f:old,root:'../a05/',title:view===0?'A01／A02 原差分':'A03 繪本母圖'},...cols]}
+ $('headings').replaceChildren(...cols.map(c=>{const s=document.createElement('span');s.textContent=c.title;return s}));
+ $('status').textContent=a.name+'・'+f.title+'　'+(index+1)+' / '+fs.length;
+ $('hint').textContent=(group===2?'同畫風組保留，不作重新校色。':'保留原表情與姿勢，僅統一材質色彩與既有墨線；角色輪廓及臉形須另驗。')+(who===0?' 諾拉正篇只用灰階頭像。':'')+(f.maxView?' 夜裝足部待修，只允許半身及近景。':'');
+ try{
+  const imgs=await Promise.all(cols.map(c=>restore(c.a,c.f,c.root)));if(n!==serial)return;
+  ctx.clearRect(0,0,1280,720);const w=1280/cols.length;
+  cols.forEach((c,j)=>{const r=c.f,im=imgs[j],mid=w*(j+.5);ctx.save();ctx.beginPath();ctx.rect(w*j,0,w,720);ctx.clip();
+   if(r.onlyHead){ctx.drawImage(im,mid-240,120,480,480)}
+   else {const scale=690/[1536,1150,815,520][shot],cx=r.head[0]+r.head[2]/2;const y=shot===0?15+(1522-(r.foot?.[1]??1522))*scale:15;ctx.drawImage(im,mid-cx*scale,y,1024*scale,1536*scale)}
+   ctx.restore();
+  });if(cols.length>1){ctx.fillStyle='#9f9079';ctx.fillRect(w-1,0,2,720)}
+  $('stage').dataset.ready=String(n);
+ }catch(err){if(n===serial)$('status').textContent='素材讀取失敗，請下載完整倉庫並保持目錄。'}
+}
+$('group').onchange=e=>{group=e.target.selectedIndex;index=0;render()};
+function step(d){index=(index+rows().length+d)%rows().length;render()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+window.addEventListener('keydown',e=>{if(!['SELECT','INPUT','BUTTON'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}});
+render();
+</script></html>

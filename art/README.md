@@ -1,6 +1,12 @@
 # 美術圖錄
 
-[美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
+[美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [A06 美術統一](a06/README.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
+
+## A06　／　美術統一第一輪
+
+[六人校色對照](a06/sprite-proof.jpg) · [原版與修整版試鏡](a06/index.html) · [九張 CG](a06/cg-review.md)
+
+70 格 A01/A02 保留指定神韻，校色、墨線與紙感處理；A03/A04 原型圖不改。CG 另存九張低成本校色候選。未改人形、未接入正式遊戲。
 
 ## 0.11　／　六人正式基礎立繪
 

@@ -100,3 +100,7 @@ Japanese Hand-drawn Storybook Illustration × European Vintage Industrial Academ
 ## 06｜差分表演
 
 角色神韻優先於情緒分類，配合他人及劇情的表演其次。收斂成本與個人表演方法另見[角色差分與表演規範（提案）](character-performance-standard.md)，待總監核定第一批配額及諾拉完整立繪用途。
+
+## A06 跨版本統一
+
+[A06 第一輪美術統一](../art/a06/README.md)基於 A05 的總監指定差分，依 A03 固有色與墨線修整 70 格。只做材質校正，不改既有人體比例或人設；驗收按同組切換和跨組並排核對。A03/A04 已接入原型，舊組候選未審前不得接入。正式差分仍每人 8～12 格為預算目標，先保留最能說明人物的表情。CG 依[詳細規範](cg-art-standard.md)，[A06 既有九張候選](../art/a06/cg-review.md)保留原光源關係。
