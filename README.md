@@ -29,13 +29,13 @@
 
 素材清單現有 **419 項**：已完成 83、待審 332、需修正 2、尚未製作 2。實際引擎使用 55 項，另有網頁 1、參考 329、待接入 34。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
-最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52508127517) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52508122978)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
+最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52536744486) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52536770312) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52536763534)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
 
 ## 快速開始
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
 - **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
-- **私人試玩版**：[Windows](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443) · [Linux](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254)（截至 2027-01-05 晚間有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
+- **私人試玩版**：[Windows](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18150953838) · [Linux](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18151736664)（截至 2027-01-05 晚間有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
 
 | 操作／入口 | 用途 |
 | --- | --- |

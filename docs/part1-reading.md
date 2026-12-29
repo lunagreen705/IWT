@@ -14,4 +14,4 @@
 
 ## 重新生成／驗收
 
-`python tools/build_part1.py` 生成獨立遊戲文字稿；`python tools/build_part1.py --check` 核對；`python tools/test_part1.py` 驗證全章標籤、610 blocks、9 menu／18 flags、512 組靜態選項組合、未知發言人、終幕視角、白名單與安全備忘。整庫 CI 已加入這一項，桌面 QA 模組白名單及兩條實際 Ren’Py A/B 路線與立繪站位測試也已加入，等待 CI 執行。靜態路線模擬不等於 Ren'Py 原生畫面／全篇真人試讀，待原生 SDK 檢查及排演回填。
+`python tools/build_part1.py` 生成獨立遊戲文字稿；`python tools/build_part1.py --check` 核對；`python tools/test_part1.py` 驗證全章標籤、610 blocks、9 menu／18 flags、512 組靜態選項組合、未知發言人、終幕視角、白名單與安全備忘。整庫 CI 已加入這一項，桌面 QA 模組白名單及兩條實際 Ren’Py A/B 路線與立繪站位測試也已加入，2026-12-29 22:15 台北：整庫、Chromium 及 Windows/Linux 原生 SDK／解壓包均通過。兩條完整 A/B 原生路線與立繪站位回歸已驗證；靜態512路線不等同逐條真人試讀。詳見[驗收](https://github.com/lunagreen705/IWT/actions/runs/52536763534)，[Windows 私人包](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18150953838)至 2027-01-05 22:14 台北時間有效。
