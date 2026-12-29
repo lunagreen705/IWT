@@ -89,9 +89,11 @@ init python:
     def iwt_fx_seeds(count):
         return tuple((iwt_fx_rand(i*11+3)*1280, iwt_fx_rand(i*11+5)*720, iwt_fx_rand(i*11+7)) for i in range(count))
 
-    def iwt_fx_primitives(mode, particles, t):
+    def iwt_fx_primitives(mode, particles, t, traces=()):
         # Geometry is identical to the original effect. No rendered surfaces or
         # engine objects are cached: only small numeric tuples.
+        if mode in ("paper_dust","window_light","trace_echo"):
+            return iwt_fx_narrative(mode,particles,t,traces)
         ops = []
         for i, (x0, y0, v) in enumerate(particles):
             if mode == "rain":
@@ -108,24 +110,82 @@ init python:
                 ops.append(("rect","#9cb4ad",(int(x),int(y),int(60+v*280),max(1,int(1+v*3)))))
         return tuple(ops)
 
+    def iwt_fx_narrative(mode,particles,t,traces=()):
+        # B60: identical integer geometry and palette to visual-core.js.
+        ops=[]
+        phase=int(t*4)%16
+        shift=min(phase,16-phase)
+        def line(color,x,y,x2,y2,width=1):
+            ops.append(("line",color,(x,y),(x2,y2),width))
+        def dot(color,x,y,radius=1):
+            ops.append(("circle",color,(x,y),radius))
+        def box(color,x,y,n):
+            line(color,x,y,x+n,y)
+            line(color,x+n,y,x+n,y+n)
+            line(color,x+n,y+n,x,y+n)
+            line(color,x,y+n,x,y)
+        def poly(color,points,width=1):
+            for a,b in zip(points,points[1:]):
+                line(color,a[0],a[1],b[0],b[1],width)
+        if mode=="paper_dust":
+            tick=int(t*12)/12.
+            for x0,y0,v in particles:
+                x=int(110+((x0/1280*1060+tick*(3+v*5))%1060))
+                y=int(74+((y0/720*380-tick*(1+v*2))%380))
+                dot("#cfbfa3",x,y,int(1+v*2))
+        elif mode=="window_light":
+            for i in range(4):
+                line("#d7dfdf",1140+i*22+shift,76+i*13,930+i*24+shift,400+i*10,1+int(i==1))
+        elif mode=="trace_echo":
+            active=set(traces)
+            if "vera" in active:
+                line("#50da98",80,128+shift,218,128+shift,2)
+                line("#50da98",80,137+shift,166,137+shift)
+            if "mila" in active:
+                box("#f04454",80+shift,228,24)
+                box("#f04454",86+shift,234,12)
+                dot("#f04454",92+shift,240,2)
+            if "laurent" in active:
+                poly("#80bbff",[(1100,136+shift),(1111,111+shift),(1134,98+shift),(1160,101+shift),(1180,118+shift)],2)
+                dot("#80bbff",1138,123+shift,2)
+            if "gideon" in active:
+                poly("#ffe362",[(80,406+shift),(112,406+shift),(126,387+shift),(124,406+shift),(155,406+shift),(166,396+shift),(164,406+shift),(205,406+shift)],2)
+            if "aurelia" in active:
+                line("#c387ff",1112,290+shift,1184,290+shift,2)
+                line("#ff943e",1148,254+shift,1148,326+shift,2)
+                box("#c387ff",1138,280+shift,20)
+                dot("#ff943e",1148,290+shift,2)
+        return tuple(ops)
+
+    def iwt_fx_count(mode,strength,traces=()):
+        if strength<=0: return 0
+        if mode=="window_light":return 1
+        if mode=="trace_echo":return int(any(a in traces for a in ("vera","mila","laurent","gideon","aurelia")))
+        return int({"rain":90,"snow":55,"grain":220,"anomaly":6,"paper_dust":32}.get(mode,0)*strength+.5)
+
+    def iwt_fx_alpha(mode,strength):
+        return {"rain":.08+.14*strength,"snow":.12+.16*strength,"grain":.07+.10*strength,"anomaly":.06+.13*strength,
+                "paper_dust":.06+.12*strength,"window_light":.035+.085*strength,"trace_echo":.08+.14*strength}.get(mode,0.)
+
     def iwt_fx_tick(mode,t,reduced):
         if reduced:
             return ("static",0)
-        frequency={"grain":8,"anomaly":2}.get(mode)
+        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4}.get(mode)
         return (mode,int(t*frequency)) if frequency else None
 
     def iwt_fx_delay(mode,t,reduced,count):
         if reduced or not count:
             return None
-        frequency={"grain":8,"anomaly":2}.get(mode)
+        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4}.get(mode)
         return max(.001,(int(t*frequency)+1)/float(frequency)-t) if frequency else 1./24
 
     class IwtDirectedFx(renpy.Displayable):
-        def __init__(self, mode, intensity, **kwargs):
+        def __init__(self, mode, intensity, traces=(), **kwargs):
             super().__init__(**kwargs)
             self.mode, self.intensity = mode, intensity
+            self.traces=tuple(traces)
             strength = min(1., max(0., intensity))
-            self.particles = iwt_fx_seeds(int({"rain":90,"snow":55,"grain":220,"anomaly":6}.get(mode,0)*strength+.5))
+            self.particles = iwt_fx_seeds(iwt_fx_count(mode,strength,self.traces))
             self.last_tick = None
             self.last_ops = ()
 
@@ -136,7 +196,7 @@ init python:
             t = 0.0 if reduced else st
             tick = iwt_fx_tick(self.mode,t,reduced)
             if tick is None or tick != self.last_tick:
-                self.last_ops = iwt_fx_primitives(self.mode,self.particles,t)
+                self.last_ops = iwt_fx_primitives(self.mode,self.particles,t,self.traces) if self.particles else ()
                 self.last_tick = tick
             for kind,*args in self.last_ops:
                 getattr(c,kind)(*args)
@@ -147,11 +207,12 @@ init python:
 
     def iwt_directed_draw_fx():
         mode, intensity = iwt_directed_effect["mode"], iwt_directed_effect["intensity"]
-        if mode == "off" or intensity == 0:
+        traces=tuple(iwt_logic_traces) if mode=="trace_echo" else ()
+        if mode == "off" or intensity == 0 or not iwt_fx_count(mode,intensity,traces):
             renpy.hide("iwt_directed_fx")
         else:
-            opacity = {"rain":.08+.14*intensity,"snow":.12+.16*intensity,"grain":.07+.10*intensity,"anomaly":.06+.13*intensity}.get(mode,0.)
-            renpy.show("iwt_directed_fx", what=Transform(IwtDirectedFx(mode,intensity), alpha=opacity), zorder=10)
+            opacity = iwt_fx_alpha(mode,intensity)
+            renpy.show("iwt_directed_fx", what=Transform(IwtDirectedFx(mode,intensity,traces), alpha=opacity), zorder=10)
 
     iwt_directed_mixers = {"music":"music","ambience":"iwt_ambience","sfx":"sfx","detail":"iwt_detail"}
     iwt_directed_channels = {"music": "iwt_ed_music", "ambience": "iwt_ed_amb", "sfx": "iwt_ed_sfx", "detail": "iwt_ed_detail"}
@@ -399,6 +460,10 @@ init python:
             if cue["at"] == 0 or iwt_directed_restored:
                 iwt_directed_fire(cue["id"], restore=iwt_directed_restored)
         iwt_directed_draw_glass()
+        # A persistent echo reads current acquired traces on every page; it
+        # never manufactures or stores an additional trace.
+        if iwt_directed_effect["mode"]=="trace_echo":
+            iwt_directed_draw_fx()
 
     def iwt_directed_leave(record=True):
         # Fast readers do not wait for delayed cues. Carry forward persistent state,

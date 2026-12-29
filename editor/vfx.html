@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IWT VFX｜獨立技術試看片</title><link rel="stylesheet" href="vfx.css"></head>
+<body><header><div><small>I WONDER, TOO / B60</small><h1>視覺特效試看片</h1><p>點線面 × 色彩心理 · 非正式場景，可離線操作</p></div><a href="timeline.html">返回音畫時間軸</a></header>
+<main><aside><h2>七種程式化效果</h2><div id="modes"></div><label for="strength">強度 <output id="strength-value">55%</output></label><input type="range" id="strength" min="0" max="100" value="55"><label><input type="checkbox" id="motion">動態試看（預設靜態）</label>
+<fieldset><legend>試看精神留痕（不寫入劇情）</legend><label><input type="checkbox" value="vera" data-actor>維拉 · 綠</label><label><input type="checkbox" value="mila" data-actor>米拉 · 紅</label><label><input type="checkbox" value="laurent" data-actor>洛朗 · 藍</label><label><input type="checkbox" value="gideon" data-actor>基甸 · 黃</label><label><input type="checkbox" value="aurelia" data-actor>奧蕾莉亞 · 橙紫</label></fieldset></aside>
+<section><div class="headline"><h2 id="effect-name"></h2><span id="layer"></span></div><div class="stage"><canvas id="sample" width="1280" height="720" aria-label="視覺特效試看畫布"></canvas></div><p id="description"></p><p id="trace-note" role="status"></p><div class="actions"><button id="save">下載當前技術校樣 PNG</button><button id="clear">關閉特效</button></div><p class="note">底圖是程式繪製的灰盒校樣，不是正式美術。此頁不修改劇本、素材、留痕資料或遊戲。</p></section></main>
+<script src="visual-core.js"></script><script src="vfx-app.js"></script></body></html>
