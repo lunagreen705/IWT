@@ -47,5 +47,52 @@
   const p={schema:1,title,entry:'start',scenes:[{id:'start',title:'匯入手稿',lines:chunks.map(text=>({speaker:'narrator',text})),choices:[],next:''}]};
   return validated(C.parse(JSON.stringify(p)));
  }
- return {HEADER,exportText,readText,paragraphs};
+ // V6 explicit syntax only. Unknown prose remains narration; visual notes are
+ // preserved separately rather than converted to playable dialogue or cues.
+ function v6(raw,title='V6 手稿',sourceName=''){
+  if(typeof raw!=='string'||raw.length>5*1024*1024)throw Error('手稿文字過大');
+  const chunks=raw.replace(/^\uFEFF/,'').replace(/\r\n|\r/g,'\n').split(/\n[\t ]*\n(?:[\t ]*\n)*/).filter(x=>x.trim());
+  const names=Object.fromEntries(Object.entries(C.CAST).map(([id,name])=>[name,id]));
+  const rolePattern=new RegExp('^('+Object.keys(names).join('|')+')(?:[（(]內心[）)])?');
+  const scenes=[],notes=[],warnings=[];let scene=null,pending='',seenHeading=false,choiceBlock=false;
+  const ensure=()=>{if(!scene){scene={id:'start',title:'匯入手稿',lines:[],choices:[],next:''};scenes.push(scene);}return scene;};
+  const note=(kind,source,paragraph,detail='')=>{const s=ensure();notes.push({kind,scene:s.id,beforeLine:s.lines.length,source,paragraph,detail,status:'pending'});};
+  const marker=/[［\[]((?:主場(?:切換)?[=:：]|顯色[=:：]|單句顯色[=:：]|抽空(?:環境音|聲音)|(?:換|切入)\s*(?:Event\s*)?CG|音效[=:：])[^］\]\n]*)[］\]]/gi;
+  for(const [i,chunk] of chunks.entries()){
+   const p=i+1,trim=chunk.trim();
+   const heading=trim.match(/^(CH\d{1,3}_SC\d{1,3})(?:\s*[｜|]\s*([^\n]*))?$/i);
+   if(heading){
+    if(pending)throw Error('第 '+p+' 段：前一角色標記沒有正文');
+    const id=heading[1].toLowerCase();if(scenes.some(s=>s.id===id))throw Error('重複場次 ID：'+id);
+    scene={id,title:heading[2]?.trim()||heading[1],lines:[],choices:[],next:''};scenes.push(scene);seenHeading=true;choiceBlock=false;continue;
+   }
+   const next=trim.match(/^下一場[：:]\s*(CH\d{1,3}_SC\d{1,3})$/i);
+   if(next){const s=ensure();if(s.next)throw Error('同一場重複下一場：'+s.id);s.next=next[1].toLowerCase();choiceBlock=false;continue;}
+   if(/^【\s*玩家選項\s*】/.test(trim)){choiceBlock=true;note('choice',chunk,p,'選項待作者填寫明確去向，未推測分支');continue;}
+   if(/^【\s*(?:視聽[^】]*|離場備註|鏡頭[^】]*|舞台[^】]*)】/.test(trim)||/^[（(]\s*(?:動作|鏡頭|音效|停頓)(?:[^）)]*)[）)]/.test(trim)){choiceBlock=false;note('direction',chunk,p,'舞台備忘，不直接播放');continue;}
+   if(choiceBlock&&/^[A-H][.．、)）]\s*/i.test(trim)){note('choice',chunk,p,'選項待作者指定去向');continue;}
+   const marked=[...chunk.matchAll(marker)];
+   let content=chunk.replace(marker,'');
+   const role=content.trimStart().match(rolePattern);let who='';
+   if(role){
+    const tail=content.trimStart().slice(role[0].length);
+    if(/^[：:]/.test(tail)){who=names[role[1]];content=tail.slice(1);choiceBlock=false;}
+    else if(!tail.trim()){if(pending)throw Error('第 '+p+' 段：前一角色標記沒有正文');pending=names[role[1]];if(marked.length)note('direction',chunk,p,marked.map(x=>x[1]).join('；'));choiceBlock=false;continue;}
+   }
+   if(marked.length)note('direction',chunk,p,marked.map(x=>x[1]).join('；'));
+   if(!content.trim())continue;
+   if(pending&&who)throw Error('第 '+p+' 段：相鄰角色標記沒有正文');
+   if(choiceBlock){note('choice',chunk,p,'選項區段文字待人工核對');continue;}
+   const s=ensure();if(s.next)throw Error('第 '+p+' 段：下一場標記後不應再出現正文');
+   s.lines.push({speaker:who||pending||'narrator',text:content});pending='';
+   if(!who&&/^[^\n：:]{1,16}[：:]/.test(trim)&&!marked.length)warnings.push('第 '+p+' 段有未辨識角色或標籤，照原文保留為旁白');
+  }
+  if(pending)throw Error('最後角色標記沒有正文');
+  if(!seenHeading)warnings.push('未辨識明確 CHxx_SCxx 場次，保留為單一草稿場次');
+  if(notes.some(n=>n.kind==='choice'))warnings.push('選項備忘未轉為遊戲分支；作者須設定去向');
+  if(scenes.length>1&&scenes.some((s,i)=>i<scenes.length-1&&!s.next))warnings.push('多場次但未明確寫「下一場」，沒有替作者推測路線');
+  const p={schema:1,title,entry:scenes[0]?.id,scenes,manuscriptImport:{schema:1,kind:'v6-review',sourceName:String(sourceName||''),notes,warnings}};
+  return validated(C.parse(JSON.stringify(p)));
+ }
+ return {HEADER,exportText,readText,paragraphs,v6};
 });

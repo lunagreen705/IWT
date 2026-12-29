@@ -66,17 +66,31 @@
   $('save').onclick=()=>{download('IWT-editor-draft.json','application/json',JSON.stringify(project,null,2)+'\n');dirty=false;};
   $('export').onclick=()=>{const v=updateCheck();if(v.errors.length)return;if(v.warnings.length&&!confirm('仍有路徑警告，確認匯出供審核？'))return;download('iwt_editor_draft.rpy','text/plain;charset=utf-8',C.compile(project));};
   // Manuscript is an explicitly adopted draft; no automatic edits to author source.
-  const M=window.IWTManuscript;let manuscriptCandidate=null;
+  const M=window.IWTManuscript;let manuscriptCandidate=null,manuscriptSource='',fileWarnings=[],fileRevision=0;
   function manuscriptChanged(){manuscriptCandidate=null;$('manuscript-adopt').disabled=true;$('manuscript-result').textContent='';}
   $('manuscript-open').onclick=()=>{$('manuscript-dialog').showModal();manuscriptChanged();};
   $('manuscript-cancel').onclick=()=>$('manuscript-dialog').close();
   ['manuscript-mode','manuscript-title','manuscript-text'].forEach(id=>$(id).addEventListener('input',manuscriptChanged));
   $('manuscript-file-btn').onclick=()=>$('manuscript-file').click();
-  $('manuscript-file').onchange=async()=>{const f=$('manuscript-file').files[0];$('manuscript-file').value='';if(!f)return;try{if(f.size>5*1024*1024)throw Error('手稿超過 5 MiB');const text=await f.text();$('manuscript-text').value=text;$('manuscript-title').value=f.name.replace(/\.[^.]+$/,'');$('manuscript-mode').value=text.replace(/^\uFEFF/,'').startsWith(M.HEADER)?'structured':'plain';manuscriptChanged();}catch(e){$('manuscript-result').textContent=e.message;}};
-  $('manuscript-template').onclick=()=>{$('manuscript-mode').value='structured';$('manuscript-text').value=M.exportText(M.paragraphs('測試範例第一頁。\n\n測試範例第二頁。','格式範例（非正篇）'));manuscriptChanged();};
-  $('manuscript-preview').onclick=()=>{manuscriptChanged();try{const raw=$('manuscript-text').value;manuscriptCandidate=$('manuscript-mode').value==='structured'?M.readText(raw):M.paragraphs(raw,$('manuscript-title').value);const p=manuscriptCandidate,v=C.validate(p);$('manuscript-result').textContent='✓ '+p.scenes.length+' 場／'+p.scenes.reduce((n,s)=>n+s.lines.length,0)+' 頁／'+p.scenes.reduce((n,s)=>n+s.choices.length,0)+' 選項\n首段：'+p.scenes[0].lines[0].text.slice(0,250)+(v.warnings.length?'\n'+v.warnings.join('\n'):'');$('manuscript-adopt').disabled=false;}catch(e){$('manuscript-result').textContent=e.message;}};
+  $('manuscript-text').addEventListener('input',()=>{fileRevision++;});
+  $('manuscript-file').onchange=async()=>{const f=$('manuscript-file').files[0];$('manuscript-file').value='';if(!f)return;const revision=++fileRevision;manuscriptChanged();$('manuscript-source').textContent='正在讀取本機手稿…';try{
+    const word=/\.docx$/i.test(f.name);if(f.size>(word?20:5)*1024*1024)throw Error('手稿超過容量上限（DOCX 20 MiB，文字 5 MiB）');
+    const data=word?await window.IWTDocx.read(await f.arrayBuffer()):{text:await f.text(),warnings:[]};if(revision!==fileRevision)return;
+    manuscriptSource=f.name;fileWarnings=data.warnings||[];$('manuscript-text').value=data.text;$('manuscript-title').value=f.name.replace(/\.[^.]+$/,'');
+    $('manuscript-mode').value=data.text.replace(/^\uFEFF/,'').startsWith(M.HEADER)?'structured':'plain';manuscriptChanged();
+    $('manuscript-source').textContent=word?'Word 正文 '+data.paragraphCount+' 段；原檔未改。'+(fileWarnings.length?' ⚠ '+fileWarnings.join('；'):''):'已讀取本機文字，原檔未改。';
+  }catch(e){if(revision!==fileRevision)return;manuscriptSource='';fileWarnings=[];$('manuscript-text').value='';$('manuscript-source').textContent='讀取失敗：'+e.message;manuscriptChanged();}};
+  $('manuscript-template').onclick=()=>{fileRevision++;manuscriptSource='';fileWarnings=[];$('manuscript-source').textContent='格式範例（非正篇）';$('manuscript-mode').value='structured';$('manuscript-text').value=M.exportText(M.paragraphs('測試範例第一頁。\n\n測試範例第二頁。','格式範例（非正篇）'));manuscriptChanged();};
+  $('manuscript-preview').onclick=()=>{manuscriptChanged();try{
+    const raw=$('manuscript-text').value,mode=$('manuscript-mode').value,title=$('manuscript-title').value;
+    manuscriptCandidate=mode==='structured'?M.readText(raw):mode==='v6'?M.v6(raw,title,manuscriptSource):M.paragraphs(raw,title);
+    if(fileWarnings.length){const info=manuscriptCandidate.manuscriptImport||{schema:1,kind:'word-text-review',sourceName:manuscriptSource,notes:[],warnings:[]};info.warnings=[...fileWarnings,...info.warnings];manuscriptCandidate.manuscriptImport=info;}
+    const p=manuscriptCandidate,v=C.validate(p),notes=p.manuscriptImport?.notes||[],warnings=[...v.warnings,...(p.manuscriptImport?.warnings||[])];
+    $('manuscript-result').textContent='✓ '+p.scenes.length+' 場／'+p.scenes.reduce((n,s)=>n+s.lines.length,0)+' 頁／'+p.scenes.reduce((n,s)=>n+s.choices.length,0)+' 選項／'+notes.length+' 備忘\n首段：'+p.scenes[0].lines[0].text.slice(0,250)+(warnings.length?'\n⚠ '+warnings.join('\n'):'')+(notes.length?'\n待核對舞台備忘（不自動播放）：\n'+notes.map(n=>n.scene+'／第 '+n.paragraph+' 段：'+n.source).join('\n'):'');$('manuscript-adopt').disabled=false;
+  }catch(e){manuscriptCandidate=null;$('manuscript-result').textContent=e.message;}};
   $('manuscript-adopt').onclick=()=>{if(!manuscriptCandidate)return;if(dirty&&!confirm('目前劇本尚未儲存，確定以匯入副本取代這個草稿？'))return;project=manuscriptCandidate;selected=project.entry;preview=null;dirty=true;$('manuscript-dialog').close();render();manuscriptChanged();};
-  $('manuscript-export').onclick=()=>{try{download('IWT-manuscript.txt','text/plain;charset=utf-8',M.exportText(project));}catch(e){alert(e.message);}};
+  $('manuscript-export').onclick=()=>{try{if(project.manuscriptImport?.notes?.length&&!confirm('結構文字匯出只含劇本文字與路線；舞台備忘請另存工作區 JSON 或匯出備忘。繼續？'))return;download('IWT-manuscript.txt','text/plain;charset=utf-8',M.exportText(project));}catch(e){alert(e.message);}};
+  $('manuscript-notes').onclick=()=>{const info=project.manuscriptImport;if(!info){alert('目前草稿沒有匯入備忘。');return;}download('IWT-manuscript-review.json','application/json',JSON.stringify(info,null,2)+'\n');};
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});render();
 
  window.IWTWorkspaceBridge?.register({load:data=>{project=C.parse(JSON.stringify(data));selected=project.entry;preview=null;dirty=false;render();},get:()=>project,saved:()=>{dirty=false;}});
