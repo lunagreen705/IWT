@@ -1,11 +1,11 @@
 /* Deterministic low-contrast procedural VFX. No external assets, audio or random global state. */
 (function(root,factory){const x=factory();if(typeof module==='object'&&module.exports)module.exports=x;else root.IWTVisual=x;})(typeof globalThis!=='undefined'?globalThis:this,function(){
- 'use strict';const EFFECTS=['off','rain','snow','grain','anomaly','paper_dust','window_light','trace_echo'],TRANSITIONS=['dissolve','fade_black','wipe_left','mask'];const W=1280,H=720;
+ 'use strict';const EFFECTS=['off','rain','snow','grain','anomaly','paper_dust','window_light','trace_echo','nora_observe','nora_reciprocal','aurelia_outward','aurelia_inward'],TRANSITIONS=['dissolve','fade_black','wipe_left','mask'];const W=1280,H=720;
  const rand=n=>{let x=(n+0x9e3779b9)>>>0;x=Math.imul(x^(x>>>16),0x7feb352d)>>>0;x=Math.imul(x^(x>>>15),0x846ca68b)>>>0;return ((x^(x>>>16))>>>0)/4294967296;};
  const mod=(x,n)=>((x%n)+n)%n;
  function shake(amplitude,duration,elapsed,reduced=false){if(reduced||duration<=0||elapsed>=duration)return {x:0,y:0};const t=Math.max(0,elapsed/duration),fade=1-t;return {x:Math.sin(t*8*Math.PI)*amplitude*fade,y:Math.sin(t*6*Math.PI)*amplitude*.28*fade};}
  function particles(mode,intensity,elapsed=0,reduced=false,traces=[]){if(mode==='off'||intensity<=0)return [];const strength=Math.min(1,Math.max(0,intensity)),t=reduced?0:Math.max(0,elapsed)/1000,items=[];
-  if(['paper_dust','window_light','trace_echo'].includes(mode))return narrativeParticles(mode,strength,t,traces);
+  if(['paper_dust','window_light','trace_echo','nora_observe','nora_reciprocal','aurelia_outward','aurelia_inward'].includes(mode))return narrativeParticles(mode,strength,t,traces);
   const count=Math.round(({rain:90,snow:55,grain:220,anomaly:6}[mode]||0)*strength);
   for(let i=0;i<count;i++){const x0=rand(i*11+3)*W,y0=rand(i*11+5)*H,v=rand(i*11+7);
    if(mode==='rain'){const x=mod(x0+t*(24+v*28),W),y=mod(y0+t*(175+v*120),H);items.push({kind:'line',x,y,x2:x-6-v*8,y2:y+12+v*16,width:1,color:'#a7b9c3',alpha:.08+.14*strength});}
@@ -14,11 +14,11 @@
    else if(mode==='anomaly'){const tick=Math.floor(t*2);items.push({kind:'rect',x:rand(i*31+tick*71+9)*W*.6,y:rand(i*31+tick*71+15)*H,w:60+v*280,h:1+v*3,color:'#9cb4ad',alpha:.06+.13*strength});}
   }return items;
  }
- // B60: subdued, bounded procedural geometry. Only trace_echo reads acquired traces.
+ // B60/B63: subdued, bounded procedural geometry. Only trace_echo reads acquired traces.
  const TRACE_ORDER=['vera','mila','laurent','gideon','aurelia'];
  function narrativeParticles(mode,strength,t,traces=[]){
   const out=[],phase=Math.floor(t*4)%16,shift=Math.min(phase,16-phase);
-  const alpha=mode==='paper_dust' ? .06+.12*strength : mode==='window_light' ? .035+.085*strength : .08+.14*strength;
+  const alpha=mode==='paper_dust' ? .06+.12*strength : mode==='window_light' ? .035+.085*strength : mode==='trace_echo' ? .08+.14*strength : .04+.08*strength;
   const line=(color,x,y,x2,y2,width=1)=>out.push({kind:'line',color,x,y,x2,y2,width,alpha});
   const dot=(color,x,y,radius=1)=>out.push({kind:'dot',color,x,y,radius,alpha});
   const box=(color,x,y,n)=>{line(color,x,y,x+n,y);line(color,x+n,y,x+n,y+n);line(color,x+n,y+n,x,y+n);line(color,x,y+n,x,y);};
@@ -28,6 +28,32 @@
    for(let i=0;i<Math.round(32*strength);i++){const v=rand(i*11+7),x=Math.floor(110+mod(rand(i*11+3)*1280/1280*1060+tick*(3+v*5),1060)),y=Math.floor(74+mod(rand(i*11+5)*720/720*380-tick*(1+v*2),380));dot('#cfbfa3',x,y,Math.floor(1+v*2));}
   }else if(mode==='window_light'){
    for(let i=0;i<4;i++)line('#d7dfdf',1140+i*22+shift,76+i*13,930+i*24+shift,400+i*10,1+(i===1?1:0));
+  }else if(mode==='nora_observe'){
+   // White negative space: incomplete corner marks never fill the observed field.
+   const c='#e6e4db',d=Math.floor(shift/2);
+   poly(c,[[80+d,166],[80+d,136],[110+d,136]]);
+   poly(c,[[1200-d,166],[1200-d,136],[1170-d,136]]);
+   poly(c,[[80+d,366],[80+d,396],[110+d,396]]);
+   poly(c,[[1200-d,366],[1200-d,396],[1170-d,396]]);
+  }else if(mode==='nora_reciprocal'){
+   // Balanced opposing open paths, without assigning another person's color.
+   const c='#e6e4db',d=shift;
+   poly(c,[[80,232],[132+d,232],[150+d,216]]);
+   poly(c,[[212,276],[160-d,276],[142-d,292]]);
+   poly(c,[[1068,232],[1120+d,232],[1138+d,216]]);
+   poly(c,[[1200,276],[1148-d,276],[1130-d,292]]);
+  }else if(mode==='aurelia_outward'){
+   // Two open outward fans: connection, not possession.
+   const c='#ff943e',d=shift;
+   poly(c,[[1100,268],[1144+d,244],[1186+d,204]],2);
+   poly(c,[[1100,272],[1144+d,282],[1186+d,318]],2);
+   dot(c,1098,270,2);
+  }else if(mode==='aurelia_inward'){
+   // Inward nested enclosure: no orange or outgoing rays.
+   const c='#c387ff',d=Math.floor(shift/2);
+   box(c,1114+d,252+d,68-2*d);
+   box(c,1128+d,266+d,40-2*d);
+   dot(c,1148,286,2);
   }else if(mode==='trace_echo'){
    const active=new Set(traces);
    if(active.has('vera')){line('#50da98',80,128+shift,218,128+shift,2);line('#50da98',80,137+shift,166,137+shift);}

@@ -22,7 +22,7 @@ screen iwt_expressions():
                 pos (15, 218)
                 spacing 7
                 for i, caption in enumerate(lamp_expressions):
-                    textbutton ("%02d    %s" % (i + 1, caption)):
+                    textbutton ("%02d    %s" % (i + 1, lamp_pose_caption(actor_id,i))):
                         xysize (210, 51)
                         padding (0, 0)
                         background Solid("#e6e7e4" if current == i else "#212425")
@@ -30,7 +30,7 @@ screen iwt_expressions():
                         text_color ("#080909" if current == i else "#e6e7e4")
                         text_hover_color "#080909"
                         text_font lamp_font
-                        text_size 23
+                        text_size 20
                         text_xalign 0.5
                         text_yalign 0.5
                         action SetScreenVariable(target, i)

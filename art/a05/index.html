@@ -5,13 +5,18 @@
 <header><strong>我也想知道　／　六人試鏡</strong><small>A05　·　1280 × 720　／　獨立審稿</small></header>
 <nav id="actors"></nav><main><section><canvas width="1280" height="720" id="stage"></canvas>
 <footer><button id="prev">←</button><span id="status"></span><button id="next">→</button></footer>
-<nav id="shots"></nav><nav><button id="compare">對照繪本母圖</button><button id="gray">灰階頭像</button><button id="shade">夜色試看</button></nav><p id="notes"></p>
+<nav id="shots"></nav><nav><button id="compare">對照繪本母圖</button><button id="gray">灰階頭像</button><button id="shade">夜色試看</button><button id="reset">重設試鏡</button></nav><p id="notes"></p>
 </section><aside><select aria-label="素材組" id="group"><option>繪本 · A03 ＋ A04</option><option>A01 · 表情與招牌動作</option><option>A02 · 特殊姿勢</option></select><p id="items"></p><small id="hint"></small></aside></main>
 <script src="cast.js"></script><script>
 const $=s=>document.getElementById(s),ctx=$('stage').getContext('2d'),cache=new Map()
 let who=1,g=0,index=0,shot=2,compare=false,gray=false,shade=false,serial=0
 function get(path){
- if(!cache.has(path)){let im=new Image();im.src=path;cache.set(path,im.decode().then(()=>im))}
+ if(!cache.has(path)){
+  let im=new Image();im.src=path
+  const promise=im.decode().then(()=>im)
+  cache.set(path,promise)
+  promise.catch(()=>{if(cache.get(path)===promise)cache.delete(path)})
+ }
  return cache.get(path)
 }
 function list(a,j){return a.frames.filter(f=>j?f.key.startsWith('A0'+j):!f.key.startsWith('A0'))}
@@ -26,6 +31,7 @@ function buttons(id,labels,selected,action){
 }
 async function render(){
  const n=++serial,a=A05[who],fs=list(a,g),f=fs[index]
+ const stage=$('stage');stage.dataset.pending=String(n);delete stage.dataset.error
  buttons('actors',A05.map(a=>a.name),who,i=>{who=i;cache.clear();if(!list(A05[i],g).length)g=0;index=0})
  $('group').options[2].disabled=!list(a,2).length;$('group').selectedIndex=g
  buttons('items',fs.map(r=>r.title),index,i=>index=i)
@@ -36,7 +42,14 @@ async function render(){
  $('notes').textContent=(f.note||'')+(portrait?'　頭像放大檢視。':'')+(compare?'　左為 A03，右為所選狀態。':'')
  $('status').textContent=a.name+' · '+f.title+'　'+(index+1)+' / '+fs.length
  const frames=compare?[a.frames[0],f]:[f]
- const sources=await Promise.all(frames.map(r=>portrait&&r.portrait?get(r.portrait):build(a,r)))
+ let sources
+ try{sources=await Promise.all(frames.map(r=>portrait&&r.portrait?get(r.portrait):build(a,r)))}
+ catch(error){
+  if(n!==serial)return
+  ctx.clearRect(0,0,1280,720);delete stage.dataset.ready;stage.dataset.error=String(n)
+  $('status').textContent='素材未能讀取，請完整解壓縮後重新選取。'
+  return
+ }
  if(n!==serial)return
  ctx.clearRect(0,0,1280,720)
  const width=1280/sources.length
@@ -49,13 +62,14 @@ async function render(){
   ctx.restore()
  })
  if(shade){ctx.fillStyle='rgba(24,35,69,.34)';ctx.fillRect(0,0,1280,720)}
- $('stage').dataset.ready=n
+ stage.dataset.ready=String(n);stage.dataset.frame=f.key;stage.dataset.actor=a.id;stage.dataset.group=String(g);stage.dataset.shot=String(shot)
 }
 $('group').onchange=e=>{g=e.target.selectedIndex;index=0;render()}
 function step(d){let len=list(A05[who],g).length;index=(index+d+len)%len;render()}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
 $('compare').onclick=()=>{compare=!compare;render()};$('gray').onclick=()=>{gray=!gray;render()};$('shade').onclick=()=>{shade=!shade;render()}
 document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
-window.onunhandledrejection=()=>{$('status').textContent='素材未能讀取，請完整解壓縮後開啟。'}
+$('reset').onclick=()=>{who=1;g=0;index=0;shot=2;compare=gray=shade=false;cache.clear();render()}
 render()
 </script></html>
+

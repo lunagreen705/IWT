@@ -92,7 +92,7 @@ init python:
     def iwt_fx_primitives(mode, particles, t, traces=()):
         # Geometry is identical to the original effect. No rendered surfaces or
         # engine objects are cached: only small numeric tuples.
-        if mode in ("paper_dust","window_light","trace_echo"):
+        if mode in ("paper_dust","window_light","trace_echo","nora_observe","nora_reciprocal","aurelia_outward","aurelia_inward"):
             return iwt_fx_narrative(mode,particles,t,traces)
         ops = []
         for i, (x0, y0, v) in enumerate(particles):
@@ -136,6 +136,28 @@ init python:
         elif mode=="window_light":
             for i in range(4):
                 line("#d7dfdf",1140+i*22+shift,76+i*13,930+i*24+shift,400+i*10,1+int(i==1))
+        elif mode=="nora_observe":
+            c,d="#e6e4db",shift//2
+            poly(c,[(80+d,166),(80+d,136),(110+d,136)])
+            poly(c,[(1200-d,166),(1200-d,136),(1170-d,136)])
+            poly(c,[(80+d,366),(80+d,396),(110+d,396)])
+            poly(c,[(1200-d,366),(1200-d,396),(1170-d,396)])
+        elif mode=="nora_reciprocal":
+            c,d="#e6e4db",shift
+            poly(c,[(80,232),(132+d,232),(150+d,216)])
+            poly(c,[(212,276),(160-d,276),(142-d,292)])
+            poly(c,[(1068,232),(1120+d,232),(1138+d,216)])
+            poly(c,[(1200,276),(1148-d,276),(1130-d,292)])
+        elif mode=="aurelia_outward":
+            c,d="#ff943e",shift
+            poly(c,[(1100,268),(1144+d,244),(1186+d,204)],2)
+            poly(c,[(1100,272),(1144+d,282),(1186+d,318)],2)
+            dot(c,1098,270,2)
+        elif mode=="aurelia_inward":
+            c,d="#c387ff",shift//2
+            box(c,1114+d,252+d,68-2*d)
+            box(c,1128+d,266+d,40-2*d)
+            dot(c,1148,286,2)
         elif mode=="trace_echo":
             active=set(traces)
             if "vera" in active:
@@ -159,24 +181,24 @@ init python:
 
     def iwt_fx_count(mode,strength,traces=()):
         if strength<=0: return 0
-        if mode=="window_light":return 1
+        if mode in ("window_light","nora_observe","nora_reciprocal","aurelia_outward","aurelia_inward"):return 1
         if mode=="trace_echo":return int(any(a in traces for a in ("vera","mila","laurent","gideon","aurelia")))
         return int({"rain":90,"snow":55,"grain":220,"anomaly":6,"paper_dust":32}.get(mode,0)*strength+.5)
 
     def iwt_fx_alpha(mode,strength):
         return {"rain":.08+.14*strength,"snow":.12+.16*strength,"grain":.07+.10*strength,"anomaly":.06+.13*strength,
-                "paper_dust":.06+.12*strength,"window_light":.035+.085*strength,"trace_echo":.08+.14*strength}.get(mode,0.)
+                "paper_dust":.06+.12*strength,"window_light":.035+.085*strength,"trace_echo":.08+.14*strength, **{m:.04+.08*strength for m in ("nora_observe","nora_reciprocal","aurelia_outward","aurelia_inward")}}.get(mode,0.)
 
     def iwt_fx_tick(mode,t,reduced):
         if reduced:
             return ("static",0)
-        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4}.get(mode)
+        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4,"nora_observe":4,"nora_reciprocal":4,"aurelia_outward":4,"aurelia_inward":4}.get(mode)
         return (mode,int(t*frequency)) if frequency else None
 
     def iwt_fx_delay(mode,t,reduced,count):
         if reduced or not count:
             return None
-        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4}.get(mode)
+        frequency={"grain":8,"anomaly":2,"paper_dust":12,"window_light":4,"trace_echo":4,"nora_observe":4,"nora_reciprocal":4,"aurelia_outward":4,"aurelia_inward":4}.get(mode)
         return max(.001,(int(t*frequency)+1)/float(frequency)-t) if frequency else 1./24
 
     class IwtDirectedFx(renpy.Displayable):

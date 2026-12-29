@@ -21,6 +21,9 @@ init python:
     iwt_cast_sheet = iwt_window_sheet()
 
     def iwt_cast_icon(index):
+        actor=iwt_profiles[index][0]
+        if iwt_character_ready(actor,"base"):
+            return iwt_character_portrait(actor,"base",143)
         if iwt_cast_sheet:
             crop = (636 if index % 2 else 34, 96 + (index // 2) * 230, 120, 192)
             return Transform(iwt_cast_sheet, crop=crop)
@@ -156,5 +159,5 @@ screen iwt_cast():
     textbutton ("主場試演" if voices else "口氣試句") id "cast_mode" style "iwt_small" pos (841,564) action reset + [ToggleScreenVariable("voices")]
     textbutton "重設" style "iwt_small" pos (1026,564) selected False action reset + [SetScreenVariable("traces", ()), SetScreenVariable("voice", "nora")]
     key "game_menu" action ShowMenu("iwt_studies")
-    text ("六窗為試演稿" if iwt_cast_sheet else "以無色窗示意主場色") style "iwt_note" pos (81,662)
+    text ("角色頭像已接入" if all(iwt_character_ready(a[0],"base") for a in iwt_profiles) else ("六窗為試演稿" if iwt_cast_sheet else "以無色窗示意主場色")) style "iwt_note" pos (81,662)
     textbutton "回目錄" style "iwt_small" pos (1041,652) action ShowMenu("iwt_studies")

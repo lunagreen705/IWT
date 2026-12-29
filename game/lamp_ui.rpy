@@ -15,6 +15,24 @@ init python:
         ),
     }
     lamp_expressions = ("平常", "遮掩", "微笑", "疑惑", "不滿", "難過", "驚訝", "沉思")
+    # Preserved eight legacy indices for save/test compatibility.
+    # Only matching A04 intentions are used; unmatched slots use the new base.
+    lamp_roles = {"classmate":"vera", "sister":"mila"}
+    lamp_formal_poses = {
+        "classmate": ("base","scarf","relief","base","base","base","base","base"),
+        "sister": ("base","book","courtesy","base","base","base","base","base"),
+    }
+
+    def lamp_formal_key(key, pose):
+        if 0 <= pose < len(lamp_expressions):
+            return lamp_formal_poses[key][pose]
+        raise IndexError("Invalid IWT expression")
+
+    def lamp_pose_caption(key, pose):
+        result=lamp_expressions[pose]
+        if pose and iwt_character_ready(lamp_roles[key],"base") and lamp_formal_key(key,pose)=="base":
+            result += "（母圖）"
+        return result
 
     def lamp_frame(key, pose):
         if 0 <= pose < len(lamp_expressions):
@@ -27,6 +45,9 @@ init python:
         raise IndexError("Invalid IWT expression")
 
     def lamp_portrait(key, pose):
+        role = lamp_roles[key]
+        if iwt_character_ready(role,"base"):
+            return iwt_character_portrait(role,lamp_formal_key(key,pose))
         source, body, face = lamp_frame(key, pose)
         if not renpy.loadable(source):
             return Null(width=134, height=134)
@@ -34,6 +55,9 @@ init python:
         return Transform(tile, xysize=(134, 134), matrixcolor=SaturationMatrix(0.0))
 
     def lamp_actor(key, pose):
+        role = lamp_roles[key]
+        if iwt_character_ready(role,"base"):
+            return iwt_character_staged(role,lamp_formal_key(key,pose),700 if key=="classmate" else 614)
         source, body, face = lamp_frame(key, pose)
         if not renpy.loadable(source):
             return Null()

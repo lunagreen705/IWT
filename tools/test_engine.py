@@ -15,7 +15,7 @@ from fonts import NAME
 from sheet_fixture import sheet_png
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "archive audio cast catalog expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein trace_art traces".split()
+MODULES = "archive audio cast catalog character_art_data character_art expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein trace_art traces".split()
 
 
 def resources():
@@ -166,7 +166,7 @@ def main():
         controls = root / "controls"
         stage(controls, assets)
         env["RENPY_PATH_TO_SAVES"] = str(root / "controls-saves")
-        add_tests(controls, "cast_tests", "cue_tests", "display_tests", "inquiry_tests", "reader_tests")
+        add_tests(controls, "cast_tests", "cue_tests", "display_tests", "inquiry_tests", "reader_tests", "character_art_tests")
         test(controls)
         previews = mappings(ROOT)[1]
         camera = root / "camera"

@@ -60,7 +60,7 @@ for mode,count in [('rain',90),('snow',55),('grain',220),('anomaly',6)]:
 # All 32 subsets, three strengths and eight time samples incl. long sessions.
 actors=('vera','mila','laurent','gideon','aurelia')
 cases=[]
-for mode in ('paper_dust','window_light','trace_echo'):
+for mode in ('paper_dust','window_light','trace_echo','nora_observe','nora_reciprocal','aurelia_outward','aurelia_inward'):
     sets=[()] if mode!='trace_echo' else [tuple(a for i,a in enumerate(actors) if mask&(1<<i)) for mask in range(32)]
     for traces in sets:
         for strength in (.05,.5,1):
@@ -75,7 +75,7 @@ for (mode,strength,t,reduced,traces),actual in zip(cases,browser):
     expected=[[*row,ns['iwt_fx_alpha'](mode,strength)] for row in prim]
     assert json.loads(json.dumps(expected))==actual,(mode,strength,t,reduced,traces,expected,actual)
     assert all(x[2][1]<460 for x in actual)
-for mode,traces in [('paper_dust',()),('window_light',()),('trace_echo',actors)]:
+for mode,traces in [('paper_dust',()),('window_light',()),('trace_echo',actors),('nora_observe',()),('nora_reciprocal',()),('aurelia_outward',()),('aurelia_inward',())]:
     fx=ns['IwtDirectedFx'](mode,1,traces)
     Renpy.delays.clear();ns['iwt_directed_low_motion']=lambda:False
     a=fx.render(1280,720,0,0);old=fx.last_ops

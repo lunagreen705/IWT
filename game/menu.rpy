@@ -92,6 +92,7 @@ screen iwt_studies():
     textbutton "學院與時段" style "iwt_small" xsize 214 pos (741,118) action ShowMenu("iwt_dispatch")
     textbutton "04-B 排演台" style "iwt_small" xsize 214 pos (969,118) action ShowMenu("iwt_rehearse")
     textbutton "留痕    /    借閱卡背面" style "iwt_option" xsize 442 pos (741,183) action Start("iwt_trace_study")
+    textbutton "角色立繪試看" style "iwt_small" xsize 251 pos (880,493) action ShowMenu("iwt_character_art_study")
     textbutton "六人主場與口氣" style "iwt_small" xsize 251 pos (880, 555) action ShowMenu("iwt_cast")
     use iwt_back
 

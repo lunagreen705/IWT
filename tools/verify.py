@@ -87,6 +87,8 @@ def check_project(base=None):
     check_runtime(check)
     check_traces(check)
     verify_catalog(ROOT)
+    from check_character_art import check_character_art
+    check_character_art(ROOT)
     for doc in [*ROOT.rglob("*.md"), *ROOT.glob("web/*.html")]:
         src = doc.read_text(encoding="utf-8")
         for match in re.findall(r'(?:\]\(|src="|href=")([^)"]+)(?:\)|")', src):

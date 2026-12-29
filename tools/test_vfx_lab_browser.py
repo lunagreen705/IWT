@@ -20,6 +20,17 @@ with TemporaryDirectory() as temp,sync_playwright() as p:
         page.locator('[data-mode='+mode+']').click()
         frame=pixels();assert frame!=off,mode
         page.wait_for_timeout(50);assert pixels()==frame,'static default'
+    authored=('nora_observe','nora_reciprocal','aurelia_outward','aurelia_inward')
+    distinct=set()
+    for mode in authored:
+        page.locator('[data-mode='+mode+']').click()
+        frame=pixels();assert frame!=off and frame not in distinct
+        distinct.add(frame)
+        page.locator('[data-actor][value=vera]').check();assert pixels()==frame
+        page.locator('[data-actor][value=vera]').uncheck();assert pixels()==frame
+        page.locator('#motion').check()
+        page.wait_for_function('x=>document.querySelector("#sample").toDataURL()!==x',arg=frame,timeout=2500)
+        page.locator('#motion').uncheck();assert pixels()==frame
     page.locator('[data-mode=trace_echo]').click()
     assert pixels()==off and '無留痕' in page.locator('#trace-note').inner_text()
     page.locator('[data-actor][value=vera]').check()
@@ -42,4 +53,4 @@ with TemporaryDirectory() as temp,sync_playwright() as p:
     assert not errors,errors
     assert not [x for x in requests if x.startswith(('http:','https:'))]
     b.close()
-print('OK B60 lab: seven real static previews, trace gating, moving/still echo, PNG export, mobile width, no network.')
+print('OK B60 lab: eleven real static previews, trace gating, moving/still echo, PNG export, mobile width, no network.')

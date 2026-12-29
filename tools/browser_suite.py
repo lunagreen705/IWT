@@ -16,13 +16,13 @@ def main():
     for test in all_tests:
         args=[sys.executable,str(test)]
         if test.stem=='test_glass_browser':args+=['--card',str(a.source/'game/art/ink/clear-window.png')]
-        if test.stem=='test_approved_profiles_browser':args+=['--source',str(a.source)]
+        if test.stem in ('test_approved_profiles_browser','test_a05_browser'):args+=['--source',str(a.source)]
         print(f'▶ {test.stem}',flush=True);t=time.perf_counter()
         try:
-            result=subprocess.run(args,cwd=ROOT,env=dict(os.environ),capture_output=True,text=True,encoding='utf8',errors='replace',timeout=180)
+            result=subprocess.run(args,cwd=ROOT,env=dict(os.environ),capture_output=True,text=True,encoding='utf8',errors='replace',timeout=300 if test.stem=='test_a05_browser' else 180)
             output=(result.stdout+'\n'+result.stderr).strip();ok=result.returncode==0;code=result.returncode
         except subprocess.TimeoutExpired as e:
-            output='Timed out after 180s';ok=False;code=-1
+            output='Timed out';ok=False;code=-1
         seconds=round(time.perf_counter()-t,2)
         results.append({'name':test.stem,'passed':ok,'seconds':seconds,'returncode':code})
         print('\n'.join(output.splitlines()[-30:]),flush=True)
