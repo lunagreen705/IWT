@@ -12,7 +12,7 @@ import sys
 import tempfile
 import zipfile
 import zlib
-from part1_offline import ROOT, REPORT_NAME, validate_zip_names, validate_output, digest, stable_play_saves
+from part1_offline import ROOT, REPORT_NAME, validate_zip_names, validate_output, digest, stable_play_saves, validate_build_info
 from test_engine import MODULES
 from build_catalog import ATLAS
 from fonts import NAME
@@ -63,7 +63,7 @@ files={x:hashlib.sha256((out/x).read_bytes()).hexdigest() for x in ('writing/par
 ''')
     for mod in MODULES:
         write(root, 'game/' + mod + '.rpy', '# fixture script\n')
-    write(root, 'game/script.rpy', 'define config.save_directory = "IWT-Archive-08"\n')
+    write(root, 'game/script.rpy', 'define config.name = "Fixture IWT"\ndefine config.version = "fixture-study"\ndefine config.save_directory = "IWT-Archive-08"\n')
     write(root, 'game/fonts/' + NAME, 'synthetic fixture font, not a real font')
     write(root, 'game/fonts/Noto-OFL.txt', 'synthetic test-only license marker')
     write(root, 'vendor/noto/subset.sha256', digest(root / 'game/fonts' / NAME) + '\n')
@@ -80,7 +80,7 @@ files={x:hashlib.sha256((out/x).read_bytes()).hexdigest() for x in ('writing/par
     subprocess.run([sys.executable, str(root / 'tools/build_catalog.py')], cwd=root, env=env, check=True, capture_output=True)
 
 
-FAKE_SDK = '''import os, pathlib, sys, zipfile
+FAKE_SDK = '''import os, pathlib, sys, zipfile, json, time
 from pathlib import Path
 fault=os.environ.get('IWT_FIXTURE_FAULT','')
 args=sys.argv[1:]; cwd=Path.cwd(); project=Path(args[0]).resolve()
@@ -102,6 +102,11 @@ if len(args)>1 and args[1]=='distribute':
         z.writestr(root+'IWT.exe',b'fake Windows launcher')
         z.write(Path(__file__),root+'lib/py3-linux-x86_64/IWT')
         z.writestr(root+'renpy/LICENSE.txt',b'fixture runtime license')
+        metadata={'info':{},'time':time.time(),'name':'Fixture IWT','version':'fixture-study'}
+        if fault=='bad-build-info': metadata['info']={'developer':'/private/author path'}
+        if fault=='wrong-build-name': metadata['name']='not the staged project'
+        z.writestr(root+'game/cache/build_info.json',json.dumps(metadata))
+        if fault=='private-cache-json': z.writestr(root+'game/cache/private.JSON','{"private":"not for distribution"}')
         if fault=='extra-candidate': z.writestr(root+'game/art/backdrops/candidate.png',b'candidate')
         if fault=='unsafe': z.writestr(root+'../unsafe.txt',b'unsafe')
     if fault=='tamper':
@@ -172,9 +177,42 @@ def assert_reject_archive(path, names):
     raise AssertionError('accepted unsafe archive paths ' + repr(names))
 
 
+def metadata_schema_regression(top):
+    # Real schema validator; fixture names bind to the staged project's literal values.
+    import time
+    expected = {"name":"Fixture IWT","version":"fixture-study"}
+    good = dict(expected, info={}, time=time.time())
+    malicious = [
+        json.dumps(dict(good, info={"host": "private name"})),
+        json.dumps(dict(good, path="/private/author")),
+        json.dumps(dict(good, name="wrong name")),
+        json.dumps(dict(good, version="wrong version")),
+        json.dumps(dict(good, time=True)),
+        json.dumps(dict(good, time=float("nan"))),
+        json.dumps(dict(good, time=-1)),
+        json.dumps(dict(good, time=10**400)),
+        json.dumps(good)[:-1] + ',"name":"Fixture IWT"}',
+        " " * 4097,
+    ]
+    for i, payload in enumerate([json.dumps(good), *malicious]):
+        archive = top / ("metadata-schema-%d.zip" % i)
+        with zipfile.ZipFile(archive, "w") as zf:
+            zf.writestr("root/game/cache/build_info.json", payload)
+        with zipfile.ZipFile(archive) as zf:
+            entry, = zf.infolist()
+            try:
+                validate_build_info(zf, entry, expected)
+            except ValueError:
+                if i == 0: raise
+            else:
+                assert i == 0, "unsafe vendor metadata accepted: case " + str(i)
+
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix='iwt-launcher-regression-') as td:
         top = Path(td).resolve(); root = top / 'IWT 倉庫'; fixture(root)
+        metadata_schema_regression(top)
         init = fingerprint(root)
         valid = launch(root, top / 'pre', 'preflight')
         assert valid['status']=='passed' and not valid['formal_release_approved']
@@ -233,8 +271,9 @@ def main():
             assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','performance_w17','binary_ui_rc','binary_performance_w17','unchanged'))
             archive=top/'build'/built['artifact']['file'];assert digest(archive)==built['artifact']['sha256']
             with zipfile.ZipFile(archive) as z:
+                assert any(x.endswith('/game/cache/build_info.json') for x in z.namelist())
                 assert not any('candidate' in x or 'part1_tests' in x or x.endswith('.rpy') for x in z.namelist())
-            for fault in ('missing-pass','extra-candidate','unsafe','tamper','mutate-source'):
+            for fault in ('missing-pass','extra-candidate','unsafe','tamper','mutate-source','bad-build-info','wrong-build-name','private-cache-json'):
                 report=launch(root,top/fault,'build',sdk=sdk,fault=fault,expect=1)
                 assert report['status']=='failed' and not list((top/fault).glob('*.zip')) and not report.get('artifact')
                 if fault=='mutate-source': write(root,'writing/part1-source.json',json.dumps({'fixture_only':True}))

@@ -1,5 +1,6 @@
 """IWT First Part: offline trusted-checkout lint, local play, A/B QA and private PC build."""
 import argparse
+import ast
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -205,6 +206,55 @@ def validate_zip_names(zf):
     return files
 
 
+BUILD_INFO_PATH = 'game/cache/build_info.json'
+
+
+def expected_build_info(root=ROOT):
+    """Trusted project's two explicit literals, not imported arbitrary build metadata."""
+    script = no_links(root, 'game/script.rpy').read_text(encoding='utf-8')
+    values = {}
+    for key in ('name', 'version'):
+        rows = re.findall(r'^define config\.' + key + r'\s*=\s*(.+)$', script, flags=re.M)
+        if len(rows) != 1:
+            raise ValueError('缺少唯一的 build_info 來源 literal：' + key)
+        try:
+            value = ast.literal_eval(rows[0])
+        except (ValueError, SyntaxError) as exc:
+            raise ValueError('build_info 來源必須是明示字串：' + key) from exc
+        if not isinstance(value, str) or not value or len(value) > 200 or any(ord(c) < 32 for c in value):
+            raise ValueError('build_info 來源名稱或版號無效：' + key)
+        values[key] = value
+    return values
+
+
+def validate_build_info(zf, entry, expected=None):
+    """Ren'Py writes this exact four-field metadata file after file classification.
+    No application-defined build.info, unknown keys, paths or arbitrary payloads.
+    """
+    if entry.file_size > 4096:
+        raise ValueError('Ren’Py build_info 超過 4 KiB。')
+    def unique(items):
+        data = {}
+        for key, value in items:
+            if key in data:
+                raise ValueError('Ren’Py build_info 包含重複欄位。')
+            data[key] = value
+        return data
+    def no_constant(value):
+        raise ValueError('Ren’Py build_info 數值無效：' + value)
+    try:
+        data = json.loads(zf.read(entry).decode('utf-8'), object_pairs_hook=unique, parse_constant=no_constant)
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError('Ren’Py build_info 無效。') from exc
+    expected = expected_build_info() if expected is None else expected
+    if (not isinstance(data, dict) or set(data) != {'info', 'time', 'name', 'version'}
+            or not isinstance(data['info'], dict) or data['info']
+            or data['name'] != expected['name'] or data['version'] != expected['version']
+            or type(data['time']) not in (int, float)
+            or not 946684800 <= data['time'] <= datetime.now(timezone.utc).timestamp() + 86400):
+        raise ValueError('Ren’Py build_info 僅允許空 info、受信任名稱／版號及合理建置時間。')
+
+
 def audit_package(archive, expected_assets):
     with zipfile.ZipFile(archive) as zf:
         files = validate_zip_names(zf)
@@ -213,7 +263,9 @@ def audit_package(archive, expected_assets):
             parts = rel.casefold().split('/')
             if parts[0] in {'tests', 'saves', '.git', '.aws', '.codex', 'local', 'writing', 'docs', 'tools', 'vendor', 'art', 'web'} or (parts[0] == 'game' and any(x in {'tests', 'saves', 'backdrops', '.git', '.aws', '.codex', 'local', 'writing', 'docs', 'tools', 'vendor'} for x in parts[1:])):
                 raise ValueError('封包夾帶內部資料：' + rel)
-            if rel.startswith('game/') and (rel.endswith(('.rpy', '.save', '.json', '.psd')) or 'fixture' in parts[-1]):
+            if rel == BUILD_INFO_PATH:
+                validate_build_info(zf, files[rel])
+            elif parts[0] == 'game' and (parts[-1].endswith(('.rpy', '.save', '.json', '.psd')) or 'fixture' in parts[-1]):
                 raise ValueError('封包夾帶開發或存檔資料：' + rel)
         # Existing canonical package allowlist checks both launchers, every .rpyc, font and assets.
         check_package(archive, set(expected_assets))
@@ -364,7 +416,7 @@ class Workflow:
 
     @staticmethod
     def env(saves, headless=False):
-        e = dict(os.environ, RENPY_PATH_TO_SAVES=str(saves), PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
+        e = dict(os.environ, RENPY_PATH_TO_SAVES=str(saves), PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1', RENPY_TEST_VC_REVISION='')
         # Keep QA isolated regardless of user environment. For actual play, do not force offscreen.
         if headless and os.name != 'nt' and not (e.get('DISPLAY') or e.get('WAYLAND_DISPLAY')):
             e.setdefault('SDL_VIDEO_DRIVER', 'offscreen')

@@ -38,7 +38,9 @@ def main():
             page.locator("#rows article button").click()
             expect(page.locator("#preview img")).to_have_js_property("naturalWidth",1)
             page.locator("#folder").set_input_files(str(root))
-            expect(page.locator("#folder-status")).to_contain_text("1 / 1")
+            asset_count = page.evaluate("window.IWT_PART1_CUES.assets.length")
+            assert asset_count >= 1
+            expect(page.locator("#folder-status")).to_contain_text(f"選定資料夾內 1 / {asset_count} 核准素材實檔存在")
             with page.expect_download() as d:
                 page.click("#export")
             exported=Path(d.value.path()).read_text(encoding="utf8")
