@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+from hashlib import sha256
 from build_part1 import SOURCE, TARGET, render, menu_parts, VIEW, quote, ACTORS, cue_inventory, CUES
 
 ROOT = SOURCE.parents[1]
@@ -30,10 +31,25 @@ for c in chapters:
         if b["kind"]=="direction":
             for line in text.splitlines():
                 assert "# 原演出備忘｜"+line in script
+        elif c is chapters[0]:
+            continue # archived 0.11 prose; explicit director-selected 0.10 overlay is checked below
         elif b["kind"]=="dialogue":
             expected[quote("「"+text.split("「",1)[1])] += 1
         elif b["kind"]!="menu":
             expected[quote(text)] += 1
+# Exact source from the updated A-group DOS 0.10 archive; this digest pins
+# all 72 visible pages, including punctuation, terminal prompts and original typo.
+dos010=json.loads((ROOT / "writing/dos-010-opening.json").read_text(encoding="utf-8"))
+old=dos010["pages"]
+assert len(old)==72 and all(isinstance(x,str) and x for x in old)
+assert sha256(json.dumps(old,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()=="bf2d3bcdfeeffa8ebb1f2307f8c61179dfc923583cb603dee50ee340f9029ce1"
+legacy=script.split("label iwt_p1_prologue_terminal_04b:\n",1)[1].split("\nlabel iwt_p1_",1)[0]
+page_rows=re.split(r"^    \$ iwt_part1_opening_page = ([1-9]\d*)\n",legacy,flags=re.M)
+pares=list(zip(page_rows[1::2],page_rows[2::2]))
+assert [(int(n),len(re.findall(r"^    iwt_p1_\w+ (.+)$",body,re.M))) for n,body in pares] == [(i,1) for i in range(1,73)]
+rendered=[json.loads(re.search(r"^    iwt_p1_\w+ (.+)$",body,re.M).group(1)) for n,body in pares]
+assert rendered==[json.loads(quote(t)) for t in old],"DOS 010 exact-page renderer disagrees with current approved source"
+for text in old: expected[quote(text)]+=1
 actual = Counter(re.findall(r"^    iwt_p1_\w+ (.+)$",script,re.M))
 assert not (expected-actual), expected-actual
 assert len(chapters) == 14
@@ -75,13 +91,12 @@ assert end.index('$ iwt_part1_view = "01 埃斯特・魏斯"') < end.index('$ iw
 assert "因本年度外部評核期程調整" in end
 # No source-authored audio/image loads or unapproved paths executed.
 assert not re.search(r"^\s*(?:play|show|hide|stop) ",script,re.M)
-print("Part1: 14 chapters, 610 blocks, 9 menus, 18 flags, 512 static routes, viewpoint and safe media fallback OK")
+print("Part1: exact 72 DOS 010 pages, unchanged 14-section source / 610 blocks, 9 menus, 18 flags, 512 static routes and safe media fallback OK")
 
 
 # Independent save namespace: a text change or bound cue cannot consume an
 # earlier native save. The revision is an exact generated script fingerprint.
 from copy import deepcopy
-from hashlib import sha256
 revision_line = next(line for line in script.splitlines() if line.startswith("define iwt_part1_save_revision = "))
 revision = json.loads(revision_line.split(" = ",1)[1])
 payload = script.replace(revision_line + "\n", "", 1)
@@ -89,7 +104,7 @@ assert revision == sha256(payload.encode("utf-8")).hexdigest()
 assert 'iwt_begin("part1")' in script and 'iwt_begin("demo")' not in script
 assert script.count('$ save_name = "第一部 ／ ')==14
 edited=deepcopy(source)
-next(b for c in edited["chapters"] for b in c["blocks"] if b["kind"]=="narration")["text"] += "（測試修訂）"
+next(b for c in edited["chapters"][1:] for b in c["blocks"] if b["kind"]=="narration")["text"] += "（測試修訂）"
 changed=render(edited,compiled)
 assert next(line for line in changed.splitlines() if line.startswith("define iwt_part1_save_revision = ")) != revision_line
 assert next(line for line in render(json.loads(json.dumps(source,ensure_ascii=False)),compiled).splitlines() if line.startswith("define iwt_part1_save_revision = ")) == revision_line

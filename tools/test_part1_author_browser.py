@@ -25,11 +25,22 @@ def main():
         assert page.locator(".chap").count()==15
         assert page.locator("#chapter-title").inner_text()=="中央教務終端 04-B"
         assert not page.locator(".block[data-kind=direction]:visible").count()
-        page.locator("#show-cues").check()
-        assert page.locator(".block[data-kind=direction]:visible textarea[readonly]").count()>10
-        page.locator("#show-cues").uncheck()
+        active=author.active_opening()
+        if active:
+            assert page.locator("#show-cues").is_disabled() and page.locator("#add").is_disabled()
+            assert page.locator(".block textarea[readonly]").count()==72
+            assert page.locator(".block textarea").evaluate_all("xs=>xs.map(x=>x.value)")==active["pages"]
+            assert "0.10" in page.locator("#pov").inner_text()
+            page.locator("#start-preview").click()
+            assert page.locator("#pos").inner_text()=="1 / 72"
+            page.locator("#next-page").click()
+            assert page.locator("#reading").inner_text()==active["pages"][1]
+        else:
+            page.locator("#show-cues").check()
+            assert page.locator(".block[data-kind=direction]:visible textarea[readonly]").count()>10
+            page.locator("#show-cues").uncheck()
         page.locator("#search").fill("銅質膠囊")
-        assert page.locator(".block:visible").count()==2
+        assert page.locator(".block:visible").count()==(sum("銅質膠囊" in p for p in active["pages"]) if active else 2)
         page.locator("#search").clear()
         # All authored menus expose both choices and path responses. Nothing changes flags.
         source=author.loads(author.SOURCE.read_text(encoding="utf8"))
@@ -81,6 +92,7 @@ def main():
             page.locator("#export").click()
         txt=temp/"稿件.txt";dl.value.save_as(txt)
         assert "【驗收修訂】" in txt.read_text(encoding="utf8")
+        if active: assert "\n\n".join(active["pages"]) in txt.read_text(encoding="utf8")
         # Opening saved HTML and importing JSON into a fresh original both work.
         p2=browser.new_context().new_page();p2.on("dialog",lambda d:d.accept())
         p2.goto(html.as_uri());p2.locator(".chap").nth(1).click()

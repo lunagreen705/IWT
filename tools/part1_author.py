@@ -133,6 +133,16 @@ def check_text(text, kind, where):
             raise ValueError(where + "：對話需已知角色名、空格及全形引號")
 
 
+def active_opening():
+    # The director chose the historic 72-page opening. It is a separate,
+    # verified presentation source, not a silent replacement of the Word file.
+    path = ROOT / "writing/dos-010-opening.json"
+    if not path.is_file():
+        return None
+    from dos_010 import load_opening
+    return load_opening(ROOT)
+
+
 def validate_revision(base, revised):
     if not isinstance(revised, dict) or set(revised) != set(base):
         raise ValueError("不是 IWT 第一部修訂稿")
@@ -143,6 +153,8 @@ def validate_revision(base, revised):
         raise ValueError("修訂識別不合法")
     if not isinstance(revised["chapters"], list) or len(revised["chapters"]) != 14:
         raise ValueError("必須保留序章及十三章")
+    if active_opening() is not None and revised["chapters"][0] != base["chapters"][0]:
+        raise ValueError("序章已切換至核准的 DOS 0.10 原文；舊序章修訂仍可保存在舊工作台，但不能當作現行原稿生成。")
     for old, new in zip(base["chapters"], revised["chapters"]):
         if not isinstance(new, dict) or set(new) != set(old) or any(new[k] != old[k] for k in ("id", "heading", "title", "view")):
             raise ValueError("章節識別、順序、標題、視角不可更動：" + old["id"])
@@ -150,8 +162,8 @@ def validate_revision(base, revised):
             raise ValueError("演出備忘、選項旗標或順序已改動：" + old["id"])
     # The generator is authoritative for source grammar; rendering once also catches
     # malformed dialogue/menu before any output directory is touched.
-    script = render(revised)
-    cues = cue_inventory(revised)
+    script = render(revised, opening=active_opening())
+    cues = cue_inventory(revised, opening=active_opening())
     return script, cues
 
 
@@ -204,8 +216,8 @@ def prepare_revision(input_path, output_path):
         from part1_bindings import reference, read_mapping, validate
         ref = reference(revised, root=ROOT)
         compiled = validate(read_mapping(mapping), ref, root=ROOT, verify_files=True)
-        script = render(revised, bindings=compiled)
-        cues = cue_inventory(revised, bindings=compiled)
+        script = render(revised, bindings=compiled, opening=active_opening())
+        cues = cue_inventory(revised, bindings=compiled, opening=active_opening())
         binding_info = {"installed": True, "sha256": digest(mapping.read_bytes())}
     source_bytes = json_bytes(revised)
     report = revision_manifest(base, revised, script, cues, source_bytes, binding_info)
@@ -231,9 +243,12 @@ def build_html(source=None):
     # Script content cannot close its own HTML script tag.
     payload = json.dumps(source, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    opening = active_opening()
+    overlay = json.dumps(opening, ensure_ascii=False, separators=(",", ":"))
+    overlay = overlay.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     shell = SHELL.read_text(encoding="utf-8")
-    assert shell.count("__DATA__") == 1 and shell.count("__APP__") == 1
-    return shell.replace("__DATA__", payload).replace("__APP__", APP.read_text(encoding="utf-8")).encode("utf-8")
+    assert shell.count("__DATA__") == 1 and shell.count("__APP__") == 1 and shell.count("__DOS_OPENING__") == 1
+    return shell.replace("__DATA__", payload).replace("__DOS_OPENING__", overlay).replace("__APP__", APP.read_text(encoding="utf-8")).encode("utf-8")
 
 
 def main(argv=None):

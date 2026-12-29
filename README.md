@@ -10,26 +10,26 @@
 
 埃斯特・魏斯在國立高等工業預科學院的 04-B 終端敲進三個禁用字元。距離鎖門還有十分鐘，她朝舊校舍的燈光迎了過去。
 
-[V6 故事設定（含劇透）](docs/narrative-v6.md) · [新版序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
+[V6 故事設定（含劇透）](docs/narrative-v6.md) · [正式第一部 DOS 0.10 序章](writing/dos-010-opening.json) · [保留的 0.11 序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
 ## 目前版本
 
-**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），本輪有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
+**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與三個明示文字 VFX；有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
 | 已有內容 | 待完成 |
 | --- | --- |
 | 第一部 Narrow Islands：14 章、9 組 A/B 選項與旗標、切換視角、全篇文字及6次原稿明示基礎立繪排演 | 依總監核准逐場接入正式 CG、音效、VFX；獨立存讀及本機製作工具已實作，原生驗收見交接；[試讀說明](docs/part1-reading.md) |
-| 12/29 19:07 作者新版 04-B 序章，72 閱讀頁、六音畫事件、八鏡獨立試看及 PROLOGUE END 扉頁 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
+| 正式第一部：0.10 版 04-B（72 頁），無色窗扉頁；0.11 原型序章另保留，勿混用 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
 | 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
 | B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
 | B63：七組共用 VFX＋四種角色變體，皆程式化 | 依總監指定正式場次安排效果 |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單現有 **419 項**：已完成 83、待審 332、需修正 2、尚未製作 2。實際引擎使用 55 項，另有網頁 1、參考 329、待接入 34。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
+素材清單現有 **461 項**：已完成 109、待審 348、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
-最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52536744486) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52536770312) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52536763534)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
+上一私人候選的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52559081730)、[瀏覽器 33/33](https://github.com/lunagreen705/IWT/actions/runs/52559084508)、[完整雙平台桌面](https://github.com/lunagreen705/IWT/actions/runs/52564456869)與[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409)均通過。DOS 0.10 同步另行驗收，進度以 [HANDOFF](HANDOFF.md) 為準。
 
 ## 快速開始
 
@@ -37,13 +37,14 @@
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
 - **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
-- **私人試玩版**：[Windows](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18150953838) · [Linux](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18151736664)（截至 2027-01-05 晚間有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
+- **上一私人候選（DOS 同步前）**：[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409/artifacts/18160497700)（截至 2027-01-06 00:10 台北有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
 
 | 操作／入口 | 用途 |
 | --- | --- |
-| 新遊戲 | 04-B → 第一章扉頁 → 獨立玩法試段 |
+| 第一部試讀 / Narrow Islands | 正式第一部：DOS 0.10 開場 → 第 1–13 章 |
+| 新遊戲 | 保留既有 0.11 原型：04-B → 第一章扉頁 → 獨立玩法試段 |
 | 獨立試演 | 開場、八鏡、角色立繪、六人主場、留痕、圖紙等 |
-| 點擊／空白、L、A、Tab、H | 前進、閱讀紀錄、自動、快轉、隱藏介面 |
+| 點擊／空白、L、A、Tab、H、M | 補完／前進、閱讀紀錄、自動、快轉、隱藏介面、靜音；選項 A/B 或 1/2 |
 | PageUp、Esc、F5、F9 | 回退、暫停、快速存讀 |
 
 12/29 23:37 總監拍板：正式 W-17 以第一部第 5 章的舊圖多出一扇窗為準，現行圖沒有該格；舊試段同為原圖獨有窗，但正式圖紙、座標與演出須獨立審核，不直接套用原型互動。

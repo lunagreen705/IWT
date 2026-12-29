@@ -32,13 +32,13 @@ STEP_NAMES = {
     'source': '核對作者原稿與生成稿', 'revision': '驗證作者修訂稿並產生隔離劇本', 'catalog': '核准資產、字型與程式白名單',
     'stage': '隔離複製與檔案雜湊', 'lint': 'Ren’Py Lint', 'play': '本機遊玩啟動與退出',
     'route_a': '全選 A 原生路線', 'route_b': '全選 B 原生路線',
-    'ui_rc': '第一部候選版 UI 實機', 'performance_w17': 'W-17 成對圖紙實機',
+    'ui_rc': '第一部候選版 UI 實機', 'dos_vfx': 'DOS 0.10 舊序章／文字演出實機', 'performance_w17': 'W-17 成對圖紙實機',
     'save_route': '第一部獨立存讀／回退', 'reopen_route': '第一部跨程序讀回',
     'package': '私人跨平台 PC ZIP', 'package_audit': '封包安全及資產雜湊',
     'binary_lint': '解壓版原生 Lint', 'binary_route_a': '解壓版全選 A 原生路線',
     'binary_route_b': '解壓版全選 B 原生路線', 'binary_save_route': '解壓版獨立存讀／回退',
     'binary_reopen_route': '解壓版跨程序讀回', 'binary_ui_rc': '解壓版 UI 實機',
-    'binary_performance_w17': '解壓版 W-17 成對圖紙實機', 'unchanged': '來源未變更',
+    'binary_performance_w17': '解壓版 W-17 成對圖紙實機', 'binary_dos_vfx': '解壓版 DOS 0.10 文字演出實機', 'unchanged': '來源未變更',
 }
 
 
@@ -131,7 +131,9 @@ def source_inputs(revision=False):
             'vendor/noto/subset.sha256', 'tools/part1_offline.py', 'tools/local_launcher.py', 'tools/fonts.py',
             'tools/build_opening.py', 'tools/check_runtime.py', 'tools/sheet_fixture.py'}
     # Installed cue mapping is optional, but all participating files are part of the source snapshot.
-    for rel in ('writing/part1-bindings.json', 'tools/part1_bindings.py'):
+    for rel in ('writing/part1-bindings.json', 'tools/part1_bindings.py',
+                'writing/dos-010-opening.json', 'tools/dos_010.py',
+                'docs/dos-010-source-manifest.json', 'tools/verify_dos010_reference.py'):
         if (ROOT / rel).exists():
             rels.add(rel)
     if revision:
@@ -381,6 +383,8 @@ class Workflow:
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', PYTHONUTF8='1')
         self.process('generated-source', [sys.executable, ROOT / 'tools/build_part1.py', '--check'], ROOT, env)
         self.process('static-routes', [sys.executable, ROOT / 'tools/test_part1.py'], ROOT, env)
+        if (ROOT / 'tools/verify_dos010_reference.py').is_file():
+            self.process('dos010-source', [sys.executable, ROOT / 'tools/verify_dos010_reference.py'], ROOT, env)
 
     def files(self):
         assets = resources()  # Current catalog matches and all engine rows approved.
@@ -430,8 +434,8 @@ class Workflow:
         self.step(key, lambda: self.process(key, [binary, *args], cwd, env, timeout=timeout,
                                            test=test, engine_project=project))
         # Keep actual QA screenshots outside the shipped game, with exact hashes.
-        if key in ('ui_rc', 'performance_w17', 'binary_ui_rc', 'binary_performance_w17'):
-            prefix = 'part1_rc_' if key.endswith('ui_rc') else 'part1_w17_'
+        if key in ('ui_rc', 'dos_vfx', 'performance_w17', 'binary_ui_rc', 'binary_dos_vfx', 'binary_performance_w17'):
+            prefix = 'part1_rc_' if key.endswith('ui_rc') else 'part1_dos_' if key.endswith('dos_vfx') else 'part1_w17_'
             files = sorted((project / 'tests/screenshots').glob(prefix + '*.png'))
             if files:
                 dest = self.out / 'screenshots' / key
@@ -493,7 +497,7 @@ class Workflow:
                     # Dedicated test file added AFTER package, never enters delivered artifact.
                     shutil.copyfile(ROOT / 'tools/part1_tests.rpy', project / 'game/part1_tests.rpy')
                     shutil.copyfile(ROOT / 'tools/part1_performance_tests.rpy', project / 'game/part1_performance_tests.rpy')
-                    for case in ('ui_rc', 'performance_w17'):
+                    for case in ('ui_rc', 'dos_vfx', 'performance_w17'):
                         self.native(case, exe, [project, 'test', 'iwt_part1_' + case, '--nopersist', '--report-detailed'], work,
                                     project, self.env(work / (case + '-saves'), headless=True), test=True)
                     for letter in ['a', 'b']:
@@ -509,7 +513,7 @@ class Workflow:
                         self.native('binary_lint', binary, ['.', 'lint', '--error-code'], desktop, desktop, qaenv)
                         shutil.copyfile(ROOT / 'tools/part1_tests.rpy', desktop / 'game/part1_tests.rpy')
                         shutil.copyfile(ROOT / 'tools/part1_performance_tests.rpy', desktop / 'game/part1_performance_tests.rpy')
-                        for case in ('ui_rc', 'performance_w17'):
+                        for case in ('ui_rc', 'dos_vfx', 'performance_w17'):
                             self.native('binary_' + case, binary, ['.', 'test', 'iwt_part1_' + case, '--nopersist', '--report-detailed'], desktop,
                                         desktop, self.env(work / ('binary-' + case + '-saves'), headless=True), test=True)
                         for letter in ['a', 'b']:

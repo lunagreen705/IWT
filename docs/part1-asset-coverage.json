@@ -20,7 +20,7 @@
       "branch": "",
       "text": "【畫面｜黑白 DOS 終端機】",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第1頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -34,7 +34,7 @@
       "branch": "",
       "text": "（純黑畫面。單色游標在左上角規律閃爍，伴隨陰極射線管的微弱電流聲。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第1頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -48,7 +48,7 @@
       "branch": "",
       "text": "scene bg_dos_terminal_black with fade",
       "kind": "background",
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底／無色 DOS 游標",
+      "runtime_status": "已接入明示場景轉場／無色 DOS 游標；DOS 0.10 第1頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -62,7 +62,7 @@
       "branch": "",
       "text": "play ambient \"audio/crt_hum.ogg\" fadein 1.5",
       "kind": "ambient",
-      "runtime_status": "已接入核准素材｜amb_crt；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜amb_crt；原轉場／同步效果待審；DOS 0.10 第1頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -91,7 +91,7 @@
       "branch": "",
       "text": "（鍵盤敲擊聲嘎然停下。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第1頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -105,7 +105,7 @@
       "branch": "",
       "text": "play sound \"audio/mech_key_stop.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_keys；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_keys；原轉場／同步效果待審；DOS 0.10 第1頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -134,7 +134,7 @@
       "branch": "",
       "text": "（短促的蜂鳴警報聲；輕微畫面震動。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第8頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -148,7 +148,7 @@
       "branch": "",
       "text": "play sound \"audio/dos_error_beep.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_error09；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_error09；原轉場／同步效果待審；DOS 0.10 第8頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -177,7 +177,7 @@
       "branch": "",
       "text": "with vpunch",
       "kind": null,
-      "runtime_status": "已接入原稿輕微震動；減少動態時不震動",
+      "runtime_status": "0.11 震動備忘保留；0.10 不執行；DOS 0.10 第8頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -191,7 +191,7 @@
       "branch": "",
       "text": "【畫面｜暗沉寫實的歐陸工業學院】",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第20頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -205,7 +205,7 @@
       "branch": "",
       "text": "（螢幕熄滅，玻璃面短暫映出模糊輪廓。鏡頭拉開，切入黃昏後的舊終端機室與高聳石造長廊。低飽和灰藍與鐵鏽色的建築裡，暖黃檯燈照亮桌面一角；窗外鍋爐煙囪緩緩吐出白霧，頭頂的氣送筒傳來沉悶撞擊聲。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第20頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -219,7 +219,7 @@
       "branch": "",
       "text": "play sound \"audio/crt_power_off.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_crt_power_off；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_crt_power_off；原轉場／同步效果待審；DOS 0.10 第20頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -248,7 +248,7 @@
       "branch": "",
       "text": "scene bg_old_wing_corridor_dusk with dissolve",
       "kind": "background",
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場；缺件仍暗底；DOS 0.10 第20頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -291,7 +291,7 @@
       "branch": "",
       "text": "show esther_key at mirror_ghost_left",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第20頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -305,7 +305,7 @@
       "branch": "",
       "text": "play ambient \"audio/boiler_low_rumble.ogg\" fadein 2.0",
       "kind": "ambient",
-      "runtime_status": "已接入核准素材｜amb_boiler；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜amb_boiler；原轉場／同步效果待審；DOS 0.10 第20頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -334,7 +334,7 @@
       "branch": "",
       "text": "【畫面｜舊校舍長廊行進】",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第38頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -348,7 +348,7 @@
       "branch": "",
       "text": "（鏡頭緩慢推進，經過半掩的舊書庫木門、堆滿廢棄講義的轉角長椅與老舊壁燈。遠處傳來零碎的翻頁聲。）",
       "kind": null,
-      "runtime_status": "明示慢推；須下一原稿背景已有核准綁定，缺件暗底",
+      "runtime_status": "明示慢推；須下一原稿背景已有核准綁定，缺件暗底；DOS 0.10 第38頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -362,7 +362,7 @@
       "branch": "",
       "text": "scene bg_old_wing_archive_hall with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_wing_archive_hall；已接入明示場景轉場；缺件仍暗底／明示慢推",
+      "runtime_status": "已接入核准素材｜bg_old_wing_archive_hall；已接入明示場景轉場／明示慢推；DOS 0.10 第38頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -391,7 +391,7 @@
       "branch": "",
       "text": "play sound \"audio/distant_page_turn.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_distant_page_turn；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_distant_page_turn；原轉場／同步效果待審；DOS 0.10 第38頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -420,7 +420,7 @@
       "branch": "",
       "text": "【畫面｜哥德式彩繪玻璃（首次極克制顯影）】",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第54頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -434,7 +434,7 @@
       "branch": "",
       "text": "（主角停在舊翼長廊盡頭的高大拱窗前。鍋爐轟鳴與遠處雜音驟然抽空，只剩清脆的一聲玻璃輕響。寫實石牆淡入深黑，畫面轉為莊嚴對稱的哥德式彩繪玻璃構圖，細密的黑色鉛條勾勒出繁複的聖像紋飾，所有窗格內部卻是一片純粹的透明無色。清冷的暮光毫無阻礙地穿過空窗，落在大廳石地上。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第54頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -448,7 +448,7 @@
       "branch": "",
       "text": "stop ambient fadeout 0.6",
       "kind": null,
-      "runtime_status": "已接入聲道停止；音檔仍須各自核准綁定",
+      "runtime_status": "已接入聲道停止；音檔仍須各自核准綁定；DOS 0.10 第54頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -462,7 +462,7 @@
       "branch": "",
       "text": "play sound \"audio/glass_chime_clear.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_glass；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_glass；原轉場／同步效果待審；DOS 0.10 第54頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -491,7 +491,7 @@
       "branch": "",
       "text": "scene bg_gothic_clear_window with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_gothic_clear_window；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_gothic_clear_window；已接入明示場景轉場；DOS 0.10 第54頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -520,7 +520,7 @@
       "branch": "",
       "text": "【畫面｜回到現實長廊】",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第68頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -534,7 +534,7 @@
       "branch": "",
       "text": "（遠處傳來宿舍熄燈前十分鐘的預備鐘聲。頭頂氣送筒咚地落下一枚銅質膠囊，滾到埃斯特的靴尖旁。鍋爐的低鳴與灰冷空氣湧回耳邊，拱窗恢復成普通的蒙塵玻璃。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第68頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -548,7 +548,7 @@
       "branch": "",
       "text": "play sound \"audio/curfew_bell_distant.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_bell；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_bell；第68頁雙聲道同時播放；DOS 0.10 第68頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -577,7 +577,7 @@
       "branch": "",
       "text": "play sound \"audio/pneumatic_thud.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_capsule；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_capsule；第68頁雙聲道同時播放；DOS 0.10 第68頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -606,7 +606,7 @@
       "branch": "",
       "text": "play ambient \"audio/boiler_low_rumble.ogg\" fadein 1.0",
       "kind": "ambient",
-      "runtime_status": "已接入核准素材｜amb_boiler；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜amb_boiler；原轉場／同步效果待審；DOS 0.10 第68頁",
       "candidates": [
         {
           "source_type": "repository",
@@ -635,7 +635,7 @@
       "branch": "",
       "text": "scene bg_old_wing_corridor_night with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_arch；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_arch；已接入明示場景轉場；DOS 0.10 第68頁",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -678,7 +678,7 @@
       "branch": "",
       "text": "（對空蕩的走廊壓低聲音，把宿舍鑰匙在指節上轉半圈。）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 第72頁",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -692,7 +692,7 @@
       "branch": "",
       "text": "（開場白結束／畫面淡出，進入第一章彩繪玻璃扉頁）",
       "kind": null,
-      "runtime_status": "原演出備忘；待核准實作",
+      "runtime_status": "原演出備忘；待核准實作；DOS 0.10 72頁後扉頁轉場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -706,7 +706,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場；DOS 0.10 72頁後扉頁轉場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -720,7 +720,7 @@
       "branch": "",
       "text": "scene bg_old_archive_door_night with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_archive_door_night；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_old_archive_door_night；已接入明示場景轉場",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -820,7 +820,7 @@
       "branch": "",
       "text": "play sound \"audio/door_swing_sudden.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_door_swing_sudden；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_door_swing_sudden；雙聲道開門後0.46秒膠囊連戲",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -849,7 +849,7 @@
       "branch": "",
       "text": "play sound \"audio/capsule_roll.ogg\"",
       "kind": "sound",
-      "runtime_status": "已接入核准素材｜sfx_capsule_roll；原轉場／同步效果待審",
+      "runtime_status": "已接入核准素材｜sfx_capsule_roll；雙聲道開門後0.46秒膠囊連戲",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -992,7 +992,7 @@
       "branch": "",
       "text": "# 主場框切換：06 A.WEBER 暖橙框線浮現",
       "kind": null,
-      "runtime_status": "已接入明示主場框線；不改發言人或留痕",
+      "runtime_status": "已接入單句琥珀色文字與暖橙框；選項復原黑白",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -1064,7 +1064,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -1078,7 +1078,7 @@
       "branch": "",
       "text": "scene bg_old_attic_night_lamp with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -1380,7 +1380,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -1436,7 +1436,7 @@
       "branch": "",
       "text": "scene bg_archive_classroom_morning with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_classroom；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_classroom；已接入明示場景轉場；核准教室取景避開錯時掛鐘",
       "candidates": [
         {
           "source_type": "repository",
@@ -1577,7 +1577,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -1731,7 +1731,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -1745,7 +1745,7 @@
       "branch": "",
       "text": "scene bg_old_attic_dusk_sun with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；核准閣樓重用／暮光取景調色",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -2046,7 +2046,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -2172,7 +2172,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -2354,7 +2354,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -2438,7 +2438,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -2732,7 +2732,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -2830,7 +2830,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -3124,7 +3124,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -3222,7 +3222,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,
@@ -3362,7 +3362,7 @@
       "branch": "",
       "text": "scene bg_old_attic_night_lamp with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -3531,7 +3531,7 @@
       "branch": "",
       "text": "scene bg_old_attic_dark_alone with dissolve",
       "kind": "background",
-      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；核准閣樓重用／熄燈取景調色",
       "candidates": [
         {
           "source_type": "library_zip_member",
@@ -3630,7 +3630,7 @@
       "branch": "",
       "text": "scene black with fade",
       "kind": null,
-      "runtime_status": "已接入明示場景轉場；缺件仍暗底",
+      "runtime_status": "已接入明示場景轉場／原稿黑場",
       "candidates": [],
       "installed_asset_id": null,
       "human_qa_required": true,

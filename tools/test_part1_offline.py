@@ -91,6 +91,7 @@ if len(args)>1 and args[1]=='distribute':
     assert 'IWT-Narrow-Islands-Private-QA-' in (project/'game/script.rpy').read_text()
     assert not list((project/'game').rglob('candidate.png'))
     assert not (project/'game/part1_tests.rpy').exists()
+    assert not (project/'game/part1_performance_tests.rpy').exists()
     root='IWT-fixture/'
     with zipfile.ZipFile(out/'IWT-fixture-pc.zip','w') as z:
         for p in (project/'game').rglob('*'):
@@ -122,6 +123,7 @@ else:
             assert (project/'game/part1_reading.rpy').read_text()=='# fixture revision only\\n'
     if len(args)>1 and args[1]=='test':
         assert (project/'game/part1_tests.rpy').exists()
+        assert (project/'game/part1_performance_tests.rpy').exists()
         save=Path(os.environ['RENPY_PATH_TO_SAVES'])
         if args[2]=='iwt_part1_save_route':
             save.mkdir(parents=True,exist_ok=True); (save/'test-save').write_text('first process')
@@ -268,7 +270,7 @@ def main():
             blocked=launch(root,top/'play-link','play',sdk=sdk,revision=good,revision_env=True,expect=1)
             assert blocked['steps']['play']['status']=='not-run'; bad_link.unlink()
             built=launch(root,top/'build','build',sdk=sdk)
-            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','performance_w17','binary_ui_rc','binary_performance_w17','unchanged'))
+            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','dos_vfx','performance_w17','binary_ui_rc','binary_dos_vfx','binary_performance_w17','unchanged'))
             archive=top/'build'/built['artifact']['file'];assert digest(archive)==built['artifact']['sha256']
             with zipfile.ZipFile(archive) as z:
                 assert any(x.endswith('/game/cache/build_info.json') for x in z.namelist())

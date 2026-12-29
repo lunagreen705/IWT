@@ -4,7 +4,7 @@ testcase iwt_part1_a:
     click "系統設定"
     click "即時"
     click "返回"
-    click "第一部試讀"
+    click id "p1_main_start"
     assert screen "iwt_part1_say" timeout 5.0
     assert eval (iwt_mode == "part1" and not _autosave and iwt_part1_view.startswith("01"))
     advance until screen "iwt_part1_choices" timeout 100.0
@@ -53,7 +53,7 @@ testcase iwt_part1_b:
     click "系統設定"
     click "即時"
     click "返回"
-    click "第一部試讀"
+    click id "p1_main_start"
     assert screen "iwt_part1_say" timeout 5.0
     assert eval (iwt_mode == "part1" and not _autosave and iwt_part1_view.startswith("01"))
     advance until screen "iwt_part1_choices" timeout 100.0
@@ -113,7 +113,7 @@ testcase iwt_part1_save_route:
     assert eval (FileJson(1, "iwt_page", page="quick") == 2) timeout 5.0
     run MainMenu(confirm=False, save=False)
     assert screen "main_menu" timeout 5.0
-    click "第一部試讀"
+    click id "p1_main_start"
     assert eval (iwt_mode == "part1" and not _autosave)
     advance until screen "iwt_part1_choices" timeout 100.0
     click id "p1_choice_0"

@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import re
+from dos_010 import AUTO, resolved_opening
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "writing/part1-source.json"
@@ -47,7 +48,9 @@ def menu_parts(text):
     return parts
 
 
-def render(data, bindings=None):
+def render(data, bindings=None, *, opening=AUTO):
+    import dos_010 as dos
+    opening = resolved_opening(opening)
     from part1_bindings import cue_rows, ID, PLAY, STOP
     from part1_performance import Performance, REVISION, script_op, BLUEPRINTS
     performance = Performance()
@@ -84,12 +87,32 @@ def render(data, bindings=None):
               "    $ iwt_part1_performance_reset()"]
     lines += [f"    $ {flag} = False" for flag in flags]
     lines += ["    jump iwt_p1_" + chapters[0]["id"], ""]
-    def direction(text, indent):
+    if opening is not None:
+        lines = [line[:-1] + ", ctc=iwt_p1_dos_caret, callback=iwt_part1_dos_callback)" if line.startswith("define iwt_p1_") and 'screen="iwt_part1_say")' in line else line for line in lines]
+    def direction(text, indent, *, opening_page=None, chapter_id=None):
         for line in text.splitlines():
             lines.append(indent + "# 原演出備忘｜" + line)
             cue = next(cue_iter)
             assert cue["text"] == line
             asset = bindings.get(cue["id"])
+            if opening is not None and opening_page == 8 and line == "with vpunch":
+                lines.append(indent + "# DOS 0.10｜舊序章僅蜂鳴；0.11 震動備忘保留，不執行")
+                continue
+            if opening is not None and chapter_id == dos.CH1 and line == dos.CH1_FRAME:
+                lines.append(indent + "# DOS 0.10｜暖橙框僅在指定邀請原句顯現")
+                continue
+            if opening is not None and opening_page == 68 and dos.paired_capsule(bindings):
+                if cue["id"] == dos.BELL_CUE:
+                    continue
+                if cue["id"] == dos.CAPSULE_CUE:
+                    lines.append(indent + "$ iwt_part1_dos_capsule_pair()")
+                    continue
+            if opening is not None and chapter_id == dos.CH1 and dos.paired_door(bindings):
+                if cue["id"] == dos.DOOR_CUE:
+                    continue
+                if cue["id"] == dos.ROLL_CUE:
+                    lines.append(indent + "$ iwt_part1_dos_door_pair()")
+                    continue
             if line.startswith("scene "):
                 scene = SCENE_SYMBOL.fullmatch(line)
                 lines.append(indent + "$ iwt_part1_scene_symbol = " + (quote(scene[1]) if scene else "None"))
@@ -131,9 +154,22 @@ def render(data, bindings=None):
                 lines.append(indent + "$ iwt_part1_performance_beat_done()")
         for view in VIEW.findall(text):
             lines.append(indent + "$ iwt_part1_view = " + quote(view))
-    def say(text, indent, kind="narration"):
+    def reuse_hall(indent):
+        if opening is not None and dos.hall_reuse(bindings):
+            lines.extend((
+                indent + '# DOS 0.10｜同位元核准走廊 plate；不新增素材',
+                indent + '$ iwt_part1_scene_symbol = "bg_old_wing_archive_hall"',
+                indent + '$ iwt_part1_bg = "bg_old_wing_archive_hall"',
+                indent + "$ iwt_part1_prop = None",
+                indent + "$ iwt_part1_perform('scene', False, False)",
+            ))
+    def say(text, indent, kind="narration", chapter_id=None):
         if kind=="direction" or DIRECTION_LINE.match(text):
-            direction(text,indent)
+            direction(text,indent,chapter_id=chapter_id)
+            if (opening is not None and chapter_id == dos.CH1
+                    and 'play sound "audio/door_swing_sudden.ogg"' in text.splitlines()
+                    and 'play sound "audio/capsule_roll.ogg"' in text.splitlines()):
+                reuse_hall(indent)
         elif kind=="system":
             lines.append(indent + "iwt_p1_system " + quote(text))
         else:
@@ -153,7 +189,14 @@ def render(data, bindings=None):
                 if actor is not None and kind in ("dialogue", "menu-response"):
                     lines.append(indent + "if " + quote(actor) + " not in iwt_part1_scene_speakers:")
                     lines.append(indent + "    $ iwt_part1_scene_speakers += (" + quote(actor) + ",)")
+                amber = opening is not None and chapter_id == dos.CH1 and kind == "dialogue" and text == dos.CH1_AMBER
+                if amber:
+                    lines.append(indent + '$ iwt_part1_text_fx("amber")')
+                elif opening is not None and chapter_id == dos.CH1 and match[1] == "奧蕾莉亞［顯色：暖橙］":
+                    lines.append(indent + "# DOS 0.10｜原邀請句已修訂，暖橙 VFX 暫停待重核")
                 lines.append(indent + "iwt_p1_" + ACTORS[speaker] + " " + quote(match[2]))
+                if amber:
+                    lines.append(indent + "$ iwt_part1_text_fx(None)")
             elif kind=="dialogue":
                 raise ValueError("Unparsed dialogue: "+text)
             else:
@@ -173,15 +216,41 @@ def render(data, bindings=None):
                   "    $ iwt_part1_title = "+quote(c["title"]),
                   "    $ save_name = "+quote("第一部 ／ "+c["title"]),
                   "    $ iwt_part1_view = "+quote(c["view"].split("｜",1)[1].split(" → ",1)[0].split("（",1)[0])]
-        for b in c["blocks"]:
+        if opening is not None:
+            lines += ["    $ iwt_part1_opening_page = 0", "    $ iwt_part1_text_fx(None)"]
+        if i == 0 and opening is not None:
+            # The selected text is immutable and has independently matched
+            # both A's source ZIP and the legacy Git blob, 72 pages exactly.
+            # The original 0.11 dialogue remains in the protected archive.
+            cues_by_page = dos.directions(c)
+            for page, text in enumerate(opening["pages"], 1):
+                lines.append("    $ iwt_part1_opening_page = " + str(page))
+                for original in cues_by_page.get(page, ()):
+                    direction(original, "    ", opening_page=page, chapter_id=c["id"])
+                if page == 70:
+                    reuse_hall("    ")
+                effect = dos.PAGE_FX.get(page)
+                if effect:
+                    lines.append("    $ iwt_part1_text_fx(" + quote(effect) + ")")
+                character = "iwt_p1_system" if page in (1, 8) else "iwt_p1_narrator"
+                lines.append("    " + character + " " + quote(text))
+                if effect:
+                    lines.append("    $ iwt_part1_text_fx(None)")
+                lines.append("    $ iwt_part1_performance_beat_done()")
+            for original in cues_by_page[73]:
+                direction(original, "    ", opening_page=73, chapter_id=c["id"])
+            lines += ["    $ iwt_part1_opening_page = 0", "    $ iwt_part1_text_fx(None)",
+                      "    if not renpy.is_skipping():",
+                      "        call screen iwt_part1_dos_chapter_card(" + quote(chapters[1]["title"]) + ")"]
+        for b in (() if i == 0 and opening is not None else c["blocks"]):
             if b["kind"] == "menu":
                 lines.append('    menu (screen="iwt_part1_choices"):')
                 for _letter, prompt, flag, responses in menu_parts(b["text"]):
                     lines += ["        "+quote(prompt)+":", "            $ "+flag+" = True"]
                     for response in responses:
-                        say(response, "            ", "menu-response")
+                        say(response, "            ", "menu-response", chapter_id=c["id"])
             else:
-                say(b["text"], "    ", b["kind"])
+                say(b["text"], "    ", b["kind"], chapter_id=c["id"])
         if i+1<len(chapters):
             lines.append("    jump iwt_p1_"+chapters[i+1]["id"])
         else:
@@ -201,12 +270,21 @@ def render(data, bindings=None):
     return "\n".join(lines)
 
 
-def cue_inventory(data, bindings=None):
+def cue_inventory(data, bindings=None, *, opening=AUTO):
+    import dos_010 as dos
+    opening = resolved_opening(opening)
     from part1_bindings import cue_rows, STOP, PLAY
     from part1_performance import Performance
     performance = Performance()
     bindings = bindings or {}
     cue_iter = iter(cue_rows(data))
+    opening_map = {}
+    if opening is not None:
+        # Duplicate exact cues are possible in other chapters. Here the immutable
+        # prologue spine is exact; use its ordered line IDs rather than text lookup.
+        ordered = [page for page, texts in dos.directions(data["chapters"][0]).items()
+                   for text in texts for _line in text.splitlines()]
+        opening_map = dict(zip((row["id"] for row in cue_rows(data) if row["chapter"] == dos.PROLOGUE), ordered, strict=True))
     out = io.StringIO(newline="")
     writer = csv.writer(out, delimiter="\t", lineterminator="\n")
     writer.writerow(("chapter","block","branch","author_cue","status"))
@@ -236,6 +314,18 @@ def cue_inventory(data, bindings=None):
             # A bound plate remains traceable by exact ID; for unbound cues
             # explicitly report that the programmatic effect has not filled media.
             state = (("已接入核准素材｜" + asset + "；") if asset else "") + audit
+        if opening is not None and chapter == dos.PROLOGUE:
+            page = opening_map[cue["id"]]
+            if line == "with vpunch":
+                state = "0.11 震動備忘保留；0.10 不執行"
+            elif cue["id"] in (dos.BELL_CUE, dos.CAPSULE_CUE) and dos.paired_capsule(bindings):
+                state = "已接入核准素材｜" + asset + "；第68頁雙聲道同時播放"
+            state += "；DOS 0.10 " + ("72頁後扉頁轉場" if page == 73 else f"第{page}頁")
+        elif opening is not None and chapter == dos.CH1 and line == dos.CH1_FRAME:
+            has_exact = any(b["kind"] == "dialogue" and b["text"] == dos.CH1_AMBER for c in data["chapters"] if c["id"] == dos.CH1 for b in c["blocks"])
+            state = ("已接入單句琥珀色文字與暖橙框；選項復原黑白" if has_exact else "原邀請句已修訂；暖橙 VFX 暫停待重核")
+        elif opening is not None and chapter == dos.CH1 and cue["id"] in (dos.DOOR_CUE, dos.ROLL_CUE) and dos.paired_door(bindings):
+            state = "已接入核准素材｜" + asset + "；雙聲道開門後0.46秒膠囊連戲"
         writer.writerow((chapter,block,branch,line,state))
     for c in data["chapters"]:
         performance.chapter()

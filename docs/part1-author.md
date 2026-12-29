@@ -5,10 +5,10 @@
 ## 直接開啟
 
 1. 完整下載 IWT 倉庫，雙擊 [第一部劇本工作台](../editor/part1-author.html)；Windows 建議 Edge 或 Chrome。請不要在 GitHub 網頁原始碼或聊天附件預覽畫面編輯。
-2. 左側選章節，中間直接改文字，右側試讀。選項 A、B 的題目、回應均可編輯。演出備忘、旗標、原 Word 附錄為唯讀保護；勾「顯示演出備忘」可核對它們。
-3. 正文可新增及刪除段落。必要時改段落類型；對話需已知角色名、空格、全形引號。
+2. 左側選章節，中間直接改第 1–13 章文字，右側試讀。現行第一部序章是總監核准的 DOS 0.10 共 72 頁，獨立原文唯讀；舊 0.11 序章及 Word 原文保留。選項 A、B 的題目、回應均可編輯。演出備忘、旗標、原 Word 附錄為唯讀保護；勾「顯示演出備忘」可核對它們。
+3. 第 1–13 章正文可新增及刪除段落。必要時改段落類型；對話需已知角色名、空格、全形引號。
 4. 「儲存可編輯版本」下載包含全文及工具的 HTML。之後可直接雙擊續寫。即使尚有空白段落也可保存草稿；瀏覽器的本機暫存並非永久備份。改用其他電腦時，帶著下載的 HTML。
-5. 「更多 → 檢查修訂稿」顯示是否維持第一部章節、視角、演出錨點和 18 個旗標。通過後「匯出給製作組（JSON）」；也可以從工作台重新開啟 JSON。另可匯出純文字閱讀版，但 TXT 不作為程式化重新建置來源。
+5. 「更多 → 檢查修訂稿」顯示是否維持第一部章節、視角、演出錨點和 18 個旗標。通過後「匯出給製作組（JSON）」；也可以從工作台重新開啟 JSON。另可匯出純文字閱讀版（含現行 0.10 序章），但 TXT 不作為程式化重新建置來源。JSON 仍保全舊序章原稿，生成器沿用經雜湊核對的固定 DOS 0.10 原文，拒絕將舊序章的修改悄悄忽略；若要修改現行序章，請另提供原稿及新的核定頁次。新工作台的瀏覽器暫存分開，既有舊暫存不覆蓋。
 
 完全離線，不需伺服器、帳號或 AI；不自動寫回正式倉庫。右側只呈現修訂文字及 A/B 原反應，不執行音畫或旗標，不是原生遊戲。
 
@@ -35,7 +35,7 @@ py -3 tools/part1_author.py revision "C:\Users\User\Downloads\IWT-NarrowIslands-
 
 | 指令 | 用途 |
 | --- | --- |
-| `python tools/part1_author.py build` | 由現行 `writing/part1-source.json` 及殼與程式，生成單檔工作台 |
+| `python tools/part1_author.py build` | 由現行 `writing/part1-source.json`、`writing/dos-010-opening.json` 及殼與程式，生成單檔工作台 |
 | `python tools/part1_author.py build --check` | 確認單檔嵌入現行原稿及程式 |
 | `python tools/test_part1_author.py` | 原稿往返、修訂出稿、演出與旗標保護、路徑安全、雜湊 |
 | `python tools/test_part1_author_browser.py` | 實際 Chromium 離線編輯、9 組 A/B、HTML 往返、JSON/TXT、草稿復原、手機寬度；需 Playwright，可設定 CHROMIUM_PATH |

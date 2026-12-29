@@ -28,6 +28,15 @@
           "sha256": "0395f4391223425d2a2b91bb627e3b98f1afcf5b99f03a61cb261869093766ec"
         }
       ]
+    },
+    "dos010_opening": {
+      "status": "approved",
+      "value": "legacy_opening_72_pages",
+      "authority": "director",
+      "decided_at": "2026-12-30T00:57:50+08:00",
+      "source": "A 組 IWT-DOS-010-source.zip 及總監同步指令（冷白 DOS、指定文字 VFX、0.10 舊原稿）",
+      "scope": "第一部正篇序章及介面演出同步；第 1–13 章原文不改，先前核准素材不變，不等於全部 A 組候選素材或正式發行核准。",
+      "source_sha256": "374a13f2b14f97b5eec9173c59676bac428b592bfba8010fac46d4a6cbe948a8"
     }
   }
 }

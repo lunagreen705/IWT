@@ -27,6 +27,7 @@ init python:
         if iwt_mode == "part1" and iwt_part1_restore_pending:
             if store.iwt_part1_motion == "push":
                 store.iwt_part1_motion = "pushed"
+            store.iwt_part1_fx_settled = True
             store.iwt_part1_restore_pending = False
             renpy.music.stop(channel="sound")
             renpy.music.stop(channel="iwt_detail")
@@ -120,10 +121,10 @@ init python:
 # Conservative full-width estimate: a longer paragraph scrolls instead of being
 # clipped, even if the actual font could fit more characters on one line.
 init python:
-    def iwt_part1_layout(what, large=False):
+    def iwt_part1_layout(what, large=False, portrait=False):
         size = 33 if large else 27
         top = 304 if large else 356
-        width = 1056
+        width = 892 if portrait else 1036
         body_height = 560 - top
         capacity = max(1, width // size - 2)
         plain = renpy.filter_text_tags(str(what), allow=[])
@@ -189,26 +190,28 @@ init python:
 
 style iwt_p1_tool is iwt_small:
     xysize (90, 42)
+    background Solid("#020304")
+    hover_background Solid("#DCE4E8")
 style iwt_p1_tool_text is iwt_small_text:
     size 18
 style iwt_p1_choice is button:
     xsize 1048
     yminimum 84
     padding (26, 18)
-    background Solid("#253338")
-    hover_background Solid("#c5d1ce")
-    insensitive_background Solid("#182124")
+    background Solid("#080A0B")
+    hover_background Solid("#DCE4E8")
+    insensitive_background Solid("#020304")
 style iwt_p1_choice_text is button_text:
     font lamp_font
     size 27
-    color "#f1f4ef"
-    hover_color "#101719"
-    insensitive_color "#81908e"
+    color "#EDF1F3"
+    hover_color "#040507"
+    insensitive_color "#788188"
     xmaximum 996
     line_spacing 5
 
-screen iwt_part1_stage_layer(cast=(), reading_top=356):
-    add Solid("#11191c")
+screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False):
+    add Solid("#000000")
     $ background = iwt_media(iwt_part1_bg) if iwt_part1_bg else None
     if background:
         add iwt_part1_background_display(background)
@@ -220,89 +223,153 @@ screen iwt_part1_stage_layer(cast=(), reading_top=356):
     $ prop = iwt_media(iwt_part1_prop) if iwt_part1_prop else None
     if prop:
         add Transform(prop, xysize=(260, 215), fit="contain") xcenter 640 ypos 110
-    use iwt_part1_performance_layer
+    if not opening:
+        use iwt_part1_performance_layer
 
 screen iwt_part1_header():
-    add Solid("#10171ae8") pos (0, 0) xysize (1280, 101)
+    add Solid("#020304F4") pos (0, 0) xysize (1280, 101)
     add Solid("#758381") pos (72, 100) xysize (1136, 1)
     add Solid("#c7d1ce") pos (72, 96) xysize (1, 9)
     add Solid("#c7d1ce") pos (1207, 96) xysize (1, 9)
-    text "IWT    /    NARROW ISLANDS    /    RC" pos (72, 21) size 17 color "#b8c4c1"
+    text "IWT    /    NARROW ISLANDS" pos (72, 21) size 17 color "#b8c4c1"
     text iwt_part1_title pos (72, 51) size 25 color "#f2f3ef" xmaximum 1085
     text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 20) size 18 color "#dce5e1"
 
 screen iwt_part1_say(who, what):
     default art_only = False
-    $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, persistent.iwt_part1_large)
+    $ opening = iwt_part1_opening_page > 0
+    $ terminal = opening and iwt_part1_opening_page in (1, 8)
+    $ can_hide = not opening or iwt_part1_opening_page >= 20
+    $ portrait = iwt_part1_portrait(who) if not opening and not iwt_part1_sheet_pair() else None
+    $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, persistent.iwt_part1_large, bool(portrait))
     $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
-    use iwt_part1_stage_layer(cast, top)
-    key "hide_windows" action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", not art_only)]
-    if not art_only:
-        use iwt_part1_header
-    $ portrait = iwt_part1_portrait(who)
-    $ speaker_on_stage = any(iwt_character_registry[a]["name"] == who and iwt_character_ready(a, "base") for a, _ in cast)
-    if portrait and not speaker_on_stage and not art_only and not iwt_part1_sheet_pair():
-        add Solid("#bac5c2") pos (92, top - 79) xysize (80, 80)
-        add Transform(portrait, fit="contain", xysize=(76, 76)) pos (94, top - 77)
-    window:
-        id "window"
-        at Transform(alpha=(0.0 if art_only else 1.0))
-        background Solid("#0b1216fa")
-        pos (72, top)
-        xysize (1136, 636 - top)
-        padding (0, 0)
-        fixed:
-            add Solid("#a7b6b4") pos (0, 0) xysize (1136, 2)
-            add Solid("#536765") pos (0, 52) xysize (1136, 1)
-            add Solid("#a7b6b4") pos (0, 0) xysize (1, 12)
-            add Solid("#a7b6b4") pos (1135, 0) xysize (1, 12)
-            if who is not None:
-                text who id "who" pos (34, 13) size 24 color "#dce8e4" substitute False
-            else:
-                text "旁白" pos (34, 13) size 24 color "#dce8e4"
-            $ speaker_code = iwt_part1_speaker_code(who)
-            if speaker_code:
-                text speaker_code pos (270, 16) size 18 color "#a5b7b3"
-            if overflowing:
-                text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100, 17) size 17 color "#d4dfd9"
-                $ scroll_id = "p1_text_scroll_" + str(hash(str(what)))
-                viewport:
-                    id scroll_id
-                    pos (34, 59)
-                    xysize (reading_width, body_height)
-                    mousewheel True
-                    draggable True
-                    arrowkeys True
+    use iwt_part1_stage_layer(() if opening else cast, top, opening=opening)
+    if can_hide:
+        key "hide_windows" action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", not art_only)]
+    else:
+        key "hide_windows" action NullAction()
+    if opening:
+        # 0.10: full-screen, cold mono terminal. Only P1/P8 omit the
+        # location/header/prompt. Existing approved stage art stays visible
+        # beneath a dark layer and remains available in art-only mode.
+        if terminal:
+            add Solid("#000000")
+        elif not art_only:
+            add Solid("#000000AE")
+        $ geometry = iwt_part1_dos_geometry_enabled() and not art_only
+        $ kind = iwt_part1_text_fx_kind if geometry else None
+        $ left, text_top = ((84, 62) if terminal else (137, 274) if kind == "seek" else (132, 375) if kind == "rise" else (128, 207))
+        $ open_size = 54 if kind == "rise" else 38 if persistent.iwt_part1_large else 32
+        if not art_only and not terminal:
+            text ("IWT    /    OPENING   01    " + iwt_part1_dos_location(iwt_part1_opening_page)) id "p1_dos_location" font lamp_font size 23 color "#A9B2B9" pos (84, 51)
+            add Solid("#646E74") pos (84, 100) xysize (1112, 1)
+            text ">" id "p1_dos_prompt" font lamp_font size 30 color "#ADB7BC" pos (82, text_top + (22 if geometry else 2))
+        if kind == "rise":
+            add DynamicDisplayable(iwt_part1_dos_geometry_frame, "rise") id "p1_fx_rise" pos (iwt_sheets["rise"][1], iwt_sheets["rise"][2])
+        elif kind == "seek":
+            add DynamicDisplayable(iwt_part1_dos_geometry_frame, "seek") id "p1_fx_seek" pos (iwt_sheets["seek"][1], iwt_sheets["seek"][2])
+        window:
+            id "window"
+            at Transform(alpha=(0.0 if art_only else 1.0))
+            pos (left, text_top)
+            xysize (1040, 632 - text_top)
+            background None
+            padding (0, 0)
+            margin (0, 0)
+            text what:
+                id "what"
+                font lamp_font
+                size open_size
+                xmaximum 1030
+                line_spacing (0 if geometry else 12)
+                color iwt_part1_dos_line_color()
+                slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
+                outlines []
+                language "unicode"
+    else:
+        if not art_only:
+            use iwt_part1_header
+        $ border = "#F1AC67" if iwt_part1_text_fx_kind == "amber" else "#B5C1C8"
+        $ inner = "#976239" if iwt_part1_text_fx_kind == "amber" else "#515B62"
+        $ panel_height = 636 - top
+        $ reading_left = 208 if portrait else 64
+        window:
+            id "window"
+            at Transform(alpha=(0.0 if art_only else 1.0))
+            background Solid("#020304")
+            pos (72, top)
+            xysize (1136, panel_height)
+            padding (0, 0)
+            fixed:
+                # Straight double-line DOS frame. The one authored amber
+                # beat affects only the current line (including punctuation).
+                add Solid(border) id "p1_dos_text_frame" pos (0, 0) xysize (1136, 1)
+                if iwt_part1_text_fx_kind == "amber":
+                    add Solid(border) id "p1_dos_amber_border" pos (0, 0) xysize (1136, 2)
+                for x,y,w,h in ((0,panel_height-1,1136,1),(0,0,1,panel_height),(1135,0,1,panel_height)):
+                    add Solid(border) pos (x,y) xysize (w,h)
+                for x,y,w,h in ((4,4,1128,1),(4,panel_height-5,1128,1),(4,4,1,panel_height-8),(1131,4,1,panel_height-8)):
+                    add Solid(inner) pos (x,y) xysize (w,h)
+                frame:
+                    pos (34, 13)
+                    background Solid("#DBE2E6")
+                    padding (10, 2)
+                    if who is not None:
+                        text who id "who" font lamp_font size 24 color "#000000" substitute False
+                    else:
+                        text "旁白" font lamp_font size 24 color "#000000"
+                $ code_who = "埃斯特" if who is None and iwt_part1_view.startswith("01") else who
+                $ speaker_code = iwt_part1_speaker_code(code_who)
+                if speaker_code:
+                    text speaker_code pos (270, 16) font lamp_font size 18 color "#C6CFD5"
+                if portrait:
+                    add Solid("#76828A") pos (35, 72) xysize (143, 143)
+                    add Transform(portrait, fit="contain", xysize=(139, 139), matrixcolor=SaturationMatrix(0.0)) id "p1_dos_portrait" pos (37, 74)
+                text ">" id "p1_dos_prompt" pos (reading_left - (24 if portrait else 35), 59) font lamp_font size 25 color ("#F1AC67" if iwt_part1_text_fx_kind == "amber" else "#ADB7BC")
+                if overflowing:
+                    text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100, 17) size 17 color "#C6CFD5"
+                    $ scroll_id = "p1_text_scroll_" + str(hash(str(what)))
+                    viewport:
+                        id scroll_id
+                        pos (reading_left, 59)
+                        xysize (reading_width, body_height)
+                        mousewheel True
+                        draggable True
+                        arrowkeys True
+                        text what:
+                            id "what"
+                            font lamp_font
+                            size reading_size
+                            color iwt_part1_dos_line_color()
+                            xmaximum reading_width
+                            line_spacing 5
+                            slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
+                    vbar:
+                        pos (1100, 59)
+                        xysize (8, body_height)
+                        value YScrollValue(scroll_id)
+                        top_bar Solid("#343A3E")
+                        bottom_bar Solid("#343A3E")
+                        thumb Solid("#C6CFD5")
+                else:
                     text what:
                         id "what"
+                        pos (reading_left, 59)
+                        font lamp_font
                         size reading_size
-                        color "#f1f3ef"
+                        color iwt_part1_dos_line_color()
                         xmaximum reading_width
                         line_spacing 5
                         slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
-                vbar:
-                    pos (1100, 59)
-                    xysize (8, body_height)
-                    value YScrollValue(scroll_id)
-                    top_bar Solid("#334441")
-                    bottom_bar Solid("#334441")
-                    thumb Solid("#c0cbc5")
-            else:
-                text what:
-                    id "what"
-                    pos (34, 59)
-                    size reading_size
-                    color "#f1f3ef"
-                    xmaximum reading_width
-                    line_spacing 5
-                    slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
     if art_only:
+        key "K_m" action Preference("all mute", "toggle")
         key "dismiss" action SetScreenVariable("art_only", False)
         key "game_menu" action SetScreenVariable("art_only", False)
         textbutton "返回文字  /  H" id "p1_art_return" style "iwt_option" xsize 230 pos (977, 650) action SetScreenVariable("art_only", False)
     else:
         use iwt_part1_controls
-        textbutton "隱藏文字  /  H" id "p1_art_only" style "iwt_small" xsize 188 pos (210, 649) action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", True)]
+        if can_hide:
+            textbutton "隱藏文字  /  H" id "p1_art_only" style "iwt_small" xsize 188 pos (210, 649) action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", True)]
 
 screen iwt_part1_choices(items):
     modal True
@@ -311,13 +378,22 @@ screen iwt_part1_choices(items):
     $ choice_top = 304 if iwt_part1_sheet_pair() else 330
     use iwt_part1_stage_layer(cast, choice_top)
     use iwt_part1_header
-    add Solid("#0b1216eF") pos (72, choice_top) xysize (1136, 626 - choice_top)
-    add Solid("#a7b6b4") pos (72, choice_top) xysize (1136, 1)
-    text "請選擇回應    /    1、2 或方向鍵" pos (100, choice_top + 14) size 20 color "#dce8e4"
+    # Choice plate always returns to cold mono; a preceding text VFX
+    # cannot affect a branch's labels, borders or focus states.
+    add Solid("#020304") pos (72, choice_top) xysize (1136, 626 - choice_top)
+    $ choice_height = 626 - choice_top
+    for x,y,w,h in ((0,0,1136,1),(0,choice_height-1,1136,1),(0,0,1,choice_height),(1135,0,1,choice_height)):
+        add Solid("#B5C1C8") pos (72+x, choice_top+y) xysize (w,h)
+    for x,y,w,h in ((4,4,1128,1),(4,choice_height-5,1128,1),(4,4,1,choice_height-8),(1131,4,1,choice_height-8)):
+        add Solid("#515B62") pos (72+x, choice_top+y) xysize (w,h)
+    text "請選擇回應    /    A、B、1、2 或方向鍵" pos (100, choice_top + 14) size 20 color "#EDF1F3"
+    text "滾輪捲動" xanchor 1.0 pos (1180, choice_top + 15) size 17 color "#A9B2B9"
     if len(items) >= 1:
         key "K_1" action items[0].action
+        key "K_a" action items[0].action
     if len(items) >= 2:
         key "K_2" action items[1].action
+        key "K_b" action items[1].action
     viewport:
         id "p1_choice_view"
         pos (100, choice_top + 48)
@@ -326,6 +402,8 @@ screen iwt_part1_choices(items):
         vbox:
             spacing 18
             for index, item in enumerate(items):
+                if index:
+                    add Solid("#444F55") xysize (1048, 1)
                 textbutton (("A  /  " if index == 0 else "B  /  ") + item.caption):
                     id ("p1_choice_" + str(index))
                     action item.action
@@ -347,6 +425,7 @@ screen iwt_part1_storage_keys():
 
 screen iwt_part1_controls(choosing=False):
     use iwt_part1_storage_keys
+    key "K_m" action Preference("all mute", "toggle")
     key "K_l" action ShowMenu("history")
     if not choosing:
         key "K_a" action Preference("auto-forward", "toggle")
@@ -354,14 +433,14 @@ screen iwt_part1_controls(choosing=False):
     else:
         key "K_TAB" action NullAction()
     key "game_menu" action ShowMenu("iwt_pause")
-    text ("1 / 2 選擇｜F5 / F9 存讀" if choosing else "TAB 快轉") pos (72, 664) size 17 color "#aeb9bb"
+    text ("A/B 或1/2 選擇｜M 靜音｜F5/F9" if choosing else "點擊補完／續讀") pos (72, 664) size 17 color "#A9B2B9"
     hbox:
         pos (424, 650)
         spacing 8
         textbutton "回退" id "p1_rollback" style "iwt_p1_tool" action Rollback()
         textbutton "紀錄" id "p1_history" style "iwt_p1_tool" action ShowMenu("history")
         textbutton "自動" id "p1_auto" style "iwt_p1_tool" action Preference("auto-forward", "toggle") sensitive (not choosing)
-        textbutton "快轉" id "p1_skip" style "iwt_p1_tool" action Function(iwt_part1_start_fast_skip) sensitive (not choosing)
+        textbutton "快轉/TAB" id "p1_skip" style "iwt_p1_tool" action Function(iwt_part1_start_fast_skip) sensitive (not choosing)
         textbutton "大字" id "p1_size" style "iwt_p1_tool" action SetField(persistent, "iwt_part1_large", not persistent.iwt_part1_large) selected persistent.iwt_part1_large
         textbutton "存檔" id "p1_save" style "iwt_p1_tool" action ShowMenu("iwt_part1_save")
         textbutton "讀檔" id "p1_load" style "iwt_p1_tool" action ShowMenu("iwt_part1_load")

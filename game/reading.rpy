@@ -73,12 +73,24 @@ screen iwt_help():
         spacing 12
         for seconds, caption in ((22, "慢"), (14, "標準"), (8, "快")):
             textbutton caption style "iwt_small" action Preference("auto-forward time", seconds)
+    # The prototype's controls remain unchanged. Part 1 uses its separate
+    # DOS presentation, fast-skip to a choice, and independent save identity.
+    if iwt_mode == "part1":
+        $ shortcuts = (("Space / 點擊", "逐字顯示中先補完，再點擊續讀。"), ("A / Tab", "一般閱讀：自動播放／快轉至下一選擇（包含未讀）。"), ("A/B / 1/2", "選擇時，A、B 或 1、2 均可作答；不會自動代選。"), ("H / L / M", "隱藏文字／最近 200 句紀錄／靜音切換。"), ("PageUp / Esc", "回退一步／開啟選單。"), ("F5 / F9", "第一部獨立快速存檔及讀取；不覆蓋原型。"))
+    else:
+        $ shortcuts = (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "第一部獨立快速存讀；原型快速與自動存檔各保留六份。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。"))
     vbox:
         pos (85, 205)
         spacing 21
-        for shortcut, note in (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "第一部獨立快速存讀；原型快速與自動存檔各保留六份。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。")):
+        for shortcut, note in shortcuts:
             hbox:
-                text shortcut size 23 xsize 273 color "#aac0c4"
+                spacing (18 if iwt_mode == "part1" else 0)
+                if iwt_mode == "part1":
+                    fixed:
+                        xysize (250, 32)
+                        text shortcut size 23 color "#aac0c4"
+                else:
+                    text shortcut size 23 xsize 273 color "#aac0c4"
                 text note size 22 xmaximum 804
     textbutton "回系統設定" style "iwt_small" pos (84, 553) action ShowMenu("preferences")
     use iwt_back

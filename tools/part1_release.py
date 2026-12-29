@@ -25,11 +25,11 @@ REVIEW_KEYS = {
     "director_release": "總監親自核定此確切封包為可正式發行之版本",
 }
 STEPS = ("source", "catalog", "stage", "lint", "route_a", "route_b", "save_route", "reopen_route",
-         "ui_rc", "performance_w17", "package", "package_audit", "binary_lint", "binary_route_a", "binary_route_b",
-         "binary_save_route", "binary_reopen_route", "binary_ui_rc", "binary_performance_w17", "unchanged")
+         "ui_rc", "dos_vfx", "performance_w17", "package", "package_audit", "binary_lint", "binary_route_a", "binary_route_b",
+         "binary_save_route", "binary_reopen_route", "binary_ui_rc", "binary_dos_vfx", "binary_performance_w17", "unchanged")
 NATIVE_TESTS = ("route_a", "route_b", "save_route", "reopen_route",
                 "binary_route_a", "binary_route_b", "binary_save_route", "binary_reopen_route",
-                "ui_rc", "performance_w17", "binary_ui_rc", "binary_performance_w17")
+                "ui_rc", "dos_vfx", "performance_w17", "binary_ui_rc", "binary_dos_vfx", "binary_performance_w17")
 HEX = re.compile(r"[0-9a-f]{64}")
 
 
@@ -164,6 +164,14 @@ def check_native_report(report, build_files):
     return staging
 
 
+def native_qa_png(stream):
+    """Inspect the native 1280×720 PNG header without loading external decoders."""
+    header = stream.read(24)
+    return (len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n"
+            and header[8:16] == b"\x00\x00\x00\rIHDR"
+            and struct.unpack(">II", header[16:24]) == (1280, 720))
+
+
 def audit_native_report(report_path, snap):
     from part1_offline import audit_package, no_links, project_inventory, change_save_namespace, verify_inventory
     report_path = Path(report_path).resolve()
@@ -196,15 +204,18 @@ def audit_native_report(report_path, snap):
     needed = {f"screenshots/{group}/{name}" for group in ("ui_rc", "binary_ui_rc") for name in required_shots}
     needed |= {f"screenshots/{group}/part1_w17_highlight_{branch}.png"
                for group in ("performance_w17", "binary_performance_w17") for branch in (0, 1)}
+    needed |= {f"screenshots/{group}/part1_dos_{name}.png"
+               for group in ("dos_vfx", "binary_dos_vfx")
+               for name in ("terminal", "rise", "seek", "seek_reduced", "ordinary_dialogue", "amber", "reset")}
     if not isinstance(shots, dict) or not needed.issubset(shots):
-        raise ValueError("缺少實際 UI/UX／W-17 原生與解壓版截圖證據。")
+        raise ValueError("缺少實際 UI/UX／DOS 0.10／W-17 原生與解壓版截圖證據。")
     for rel in sorted(needed):
         shot = no_links(report_path.parent, rel)
         if file_hash(shot) != shots[rel] or shot.stat().st_size > 16 * 1024 * 1024:
             raise ValueError("UI/UX 截圖證據已更改：" + rel)
         with shot.open("rb") as fp:
-            if fp.read(8) != b"\x89PNG\r\n\x1a\n":
-                raise ValueError("非 PNG 原生截圖：" + rel)
+            if not native_qa_png(fp):
+                raise ValueError("非 1280×720 原生 PNG 截圖：" + rel)
     artifact = report.get("artifact", {})
     name = artifact.get("file", "")
     if not isinstance(name, str) or not name.endswith("-pc.zip") or name != PurePosixPath(name).name or "\\" in name or ":" in name:

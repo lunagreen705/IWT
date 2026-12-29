@@ -4,7 +4,7 @@ import copy
 import struct
 from part1_release import (review_template, readiness, read_reviews, old_diagram_decided,
                            prior_sdk_evidence, pe_x64, check_native_report, PINNED_SDK,
-                           STEPS, REVIEW_KEYS)
+                           STEPS, REVIEW_KEYS, native_qa_png)
 
 
 def reject(fn, *args):
@@ -53,6 +53,14 @@ def main():
     for key,value in [("platform","linux"),("mode","play"),("source_fingerprints",{}),("revision",{})]:
         bad=copy.deepcopy(native);bad[key]=value;reject(check_native_report,bad,buildfiles)
     bad=copy.deepcopy(native);bad["steps"]["binary_reopen_route"]["status"]="not-run";reject(check_native_report,bad,buildfiles)
+    # Native screenshot gate pins resolution, with explicit synthetic
+    # header-only fixtures; this does not assert that an actual image rendered.
+    header=b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+    assert native_qa_png(BytesIO(header + struct.pack(">II", 1280, 720)))
+    assert not native_qa_png(BytesIO(header + struct.pack(">II", 1, 1)))
+    assert not native_qa_png(BytesIO(header + struct.pack(">II", 1280, 721)))
+    assert not native_qa_png(BytesIO(b"fake PNG"))
+    bad=copy.deepcopy(native);bad["steps"]["binary_dos_vfx"]["status"]="not-run";reject(check_native_report,bad,buildfiles)
     bytearray_pe=bytearray(80);bytearray_pe[:2]=b"MZ";struct.pack_into("<I",bytearray_pe,60,64)
     bytearray_pe[64:70]=b"PE\0\0\x64\x86";assert pe_x64(BytesIO(bytearray_pe))
     bytearray_pe[68:70]=b"\x4c\x01";assert not pe_x64(BytesIO(bytearray_pe))

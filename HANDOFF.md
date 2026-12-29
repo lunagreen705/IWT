@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-30
-- 本版變更：完整 Windows 原型回歸在解壓後 W-17 測試出現 300 秒等待逾時（前一提交完整雙平台成功，同版第一部獨立 Windows RC 含 W-17 原生與解壓皆成功）。測試執行器以同成功的獨立 RC 規則分開半身／W-17／A/B 測試存檔路徑，僅存讀路線配對共享；每次測試去除舊 log 並於逾時輸出當次日誌。測試項目及時間上限不變，遊戲程式與已交付包不變。修正 Windows RC 官方 Ren’Py 產包後自動生成的 build_info.json：僅該確切路徑、空 info、可信名稱／版號及合理時間能通過，其他 JSON 與私人資料繼續拒絕。更新 Chromium cue 測試依現行核准素材清單精確核對實檔比例（原測試固定 1/1 已過期）。此修正不改原稿、媒體對接或 UI。依總監指示製作第一部私人發行候選，23:37 W-17 舊圖多格決議、23:39 核准實體成對圖、23:46 核准 19 個非人聲音效＋4 張場景圖；23:51 核准增加拱窗、教室及同一閣樓的三組連戲調光／構圖。保全原件及 SHA-256，29 條指定媒體 cue 用 v2 見證對接，W-17 兩條專用成對顯示獨立處理；DOS 游標、框線、明示轉場、短停留、局部幾何 VFX、慢推依原稿觸發。第一部優先入口、已核准上半身立繪與背景連續構圖、閱讀介面、快轉、大字、隱藏文字、鍵盤選擇與原型分離；新增 Windows 私人發行候選門檻及原生／解壓驗收，絕不自動正式公開發行。原作者 610 blocks／9 組選項／18 flags 保留。詳見[候選發行驗收](docs/part1-release.md)、[素材核准](docs/part1-asset-approval.md)、[程序演出](docs/part1-performance.md)、[對話介面](docs/part1-ui-rc.md)。
-- 測試結果：ab68164 [整庫](https://github.com/lunagreen705/IWT/actions/runs/52559081730)、[Chromium 33/33](https://github.com/lunagreen705/IWT/actions/runs/52559084508)、[Linux 完整桌面](https://github.com/lunagreen705/IWT/actions/runs/52559089988)及[獨立 Windows 原生／解壓 RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409)通過，已交付 99.3 MB 私人候選，SHA-256 771ad68fbd22f8991c7c25cdaf851bcc1afdf9acc04d3d72bff74e6e35e530c2。完整 Windows 原型回歸在解壓 W-17 測試逾時，新增隔離及逾時診斷後重驗；557ca7c [完整雙平台](https://github.com/lunagreen705/IWT/actions/runs/52557828874)通過。保留先前的 14 章全文／512 靜態路線及 29 媒體見證。
-- 未完成：第一部可全章試玩；29 條可綁媒體 cue、2 條 W-17 專用成對與程序化演出已接入，其他場景、CG、夜裝、獨立特寫、聲音等仍需 A 組補件／最終審稿。候選私人包的 Windows 原生與解壓已驗收，仍須真人讀完及權利／總監核定，未正式發行。第二部上下冊（14–25 章）已收到，未納入本次第一部執行稿。
-- 下一步：完整 CI 回歸與私人 Windows RC 產包，實際驗收原生對話、快轉、W-17 兩路、存讀、混音及缺件報告；由總監核准最終聲畫、全篇實機與確切封包。A 組繼續補正式缺件，B 組保全原件及無 AI 離線流程。
+- 本版變更：依總監 12/30 00:57 同步與仔細核對的指示，只在正式第一部入口恢復 DOS 0.10 原始 72 頁（Git 歷史 9c42a04 與 A 組原 ZIP 雙重逐字一致），保留 0.11 原型及 Word 原件；第一及第二章 A 組文本和現行原稿完全相同，故第 1–13 章原文、9 組選項與 18 旗標不覆蓋。冷白等寬 DOS、逐字游標、P28 金色圓弧、P47 薄荷綠點線面、第一章明示邀請的琥珀色文字／橙框，以及已核准聲畫連戲，維持原生快轉、回退、獨立存讀及半身立繪／背景。明示未核准 CG、夜裝、試音不進引擎；既有 W-17 核准舊圖多窗與 29 條媒體核准見證不變。新增 67 個原 ZIP 成員 SHA 索引及離線核對工具，原 ZIP 保留檔案庫；作者工作台展示 72 頁現行序章唯讀，第 1–13 章可編輯。
+- 測試結果：上一私人候選 [Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409) 99.3 MB、SHA-256 771ad68fbd22f8991c7c25cdaf851bcc1afdf9acc04d3d72bff74e6e35e530c2 已交付、[整庫](https://github.com/lunagreen705/IWT/actions/runs/52559081730)、[Chromium 33/33](https://github.com/lunagreen705/IWT/actions/runs/52559084508)、[9c6b612 完整 Windows/Linux 原生及解壓回歸](https://github.com/lunagreen705/IWT/actions/runs/52564456869) 全通過。此輪 DOS 更新另隔離驗收；原始 ZIP CRC、67 檔 SHA-256、72 頁原句摘要及前兩章摘要、單檔網頁重新打包核對與作者工具六項本機測試通過；使用既有實際 Ren’Py 8.6.2 Linux 執行檔覆蓋新腳本另驗第一部原生 110 項（UI 21、W-17 22、A/B 各18、存23、跨程序讀8）及 DOS 模式54項（真實14 CPS逐字、首次點擊補完、第二次續讀、染色／復原、A/B與M等），均通過；整庫／Chromium／新包原生及解壓 CI 待核對，不能沿用舊通過記錄。
+- 未完成：第一部其餘正式 CG、夜裝、部分背景、聲音及未核准素材待 A 組補件／審稿。DOS 0.10 標準仍需以新的原生截圖、人眼視審、雙平台原生及解壓回歸確認；未把舊候選包當作同步後版本。第二部上下冊（14–25 章）已收到，未納入第一部。正式公開發行待總監審閱確切封包、素材權利與整部真人試讀。
+- 下一步：逐頁核對 DOS 0.10 文字及 3 組 VFX，實際截圖、跳讀停止於 A/B、回退、載入、減少動態、W-17 雙路、第一部完整 A/B、整庫、編輯器與原生雙平台；只在結果通過後推進私人 Windows RC，合併前重新核對主分支以保全其他工作。A 組另行補缺件及審稿。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | [A06 校色審稿](art/a06/README.md)已完成第一輪；續核跨版身份與比例、挑定必要的局部重繪及九張 CG 的敘事價值。04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。`sfx_error09`、`sfx_glass` 與兩張圖紙已入庫，接續聽審與疊圖審查、補翻頁聲。 | [原件合併](art/source-import.md)、[視聽審查](art/source-preview.html)、[A06 對照](art/a06/index.html)、[CG 審稿](art/a06/cg-review.md)、[聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[事件 CG 規範](docs/cg-art-standard.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲；CG 核對原立繪身份、繪本媒材、連戲及 720p 疊框。 |
-| B 遊戲技術開發部 | 進行中 | 第一部私人正式候選、29 條核准聲畫 cue、成對 W-17、程序化演出、閱讀與快轉、發行門檻。 | [發行驗收](docs/part1-release.md)、[介面](docs/part1-ui-rc.md)、[資產工作表](docs/part1-asset-approval.md)、[離線操作手冊](docs/offline-production.md) | 無未核准素材、完整原稿與分支、原生及解壓驗收、總監最終審核。 |
+| B 遊戲技術開發部 | 進行中 | DOS 0.10 原稿／冷白介面／文字 VFX 同步，第一部整合驗收；保留 29 條核准聲畫 cue、成對 W-17、程序化演出、閱讀與快轉、發行門檻。 | [發行驗收](docs/part1-release.md)、[介面](docs/part1-ui-rc.md)、[資產工作表](docs/part1-asset-approval.md)、[離線操作手冊](docs/offline-production.md) | 無未核准素材、完整原稿與分支、原生及解壓驗收、總監最終審核。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
@@ -70,7 +70,7 @@ A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engi
 ## 接手先讀
 
 - **人物**　[六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [埃斯特](docs/protagonist.md) · [史坦因姊妹](docs/stein.md)。01 埃斯特與 02 維拉同讀檔案檢索與系統編目科。03 米拉的學籍仍是提案。04 洛朗記得埃斯特遺忘的往事。05 基甸與維拉另有私交。06 奧蕾莉亞無條件地愛埃斯特，橙紫覆寫與對決等暗線仍是提案。
-- **開場**　[04-B 原稿](writing/opening-04-b.txt) 為 12/29 19:07 最新交付；五段畫面、87 行可讀正文、三行尾頁題字逐字保留，依節拍合成 72 次閱讀，六事件與八鏡不移位。保留「快到連自己都來備忘」等原句，不擅改。[舊稿](writing/drafts/opening-05.md) 的朋友未指定為五人之一。
+- **開場**　正式第一部依總監 12/30 00:57 核准 [DOS 0.10 原始 72 頁](writing/dos-010-opening.json)。原型的 [04-B 原稿](writing/opening-04-b.txt) 為 12/29 19:07 交付；五段畫面、87 行可讀正文、三行尾頁題字逐字保留，依節拍合成 72 次閱讀，六事件與八鏡不移位。保留「快到連自己都來備忘」等原句，不擅改。[舊稿](writing/drafts/opening-05.md) 的朋友未指定為五人之一。
 - **介面**　[六人試演](web/cast.html) 按 1～6 選主場，T 看轉折，R 重設。覆寫示例未列入劇本。[主場、留痕與情緒](docs/interface.md) 各自控制；[好奇、欣喜顯色](web/06.html)沿用 04-B 原稿。
 - **素材**　[圖錄](art/README.md) 有姊妹各八格表情，程式索引 0～7 對應畫面 01～08。四版早期 Ren’Py 專案、web/00～03 與早期讀者概念圖已移出現行工作樹；[固定 Git 快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)保留可復原版本。[原始附件保存索引](docs/repository-guide.md#原始附件) 記錄 IWT-A01.zip、IWT-A02.zip 與 IWT-Sprites.zip 均保留於檔案庫，不進 Git 工作樹。IWT-Expressions.pdf、IWT-0.5.zip 是舊附件。IWT-Writer.zip、IWT-Story.docx 未合併。整合前核對 game/story/ 與 local/ 同名副本，避免帶入私人稿或覆蓋 04-B。
 

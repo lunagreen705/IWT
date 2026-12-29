@@ -20,6 +20,8 @@ init python:
         return Transform(path, crop=bounds), wait
 
     def iwt_layout_text(what):
+        if iwt_mode == "part1":
+            return iwt_part1_dos_text(what)
         if what and what.startswith("> ") and what.endswith("_") and not persistent.iwt_reduced:
             return what[:-1]  # 等提示打完才由 ctc 接手閃動。
         # 在進入對話系統前排版，讓逐字顯示、快轉和畫面共用同一段文字。

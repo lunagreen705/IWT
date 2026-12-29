@@ -43,6 +43,7 @@ def check_project(base=None):
         ("part1_author.py", ["build", "--check"]),
         ("test_part1_bindings.py", []),
         ("test_part1_ui.py", []),
+        ("verify_dos010_reference.py", []),
         ("test_part1_performance.py", []),
         ("test_part1_release.py", []),
         ("test_part1_author.py", []),

@@ -35,6 +35,18 @@ class AuthorTests(unittest.TestCase):
         self.assertEqual(author.read_revision(author.HTML), self.base)
         self.assertNotIn(b'<script src=', author.HTML.read_bytes())
 
+    def test_dos010_is_visible_and_archived_prologue_cannot_be_silently_edited(self):
+        opening = author.active_opening()
+        if opening is None:
+            self.skipTest("fixture has no director-approved DOS overlay")
+        self.assertEqual(len(opening["pages"]), 72)
+        self.assertIn('游標在螢幕上跳舞著。'.encode(), author.build_html())
+        self.assertEqual(author.read_revision(author.HTML), self.base)
+        revision = deepcopy(self.base)
+        next(b for b in revision["chapters"][0]["blocks"] if b["kind"]=="narration")["text"] += "（不可靜默套用的舊稿修訂）"
+        with self.assertRaisesRegex(ValueError, "DOS 0.10"):
+            author.validate_revision(self.base, revision)
+
     def test_edited_prose_and_menu_roundtrip(self):
         data = self.changed()
         script, cues = author.validate_revision(self.base, data)

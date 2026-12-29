@@ -24,9 +24,20 @@ for line in script.splitlines():
 assert len(ops)>=100
 assert [op[1] for op in ops if op[0]=="effect"]==["gold_align","gold_align","clock_shift"]
 assert [op[1] for op in ops if op[0]=="blueprints" and op[1] is not None]==["dual","highlight"]
-assert len([op for op in ops if op[0]=="frame"])==15
+assert len([op for op in ops if op[0]=="frame"])==14  # first-chapter invitation amber is now a single-line DOS effect
 assert len([op for op in ops if op[0]=="silence"])==4
-assert [op[1] for op in ops if op[0]=="transition" and op[1] in ("hpunch","vpunch")]==["vpunch","vpunch","hpunch","vpunch"]
+assert [op[1] for op in ops if op[0]=="transition" and op[1] in ("hpunch","vpunch")]==["vpunch","hpunch","vpunch"]  # 0.10 P8 source has no punch
+# Exactly three text VFX cues; no colour persists across the next beat,
+# and the prologue's two cues are identified by page number + exact line.
+fx=re.findall(r'^    \$ iwt_part1_text_fx\("([a-z]+)"\)\n(    iwt_p1_\w+ .+)\n    \$ iwt_part1_text_fx\(None\)$',script,re.M)
+assert [kind for kind,line in fx]==["rise","seek","amber"]
+assert [line.strip().split(' ',1)[1] for _,line in fx[:2]] == ['"但我卻如此欣喜。"', '"好奇好奇好奇好奇，為什麼有些人能把自我的世界，從裡面變出多少我從沒見過的風景。"']
+assert "iwt_p1_aurelia" in fx[2][1] and "違禁紅茶" in fx[2][1]
+assert '$ iwt_part1_dos_capsule_pair()' not in script # unbound render must stay silent
+installed=(ROOT / 'game/part1_reading.rpy').read_text(encoding='utf-8')
+assert installed.count('$ iwt_part1_dos_capsule_pair()')==1 # installed approved bell/capsule pair
+assert '$ iwt_part1_opening_page = 28\n    $ iwt_part1_text_fx("rise")' in script
+assert '$ iwt_part1_opening_page = 47\n    $ iwt_part1_text_fx("seek")' in script
 assert ('scene',True,False) in ops
 assert ('scene',False,True) not in ops # no background assumed merely from manuscript
 push=next(r for r in cues if r["text"]==PUSH_SCENE)
