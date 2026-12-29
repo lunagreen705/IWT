@@ -36,6 +36,7 @@ def check_project(base=None):
         raise SystemExit(f"FAIL {exc}") from None
     check(TARGET.read_bytes() == render().encode("utf-8"), "opening.rpy")
     check(EDITOR_OPENING.read_bytes() == render_editor_opening().encode("utf-8"), "editor/opening-reference.js")
+    subprocess.run([sys.executable, str(ROOT / "tools/test_part1.py")], cwd=ROOT, check=True)
     chunks = passages()
     check(chunks and max(map(len, chunks)) <= 110, "opening length")
     print("Opening lines:", len(chunks))

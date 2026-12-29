@@ -61,9 +61,10 @@ screen main_menu():
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
     vbox:
-        pos (84, 298)
+        pos (84, 248)
         spacing 10
         textbutton "01     新遊戲" style "iwt_option" action Start()
+        textbutton "第一部試讀    /    Narrow Islands" style "iwt_option" action Start("iwt_part1_reading")
         textbutton "02     讀取進度" style "iwt_option" action ShowMenu("load")
         textbutton "03     系統設定" style "iwt_option" action ShowMenu("preferences")
         textbutton "04     獨立試演" style "iwt_option" action ShowMenu("iwt_studies")

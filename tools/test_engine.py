@@ -15,7 +15,7 @@ from fonts import NAME
 from sheet_fixture import sheet_png
 
 # Only these game modules and resource folders belong in the prototype.
-MODULES = "archive audio cast catalog character_art_data character_art expressions ink inquiry lamp_ui media memories menu opening reading rehearsal script search stage state stein trace_art traces".split()
+MODULES = "archive audio cast catalog character_art_data character_art expressions ink inquiry lamp_ui media memories menu opening part1_reading part1_ui reading rehearsal script search stage state stein trace_art traces".split()
 
 
 def resources():
@@ -160,6 +160,9 @@ def main():
         # Never package the test scripts, original candidate art, logs or fixtures.
         add_tests(project, "engine_tests", "review_tests")
         test(project)
+        add_tests(project, "part1_tests")
+        test(project, "iwt_part1_a")
+        test(project, "iwt_part1_b")
         add_tests(project, "resume_tests")
         test(project, "iwt_reopen")
 
