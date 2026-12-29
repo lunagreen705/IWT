@@ -158,8 +158,13 @@ def fingerprint(root):
 def assert_reject_archive(path, names):
     with zipfile.ZipFile(path, 'w') as zf:
         for name in names:
-            zf.writestr(name, b'x')
+            # ZipInfo's constructor normalizes os.sep on Windows; deliberately
+            # preserve the malicious raw name when generating this fixture.
+            entry = zipfile.ZipInfo(name)
+            entry.filename = name
+            zf.writestr(entry, b'x')
     with zipfile.ZipFile(path) as zf:
+        assert [entry.orig_filename for entry in zf.infolist()] == names, 'fixture did not preserve raw ZIP names'
         try: validate_zip_names(zf)
         except ValueError: return
     raise AssertionError('accepted unsafe archive paths ' + repr(names))
