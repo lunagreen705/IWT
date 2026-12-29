@@ -14,7 +14,11 @@
 | B55 | 原生跨內容可攜進度 | 隔離 Ren’Py 選單匯出頁面及路線 JSON，作者以 CLI 核對新版重新建置 resume-only 排演。重放先前效果及持續 cue、抑制一次音效、回到核對頁；需明確確認改寫／移頁，禁止私人恢復排演打包。組裝、拒絕及指紋本機測試與[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52435215895)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52435228741) 通過；[Windows／Linux 原生匯出與改稿恢復](https://github.com/lunagreen705/IWT/actions/runs/52436731194) 通過。 |
 | B56 | 長劇本路線驗證效能 | 建立場次／效果／選項索引，只處理影響狀態或作者檢核的頁，保留所有分支、見證、效果順序。18,000 頁、1,200 效果、120 可達狀態的同一合成案例，本機單次 309.9 → 79.9 ms（非跨裝置效能承諾）；路線、固定終點、checkpoint 及工作區回歸與[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52435404441)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52435495177) 通過。 |
 | B57 | 原生特效減載 | 預算粒子種子，膠片 8Hz、異常 2Hz 按原本畫面刻度更新，雨雪維持 24Hz；同刻度重用純數字幾何，減動態靜態；逐樣本與舊幾何完全一致，本機與 [Windows／Linux 原生四特效](https://github.com/lunagreen705/IWT/actions/runs/52436731194) 通過；成品硬體效能待測。 |
-| B58 | 通用編輯器方向 | 總監 10:53–10:56 確認成立另外獨立專案，功能吸收 IWT 與維納斯之夢，不嵌入或拼接兩套原編輯器；引擎無關、未來跨開發平台。獨立 0.1.0 原型與盤點已交付總監；新遠端未建，IWT/Venus 不改。 |
-| B59 | IWT 一鍵離線啟動與私人建置 | Windows cmd、Linux/macOS sh、Python 3.11+ 診斷與標準 SDK 選擇，瀏覽器編輯不需 Node／SDK；Studio 一鍵私人 QA 及 CLI 預檢＋建置＋Lint＋核對 ZIP，禁止倉庫內／覆寫／候選打包。本機 Linux wrapper、CLI 及技術假資料預檢回歸通過；首輪整庫及 Linux 原生通過；Windows wrapper 診斷已通過，暫存路徑同一性斷言失敗並修正，等待原生重驗。 |
+| B58 | 通用編輯器方向 | 總監 10:53–10:56 確認成立另外獨立專案，功能吸收 IWT 與維納斯之夢，不嵌入或拼接兩套原編輯器；引擎無關、未來跨開發平台。獨立原型與盤點已交付總監；[私有通用編輯器倉庫](https://github.com/lunagreen705/Universal-Game-Editor) 已建立，IWT/Venus 不改。 |
+| B59 | IWT 一鍵離線啟動與私人建置 | Windows cmd、Linux/macOS sh、Python 3.11+ 診斷與標準 SDK 選擇，瀏覽器編輯不需 Node／SDK；Studio 一鍵私人 QA 及 CLI 預檢＋建置＋Lint＋核對 ZIP，禁止倉庫內／覆寫／候選打包。本機 Linux wrapper、CLI 及技術假資料預檢回歸通過；首輪整庫及 Linux 原生通過；Windows wrapper 診斷已通過，暫存路徑同一性斷言失敗並修正，[修正後整庫](https://github.com/lunagreen705/IWT/actions/runs/52443714690) 及 [Windows／Linux 原生完整重驗](https://github.com/lunagreen705/IWT/actions/runs/52443717937) 通過。macOS 啟動器未做原生實機驗收。 |
 
 所有測試與備份在隔離工作區或私有 GitHub，不擅自加入新差分、公開發行或更改原作。每次提交同步更新 HANDOFF 並保留另一組成果。
+
+## 第二階段交付邊界
+
+B48～B59 的可獨立工程目標已驗收；正式遊戲仍停在 0.11-study。V6 正篇場次、角色差分與聲音核准、04-B 待核對文字、作者簽認正式接入、真人初讀／重玩與正式打包尚待總監及 A 組。機器驗收不等於正式發行核准。
