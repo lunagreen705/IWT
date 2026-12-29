@@ -13,23 +13,23 @@ window.IWTOpeningReference={
         "lines": [
           {
             "speaker": "narrator",
-            "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+            "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
           },
           {
             "speaker": "narrator",
-            "text": "游標在螢幕上跳舞著。"
+            "text": "游標在螢幕上跳動著。\n.\n. .\n. . ."
           },
           {
             "speaker": "narrator",
-            "text": "我憤恨地盯著那行工整的提示字，把剛才敲到一半的按期升學四個字全數刪掉。"
+            "text": "我憤恨地盯著那行工整的提示字，把剛才敲到一半的按期升學全數刪去。"
           },
           {
             "speaker": "narrator",
-            "text": "不是我對畢業或升學有什麼深仇大恨。"
+            "text": "要我說，這不是我對畢業或升學有什麼深仇大恨。"
           },
           {
             "speaker": "narrator",
-            "text": "我是說，這座寄宿學院裡，每到學期末，就有幾百個和我差不多大的人輪流坐進這間機房，把幾乎完全一致的詞彙填進同一個方格，再聽著頭頂的銅製氣送筒把單據抽走、歸檔、壓成一串誰也不會再翻開的編號。"
+            "text": "我是說，這座寄宿學院裡，每到學期末，就有幾百個和我差不多大的人輪流坐進這間機房，把幾乎完全一致的詞彙填進同一個方格，再聽著頭頂的銅製氣送筒把單據抽走、歸檔、製成一串誰也不會再翻開的流水編號。"
           },
           {
             "speaker": "narrator",
@@ -37,11 +37,11 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "我稍微傾身，對著那欄空白敲進三個系統手冊裡明文禁止的字元，按下確認鍵。"
+            "text": "我稍微傾身，對著那欄空白有力地敲上三個手冊裡明文禁止的字元，按下確認鍵。"
           },
           {
             "speaker": "narrator",
-            "text": "> 錯誤代碼 09：輸入內容超出適宜範圍。"
+            "text": "錯誤代碼 09。"
           },
           {
             "speaker": "narrator",
@@ -49,7 +49,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "這台機器至少現在有趣多了，反應比指導教授誠實得多。"
+            "text": "現在有趣多了。"
           },
           {
             "speaker": "narrator",
@@ -65,23 +65,23 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "我面對這些修剪得太整齊的東西，通常連敷衍的點頭都演不出來。"
+            "text": "我面對太規矩的東西，通常連敷衍的點頭都演不出來。"
           },
           {
             "speaker": "narrator",
-            "text": "真要逼我跟著稱讚兩句，大概還沒張口，臉上的表情就先替我把實話交代完畢了。"
+            "text": "往往我還沒張口，臉上的表情就先替我把實話交代完畢了。"
           },
           {
             "speaker": "narrator",
-            "text": "真正會讓我停下腳步的，總是那些沒對齊的地方。"
+            "text": "真正會讓我停下腳步的，總是那些不在眼前的場域。\n嗯……\n這樣用詞應該對吧。\n你也別糾正了。\n好嗎。"
           },
           {
             "speaker": "narrator",
-            "text": "我一直覺得，所謂品味，從來不是從目錄裡挑出最昂貴、最穩妥的那一項。"
+            "text": "總之，我一直覺得，所謂有品味，從來不是從目錄裡挑出穩妥事宜的那一項。"
           },
           {
             "speaker": "narrator",
-            "text": "而是整間屋子裡的人都在稱讚暖氣開得正好，你卻聞到了牆角縫隙裡鑽進來的那陣冷風。"
+            "text": "而是整間屋子裡的人都在稱讚暖氣開得正好，你卻嗅到了縫隙裡鑽進來的那陣冷風。"
           },
           {
             "speaker": "narrator",
@@ -89,11 +89,11 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+            "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
           },
           {
             "speaker": "narrator",
-            "text": "地下室的鍋爐正好開始晚間降壓，低沉的震動順著石磚一路傳到鞋底。"
+            "text": "地下室的鍋爐正好開始晚間降壓，震動順著石磚一路傳到鞋底。"
           },
           {
             "speaker": "narrator",
@@ -109,7 +109,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "外頭的天空不會因此多亮半分，明天清晨的早課鐘聲也不會為了誰慢下一秒。"
+            "text": "沒錯。\n數學家們好像就很常這樣。\n但那外頭的天空不會因此多亮半分，明天清晨的早課鐘聲也不會為了誰慢下一秒。"
           },
           {
             "speaker": "narrator",
@@ -125,7 +125,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "每次想到這裡，反而有點想笑。"
+            "text": "每次想到這裡，反而感到一絲溫暖。"
           },
           {
             "speaker": "narrator",
@@ -165,7 +165,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "只要別盯著那些忙著修補履歷的優等生，往沒人願意多待的舊校區看一眼就行了。"
+            "text": "只要別盯著那些忙著修補履歷的超級優等生，往沒人願意多待的舊校區看一眼就行了。"
           },
           {
             "speaker": "narrator",
@@ -181,7 +181,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "我喜歡觀察他們，把他們袖口的磨損、借閱卡上的日期，以及說漏嘴的半句話串在一起，順藤摸瓜摸到他們藏得最深的那條底線。"
+            "text": "我喜歡觀察他們，把他們說漏嘴的話串在一起，順藤摸瓜摸到他們藏得最深的那條底線。"
           },
           {
             "speaker": "narrator",
@@ -201,7 +201,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "奇怪的是，哪怕我問出的問題再怎麼不合時宜，這些平時防備心重得要命的傢伙，大多也不太對我動氣。"
+            "text": "奇怪的是，哪怕我問出的問題再怎麼不合時宜，大多數人也不太對我惱怒生氣。"
           },
           {
             "speaker": "narrator",
@@ -209,7 +209,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "當我說你剛才那個說法挺有意思的，那就是真的有意思。"
+            "text": "當我說你挺有意思的，那就是真的有意思。"
           },
           {
             "speaker": "narrator",
@@ -217,7 +217,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "面對不合拍的人，我連多待一秒都嫌浪費；可一旦遇上真正讓我欣賞的對象，我總是把話說得太直接，防備卸得太快，快到連自己都來備忘。"
+            "text": "我總是把話說得太直接，防備卸得太快，快到連自己都來備忘。"
           },
           {
             "speaker": "narrator",
@@ -229,11 +229,11 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "多數人都會替自己挑好一種標準顏色，我卻討厭任何人替我決定該長成什麼模樣。"
+            "text": "多數人都會替自己挑好一種顏色，而我恰好討厭任何人替我決定該長成什麼模樣。"
           },
           {
             "speaker": "narrator",
-            "text": "所以直到今天，這塊玻璃上連半點多餘的顏料都沒沾過。"
+            "text": "所以直到今天，這塊玻璃上連半點多餘的灰都沒沾過。"
           },
           {
             "speaker": "narrator",
@@ -241,31 +241,31 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "每當我靠近一個讓我覺得迷人的人，我總會不知不覺把對方身上那些古怪的小習慣接過來試試看。"
+            "text": "每當我靠近一個讓我覺得迷人的人，我總會不知不覺靠近對方身上。\n當然了，我是說精神上的。"
           },
           {
             "speaker": "narrator",
-            "text": "一開始只是覺得好玩，想借對方的眼睛看看這個世界到底藏著什麼我漏掉的細節。"
+            "text": "想借對方來看這個世界到底藏著什麼我漏掉的細節。"
           },
           {
             "speaker": "narrator",
-            "text": "試著試著，有些痕跡就留了下來。"
+            "text": "試著試著，有些殘留是抹除不掉的。"
           },
           {
             "speaker": "narrator",
-            "text": "留到後來，連我自己都分不清，那究竟是對方走過時落在這裡的印子，還是哪一天開始，早就被我當成了自己的東西。"
+            "text": "留到後來，連我自己都分不清，那究竟是對方走過時遺落在這裡的，還是哪一天開始，被我當成了自己的東西。"
           },
           {
             "speaker": "narrator",
-            "text": "我低頭看著腳邊那片還沒染上顏色的冷光，忽然冒出一個沒什麼用處的念頭。"
+            "text": "我低頭看著腳邊那片還沒染上顏色的冷光，忽然冒出一個沒用的念頭。"
           },
           {
             "speaker": "narrator",
-            "text": "假使有一天，這扇原本透明的窗戶上，每一格都被別人的顏色填滿了。"
+            "text": "假使有一天，原本透明的窗戶上，每一格都被顏色填滿了。"
           },
           {
             "speaker": "narrator",
-            "text": "就算那些人後來各自轉身離開，顏色依然好好地留在鉛條裡，一塊也沒褪掉。"
+            "text": "就算經過好幾年，顏色依然好好地留在鉛條裡，一塊也沒褪掉。"
           },
           {
             "speaker": "narrator",
@@ -273,7 +273,7 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "這道光，究竟屬於誰呢？"
+            "text": "這道光，究竟是誰？"
           },
           {
             "speaker": "narrator",
@@ -281,11 +281,11 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+            "text": "這聽起來確實有點蠢。\n不過沒關係。"
           },
           {
             "speaker": "narrator",
-            "text": "晚風從沒關緊的窗縫鑽了進來，帶著舊紙、鐵鏽，還有一股說不上來、我從前沒聞過的新鮮冷空氣。"
+            "text": "晚風從沒關緊的窗縫闖了進來，帶著舊紙、鐵鏽，還有一股新鮮冷空氣。"
           },
           {
             "speaker": "narrator",
@@ -293,11 +293,11 @@ window.IWTOpeningReference={
           },
           {
             "speaker": "narrator",
-            "text": "反正距離鎖門還有十分鐘。"
+            "text": "報告。\n距離鎖門還有十分鐘。"
           },
           {
             "speaker": "narrator",
-            "text": "那麼今天晚上，會先踩到哪位親愛的地雷呢？"
+            "text": "我很想知道。\n今天晚上，我會先踩到哪位親愛的地雷呢？"
           }
         ],
         "choices": [],
@@ -394,7 +394,7 @@ window.IWTOpeningReference={
       "line": 0,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+        "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
       },
       "at": 0,
       "type": "audio",
@@ -415,7 +415,7 @@ window.IWTOpeningReference={
       "line": 0,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+        "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
       },
       "at": 0,
       "type": "audio",
@@ -436,7 +436,7 @@ window.IWTOpeningReference={
       "line": 0,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+        "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
       },
       "at": 0,
       "type": "audio",
@@ -457,7 +457,7 @@ window.IWTOpeningReference={
       "line": 0,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+        "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
       },
       "at": 0,
       "type": "audio",
@@ -478,7 +478,7 @@ window.IWTOpeningReference={
       "line": 0,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 國立高等工業預科學院｜中央教務終端 04-B\n> 項目：寄宿生學期分流志願填報\n> 請依標準清單輸入您的預計去向：_"
+        "text": "國立高等工業預科學院｜中央教務終端 04-B\n項目：寄宿生學期分流志願填報\n請依標準清單輸入您的預計去向：_"
       },
       "at": 0,
       "type": "audio",
@@ -499,7 +499,7 @@ window.IWTOpeningReference={
       "line": 7,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 錯誤代碼 09：輸入內容超出適宜範圍。"
+        "text": "錯誤代碼 09。"
       },
       "at": 0,
       "type": "audio",
@@ -520,7 +520,7 @@ window.IWTOpeningReference={
       "line": 7,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 錯誤代碼 09：輸入內容超出適宜範圍。"
+        "text": "錯誤代碼 09。"
       },
       "at": 0,
       "type": "audio",
@@ -541,7 +541,7 @@ window.IWTOpeningReference={
       "line": 7,
       "anchor": {
         "speaker": "narrator",
-        "text": "> 錯誤代碼 09：輸入內容超出適宜範圍。"
+        "text": "錯誤代碼 09。"
       },
       "at": 0,
       "type": "audio",
@@ -562,7 +562,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "composition",
@@ -577,7 +577,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "camera",
@@ -594,7 +594,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "transition",
@@ -608,7 +608,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "audio",
@@ -629,7 +629,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "audio",
@@ -650,7 +650,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "audio",
@@ -671,7 +671,7 @@ window.IWTOpeningReference={
       "line": 19,
       "anchor": {
         "speaker": "narrator",
-        "text": "關掉終端機，我把宿舍的黃銅鑰匙塞回口袋，推門走進長廊。"
+        "text": "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
       },
       "at": 0,
       "type": "audio",
@@ -692,7 +692,7 @@ window.IWTOpeningReference={
       "line": 20,
       "anchor": {
         "speaker": "narrator",
-        "text": "地下室的鍋爐正好開始晚間降壓，低沉的震動順著石磚一路傳到鞋底。"
+        "text": "地下室的鍋爐正好開始晚間降壓，震動順著石磚一路傳到鞋底。"
       },
       "at": 0,
       "type": "composition",
@@ -707,7 +707,7 @@ window.IWTOpeningReference={
       "line": 20,
       "anchor": {
         "speaker": "narrator",
-        "text": "地下室的鍋爐正好開始晚間降壓，低沉的震動順著石磚一路傳到鞋底。"
+        "text": "地下室的鍋爐正好開始晚間降壓，震動順著石磚一路傳到鞋底。"
       },
       "at": 0,
       "type": "camera",
@@ -724,7 +724,7 @@ window.IWTOpeningReference={
       "line": 20,
       "anchor": {
         "speaker": "narrator",
-        "text": "地下室的鍋爐正好開始晚間降壓，低沉的震動順著石磚一路傳到鞋底。"
+        "text": "地下室的鍋爐正好開始晚間降壓，震動順著石磚一路傳到鞋底。"
       },
       "at": 0,
       "type": "transition",
@@ -1065,7 +1065,7 @@ window.IWTOpeningReference={
       "line": 54,
       "anchor": {
         "speaker": "narrator",
-        "text": "多數人都會替自己挑好一種標準顏色，我卻討厭任何人替我決定該長成什麼模樣。"
+        "text": "多數人都會替自己挑好一種顏色，而我恰好討厭任何人替我決定該長成什麼模樣。"
       },
       "at": 0,
       "type": "composition",
@@ -1080,7 +1080,7 @@ window.IWTOpeningReference={
       "line": 54,
       "anchor": {
         "speaker": "narrator",
-        "text": "多數人都會替自己挑好一種標準顏色，我卻討厭任何人替我決定該長成什麼模樣。"
+        "text": "多數人都會替自己挑好一種顏色，而我恰好討厭任何人替我決定該長成什麼模樣。"
       },
       "at": 0,
       "type": "camera",
@@ -1097,7 +1097,7 @@ window.IWTOpeningReference={
       "line": 54,
       "anchor": {
         "speaker": "narrator",
-        "text": "多數人都會替自己挑好一種標準顏色，我卻討厭任何人替我決定該長成什麼模樣。"
+        "text": "多數人都會替自己挑好一種顏色，而我恰好討厭任何人替我決定該長成什麼模樣。"
       },
       "at": 0,
       "type": "transition",
@@ -1111,7 +1111,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "composition",
@@ -1126,7 +1126,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "camera",
@@ -1143,7 +1143,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "transition",
@@ -1157,7 +1157,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "audio",
@@ -1178,7 +1178,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "audio",
@@ -1199,7 +1199,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "audio",
@@ -1220,7 +1220,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "audio",
@@ -1241,7 +1241,7 @@ window.IWTOpeningReference={
       "line": 67,
       "anchor": {
         "speaker": "narrator",
-        "text": "還沒開始上色，就先替以後操心，這聽起來確實有點蠢。"
+        "text": "這聽起來確實有點蠢。\n不過沒關係。"
       },
       "at": 0,
       "type": "audio",

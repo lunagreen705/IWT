@@ -4,7 +4,7 @@ import re
 import struct
 import textwrap
 
-from build_opening import ROOT, SCRIPT, read_cues, screenplay, passages
+from build_opening import ROOT, SCRIPT, read_cues, screenplay, passages, source_lines, END_CARD, events
 
 
 def check_ink(check):
@@ -17,6 +17,12 @@ def check_ink(check):
     dialogue_rows = [ast.literal_eval(line.strip().removeprefix("iwt_voice "))
                      for line in opening.splitlines() if line.strip().startswith("iwt_voice ")]
     check("\n".join(dialogue_rows).splitlines() == passages(), "04-B dialogue text and order")
+    raw = source_lines()
+    expected = [line for line in raw[:-3] if line and not line.startswith(("【畫面｜", "（"))]
+    check(expected == passages() and len(expected) == 87, "director source all 87 visible lines in order")
+    check(tuple(raw[-3:]) == END_CARD and f"define iwt_prologue_end_lines = {END_CARD!r}" in opening, "exact closing title card")
+    check([kind for kind, _ in events()].count("scene") == 5, "five scene directions")
+    check("iwt_prologue_end_lines[2]" in main, "title card native screen")
     menu = (ROOT / "game/menu.rpy").read_text(encoding="utf-8")
     check("use iwt_ink(motif)" in main and "persistent.iwt_geometry" in main, "reading switch")
     for flag in ("iwt_geometry", "iwt_reduced"):

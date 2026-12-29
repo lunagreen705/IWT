@@ -98,6 +98,13 @@ screen iwt_chapter_one():
     use iwt_auto_point("chapter")
     add Solid("#080909")
     add iwt_card() xalign 0.5 ypos 31
+    # The director's explicit ending card; original chapter controls stay intact.
+    vbox:
+        pos (84, 180)
+        spacing 9
+        text iwt_prologue_end_lines[0] font lamp_font size 26 color "#eeeeee"
+        text iwt_prologue_end_lines[1] font lamp_font size 36 color "#eeeeee"
+        text iwt_prologue_end_lines[2] font lamp_font size 18 color "#a6aaa9"
     text "第一章" font lamp_font size 34 color "#eeeeee" xalign 0.5 ypos 496
     if iwt_mode == "story":
         key "game_menu" action ShowMenu("iwt_pause")
