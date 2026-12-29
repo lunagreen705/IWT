@@ -82,7 +82,8 @@ def fixture(root):
             path=f'game/art/{key}.png'
             (root/path).write_bytes(png(100+len(key)))
             w.writerow(dict(zip(FIELDS,[key,'圖像','已完成','引擎',path,'2x2 PNG','測試','保留'])))
-    (root/'game/catalog.rpy').write_text(render(root),encoding='utf8')
+    # Production generator writes canonical LF bytes on every OS.
+    (root/'game/catalog.rpy').write_bytes(render(root).encode('utf8'))
 
 
 def command(root,*args,ok=True):
