@@ -1,3 +1,6 @@
+default iwt_directed_route = ()
+default iwt_directed_resume_target = None
+default iwt_directed_last_checkpoint = None
 # IWT B21 temporary-project adapter. Copied by build_rehearsal.py only; not part of production game/.
 default iwt_directed_page = None
 default iwt_directed_scene = None
@@ -350,7 +353,7 @@ init python:
                 return
         iwt_directed_note(cue_id, "restore" if suppress else "apply")
 
-    def iwt_directed_enter(scene, line):
+    def iwt_directed_enter(scene, line, force_restore=False):
         # Host persists across interjections in the same scene. The author can
         # explicitly override it; a new scene begins in neutral Nora host.
         if iwt_directed_scene != scene or line == 0:
@@ -360,7 +363,9 @@ init python:
         store.iwt_directed_page = (scene, line)
         store.save_name = iwt_directed_review_scenes.get(scene,scene) + " / " + str(line+1)
         store.iwt_directed_fired = ()
-        store.iwt_directed_restored = bool(renpy.in_rollback())
+        store.iwt_directed_restored = bool(force_restore or renpy.in_rollback() or iwt_directed_resume_target == (scene,line))
+        if iwt_directed_resume_target == (scene,line):
+            store.iwt_directed_resume_target = None
         for channel in ("sfx", "detail"):
             iwt_directed_stop_channel(channel)
         for cue in iwt_directed_current():
@@ -368,7 +373,7 @@ init python:
                 iwt_directed_fire(cue["id"], restore=iwt_directed_restored)
         iwt_directed_draw_glass()
 
-    def iwt_directed_leave():
+    def iwt_directed_leave(record=True):
         # Fast readers do not wait for delayed cues. Carry forward persistent state,
         # but suppress any not-yet-fired one-shot, transition and animated movement.
         for cue in iwt_directed_current():
@@ -376,9 +381,39 @@ init python:
                 iwt_directed_fire(cue["id"], restore=True)
         for channel in ("sfx", "detail"):
             iwt_directed_stop_channel(channel)
-        if iwt_directed_page is not None and not renpy.in_rollback():
+        if record and iwt_directed_page is not None and not renpy.in_rollback():
             iwt_ui_mark("iwt_directed_seen_lines",iwt_directed_page)
         store.iwt_directed_page = None
+
+    def iwt_directed_replay_page(scene,line):
+        # Author-reviewed semantic replays restore persistent cue targets only.
+        iwt_directed_enter(scene,line,force_restore=True)
+        iwt_directed_leave(record=False)
+
+    def iwt_directed_route_edge(scene,kind,target,text=""):
+        if len(iwt_directed_route)>=1001:
+            return
+        store.iwt_directed_route = iwt_directed_route + ({"scene":scene,"kind":kind,"target":target,"text":text,"sceneKey":iwt_directed_checkpoint_scene_keys.get(scene),"targetKey":iwt_directed_checkpoint_scene_keys.get(target)},)
+
+    def iwt_directed_export_checkpoint():
+        import os,json,time,uuid
+        page=iwt_directed_checkpoint_pages.get(iwt_directed_page)
+        if not page or len(iwt_directed_route)>1000 or len(page.get("text",""))>30000 or any(len(r.get("text",""))>30000 for r in iwt_directed_route):
+            renpy.notify("目前不是可攜進度頁，或已超過路線上限。")
+            return
+        try:
+            scene,index=iwt_directed_page
+            data={"kind":"iwt-portable-checkpoint","schema":1,"entry":iwt_directed_checkpoint_entry,"entryKey":iwt_directed_checkpoint_scene_keys.get(iwt_directed_checkpoint_entry),"scene":scene,"sceneKey":iwt_directed_checkpoint_scene_keys.get(scene),"page":page,"route":list(iwt_directed_route),"state":{"flags":dict(iwt_logic_flags),"traces":list(iwt_logic_traces)}}
+            raw=json.dumps(data,ensure_ascii=False,indent=2)
+            if len(raw.encode("utf8"))>2*1024*1024:raise ValueError("進度過大")
+            folder=renpy.config.savedir
+            os.makedirs(folder,exist_ok=True)
+            path=os.path.join(folder,"iwt-checkpoint-"+str(int(time.time()))+"-"+uuid.uuid4().hex[:8]+".json")
+            with open(path,"x",encoding="utf8") as output:output.write(raw+"\n")
+            store.iwt_directed_last_checkpoint=path
+            renpy.notify("已匯出可攜進度："+path)
+        except Exception as exc:
+            renpy.notify("無法匯出進度："+str(exc))
 
     def iwt_directed_restore():
         store.iwt_directed_restored = True
@@ -397,6 +432,7 @@ init python:
 
     def iwt_directed_reset():
         store.iwt_directed_page, store.iwt_directed_fired = None, ()
+        store.iwt_directed_route, store.iwt_directed_resume_target = (), None
         store.iwt_directed_scene, store.iwt_directed_host, store.iwt_directed_line_color = None, "nora", "#ffffff"
         store.iwt_directed_comp, store.iwt_directed_opacity = "", 1.0
         store.iwt_directed_camera = (640., 360., 1.)

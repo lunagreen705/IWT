@@ -94,6 +94,7 @@ screen iwt_rehearsal_pause():
         textbutton "返回閱讀" id "ed_resume" style "iwt_rehearsal_button" action Return()
         textbutton "儲存進度" id "ed_pause_save" style "iwt_rehearsal_button" action ShowMenu("iwt_rehearsal_storage", "save")
         textbutton "讀取進度" id "ed_pause_load" style "iwt_rehearsal_button" action ShowMenu("iwt_rehearsal_storage", "load")
+        textbutton "匯出可攜進度" id "ed_export_checkpoint" style "iwt_rehearsal_button" action Function(iwt_directed_export_checkpoint)
         textbutton "閱讀紀錄" id "ed_pause_history" style "iwt_rehearsal_button" action ShowMenu("iwt_rehearsal_history")
         textbutton "系統設定" id "ed_pause_settings" style "iwt_rehearsal_button" action ShowMenu("iwt_rehearsal_settings")
         textbutton "回主選單" id "ed_pause_main" style "iwt_rehearsal_button" action MainMenu(confirm=True,save=False)

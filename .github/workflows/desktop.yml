@@ -107,6 +107,7 @@ jobs:
           "${runner[@]}" python tools/test_performance_engine.py "$sdk"
           "${runner[@]}" python tools/test_dialogue_layers_engine.py "$sdk"
           "${runner[@]}" python tools/test_save_compat.py "$sdk"
+          "${runner[@]}" python tools/test_native_checkpoint.py "$sdk"
           "${runner[@]}" python tools/test_workflow.py "$sdk"
           "${runner[@]}" python tools/test_chapter_review.py "$sdk"
           "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"

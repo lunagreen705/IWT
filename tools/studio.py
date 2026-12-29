@@ -45,6 +45,7 @@ def command(action, story=None, project=None, sdk=None, preview=False, destinati
     if action=='lint':return [str(exe),str(project),'lint','--error-code']
     if action=='play':return [str(exe),str(project)]
     if action=='package':
+        if metadata.get('resume_only'):raise ValueError('可攜進度恢復排演含私人路線，不可打包')
         if metadata.get('preview_assets') or any(a.get('preview_only') for a in metadata.get('asset_copies',[])):raise ValueError('包含私下預覽素材的排演不可打包')
         if metadata.get('package_policy')!='private-qa-v1':raise ValueError('請用新版建置工具重新建立排演，避免未設定包名或原稿外漏。')
         for item in metadata.get('asset_copies',[]):

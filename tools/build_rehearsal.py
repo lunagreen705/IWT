@@ -131,11 +131,15 @@ def confined(root, rel):
     return path if path.is_relative_to(root) and path.is_file() else None
 
 
-def build(source, story_file, output, preview_assets=False):
+def build(source, story_file, output, preview_assets=False, resume_checkpoint=None, accept_revised_page=False):
     source=Path(source).resolve();story_file=Path(story_file).resolve();output=Path(output).resolve()
     if output.exists():raise FileExistsError('請指定尚未存在的新試演專案資料夾')
     if output.is_relative_to((source/'game').resolve()) or output.is_relative_to((source/'art').resolve()):raise ValueError('不能輸出到正式 game/ 或 art/')
-    catalog_file=source/'docs/assets.csv';raw=story_file.read_bytes()
+    catalog_file=source/'docs/assets.csv';raw=story_file.read_bytes();resume_digest=None
+    if resume_checkpoint:
+        resume_checkpoint=Path(resume_checkpoint).resolve()
+        if resume_checkpoint.stat().st_size>2*1024*1024:raise ValueError('可攜進度過大')
+        resume_digest=hashlib.sha256(resume_checkpoint.read_bytes()).hexdigest()
     if len(raw)>10*1024*1024:raise ValueError('草稿資料過大')
     story=json.loads(raw);direction=story['direction']
     with catalog_file.open(encoding='utf-8-sig',newline='') as handle:
@@ -158,7 +162,7 @@ def build(source, story_file, output, preview_assets=False):
     with tempfile.TemporaryDirectory(prefix='iwt-rehearsal-',dir=output.parent) as tmp:
         project=Path(tmp)/'project';game=project/'game';game.mkdir(parents=True);media_dir=game/'editor_media';media_dir.mkdir()
         # Node validates all IDs, typed conditions, asset categories, page anchors and bounded routes.
-        subprocess.run(['node',str(ROOT/'tools/compile_directed.cjs'),str(story_file),str(catalog_file),str(game/'draft.rpy')],check=True)
+        subprocess.run(['node',str(ROOT/'tools/compile_directed.cjs'),str(story_file),str(catalog_file),str(game/'draft.rpy')]+([str(Path(resume_checkpoint).resolve())]+(['--accept-revised-page'] if accept_revised_page else []) if resume_checkpoint else []),check=True)
         media={};metrics={};paths={};copied=[];alpha_cache=AlphaCache()
         allowed={'.png','.webp','.jpg','.jpeg','.svg','.ogg','.oga','.wav','.mp3','.m4a','.flac'}
         for asset in sorted(used):
@@ -224,8 +228,10 @@ def build(source, story_file, output, preview_assets=False):
         review_scenes={s['id']:s['title'] for s in direction['script']['scenes']}
         speaker_names={'narrator':'旁白','nora':'諾拉','vera':'維拉','mila':'米拉','laurent':'洛朗','gideon':'基甸','aurelia':'奧蕾莉亞'}
         if story.get('localization'):speaker_names.update(story['localization']['castNames'])
+        checkpoint_pages={(s['id'],i):{'id':l.get('pageId'),'index':i,'speaker':l['speaker'],'text':l['text']} for s in direction['script']['scenes'] for i,l in enumerate(s['lines'])}
+        checkpoint_scene_keys={s['id']:s.get('sceneKey') for s in direction['script']['scenes']}
         review_lines={(s['id'],i):(speaker_names.get(l['speaker'],l['speaker']),l['text']) for s in direction['script']['scenes'] for i,l in enumerate(s['lines'])}
-        (game/'direction_data.rpy').write_text('define iwt_directed_media = '+repr(media)+'\ndefine iwt_directed_compositions = '+repr(compositions)+'\ndefine iwt_directed_pages = '+repr(pages)+'\ndefine iwt_directed_font = '+repr(font_name)+'\ndefine iwt_directed_preview_only = '+repr(preview_assets)+'\ndefine iwt_directed_review_scenes = '+repr(review_scenes)+'\ndefine iwt_directed_review_lines = '+repr(review_lines)+'\ndefine iwt_directed_review_cg = '+repr(review_cg)+'\ndefine iwt_directed_review_music = '+repr(review_music)+'\ndefine iwt_directed_cue_conditions = '+repr({r['cue']:r['when'] for r in story.get('cueRules',[])})+'\n',encoding='utf8')
+        (game/'direction_data.rpy').write_text('define iwt_directed_media = '+repr(media)+'\ndefine iwt_directed_compositions = '+repr(compositions)+'\ndefine iwt_directed_pages = '+repr(pages)+'\ndefine iwt_directed_font = '+repr(font_name)+'\ndefine iwt_directed_preview_only = '+repr(preview_assets)+'\ndefine iwt_directed_review_scenes = '+repr(review_scenes)+'\ndefine iwt_directed_review_lines = '+repr(review_lines)+'\ndefine iwt_directed_review_cg = '+repr(review_cg)+'\ndefine iwt_directed_review_music = '+repr(review_music)+'\ndefine iwt_directed_checkpoint_pages = '+repr(checkpoint_pages)+'\ndefine iwt_directed_checkpoint_scene_keys = '+repr(checkpoint_scene_keys)+'\ndefine iwt_directed_checkpoint_entry = '+repr(direction['script']['entry'])+'\ndefine iwt_directed_cue_conditions = '+repr({r['cue']:r['when'] for r in story.get('cueRules',[])})+'\n',encoding='utf8')
         shutil.copyfile(ROOT/'tools/directed_runtime.rpy',game/'directed_runtime.rpy')
         shutil.copyfile(ROOT/'tools/rehearsal_ui.rpy',game/'rehearsal_ui.rpy')
         # A native save namespace is based on the exact generated runtime and
@@ -238,7 +244,8 @@ def build(source, story_file, output, preview_assets=False):
         fingerprint=digest.hexdigest()
         save_namespace='IWT-Directed-v4-'+('preview-' if preview_assets else 'approved-')+fingerprint[:32]
         (game/'start.rpy').write_text('define build.name = "IWTRehearsal"\ndefine config.name = "IWT Editor — isolated rehearsal"\ndefine config.version = "0.29-rehearsal"\ndefine config.screen_width = 1280\ndefine config.screen_height = 720\ndefine config.save_directory = '+repr(save_namespace)+'\ndefault preferences.text_cps = 14\ndefault preferences.skip_unseen = False\nlabel start:\n    call iwt_logic_entry\n    return\n\ninit python:\n    build.classify("game/**.rpy", None)\n    build.classify("rehearsal-report.json", None)\n    build.classify("tests/**", None)\n    build.classify("saves/**", None)\n    build.classify("**.log", None)\n    build.classify("log.txt", None)\n    build.classify("traceback.txt", None)\n    build.classify("errors.txt", None)\n',encoding='utf8')
-        report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'native_save_abi':4,'native_save_namespace':save_namespace,'native_save_compatibility_sha256':fingerprint,'asset_copies':copied,'warnings':warnings,'localization':story.get('localization',{}).get('targetLanguage')}
+        if resume_checkpoint and hashlib.sha256(resume_checkpoint.read_bytes()).hexdigest()!=resume_digest:raise ValueError('可攜進度在建置中變更，請重試')
+        report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':preview_assets,'story_sha256':hashlib.sha256(raw).hexdigest(),'resume_only':bool(resume_checkpoint),'resume_checkpoint_sha256':resume_digest,'native_save_abi':4,'native_save_namespace':save_namespace,'native_save_compatibility_sha256':fingerprint,'asset_copies':copied,'warnings':warnings,'localization':story.get('localization',{}).get('targetLanguage')}
         (project/'rehearsal-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
         if output.exists():raise FileExistsError('輸出已存在，未覆寫')
         project.rename(output)
@@ -252,6 +259,6 @@ def main():
     parser.add_argument('story',type=Path,help='B21 IWT-story-logic.json');parser.add_argument('output',type=Path,help='new isolated Ren’Py project directory')
     parser.add_argument('--source',type=Path,default=ROOT,help='IWT repository directory, default current source checkout')
     parser.add_argument('--preview-assets',action='store_true',help='explicitly include candidate/reference assets for private isolated rehearsal; never distribute')
-    args=parser.parse_args();build(args.source,args.story,args.output,args.preview_assets)
+    parser.add_argument('--resume-checkpoint',type=Path,help='private verified semantic checkpoint JSON');parser.add_argument('--accept-revised-page',action='store_true',help='author explicitly confirmed page/scene relocation or changed text');args=parser.parse_args();build(args.source,args.story,args.output,args.preview_assets,args.resume_checkpoint,args.accept_revised_page)
 
 if __name__=='__main__':main()

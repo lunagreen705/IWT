@@ -425,3 +425,17 @@ Studio「私人差分驗收」或 `python tools/sprite_review_gui.py` 選倉庫�
 排演原生存檔 ABI v4 的相容指紋從實際生成的所有腳本、字型和媒體內容計算：例如僅 JSON 排版不同的同一份劇本共用命名空間，而改動正文／演出／引擎／原圖，或把正式核准排演切換成私人候選排演，就會隔離存檔。舊 v3 原生存檔保留在原處，本版不嘗試盲目搬移或打開外部 pickle。跨內容改版的原生可攜進度匯入／匯出是後續項目。
 
 本機 `node tools/test_checkpoints.cjs`、`python tools/test_checkpoints_browser.py`、`python tools/test_save_compat.py`，完整原生驗收另向最後一個指令提供 Ren’Py SDK。
+
+## B55｜原生可攜進度：跨內容的私人恢復排演
+
+在隔離 Ren’Py 排演讀到正文頁，開啟排演選單「匯出可攜進度」；會把跨版本 JSON 儲存在本次原生存檔目錄，通知顯示本機位置。記錄當前頁面識別碼、實際選項及場次接續、旗標和留痕；不讀寫其他遊戲的存檔。
+
+使用 B54 的 `node tools/checkpoint_inspect.cjs 新版故事.json 可攜進度.json` 核對後，執行：
+
+```text
+python tools/build_rehearsal.py 新版故事.json 全新恢復排演目錄 --resume-checkpoint 可攜進度.json
+```
+
+若穩定 ID 對應文字、順序或場次名稱已變更，請先審閱，再明確加 `--accept-revised-page`。效果或路線與舊進度不符、缺失、歧義一律不建置。新排演從經驗證的頁面開始；在背景重放先前的旗標效果、留痕及 cue 最終狀態，抑制一次音效與瞬時演出，當前頁同樣恢復穩定狀態而非精確毫秒；不恢復舊版本逐格畫面、回退歷史或任意 native pickle。恢復專案標為 resume-only，Studio 私人 QA 打包拒絕，正式遊戲不變。
+
+測試 `python tools/test_native_checkpoint.py [Ren’Py SDK]` 分別驗證修訂確認、不可打包、生成重放程式與真正 SDK 匯出／恢復。
