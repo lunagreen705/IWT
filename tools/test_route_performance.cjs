@@ -1,0 +1,6 @@
+const A=require('node:assert/strict'),S=require('../editor/core.js'),T=require('../editor/timeline-core.js'),L=require('../editor/story-core.js');
+const script=S.fresh();script.title='NON-CANON LONG SCRIPT';script.scenes=Array.from({length:120},(_,i)=>({id:i?'s_'+i:'start',title:'Scene '+i,lines:Array.from({length:150},(_,j)=>({speaker:'narrator',text:'Technical page '+j})),choices:[],next:i===119?'':'s_'+(i+1)}));
+const p=L.fresh(T.fresh(script));p.flags=[{id:'count',title:'Count',type:'int',min:0,max:999,initial:0}];
+for(const s of script.scenes)for(let i=0;i<10;i++)p.lineRules.push({scene:s.id,index:i*10,anchor:L.lineAnchor(p,s.id,i*10),effects:[{kind:'add',flag:'count',value:1}]});
+p.continuityRules=[{id:'before_last',title:'Check last state',kind:'flag',severity:'error',scene:'s_119',phase:'before',index:149,anchor:L.lineAnchor(p,'s_119',149),when:[],require:[{kind:'flag',flag:'count',op:'eq',value:999}]}];
+p.fixedEnding='s_119';const begin=performance.now();const r=L.scan(p);const elapsed=performance.now()-begin;A.deepEqual(r.errors,[]);A.equal(r.visited,120);A.equal(r.continuity[0].checked,1);A.equal(r.continuity[0].failures,0);A.deepEqual(r.fixedEnding.reached,['s_119']);A.equal(r.fixedEnding.missing,false);console.log('OK sparse long-script route check: 18,000 pages, 1,200 effects, 120 states, '+elapsed.toFixed(1)+' ms on this machine.');

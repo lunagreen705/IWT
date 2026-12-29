@@ -98,6 +98,7 @@ def check_project(base=None):
         subprocess.run(["node", str(ROOT / "tools/test_timeline_editor.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_dialogue_layers.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_continuity.cjs")], cwd=ROOT, check=True)
+        subprocess.run(["node", str(ROOT / "tools/test_route_performance.cjs")], cwd=ROOT, check=True)
         subprocess.run(["node", str(ROOT / "tools/test_checkpoints.cjs")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_save_compat.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "tools/test_native_checkpoint.py")], cwd=ROOT, check=True)

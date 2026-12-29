@@ -102,19 +102,25 @@
  function afterLines(p,id,state){let next=state;for(let i=0;i<scene(p,id).lines.length;i++)next=apply(p,next,lineRule(p,id,i)?.effects||[]);return next;}
  function scan(p,cap=10000){const v=validate(p);if(v.errors.length)return {errors:v.errors,visited:0,dead:[],unreachable:[],cycles:[],truncated:false};const queue=[{id:script(p).entry,state:initial(p)}],nodes=new Map(),seenScenes=new Set(),dead=[],exits=new Set();const key=({id,state})=>JSON.stringify([id,p.flags.map(f=>state.flags[f.id]),state.traces]);const enqueued=new Set([key(queue[0])]);let cursor=0,truncated=false;
   const rules=p.continuityRules||[],endScenes=new Set(),checks=new Map(rules.map(r=>[r.id,{id:r.id,severity:r.severity,checked:0,failures:0,witness:null}])),parents=new Map([[key(queue[0]),null]]),byLocation=new Map();
-  for(const r of rules){const loc=r.scene+':'+r.phase+':'+(r.index??'');if(!byLocation.has(loc))byLocation.set(loc,[]);byLocation.get(loc).push(r);}
+  // Index the author-declared events once. Pages with no effects and no
+  // continuity assertion cannot change logic state; skip those during a scan.
+  const plans=new Map(script(p).scenes.map(s=>[s.id,{s,effects:new Map(),indices:new Set(),choices:new Map()}]));
+  for(const r of p.lineRules)if(r.effects.length){const plan=plans.get(r.scene);plan.effects.set(r.index,r.effects);plan.indices.add(r.index);}
+  for(const r of p.choiceRules)plans.get(r.scene).choices.set(r.index,r);
+  for(const r of rules){const loc=r.scene+':'+r.phase+':'+(r.index??'');if(!byLocation.has(loc))byLocation.set(loc,[]);byLocation.get(loc).push(r);if(r.index!==null)plans.get(r.scene).indices.add(r.index);}
+  for(const plan of plans.values())plan.indices=[...plan.indices].sort((a,b)=>a-b);
   function check(id,phase,index,state,k){
    const candidates=[...(byLocation.get(id+':'+phase+':'+(index??''))||[]),...(phase==='ending'?(byLocation.get('*:ending:')||[]):[])];
    for(const r of candidates){if(!permitted(state,r.when))continue;const result=checks.get(r.id);result.checked++;if(permitted(state,r.require))continue;result.failures++;
     if(!result.witness){let at=k;const path=[];while(at!==null&&path.length<80){const parent=parents.get(at);path.push({scene:JSON.parse(at)[0],viaChoice:parent?.choice??null});at=parent?.key??null;}result.witness={scene:id,phase,index,flags:{...state.flags},traces:[...state.traces],path:path.reverse(),pathTruncated:at!==null};}
    }
   }
-  while(cursor<queue.length){if(nodes.size>=cap){truncated=true;break;}const item=queue[cursor++],k=key(item),s=scene(p,item.id);let state=item.state;seenScenes.add(item.id);let destinations=[];
+  while(cursor<queue.length){if(nodes.size>=cap){truncated=true;break;}const item=queue[cursor++],k=key(item),plan=plans.get(item.id),s=plan.s;let state=item.state;seenScenes.add(item.id);let destinations=[];
    if(rules.length)check(item.id,'entry',null,state,k);
-   for(let i=0;i<s.lines.length;i++){if(rules.length)check(item.id,'before',i,state,k);state=apply(p,state,lineRule(p,item.id,i)?.effects||[]);if(rules.length)check(item.id,'after',i,state,k);}
+   for(const i of plan.indices){if(rules.length)check(item.id,'before',i,state,k);const effects=plan.effects.get(i);if(effects)state=apply(p,state,effects);if(rules.length)check(item.id,'after',i,state,k);}
    if(rules.length)check(item.id,'exit',null,state,k);
-   if(s.choices.length){const choices=available(p,item.id,state);if(!choices.length)dead.push({scene:item.id,flags:state.flags,traces:state.traces});destinations=choices.map(c=>({id:c.target,state:apply(p,state,c.effects),choice:c.index}));}else if(s.next)destinations=[{id:s.next,state}];else{exits.add(k);endScenes.add(item.id);if(rules.length)check(item.id,'ending',null,state,k);}
-   const neighbors=destinations.map(key);nodes.set(k,neighbors);for(const dest of destinations){const next=key(dest);if(!enqueued.has(next)){if(enqueued.size>=cap){truncated=true;continue;}enqueued.add(next);parents.set(next,{key:k,choice:dest.choice??null});queue.push(dest);}}
+   if(s.choices.length){const choices=s.choices.map((c,index)=>({c,index,r:plan.choices.get(index)})).filter(x=>permitted(state,x.r?.when||[])).map(x=>({index:x.index,target:x.c.target,effects:x.r?.effects||[]}));if(!choices.length)dead.push({scene:item.id,flags:state.flags,traces:state.traces});destinations=choices.map(c=>({id:c.target,state:apply(p,state,c.effects),choice:c.index}));}else if(s.next)destinations=[{id:s.next,state}];else{exits.add(k);endScenes.add(item.id);if(rules.length)check(item.id,'ending',null,state,k);}
+   const neighbors=destinations.map(key);nodes.set(k,neighbors);for(const dest of destinations){const next=key(dest);if(!enqueued.has(next)){if(enqueued.size>=cap){truncated=true;continue;}enqueued.add(next);if(rules.length)parents.set(next,{key:k,choice:dest.choice??null});queue.push(dest);}}
   }
   const reverse=new Map();for(const [k,edges] of nodes)for(const next of edges){if(!reverse.has(next))reverse.set(next,[]);reverse.get(next).push(k);}const reach=new Set(exits),work=[...exits];for(let i=0;i<work.length;i++)for(const prev of reverse.get(work[i])||[])if(!reach.has(prev)){reach.add(prev);work.push(prev);}
   return {errors:[],visited:nodes.size,dead,unreachable:truncated?[]:script(p).scenes.filter(s=>!seenScenes.has(s.id)).map(s=>s.id),cycles:truncated?[]:[...new Set([...nodes.keys()].filter(k=>!reach.has(k)).map(k=>JSON.parse(k)[0]))],truncated,continuity:[...checks.values()],fixedEnding:p.fixedEnding?{expected:p.fixedEnding,reached:[...endScenes].sort(),unexpected:[...endScenes].filter(id=>id!==p.fixedEnding).sort(),missing:!truncated&&!endScenes.has(p.fixedEnding),unknown:truncated}:null};
