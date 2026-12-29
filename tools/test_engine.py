@@ -170,8 +170,8 @@ def main():
         add_tests(project, "part1_tests", "part1_performance_tests")
         # Match the independent first-part RC launcher: each UI/route QA
         # starts from its own save directory; only the explicit save/reopen pair shares one.
-        for case in ("ui_rc", "dos_vfx", "environment_vfx", "performance_w17", "a", "b"):
-            env["RENPY_PATH_TO_SAVES"] = str(root / ("part1-" + case + "-saves"))
+        for case in ("ui_rc", "dos_vfx", "environment_vfx", "extended_vfx", "extended_vfx_reopen", "performance_w17", "a", "b"):
+            env["RENPY_PATH_TO_SAVES"] = str(root / ("part1-" + case.removesuffix("_reopen") + "-saves"))
             test(project, "iwt_part1_" + case)
         env["RENPY_PATH_TO_SAVES"] = str(root / "part1-saves")
         test(project, "iwt_part1_save_route")
@@ -233,8 +233,8 @@ def main():
             add_tests(desktop, "resume_tests")
             test(".", "iwt_reopen", binary=binary, directory=desktop)
             add_tests(desktop, "part1_tests", "part1_performance_tests")
-            for case in ("ui_rc", "dos_vfx", "environment_vfx", "performance_w17"):
-                env["RENPY_PATH_TO_SAVES"] = str(root / ("pc-part1-" + case + "-saves"))
+            for case in ("ui_rc", "dos_vfx", "environment_vfx", "extended_vfx", "extended_vfx_reopen", "performance_w17"):
+                env["RENPY_PATH_TO_SAVES"] = str(root / ("pc-part1-" + case.removesuffix("_reopen") + "-saves"))
                 test(".", "iwt_part1_" + case, binary=binary, directory=desktop)
             env["RENPY_PATH_TO_SAVES"] = str(root / "pc-part1-saves")
             test(".", "iwt_part1_save_route", binary=binary, directory=desktop)

@@ -8,6 +8,7 @@ import json
 import re
 from dos_010 import AUTO, resolved_opening
 import part1_vfx_cues as vfx_cues
+import part1_vfx_completion as completion_cues
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "writing/part1-source.json"
@@ -49,7 +50,7 @@ def menu_parts(text):
     return parts
 
 
-def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
+def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=completion_cues.AUTO):
     import dos_010 as dos
     opening = resolved_opening(opening)
     from part1_bindings import cue_rows, ID, PLAY, STOP
@@ -61,6 +62,9 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
         raise ValueError("Invalid compiled cue binding")
     cue_iter = iter(cue_list)
     stage_plan = vfx_cues.Plan(data, opening, vfx_cues.resolve_config(vfx) if opening is not None else None, cue_list, bindings)
+    extra_config = (completion_cues.resolve_config(completion)
+                    if opening is not None and (vfx is not None or completion is not completion_cues.AUTO) else None)
+    completion_plan = completion_cues.Plan(data, extra_config, cue_list, bindings, menu_parts)
     current_scene_cue = None
     chapters = data["chapters"]
     assert len(chapters) == 14 and data["schema"] == 1
@@ -88,12 +92,16 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
               '    $ renpy.music.stop(channel="iwt_detail")',
               "    scene iwt dark",
               "    $ iwt_part1_performance_reset()"]
+    if extra_config is not None:
+        lines += ["    $ iwt_part1_visited_echo = ()", "    $ iwt_part1_reverse_marks = ()"]
     lines += [f"    $ {flag} = False" for flag in flags]
     lines += ["    jump iwt_p1_" + chapters[0]["id"], ""]
     if opening is not None:
         lines = [line[:-1] + ", ctc=iwt_p1_dos_caret, callback=iwt_part1_dos_callback)" if line.startswith("define iwt_p1_") and 'screen="iwt_part1_say")' in line else line for line in lines]
     def emit_vfx(ops, indent):
         lines.extend(indent + vfx_cues.op_script(op) for op in ops)
+    def emit_extra(ops, indent):
+        lines.extend(indent + completion_cues.op_script(op) for op in ops)
     def direction(text, indent, *, opening_page=None, chapter_id=None):
         nonlocal current_scene_cue
         for line in text.splitlines():
@@ -173,8 +181,9 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
                 indent + "$ iwt_part1_prop = None",
                 indent + "$ iwt_part1_perform('scene', False, False)",
             ))
-    def say(text, indent, kind="narration", chapter_id=None):
+    def say(text, indent, kind="narration", chapter_id=None, branch_flag=None, menu_sha=None):
         event = vfx_cues.key(chapter_id, kind, text)
+        extra_event = completion_cues.key(chapter_id,kind,text,branch_flag,menu_sha)
         emit_vfx(stage_plan.stop_ops(event), indent)
         emit_vfx(stage_plan.start_ops(event, current_scene_cue), indent)
         if kind=="direction" or DIRECTION_LINE.match(text):
@@ -184,6 +193,7 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
                     and 'play sound "audio/capsule_roll.ogg"' in text.splitlines()):
                 reuse_hall(indent)
         elif kind=="system":
+            emit_extra(completion_plan.before(extra_event,current_scene_cue),indent)
             lines.append(indent + "iwt_p1_system " + quote(text))
         else:
             match = DIALOGUE.match(text)
@@ -205,6 +215,9 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
                 amber = opening is not None and chapter_id == dos.CH1 and kind == "dialogue" and text == dos.CH1_AMBER
                 beat_ops, scoped_color = stage_plan.beat(event, current_scene_cue)
                 emit_vfx(beat_ops, indent)
+                # Target-specific extra cues see the actual known speaker/POV,
+                # never substitute a mark on the player or another speaker.
+                emit_extra(completion_plan.before(extra_event,current_scene_cue),indent)
                 color = "amber" if amber else scoped_color
                 if color:
                     lines.append(indent + "$ iwt_part1_text_fx(" + quote(color) + ")")
@@ -218,8 +231,12 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
             elif kind=="dialogue":
                 raise ValueError("Unparsed dialogue: "+text)
             else:
+                emit_extra(completion_plan.before(extra_event,current_scene_cue),indent)
                 lines.append(indent + "iwt_p1_narrator " + quote(text))
         if kind!="direction" and not DIRECTION_LINE.match(text):
+            # Commit narrative evidence only after the exact line is read.
+            # It is ordinary rollback/save store data, no plot flags.
+            emit_extra(completion_plan.after(extra_event,current_scene_cue),indent)
             lines.append(indent + "$ iwt_part1_performance_beat_done()")
     for i,c in enumerate(chapters):
         current_scene_cue = None
@@ -270,7 +287,7 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
                 for _letter, prompt, flag, responses in menu_parts(b["text"]):
                     lines += ["        "+quote(prompt)+":", "            $ "+flag+" = True"]
                     for response in responses:
-                        say(response, "            ", "menu-response", chapter_id=c["id"])
+                        say(response, "            ", "menu-response", chapter_id=c["id"], branch_flag=flag, menu_sha=completion_cues.sha(b["text"]))
             else:
                 say(b["text"], "    ", b["kind"], chapter_id=c["id"])
         if i+1<len(chapters):

@@ -49,15 +49,27 @@ installed=(ROOT / 'game/part1_reading.rpy').read_text(encoding='utf-8')
 # finite set and no arbitrary source expressions or new permanent flags.
 def operations(text, kind):
     return [ast.literal_eval("(" + m.group(1) + ",)") for m in
-            re.finditer(r"^    \$ iwt_part1_perform\((.*)\)$",text,re.M)
+            re.finditer(r"^\s*\$ iwt_part1_perform\((.*)\)$",text,re.M)
             if ast.literal_eval("(" + m.group(1) + ",)")[0] == kind]
 assert all(op[1]=="off" for op in operations(script,"stage_fx"))
-assert all(op[1]=="off" for op in operations(script,"beat_fx"))
+# Anomaly explicitly concerns uncertain memory on a dark UI-only scene;
+# no invented background is needed. Remaining scene-bound beats fail closed.
+assert [op for op in operations(script,"beat_fx") if op[1]!="off"]==[("beat_fx","anomaly",0.15)]
 stage=[op for op in operations(installed,"stage_fx") if op[1]!="off"]
 assert stage==[("stage_fx","grain",0.12),("stage_fx","window_light",0.22),
               ("stage_fx","rain",0.22),("stage_fx","paper_dust",0.25)]
 assert [op for op in operations(installed,"beat_fx") if op[1]!="off"]==[
-    ("beat_fx","aurelia_outward",0.20),("beat_fx","nora_reciprocal",0.15),("beat_fx","aurelia_inward",0.22)]
+    ("beat_fx","nora_observe",0.20),("beat_fx","aurelia_outward",0.20),("beat_fx","anomaly",0.15),
+    ("beat_fx","nora_reciprocal",0.15),("beat_fx","aurelia_inward",0.22)]
+assert operations(installed,"memory_fx")==[("memory_fx","aurelia","first_tea_invite")]
+assert operations(installed,"trace_fx")==[("trace_fx","aurelia","first_tea_invite")]
+expected_reverse=[("aurelia","attic_tea_response"),("vera","safe_to_speak"),("laurent","exchange_choice"),
+                  ("aurelia","review_vow_button"),("aurelia","review_vow_w17")]
+assert operations(installed,"reverse_fx")==[("reverse_fx",*x) for x in expected_reverse]
+assert operations(installed,"reverse_mark")==[("reverse_mark",*x) for x in expected_reverse]
+assert not any(op[1]=="snow" for op in operations(installed,"stage_fx")) # autumn canon: study only
+assert installed.count("$ iwt_part1_visited_echo = ()")==1
+assert installed.count("$ iwt_part1_reverse_marks = ()")==1
 assert not re.search(r"^    \$ iwt_(?:traces|clues)\s*=",installed,re.M)
 assert installed.count('$ iwt_part1_dos_capsule_pair()')==1 # installed approved bell/capsule pair
 assert '$ iwt_part1_opening_page = 28\n    $ iwt_part1_text_fx("rise")' in script

@@ -4,12 +4,16 @@ import argparse
 import json
 from pathlib import Path
 import re
-from build_part1 import render, quote, DIALOGUE
+from build_part1 import render as _render, quote, DIALOGUE
 from dos_010 import load_opening
 from part1_vfx_cues import Plan, read_config, validate_config, key
 from part1_bindings import reference, read_mapping, validate, cue_rows
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def render(*args, **kwargs):
+    # Test the existing seven-mode configuration independently; completion has its own suite.
+    return _render(*args, completion=None, **kwargs)
 
 def checks(root, config_root):
     data = json.loads((root/"writing/part1-source.json").read_text(encoding="utf-8"))

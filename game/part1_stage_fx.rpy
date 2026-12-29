@@ -8,6 +8,13 @@ default iwt_part1_beat_fx = ("off", 0.0)
 default iwt_part1_stage_fx_epoch = 0.0
 default iwt_part1_beat_fx_epoch = 0.0
 default iwt_part1_stage_fx_restored = False
+# Presentation evidence is route-local, not affection, a coloured trace,
+# or a plot flag. The generated Start clears these two evidence tuples.
+default iwt_part1_visited_echo = ()
+default iwt_part1_reverse_marks = ()
+default iwt_part1_trace_targets = ()
+default iwt_part1_reverse_target = None
+default iwt_part1_reverse_event = None
 
 init python:
     import math as iwt_p1_fx_math
@@ -142,11 +149,16 @@ init python:
         "paper_dust": .55,
         "window_light": .60,
         "grain": .30,
+        "snow": .35,
     }
     iwt_part1_beat_fx_limits = {
         "aurelia_outward": .35,
         "nora_reciprocal": .30,
         "aurelia_inward": .35,
+        "anomaly": .25,
+        "trace_echo": .50,
+        "nora_observe": .35,
+        "nora_reverse": .30,
     }
     iwt_part1_stage_fx_scenes = {
         "grain": ("bg_old_wing_archive_hall", "bg_old_wing_archive_hall", "art/stage/bg_old_wing_archive_hall.png"),
@@ -156,10 +168,76 @@ init python:
         "aurelia_outward": ("bg_old_attic_dusk_sun", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
         "nora_reciprocal": ("bg_old_attic_night_lamp", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
         "aurelia_inward": ("bg_old_attic_dark_alone", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
+        "nora_observe": ("bg_old_archive_door_night", "bg_old_archive_door_night", "art/stage/bg_old_archive_door_night.png"),
+        "trace_echo": ("bg_old_attic_dusk_sun", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
+    }
+    # Snow has no approved canonical winter scene in the autumn Part 1.
+    # The independent native study is available now; future winter cues
+    # must register an exact reviewed scene/asset here before activation.
+    iwt_part1_reverse_events = {
+        ("aurelia", "attic_tea_response"): ("第2章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
+        ("vera", "safe_to_speak"): ("第6章", "bg_archive_back_corridor_overcast", "02", None, None),
+        ("laurent", "exchange_choice"): ("第12章", "bg_main_office_corridor_afternoon", "04", None, None),
+        ("aurelia", "review_vow_button"): ("第13章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
+        ("aurelia", "review_vow_w17"): ("第13章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
+    }
+    iwt_part1_fx_actor_codes = {
+        "vera": ("維拉", "02 / V.STEIN"),
+        "mila": ("米拉", "03 / M.STEIN"),
+        "laurent": ("洛朗", "04 / T.LAURENT"),
+        "gideon": ("基甸", "05 / G.VOSS"),
+        "aurelia": ("奧蕾莉亞", "06 / A.WEBER"),
     }
     iwt_part1_fx_off = ("off", 0.0)
 
+    def iwt_part1_fx_known_actor(actor):
+        if not isinstance(actor,str) or actor not in iwt_part1_fx_actor_codes:
+            return False
+        code = iwt_part1_fx_actor_codes[actor][1][:2]
+        seen = tuple(getattr(store, "iwt_part1_scene_speakers", ()))
+        return bool(actor in seen or (actor == "mila" and "mira" in seen)
+                    or str(getattr(store, "iwt_part1_view", "")).startswith(code))
+
+    def iwt_part1_fx_at(chapter, scene, view):
+        return (str(getattr(store, "iwt_part1_title", "")).startswith(chapter + " ")
+                and store.iwt_part1_scene_symbol == scene
+                and str(getattr(store, "iwt_part1_view", "")).startswith(view))
+
+    def iwt_part1_reverse_event_matches(actor, event, background=None):
+        spec = iwt_part1_reverse_events.get((actor,event)) if isinstance(actor,str) and isinstance(event,str) else None
+        if not spec:
+            return False
+        chapter, scene, view, asset, path = spec
+        # The two finale responses must match the existing authored branch,
+        # not merely the same scene and known actor. No new flag is written.
+        if event in ("review_vow_button","review_vow_w17"):
+            button = getattr(store,"flag_ch06_button_vow",False) is True
+            w17 = getattr(store,"flag_ch06_w17_vow",False) is True
+            if (button,w17) != ((True,False) if event=="review_vow_button" else (False,True)):
+                return False
+        if not (iwt_part1_fx_at(chapter, scene, view) and iwt_part1_fx_known_actor(actor)):
+            return False
+        if path is None:
+            # Explicit POV on a missing plate: only identity/header mark.
+            return store.iwt_part1_bg is None and background is None
+        return bool(store.iwt_part1_bg == asset and iwt_catalog.get(asset) == path
+                    and (background is None or path == background) and renpy.loadable(path))
+
+    def iwt_part1_anomaly_scene_matches():
+        # Approved abstract mental DOS cue, deliberately not a fake plate.
+        return iwt_part1_fx_at("第11章", "bg_courtyard_greenhouse_afternoon", "01") and store.iwt_part1_bg is None
+
     def iwt_part1_stage_fx_scene_matches(mode, background=None):
+        if mode == "nora_reverse":
+            actor = getattr(store,"iwt_part1_reverse_target",None)
+            event = getattr(store,"iwt_part1_reverse_event",None)
+            return bool(iwt_part1_reverse_event_matches(actor,event,background)
+                        and iwt_part1_reverse_events[(actor,event)][4] is not None)
+        if mode == "anomaly":
+            return iwt_part1_anomaly_scene_matches() and background is None
+        if mode == "nora_observe" and not iwt_part1_fx_at("第1章","bg_old_archive_door_night","01"):
+            return False
+
         expected = iwt_part1_stage_fx_scenes.get(mode) if isinstance(mode, str) else None
         if not expected:
             return False
@@ -184,13 +262,90 @@ init python:
             return False
         if mode is None:
             mode = "off"
-        valid = (isinstance(mode, str) and iwt_part1_stage_fx_valid(mode, strength, limits)
+        valid = (isinstance(mode, str) and mode != "nora_reverse"
+                 and iwt_part1_stage_fx_valid(mode, strength, limits)
                  and (mode == "off" or iwt_part1_stage_fx_scene_matches(mode)))
+        if channel == "beat_fx":
+            store.iwt_part1_reverse_target = None
+            store.iwt_part1_reverse_event = None
+            store.iwt_part1_trace_targets = ()
+            if mode == "trace_echo" and valid:
+                # Generic future trace cues use genuine obtained traces only.
+                store.iwt_part1_trace_targets = tuple(a for a in getattr(store,"iwt_traces",())
+                    if a in iwt_part1_fx_actor_codes and iwt_part1_fx_known_actor(a))
+                valid = bool(store.iwt_part1_trace_targets)
         new = (mode, float(strength)) if valid else iwt_part1_fx_off
         if getattr(store, state_name, iwt_part1_fx_off) != new:
             setattr(store, state_name, new)
             setattr(store, epoch_name, renpy.get_game_runtime() if new[0] != "off" else 0.0)
         return valid
+
+    def iwt_part1_record_memory(actor, event):
+        # Exact compiler cue follows the completed Ch1 invitation. Identity
+        # was already spoken; this is a witnessed line, NOT acquired colour.
+        if ((actor,event) != ("aurelia","first_tea_invite")
+                or not iwt_part1_fx_at("第1章","cg_ch01_aurelia_catch","01")
+                or not iwt_part1_fx_known_actor(actor)):
+            return False
+        evidence = (actor,event)
+        if evidence not in store.iwt_part1_visited_echo:
+            store.iwt_part1_visited_echo += (evidence,)
+        return True
+
+    def iwt_part1_trace_memory(actor, event):
+        # Ch5 exact recall may echo only the actual prior witnessed response.
+        iwt_part1_set_stage_fx("beat_fx","off",0)
+        if ((actor,event) != ("aurelia","first_tea_invite")
+                or (actor,event) not in store.iwt_part1_visited_echo
+                or not iwt_part1_fx_at("第5章","bg_old_attic_dusk_sun","01")
+                or not iwt_part1_fx_known_actor(actor)
+                or not iwt_part1_stage_fx_scene_matches("trace_echo")):
+            return False
+        store.iwt_part1_trace_targets = (actor,)
+        store.iwt_part1_beat_fx = ("trace_echo", .30)
+        store.iwt_part1_beat_fx_epoch = renpy.get_game_runtime()
+        return True
+
+    def iwt_part1_reverse_fx(actor, event):
+        iwt_part1_set_stage_fx("beat_fx","off",0)
+        if not iwt_part1_reverse_event_matches(actor,event):
+            return False
+        store.iwt_part1_reverse_target, store.iwt_part1_reverse_event = actor,event
+        store.iwt_part1_beat_fx = ("nora_reverse", .18)
+        store.iwt_part1_beat_fx_epoch = renpy.get_game_runtime()
+        return True
+
+    def iwt_part1_record_reverse(actor, event):
+        # Only the matching live cue may record a completed response. An
+        # interrupted or unrelated cue cannot manufacture future evidence.
+        if (store.iwt_part1_beat_fx != ("nora_reverse", .18)
+                or (store.iwt_part1_reverse_target,store.iwt_part1_reverse_event) != (actor,event)
+                or not iwt_part1_reverse_event_matches(actor,event)):
+            return False
+        evidence=(actor,event)
+        if evidence not in store.iwt_part1_reverse_marks:
+            store.iwt_part1_reverse_marks += (evidence,)
+        return True
+
+    def iwt_part1_reverse_ui_visible():
+        actor = getattr(store,"iwt_part1_reverse_target",None)
+        event = getattr(store,"iwt_part1_reverse_event",None)
+        return bool(store.iwt_part1_beat_fx == ("nora_reverse", .18)
+                    and not renpy.is_skipping()
+                    and store.iwt_part1_blueprints not in ("dual","highlight")
+                    and store.iwt_part1_effect not in ("gold_align","clock_shift")
+                    and iwt_part1_reverse_event_matches(actor,event))
+
+    def iwt_part1_anomaly_ui_visible():
+        return bool(iwt_part1_effective_stage_fx()[0] == "anomaly"
+                    and not renpy.is_skipping() and iwt_part1_anomaly_scene_matches()
+                    and store.iwt_part1_blueprints not in ("dual","highlight")
+                    and store.iwt_part1_effect not in ("gold_align","clock_shift"))
+
+    def iwt_part1_stage_fx_alpha(mode, strength):
+        # The reverse overlay is composed from stock B63 cold-white paths
+        # and existing B60 actor glyphs at the same one-beat opacity policy.
+        return iwt_p1_fx_alpha("nora_reciprocal" if mode=="nora_reverse" else mode,strength)
 
     def iwt_part1_atmosphere(mode, strength):
         return iwt_part1_set_stage_fx("stage_fx", mode, strength)
@@ -225,6 +380,10 @@ init python:
                 or store.iwt_part1_effect in ("gold_align", "clock_shift")
                 or store.iwt_part1_dos
                 or (opening and (store.iwt_part1_opening_page < 20 or store.iwt_part1_text_fx_kind in ("rise", "seek")))):
+            return False
+        if mode == "anomaly":
+            return False  # the exact dark DOS marker has its own UI layer
+        if mode == "trace_echo" and not getattr(store,"iwt_part1_trace_targets",()):
             return False
         return iwt_part1_stage_fx_scene_matches(mode, background)
 
@@ -261,35 +420,205 @@ init python:
                 localized.append((kind,color,q,r,width))
         return tuple(localized)
 
+    def iwt_part1_translate_ops(ops, dx=0, dy=0):
+        result=[]
+        for kind,color,*args in ops:
+            if kind=="line":
+                a,b,width=args
+                result.append((kind,color,(a[0]+dx,a[1]+dy),(b[0]+dx,b[1]+dy),width))
+            elif kind=="circle":
+                a,r=args
+                result.append((kind,color,(a[0]+dx,a[1]+dy),r))
+            elif kind=="rect":
+                x,y,w,h=args[0]
+                result.append((kind,color,(x+dx,y+dy,w,h)))
+        return tuple(result)
+
+    def iwt_part1_ops_bounds(ops):
+        xs,ys=[],[]
+        for kind,color,*args in ops:
+            if kind=="line":
+                a,b,w=args
+                for x,y in (a,b):
+                    xs.extend((x-w,x+w));ys.extend((y-w,y+w))
+            elif kind=="circle":
+                (x,y),r=args
+                xs.extend((x-r,x+r));ys.extend((y-r,y+r))
+            elif kind=="rect":
+                x,y,w,h=args[0]
+                xs.extend((x,x+w));ys.extend((y,y+h))
+        return (min(xs),min(ys),max(xs),max(ys)) if xs else (0,0,0,0)
+
+    def iwt_part1_fit_actor_ops(ops,bottom):
+        # Keep original shape, moving only its position if a large reader
+        # plate would crop it. Independent target symbols never overlap the
+        # dialogue area or hide an originally complete glyph.
+        if not ops:
+            return ()
+        _,y0,_,y1=iwt_part1_ops_bounds(ops)
+        dy=min(0,bottom-8-y1)
+        if y0+dy<109:
+            dy=109-y0
+        return iwt_part1_translate_ops(ops,dy=dy)
+
+    def iwt_part1_target_glyph(actor,t,frame=None):
+        if actor not in iwt_part1_fx_actor_codes:
+            return ()
+        base=iwt_p1_fx_primitives("trace_echo",iwt_p1_fx_seeds(1),t,(actor,))
+        # Aurelia's canonical orange scene must not suddenly display a
+        # new purple state; preserve whichever existing authored frame is
+        # active. Preview without a story frame shows her approved dual glyph.
+        if actor=="aurelia" and frame=="aurelia_orange":
+            base=tuple(op for op in base if op[1]=="#ff943e")
+        elif actor=="aurelia" and frame in ("aurelia_violet","aurelia_deep"):
+            base=tuple(op for op in base if op[1]=="#c387ff")
+        return base
+
+    def iwt_part1_reverse_ops(actor,t,frame=None):
+        base=iwt_part1_target_glyph(actor,t,frame)
+        if not base:
+            return ()
+        x0,y0,x1,y1=iwt_part1_ops_bounds(base)
+        # Select the existing B63 open cold-white direction on the target's
+        # side and align its outer endpoint to the original colour glyph.
+        # No colour is erased or reassigned; this is a temporary overlay.
+        white=iwt_p1_fx_primitives("nora_reciprocal",iwt_p1_fx_seeds(1),t)
+        arm=white[2:4] if x1<640 else white[4:6]
+        end=arm[-1][3]
+        overlay=iwt_part1_translate_ops(arm,dx=(x0+x1)//2-end[0],dy=(y0+y1)//2-end[1])
+        return base+overlay
+
+    def iwt_part1_stage_fx_ops(mode,particles,t,bottom,trace_targets=(),target=None,preview=False,frame=None):
+        if mode=="nora_reverse":
+            return iwt_part1_fit_actor_ops(iwt_part1_reverse_ops(target,t,frame),bottom)
+        if mode=="trace_echo":
+            # Fit each actually witnessed/obtained identity separately.
+            return tuple(op for a in trace_targets if a in iwt_part1_fx_actor_codes
+                         for op in iwt_part1_fit_actor_ops(iwt_part1_target_glyph(a,t,None if preview else frame),bottom))
+        raw=iwt_p1_fx_primitives(mode,particles,t) if particles else ()
+        if preview:
+            return raw
+        if mode=="nora_observe":
+            # Upper and lower open brackets keep stock geometry intact.
+            return raw[:4]+iwt_part1_translate_ops(raw[4:],dy=-max(0,404-bottom))
+        if mode=="anomaly":
+            # Only the tiny native DOS upper-edge marks of the missing-plate
+            # mental passage, rather than a fabricated scene image.
+            return tuple((kind,color,(x,104+y%20,w,h)) for kind,color,(x,y,w,h) in raw)
+        return iwt_part1_stage_fx_clip_ops(mode,raw)
+
+    class IwtPart1ReverseBadge(renpy.Displayable):
+        def __init__(self,target,frame=None,**kwargs):
+            super().__init__(**kwargs)
+            self.target,self.frame=target,frame
+
+        def render(self,width,height,st,at):
+            # Small semantic header mark; no new art or actor state.
+            ops=iwt_part1_reverse_ops(self.target,0.0,self.frame)
+            x0,y0,x1,y1=iwt_part1_ops_bounds(ops)
+            result=renpy.Render(max(1,x1-x0+4),max(1,y1-y0+4))
+            pen=result.canvas()
+            for kind,color,*args in iwt_part1_translate_ops(ops,2-x0,2-y0):
+                # Original target palette remains visible. Cold white
+                # overlay is translucent, not a new permanent colour.
+                getattr(pen,kind)(("#e6e4dba8" if color=="#e6e4db" else color),*args)
+            return result
+
     class IwtPart1StageFx(renpy.Displayable):
-        def __init__(self, mode, intensity, bottom, phase=0.0, **kwargs):
+        def __init__(self, mode, intensity, bottom, phase=0.0, trace_targets=(), target=None, preview=False, study_motion=False, frame=None, **kwargs):
             super().__init__(**kwargs)
             limits = {**iwt_part1_ambient_fx_limits, **iwt_part1_beat_fx_limits}
             self.mode, self.intensity = (mode, intensity) if iwt_part1_stage_fx_valid(mode, intensity, limits) else iwt_part1_fx_off
             self.bottom = max(102, min(636, int(bottom)))
             self.phase = max(0., float(phase)) if iwt_p1_fx_math.isfinite(phase) else 0.0
-            # Preserve the whole B63 shape on large-font plates by lifting
-            # the stock geometry together, never scaling/recoloring it.
-            self.lift = max(0, 326-self.bottom) if self.mode in iwt_part1_beat_fx_limits else 0
-            self.particles = iwt_p1_fx_seeds(iwt_p1_fx_count(self.mode, self.intensity))
+            self.trace_targets = tuple(a for a in trace_targets if a in iwt_part1_fx_actor_codes)
+            self.target = target if target in iwt_part1_fx_actor_codes else None
+            self.preview,self.study_motion,self.frame=bool(preview),bool(study_motion),frame
+            # Preserve stock B63 shape; other modes fit their actor glyphs
+            # and observation corners individually before rendering.
+            self.lift = max(0, 326-self.bottom) if self.mode in ("aurelia_outward","nora_reciprocal","aurelia_inward") else 0
+            stock = "nora_reciprocal" if self.mode=="nora_reverse" else self.mode
+            self.particles = iwt_p1_fx_seeds(iwt_p1_fx_count(stock,self.intensity,self.trace_targets))
             self.last_tick = None
             self.last_ops = ()
 
         def render(self, width, height, st, at):
             full = renpy.Render(1280, 720)
             c = full.canvas()
-            quiet = iwt_part1_stage_fx_quiet()
+            quiet = (not self.study_motion or persistent.iwt_reduced) if self.preview else iwt_part1_stage_fx_quiet()
             t = 0.0 if quiet else self.phase + st
-            tick = iwt_p1_fx_tick(self.mode, t, quiet)
+            stock = "nora_reciprocal" if self.mode=="nora_reverse" else self.mode
+            tick = iwt_p1_fx_tick(stock,t,quiet)
             if tick is None or tick != self.last_tick:
-                ops = iwt_p1_fx_primitives(self.mode, self.particles, t) if self.particles else ()
-                self.last_ops = iwt_part1_stage_fx_clip_ops(self.mode, ops)
+                self.last_ops = iwt_part1_stage_fx_ops(self.mode,self.particles,t,self.bottom,self.trace_targets,self.target,self.preview,self.frame)
                 self.last_tick = tick
             for kind,*args in self.last_ops:
                 getattr(c,kind)(*args)
-            delay = iwt_p1_fx_delay(self.mode, t, quiet, len(self.particles))
+            delay=iwt_p1_fx_delay(stock,t,quiet,len(self.particles))
             if delay is not None:
-                renpy.redraw(self, delay)
-            # Real rendered crop, not just a paint-order convention. The
-            # widget is positioned at y=101 and can never touch text/header.
+                renpy.redraw(self,delay)
             return full.subsurface((0,101+self.lift,1280,self.bottom-101))
+
+    # Native independent study, never uses a save, scene symbol, iwt_traces
+    # or reverse evidence. Sample selections are screen-local and labelled.
+    iwt_part1_study_modes = (
+        ("rain","雨",.30),("snow","雪",.35),("grain","膠片",.22),
+        ("anomaly","微異常",.25),("paper_dust","紙塵",.35),("window_light","窗光",.35),
+        ("trace_echo","留痕回響",.35),("nora_observe","無色觀測",.30),
+        ("nora_reciprocal","雙向影響",.28),("aurelia_outward","向外連結",.30),
+        ("aurelia_inward","向內收束",.30),("nora_reverse","反向印記",.28),
+    )
+
+    def iwt_part1_study_visible(mode,traces,target):
+        if mode not in tuple(row[0] for row in iwt_part1_study_modes):
+            return False
+        if mode=="trace_echo":
+            return any(a in iwt_part1_fx_actor_codes for a in traces)
+        if mode=="nora_reverse":
+            return target in iwt_part1_fx_actor_codes
+        return True
+
+    def iwt_part1_study_toggle(traces,actor):
+        if actor not in iwt_part1_fx_actor_codes:
+            return traces
+        return tuple(a for a in traces if a!=actor) if actor in traces else traces+(actor,)
+
+screen iwt_part1_vfx_study():
+    tag menu
+    default study_mode = "snow"
+    default study_strength = .35
+    default study_traces = ()
+    default study_target = "aurelia"
+    default study_motion = False
+    default study_contrast = True
+    add Solid("#090D10")
+    text "程序 VFX 試演" pos (72,28) font lamp_font size 35 color "#EDF1F3"
+    text "非正史樣本  /  不改遊戲進度、留痕或角色顏色" pos (73,76) font lamp_font size 19 color "#A9B2B9"
+    add Solid("#516168") pos (72,105) xysize (1136,1)
+    add Solid("#26333B") pos (72,121) xysize (770,359)
+    add Solid("#101A20") pos (73,122) xysize (768,357)
+    if iwt_part1_study_visible(study_mode,study_traces,study_target):
+        add Transform(Transform(IwtPart1StageFx(study_mode,study_strength,636,trace_targets=study_traces,target=study_target,preview=True,study_motion=study_motion), alpha=(1.0 if study_contrast else iwt_part1_stage_fx_alpha(study_mode,study_strength))), xysize=(768,357),fit="contain") id "p1_vfx_preview" pos (73,122)
+    elif study_mode=="trace_echo":
+        text "未選樣本留痕：不顯示任何記號" pos (220,275) font lamp_font size 23 color "#A9B2B9"
+    if study_mode=="nora_reverse":
+        text ("受影響樣本  " + iwt_part1_fx_actor_codes[study_target][1]) pos (88,430) font lamp_font size 18 color "#EDF1F3"
+    text ("樣本強度 %.2f" % study_strength) pos (72,490) font lamp_font size 19 color "#A9B2B9"
+    text ("高對比只展示原幾何，不代表正式透明度。" if study_contrast else "目前顯示正式樣本透明度。") pos (72,519) font lamp_font size 17 color "#A9B2B9"
+    textbutton ("正式透明度" if study_contrast else "高對比檢視") id "p1_vfx_contrast" style "iwt_small" xsize 178 pos (470,486) action ToggleScreenVariable("study_contrast")
+    textbutton ("動態試看" if not study_motion else "靜態試看") id "p1_vfx_motion" style "iwt_small" xsize 178 pos (660,486) action ToggleScreenVariable("study_motion")
+    grid 2 6:
+        pos (863,122)
+        spacing 8
+        for mode,name,strength in iwt_part1_study_modes:
+            textbutton name id ("p1_vfx_mode_"+mode) style "iwt_small" xsize 164 selected (study_mode==mode) action [SetScreenVariable("study_mode",mode),SetScreenVariable("study_strength",strength)]
+    if study_mode in ("trace_echo","nora_reverse"):
+        text ("勾選樣本留痕" if study_mode=="trace_echo" else "選擇受影響樣本") pos (72,548) font lamp_font size 20 color "#A9B2B9"
+        hbox:
+            pos (72,580)
+            spacing 10
+            for actor in ("vera","mila","laurent","gideon","aurelia"):
+                textbutton iwt_part1_fx_actor_codes[actor][0] id ("p1_vfx_actor_"+actor) style "iwt_small" xsize 168 selected (actor in study_traces if study_mode=="trace_echo" else actor==study_target) action (SetScreenVariable("study_traces",iwt_part1_study_toggle(study_traces,actor)) if study_mode=="trace_echo" else SetScreenVariable("study_target",actor))
+    text "雪為季節示範，第一部秋季原稿不新增雪景。" pos (72,660) font lamp_font size 17 color "#A9B2B9"
+    textbutton "返回試演目錄" id "p1_vfx_study_back" style "iwt_small" xsize 230 pos (978,650) action ShowMenu("iwt_studies")
+    key "game_menu" action ShowMenu("iwt_studies")

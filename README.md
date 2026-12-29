@@ -16,7 +16,7 @@
 
 ## 目前版本
 
-**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入七種既有 B60／B63 程序環境／精神演出，[逐場配置](docs/part1-vfx-director-map.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
+**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入全部十一種既有 B60／B63 程序 VFX（十種依正篇原文發動，雪保留獨立非正史試演），並接入埃斯特主動影響三位角色的五筆原文證據（末章兩選支互斥）。[逐場配置](docs/part1-vfx-director-map.md) · [補完與反向印記](docs/part1-vfx-completion.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
 | 已有內容 | 待完成 |
 | --- | --- |
@@ -57,7 +57,7 @@ DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/
 | A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
 | 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
-| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX 技術庫](docs/b-vfx.md) · [第一部 VFX 逐場配置](docs/part1-vfx-director-map.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
+| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX 技術庫](docs/b-vfx.md) · [第一部 VFX 逐場配置](docs/part1-vfx-director-map.md) · [完整 VFX 與反向印記](docs/part1-vfx-completion.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
 | 日常開發 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
 | 獨立互動試演 | [網頁入口](web/index.html) · [六人彩窗](web/cast.html) · [顯色](web/06.html) · [VFX 實驗室](editor/vfx.html) |
 

@@ -114,6 +114,8 @@ init python:
         # Existing engine-approved A04 portraits only. Never identify the unknown speaker.
         if who is None and iwt_part1_view.startswith("01"):
             who = "埃斯特"
+        elif who is None and iwt_part1_reverse_ui_visible():
+            who = iwt_part1_fx_actor_codes[iwt_part1_reverse_target][0]
         key = {"埃斯特": "nora", "維拉": "vera", "米拉": "mila",
                "洛朗": "laurent", "基甸": "gideon", "奧蕾莉亞": "aurelia"}.get(who)
         return iwt_media("a05_engine_a04_portraits_" + key + "_base") if key else None
@@ -221,7 +223,10 @@ screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False, art_only=F
             $ fx_mode, fx_strength = iwt_part1_effective_stage_fx()
             if not (opening and fx_mode == "window_light"):
                 $ fx_bottom = iwt_part1_stage_fx_bottom(reading_top, opening, art_only)
-                add Transform(IwtPart1StageFx(fx_mode, fx_strength, fx_bottom, iwt_part1_stage_fx_phase(fx_mode)), alpha=iwt_p1_fx_alpha(fx_mode, fx_strength)) id "p1_stage_fx" pos (0, 101)
+                add Transform(IwtPart1StageFx(fx_mode, fx_strength, fx_bottom, iwt_part1_stage_fx_phase(fx_mode), trace_targets=iwt_part1_trace_targets, target=iwt_part1_reverse_target, frame=iwt_part1_frame), alpha=iwt_part1_stage_fx_alpha(fx_mode, fx_strength)) id "p1_stage_fx" pos (0, 101)
+    if not opening and not art_only and iwt_part1_anomaly_ui_visible():
+        $ fx_mode, fx_strength = iwt_part1_effective_stage_fx()
+        add Transform(IwtPart1StageFx(fx_mode,fx_strength,reading_top,iwt_part1_stage_fx_phase(fx_mode)), alpha=iwt_part1_stage_fx_alpha(fx_mode,fx_strength)) id "p1_anomaly_ui" pos (0,101)
     for actor, position in cast:
         $ half_body = iwt_part1_half_body(actor, iwt_part1_crop_height(reading_top))
         if half_body:
@@ -333,10 +338,14 @@ screen iwt_part1_say(who, what):
                         text who id "who" font lamp_font size 24 color "#000000" substitute False
                     else:
                         text "旁白" font lamp_font size 24 color "#000000"
-                $ code_who = "埃斯特" if who is None and iwt_part1_view.startswith("01") else who
+                $ reverse_visible = iwt_part1_reverse_ui_visible() and not art_only
+                $ code_who = "埃斯特" if who is None and iwt_part1_view.startswith("01") else (iwt_part1_fx_actor_codes[iwt_part1_reverse_target][0] if who is None and reverse_visible else who)
                 $ speaker_code = iwt_part1_speaker_code(code_who)
                 if speaker_code:
                     text speaker_code pos (270, 16) font lamp_font size 18 color "#C6CFD5"
+                if reverse_visible:
+                    add Transform(IwtPart1ReverseBadge(iwt_part1_reverse_target,iwt_part1_frame),xysize=(72,34),fit="contain") id "p1_reverse_target_mark" pos (475,10)
+                    text ("受影響 / " + iwt_part1_fx_actor_codes[iwt_part1_reverse_target][1]) id "p1_reverse_target_code" pos (560,16) font lamp_font size 17 color "#E6E4DB"
                 if portrait:
                     add Solid("#76828A") pos (35, 72) xysize (143, 143)
                     add Transform(portrait, fit="contain", xysize=(139, 139), matrixcolor=SaturationMatrix(0.0)) id "p1_dos_portrait" pos (37, 74)

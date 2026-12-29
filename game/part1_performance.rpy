@@ -43,6 +43,9 @@ init python:
         store.iwt_part1_stage_fx_epoch = 0.0
         store.iwt_part1_beat_fx_epoch = 0.0
         store.iwt_part1_stage_fx_restored = False
+        store.iwt_part1_trace_targets = ()
+        store.iwt_part1_reverse_target = None
+        store.iwt_part1_reverse_event = None
 
     def iwt_part1_performance_beat_done():
         # One readable beat, not every subsequent speech by that actor.
@@ -50,6 +53,9 @@ init python:
         store.iwt_part1_beat_fx = ("off", 0.0)
         store.iwt_part1_beat_fx_epoch = 0.0
         store.iwt_part1_stage_fx_restored = False
+        store.iwt_part1_trace_targets = ()
+        store.iwt_part1_reverse_target = None
+        store.iwt_part1_reverse_event = None
         if store.iwt_part1_motion == "push":
             store.iwt_part1_motion = "pushed"
 
@@ -64,6 +70,17 @@ init python:
             store.iwt_part1_stage_fx_epoch = 0.0
             store.iwt_part1_beat_fx_epoch = 0.0
             store.iwt_part1_stage_fx_restored = False
+            store.iwt_part1_trace_targets = ()
+            store.iwt_part1_reverse_target = None
+            store.iwt_part1_reverse_event = None
+        elif kind == "memory_fx":
+            iwt_part1_record_memory(value,extra)
+        elif kind == "trace_fx":
+            iwt_part1_trace_memory(value,extra)
+        elif kind == "reverse_fx":
+            iwt_part1_reverse_fx(value,extra)
+        elif kind == "reverse_mark":
+            iwt_part1_record_reverse(value,extra)
         elif kind in ("stage_fx", "beat_fx"):
             iwt_part1_set_stage_fx(kind, value, extra)
         elif kind == "frame" and value in iwt_part1_frame_colors:

@@ -47,6 +47,7 @@ def check_project(base=None):
         ("test_part1_performance.py", []),
         ("test_part1_stage_fx.py", []),
         ("test_part1_vfx_cues.py", []),
+        ("test_part1_vfx_completion.py", []),
         ("test_part1_release.py", []),
         ("test_part1_author.py", []),
         ("test_asset_intake.py", []),
