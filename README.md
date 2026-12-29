@@ -12,7 +12,7 @@
 
 距離鎖門還有十分鐘。我想往舊校舍去。
 
-[V6 最新設定（含主線劇透）](docs/narrative-v6.md) · [讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [角色美術詳細規範](docs/character-art-standard.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
+[V6 最新設定（含主線劇透）](docs/narrative-v6.md) · [讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [角色美術詳細規範](docs/character-art-standard.md) · [事件 CG 詳細規範](docs/cg-art-standard.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
@@ -73,7 +73,7 @@ B48 新增工作區自動帶回、快照復原與容量失敗保護；B49 直接
 | 現在在做什麼 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) |
 | 玩法、世界、人物 | [玩法](docs/play.md) · [學院與六人](docs/world-and-cast.md) · [關係](docs/relationships.md) |
 | 創作原稿 | [主角](docs/protagonist.md) · [片名與創作](docs/creative.md) · [04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) |
-| 美術與聲音 | [美術規格](docs/art-direction.md) · [背景](docs/backgrounds.md) · [介面](docs/interface.md) · [音樂](docs/music-direction.md) · [聲音](docs/sound-direction.md) · [素材清單](docs/assets.csv) |
+| 美術與聲音 | [美術規格](docs/art-direction.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [介面](docs/interface.md) · [音樂](docs/music-direction.md) · [聲音](docs/sound-direction.md) · [素材清單](docs/assets.csv) |
 | 工程及回測 | [模組](docs/engineering.md) · [驗收](docs/development.md) · [開發規則](AGENTS.md) |
 
 提交前執行 `python3 tools/verify.py` 和 `python3 tools/verify.py --base HEAD`；更新對應文件與 HANDOFF。正式建包另依[引擎回測](docs/development.md#b16-與-b17-同版回測)。[字型保存與授權](vendor/noto/README.md)保留現行及還原來源。

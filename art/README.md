@@ -1,6 +1,6 @@
 # 美術圖錄
 
-[美術規格與審圖狀態](../docs/art-direction.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
+[美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
 
 ## 0.11　／　六人正式基礎立繪
 
