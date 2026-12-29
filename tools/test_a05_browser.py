@@ -21,7 +21,10 @@ def main():
         assert target.is_relative_to(folder.resolve()) and target.is_file(),f'Missing approved real art: {rel}'
     with sync_playwright() as pw:
         exe=os.getenv('CHROMIUM_PATH')
-        browser=pw.chromium.launch(**({'executable_path':exe} if exe else {}),args=['--no-sandbox'])
+        # file:// draws correctly in the default browser but canvas pixel readback is
+        # tainted; this test-only isolated, offline process permits local file readback.
+        # The actual A05 viewer and user browser settings are unchanged.
+        browser=pw.chromium.launch(**({'executable_path':exe} if exe else {}),args=['--no-sandbox','--allow-file-access-from-files'])
         page=browser.new_page(offline=True,viewport={'width':1280,'height':900})
         failures=[];requests=[]
         page.on('pageerror',lambda err:failures.append(str(err)))
