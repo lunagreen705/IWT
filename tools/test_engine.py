@@ -130,10 +130,17 @@ def main():
 
         def run(*params, binary=exe, directory=root):
             print("IWT | start", binary, *params, flush=True)
-            process = subprocess.run([binary, *params], cwd=directory, env=env, timeout=300)
             # The GUI launchers on Windows write the test report only to log.txt.
             report = directory / params[0] / "log.txt"
             is_test = len(params) > 1 and params[1] == "test"
+            if is_test and report.is_file():
+                report.unlink()  # Require fresh evidence for this exact test process.
+            try:
+                process = subprocess.run([binary, *params], cwd=directory, env=env, timeout=300)
+            except subprocess.TimeoutExpired:
+                if report.is_file():
+                    print("\n".join(report.read_text(encoding="utf-8", errors="replace").splitlines()[-120:]), flush=True)
+                raise
             if report.is_file() and (is_test or process.returncode or os.name == "nt"):
                 rows = report.read_text(encoding="utf-8", errors="replace").splitlines()
                 if process.returncode:
@@ -161,10 +168,11 @@ def main():
         add_tests(project, "engine_tests", "review_tests")
         test(project)
         add_tests(project, "part1_tests", "part1_performance_tests")
-        test(project, "iwt_part1_ui_rc")
-        test(project, "iwt_part1_performance_w17")
-        test(project, "iwt_part1_a")
-        test(project, "iwt_part1_b")
+        # Match the independent first-part RC launcher: each UI/route QA
+        # starts from its own save directory; only the explicit save/reopen pair shares one.
+        for case in ("ui_rc", "performance_w17", "a", "b"):
+            env["RENPY_PATH_TO_SAVES"] = str(root / ("part1-" + case + "-saves"))
+            test(project, "iwt_part1_" + case)
         env["RENPY_PATH_TO_SAVES"] = str(root / "part1-saves")
         test(project, "iwt_part1_save_route")
         test(project, "iwt_part1_reopen_route")
@@ -225,8 +233,9 @@ def main():
             add_tests(desktop, "resume_tests")
             test(".", "iwt_reopen", binary=binary, directory=desktop)
             add_tests(desktop, "part1_tests", "part1_performance_tests")
-            test(".", "iwt_part1_ui_rc", binary=binary, directory=desktop)
-            test(".", "iwt_part1_performance_w17", binary=binary, directory=desktop)
+            for case in ("ui_rc", "performance_w17"):
+                env["RENPY_PATH_TO_SAVES"] = str(root / ("pc-part1-" + case + "-saves"))
+                test(".", "iwt_part1_" + case, binary=binary, directory=desktop)
             env["RENPY_PATH_TO_SAVES"] = str(root / "pc-part1-saves")
             test(".", "iwt_part1_save_route", binary=binary, directory=desktop)
             test(".", "iwt_part1_reopen_route", binary=binary, directory=desktop)
