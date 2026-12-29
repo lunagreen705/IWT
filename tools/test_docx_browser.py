@@ -14,7 +14,7 @@ def make(path,xml,method=zipfile.ZIP_DEFLATED,macro=False):
 def main():
     with tempfile.TemporaryDirectory(prefix='iwt-docx-') as temp:
         root=Path(temp);src=root/'sample.docx';bad=root/'corrupt.docx';macro=root/'macro.docx';dtd=root/'dtd.docx';stored=root/'stored.docx'
-        ps=['CH01_SC01｜技術樣本','諾拉：原話［顯色：暖橙］','（動作）僅備忘','奧蕾莉亞','另一句。','【玩家選項】未定','A. 保留文字','下一場：CH01_SC02','CH01_SC02｜次場','維拉：第二場']
+        ps=['CH01_SC01｜技術樣本','埃斯特：原話［顯色：暖橙］','（動作）僅備忘','奧蕾莉亞','另一句。','【玩家選項】未定','A. 保留文字','下一場：CH01_SC02','CH01_SC02｜次場','維拉：第二場']
         xml=f'<w:document xmlns:w="{NS}"><w:body>'+''.join(map(paragraph,ps))+'<w:p><w:r><w:t>左</w:t><w:tab/><w:t>右</w:t><w:br/><w:t>續行</w:t></w:r></w:p><w:p><w:del><w:r><w:delText>DELETED</w:delText></w:r></w:del><w:ins><w:r><w:t>VISIBLE</w:t></w:r></w:ins></w:p><w:tbl><w:tr><w:tc>'+paragraph('第一格')+'</w:tc><w:tc>'+paragraph('第二格')+'</w:tc></w:tr></w:tbl></w:body></w:document>'
         make(src,xml);make(stored,xml,zipfile.ZIP_STORED);make(macro,xml,macro=True);make(dtd,'<!DOCTYPE x [<!ENTITY ext SYSTEM "https://invalid.example/never">]>'+xml)
         corrupt=bytearray(src.read_bytes());pos=corrupt.index(b'PK\x01\x02');corrupt[pos+16]^=1;bad.write_bytes(corrupt)
@@ -24,7 +24,7 @@ def main():
             page=browser.new_page(accept_downloads=True,viewport={'width':1440,'height':900});errors=[];req=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:req.append(r.url));page.on('dialog',lambda d:d.accept())
             page.goto((ROOT/'editor/index.html').as_uri());page.locator('#manuscript-open').click();page.locator('#manuscript-file').set_input_files(src)
             page.wait_for_function("document.getElementById('manuscript-source').textContent.includes('Word 正文')")
-            raw=page.locator('#manuscript-text').input_value();assert '諾拉：原話［顯色：暖橙］' in raw;assert '左\t右\n續行' in raw;assert '第一格\t第二格' in raw;assert 'VISIBLE' in raw and 'DELETED' not in raw and 'NOT BODY' not in raw
+            raw=page.locator('#manuscript-text').input_value();assert '埃斯特：原話［顯色：暖橙］' in raw;assert '左\t右\n續行' in raw;assert '第一格\t第二格' in raw;assert 'VISIBLE' in raw and 'DELETED' not in raw and 'NOT BODY' not in raw
             page.locator('#manuscript-mode').select_option('v6');page.locator('#manuscript-preview').click()
             assert '2 場' in page.locator('#manuscript-result').inner_text(),page.locator('#manuscript-result').inner_text()
             page.locator('#manuscript-adopt').click()

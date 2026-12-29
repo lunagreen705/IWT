@@ -7,7 +7,7 @@
 </style>
 <h1>我也想知道 ／ 視聽素材審查</h1>
 <p><small>A01／A02 原始交件 · 僅供審稿，不啟用到正式遊戲</small></p>
-<div id="links"><a href="source-import.md">合併說明</a><a href="sprites/index.html">立繪組合工具</a><a href="a05/index.html">選片</a><a href="a06/index.html">校正版</a></div>
+<div id="links"><a href="source-import.md">合併說明</a><a href="sprites/review.html">立繪組合工具</a><a href="a05/index.html">選片</a><a href="a06/index.html">校正版</a></div>
 <main><section>
 <h2>音效與環境音</h2>
 <nav><button id="a01" aria-pressed="true">A01　13 組</button><button id="a02" aria-pressed="false">A02　3 組</button></nav>
@@ -42,7 +42,7 @@ function showSounds(){
 $('a01').onclick=()=>setSoundGroup(0);$('a02').onclick=()=>setSoundGroup(1);$('loop').onchange=e=>audio.loop=e.target.checked
 const FX=[
 [['crt','終端熄屏',4,12,12],['dissolve','石牆隱沒',6,24,12],['light','窗光顯影',8,48,12],['brass','銅件反光',4,12,12],['motes','浮塵',8,48,12],['latch','門檻漏光',6,24,12]],
-[['nora','諾拉',3,24,12],['vera','維拉',3,24,12],['mila','米拉',1,1,12],['laurent','洛朗',2,28,4],['gideon','基甸',3,24,12],['aurelia','奧蕾莉亞',3,24,12]]
+[['nora','埃斯特',3,24,12],['vera','維拉',3,24,12],['mila','米拉',1,1,12],['laurent','洛朗',2,28,4],['gideon','基甸',3,24,12],['aurelia','奧蕾莉亞',3,24,12]]
 ]
 let group=0,index=0,frame=0,atlas=null,still=null,epoch=0,timer=0
 const loadImage=src=>new Promise((res,rej)=>{let im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src})

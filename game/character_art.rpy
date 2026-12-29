@@ -113,7 +113,7 @@ screen iwt_character_art_study():
             for i, name in enumerate(("全身","中景","半身","近景裁切")):
                 textbutton name id ("char_shot_"+str(i)) style "iwt_small" selected (shot==i) xsize 168 action SetScreenVariable("shot",i)
     else:
-        text "諾拉：正篇只顯示灰階頭像，不使用全身立繪。" style "iwt_note" pos (78,610)
+        text "埃斯特：正篇只顯示灰階頭像，不使用全身立繪。" style "iwt_note" pos (78,610)
     if iwt_character_resolve(actor,frame) != frame:
         text "缺件：同組母圖或空白保護" style "iwt_note" pos (815,527)
     add Solid("#c5c9c7") pos (815,555) xysize (136,136)

@@ -57,7 +57,7 @@ screen iwt_back():
 
 screen main_menu():
     tag menu
-    use iwt_panel("中央教務終端", "N.WEISS    /    01")
+    use iwt_panel("中央教務終端", "E.WEISS    /    01")
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
     vbox:

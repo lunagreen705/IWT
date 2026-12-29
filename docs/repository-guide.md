@@ -20,6 +20,10 @@
 | [vendor/noto/](../vendor/noto/) | 字型還原來源與授權 | 與遊戲現行字型用途不同，不能去重刪除。 |
 | [GitHub Actions](https://github.com/lunagreen705/IWT/actions) | 交接、Chromium、桌面原生驗收及私人 QA | 成品由 CI 建置，非正式發行；下載連結有保存期限。 |
 
+## 01 改名與來源保存
+
+總監於 12/29 20:14 拍板「埃斯特・魏斯（Esther Weiss）」。所有現行顯示與規範改名；內部角色 ID `nora`、素材檔名、既有 ZIP 與逐位元驗證的來源附件不變。原始 `art/a02/cast.json` 與 `art/sprites/index.html` 保留舊署名作來源證據；[現行組合試看](../art/sprites/review.html) 以新版名稱顯示，不覆寫原附件。舊稿標籤輸入仍識別 01。隔離排演若重新生成，既有生成器的相容命名規則仍生效。
+
 ## 原始附件
 
 以下三件在 2026-12-29 已以**原始 ZIP 檔名及大小**於作者 ChatGPT 檔案庫核實存在，保留既有位置和檔案，不重新壓縮、不移進 Git 工作樹。大小採十進位 MB；本次另將指定原件逐檔與 ZIP 位元比對後合併，ZIP 本身仍不入 Git。包內音效不因入庫成為正式核准。

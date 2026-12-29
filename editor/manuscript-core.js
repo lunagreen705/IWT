@@ -53,7 +53,9 @@
   if(typeof raw!=='string'||raw.length>5*1024*1024)throw Error('手稿文字過大');
   const chunks=raw.replace(/^\uFEFF/,'').replace(/\r\n|\r/g,'\n').split(/\n[\t ]*\n(?:[\t ]*\n)*/).filter(x=>x.trim());
   const names=Object.fromEntries(Object.entries(C.CAST).map(([id,name])=>[name,id]));
-  const rolePattern=new RegExp('^('+Object.keys(names).join('|')+')(?:[（(]內心[）)])?');
+  // 01's legacy author labels remain input-only aliases. All new display labels use the director's new name.
+  Object.assign(names,{'埃斯特・魏斯':'nora','Esther':'nora','Esther Weiss':'nora','諾拉':'nora','諾拉・魏斯':'nora','Nora':'nora','Nora Weiss':'nora'});
+  const rolePattern=new RegExp('^('+Object.keys(names).sort((a,b)=>b.length-a.length).join('|')+')(?:[（(]內心[）)])?');
   const scenes=[],notes=[],warnings=[];let scene=null,pending='',seenHeading=false,choiceBlock=false;
   const ensure=()=>{if(!scene){scene={id:'start',title:'匯入手稿',lines:[],choices:[],next:''};scenes.push(scene);}return scene;};
   const note=(kind,source,paragraph,detail='')=>{const s=ensure();notes.push({kind,scene:s.id,beforeLine:s.lines.length,source,paragraph,detail,status:'pending'});};

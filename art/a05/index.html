@@ -38,7 +38,7 @@ async function render(){
  buttons('shots',['全身','中景','半身','近景'],shot,i=>{shot=i;gray=false})
  for(let [id,val] of Object.entries({compare,gray,shade}))$(id).setAttribute('aria-pressed',val)
  const portrait=gray||f.onlyHead
- $('hint').textContent=(g?'舊版封存，僅供比對。不同版本分開試看。':'繪本試演，未接入正篇。')+(who===0?' 諾拉正篇只用灰階頭像。':'')+(g===2&&who===5?' 披髮夜裝的腳部仍待核對。':'')
+ $('hint').textContent=(g?'舊版封存，僅供比對。不同版本分開試看。':'繪本試演，未接入正篇。')+(who===0?' 埃斯特正篇只用灰階頭像。':'')+(g===2&&who===5?' 披髮夜裝的腳部仍待核對。':'')
  $('notes').textContent=(f.note||'')+(portrait?'　頭像放大檢視。':'')+(compare?'　左為 A03，右為所選狀態。':'')
  $('status').textContent=a.name+' · '+f.title+'　'+(index+1)+' / '+fs.length
  const frames=compare?[a.frames[0],f]:[f]

@@ -131,7 +131,7 @@ screen iwt_memory(key):
 
 screen iwt_night():
     use iwt_auto_point("night")
-    use iwt_trial_header("深夜    /    舊翼", "N.WEISS    /    01")
+    use iwt_trial_header("深夜    /    舊翼", "E.WEISS    /    01")
     use iwt_trace_window
     text "W-17    /    兩版圖紙" style "iwt_note" pos (86, 145)
     text "奧蕾莉亞把透鏡推過來。" size 30 pos (85, 225)
@@ -175,7 +175,7 @@ screen iwt_timing():
     key "game_menu" action Hide("iwt_timing")
 
 screen iwt_morning():
-    use iwt_trial_header("翌晨    /    隨身筆記", "N.WEISS    /    01")
+    use iwt_trial_header("翌晨    /    隨身筆記", "E.WEISS    /    01")
     use iwt_trace_window
     text "早課鐘響以前" size 36 pos (85, 120)
     vbox:
@@ -224,7 +224,7 @@ label iwt_resume_memory:
     if _return == "imitate":
         $ iwt_traces = iwt_revisit(iwt_traces, iwt_current_card)
         $ iwt_voice.add_history("adv", iwt_cards[iwt_current_card]["name"], iwt_cards[iwt_current_card]["quote"])
-        $ iwt_voice.add_history("adv", "諾拉", iwt_cards[iwt_current_card]["gesture"])
+        $ iwt_voice.add_history("adv", "埃斯特", iwt_cards[iwt_current_card]["gesture"])
     $ iwt_current_card = None
     jump iwt_night
 
@@ -238,7 +238,7 @@ label iwt_night:
         jump iwt_recall
     if _return != "stay":
         jump iwt_finish
-    $ iwt_voice.add_history("adv", "諾拉", iwt_night_line(iwt_traces))
+    $ iwt_voice.add_history("adv", "埃斯特", iwt_night_line(iwt_traces))
     $ save_name = "深夜 ／ 圖紙對照"
 label iwt_resume_overlay:
     call screen iwt_overlay

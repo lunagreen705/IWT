@@ -18,8 +18,8 @@
 | B59 | IWT 一鍵離線啟動與私人建置 | Windows cmd、Linux/macOS sh、Python 3.11+ 診斷與標準 SDK 選擇，瀏覽器編輯不需 Node／SDK；Studio 一鍵私人 QA 及 CLI 預檢＋建置＋Lint＋核對 ZIP，禁止倉庫內／覆寫／候選打包。本機 Linux wrapper、CLI 及技術假資料預檢回歸通過；首輪整庫及 Linux 原生通過；Windows wrapper 診斷已通過，暫存路徑同一性斷言失敗並修正，[修正後整庫](https://github.com/lunagreen705/IWT/actions/runs/52443714690) 及 [Windows／Linux 原生完整重驗](https://github.com/lunagreen705/IWT/actions/runs/52443717937) 通過。macOS 啟動器未做原生實機驗收。 |
 | B60 | 敘事 VFX 技術完善 | [七種 VFX 與技術試看片](b-vfx.md)，新增紙塵、無色窗光、依取得留痕顯示的幾何回響；保留既有四模式。跨端幾何與強度、32 組留痕及原生存讀回退；正式劇本及美術不動。 |
 | B61 | A05 差分實機 | 94 格、四景別、快速切換、灰階、重設與 PNG 原始素材真 Chromium 驗收通過（[29/29](https://github.com/lunagreen705/IWT/actions/runs/52480744754)）；[接入記錄](b-character-integration.md)。 |
-| B62 | 正式原型角色接入 | 五人 21 身體／六人共 24 頭像；45 個來源檔精確映射，諾拉只用頭像，舊未對應表情用本組母圖並明示、A01/A02 不混搭；原生試看及既有白天試段，[雙平台 SDK 與私人建包](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 通過。 |
-| B63 | 兩人專屬程序化 VFX | [四個額外模式](b-vfx.md)：諾拉無色觀測／雙向影響、奧蕾莉亞橙色連結／紫色收束；本機 1824 組跨端及兩組實際瀏覽器通過，[Windows/Linux 原生十一效果](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 與 [Chromium](https://github.com/lunagreen705/IWT/actions/runs/52480744754) 全通過。 |
+| B62 | 正式原型角色接入 | 五人 21 身體／六人共 24 頭像；45 個來源檔精確映射，埃斯特只用頭像，舊未對應表情用本組母圖並明示、A01/A02 不混搭；原生試看及既有白天試段，[雙平台 SDK 與私人建包](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 通過。 |
+| B63 | 兩人專屬程序化 VFX | [四個額外模式](b-vfx.md)：埃斯特無色觀測／雙向影響、奧蕾莉亞橙色連結／紫色收束；本機 1824 組跨端及兩組實際瀏覽器通過，[Windows/Linux 原生十一效果](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 與 [Chromium](https://github.com/lunagreen705/IWT/actions/runs/52480744754) 全通過。 |
 
 所有測試與備份在隔離工作區或私有 GitHub，B62 按本次總監指示只接 A03/A04 同組正式原型；其他新差分不擅自加入，不公開發行或更改原作。每次提交同步更新 HANDOFF 並保留另一組成果。
 

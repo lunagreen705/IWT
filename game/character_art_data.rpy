@@ -1,8 +1,8 @@
 # A03/A04 only. B62 runtime aliases point to byte-identical source art.
-# Nora is head-only even though an archival full-body mother exists.
+# Esther is head-only even though an archival full-body mother exists.
 init -2 python:
     iwt_character_registry = {
-        "nora": {"name": "諾拉", "cm": 162, "frames": {
+        "nora": {"name": "埃斯特", "cm": 162, "frames": {
             "base": {"title": "繪本母圖", "portrait": "a05_engine_a04_portraits_nora_base", "head": [302, 0, 420, 420], "foot": None, "only_head": True, "body": None, "patch": None, "parent": None, "rect": None},
             "noticed": {"title": "視線忽然往上", "portrait": "a05_engine_a04_portraits_nora_noticed", "head": [302, 0, 420, 420], "foot": None, "only_head": True, "body": None, "patch": None, "parent": None, "rect": None},
             "deadpan": {"title": "一本正經地插話", "portrait": "a05_engine_a04_portraits_nora_deadpan", "head": [302, 0, 420, 420], "foot": None, "only_head": True, "body": None, "patch": None, "parent": None, "rect": None},

@@ -6,13 +6,13 @@
 | --- | --- |
 | [A01](a01/README.md) | 13 組音效含 OGG 與 WAV、6 個環境特效圖集、角色設定圖、3 張原 CG |
 | [A02](a02/README.md) | 12 份 PSD 原檔、3 組新增音效、6 套人物特效（動態與靜態）、11 張彩窗圖層、W-17 圖紙／標題／背景及另 6 張原 CG |
-| [Sprites](sprites/index.html) | 原版完整兩組立繪合成工具、12 身體圖層、12 張九格臉部圖集、2 份座標資料，可組合 108 格及匯出透明 PNG |
+| [Sprites](sprites/review.html) | 原版兩組立繪合成工具（顯示新名的獨立試看副本；原 index.html 隨來源保留）、12 身體圖層、12 張九格臉部圖集、2 份座標資料，可組合 108 格及匯出透明 PNG |
 | [A05、指定選片](a05/README.md) | 僅總監指定的舊版表情、姿勢及繪本原畫 |
 | [A06、畫風統一](a06/README.md) | 已校色的候選素材及 CG，不以歷史原圖取代 |
 
 ## 使用
 
-下載完整倉庫並解壓縮，開啟 [Sprites](sprites/index.html) 或 [音效與特效試看](source-preview.html)。GitHub 的 HTML 檔頁僅顯示原始碼。若本機瀏覽器限制 Canvas 匯出，使用終端在倉庫根目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，再瀏覽 http://127.0.0.1:8000/art/sprites/index.html 或 http://127.0.0.1:8000/art/source-preview.html 。關閉時 Ctrl+C。無須外網。
+下載完整倉庫並解壓縮，開啟 [Sprites](sprites/review.html) 或 [音效與特效試看](source-preview.html)。GitHub 的 HTML 檔頁僅顯示原始碼。若本機瀏覽器限制 Canvas 匯出，使用終端在倉庫根目錄執行 `python3 -m http.server 8000 --bind 127.0.0.1`，再瀏覽 http://127.0.0.1:8000/art/sprites/review.html 或 http://127.0.0.1:8000/art/source-preview.html 。關閉時 Ctrl+C。無須外網。
 
 原始 A01/A02 相同檔名放在不同位置，原來的 13+3 組聲音與 12 份 PSD 全數保留。所有 148 個原附件檔核對原 ZIP 的位元內容，來源、位元數及 SHA-256 見 [source-import.json](source-import.json)。這不是完整舊 ZIP 封存：重複的完整 108 張合成 PNG 已由原身體及臉部圖集精確重建；不附舊試片影片、舊預覽主頁及未選的獨立額外動作。原圖和修整版並存。
 

@@ -26,7 +26,7 @@ init python:
                         c.rect("#ef5461", (x-4, y-4, 9, 9))
                         c.rect("#46101f", (x-2, y-2, 5, 5))
             if "laurent" in self.traces:
-                # 告辭倒數屬於本人主場，諾拉只留下刻度。
+                # 告辭倒數屬於本人主場，埃斯特只留下刻度。
                 for r in (58, 80):
                     points = [iwt_polar(1161, 77, r, i*iwt_math.pi/80) for i in range(40, 81)]
                     c.lines("#578fcf", False, points, 2)

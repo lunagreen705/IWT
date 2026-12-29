@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as t,sync_playwright() as p:
         page.wait_for_function('(x)=>document.querySelector("#dialogue-overlay").dataset.host===x[0] && document.querySelector("#speaker-code").textContent===x[1] && document.querySelector("#subtitle").style.color===x[2]',arg=[host,code,color])
     check('vera','V.STEIN','rgb(255, 180, 111)')
     page.locator('#next-page').click();check('vera','M.STEIN','rgb(255, 255, 255)')
-    page.locator('#next-page').click();check('aurelia','N.WEISS','rgb(195, 135, 255)')
+    page.locator('#next-page').click();check('aurelia','E.WEISS','rgb(195, 135, 255)')
     page.locator('#scene').select_option('second');check('nora','','rgb(255, 255, 255)')
     with page.expect_download() as saved:page.locator('#save-project').click()
     out=folder/'export.json';saved.value.save_as(out);assert json.loads(out.read_text())==data

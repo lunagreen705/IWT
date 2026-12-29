@@ -226,7 +226,7 @@ def build(source, story_file, output, preview_assets=False, resume_checkpoint=No
         review_cg={c['id']:c['layout']['background'] for c in direction['compositions'] if c['layout']['background'] in approved and catalog[c['layout']['background']]['類別']=='事件圖'}
         review_music=sorted(i for i in approved if catalog[i]['類別']=='原創配樂')
         review_scenes={s['id']:s['title'] for s in direction['script']['scenes']}
-        speaker_names={'narrator':'旁白','nora':'諾拉','vera':'維拉','mila':'米拉','laurent':'洛朗','gideon':'基甸','aurelia':'奧蕾莉亞'}
+        speaker_names={'narrator':'旁白','nora':'埃斯特','vera':'維拉','mila':'米拉','laurent':'洛朗','gideon':'基甸','aurelia':'奧蕾莉亞'}
         if story.get('localization'):speaker_names.update(story['localization']['castNames'])
         checkpoint_pages={(s['id'],i):{'id':l.get('pageId'),'index':i,'speaker':l['speaker'],'text':l['text']} for s in direction['script']['scenes'] for i,l in enumerate(s['lines'])}
         checkpoint_scene_keys={s['id']:s.get('sceneKey') for s in direction['script']['scenes']}

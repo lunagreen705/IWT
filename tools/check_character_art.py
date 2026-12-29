@@ -66,6 +66,6 @@ def check_character_art(root):
                 for X,Y,W,H in parts[i+1:]:
                     assert min(x+w,X+W)<=max(x,X) or min(y+h,Y+H)<=max(y,Y)
     assert all(not k.startswith(("A01","A02")) for a in data.values() for k in a["frames"])
-    print("OK B62: 45 exact source aliases, 21 body frames, 24 portraits, Nora head-only, shared foot anchors, disjoint patch partitions")
+    print("OK B62: 45 exact source aliases, 21 body frames, 24 portraits, Esther head-only, shared foot anchors, disjoint patch partitions")
 
 if __name__=="__main__":check_character_art(Path(__file__).resolve().parents[1])

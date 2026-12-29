@@ -45,7 +45,7 @@ async function test(){
     const offset=edge();advance(150);assert(!offset.equals(edge()));trigger();
     const locked=edge();advance(900);assert(locked.equals(edge()));assert(!job);
     type('6');trigger();advance(1700);assert.match(status(),/我只想/);assert(!job);
-    type('r');assert(!status().includes('我只想'));type('ArrowRight');assert.match(status(),/N.WEISS/);
+    type('r');assert(!status().includes('我只想'));type('ArrowRight');assert.match(status(),/E.WEISS/);
     motion.set(true);
     for(const i of [0,1,2,3,4,5]){
       tabs[i].click();trigger();const image=canvas.toBuffer('image/png');

@@ -3,7 +3,7 @@ import argparse,csv,hashlib,json
 from pathlib import Path,PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 TARGET=ROOT/'editor/approved-profiles.js'
-ROLES=(('nora','諾拉・魏斯','N.WEISS'),('vera','維拉・史坦因','V.STEIN'),('mila','米拉・史坦因','M.STEIN'),('laurent','泰奧多爾・洛朗','T.LAURENT'),('gideon','基甸・沃斯','G.VOSS'),('aurelia','奧蕾莉亞・韋伯','A.WEBER'))
+ROLES=(('nora','埃斯特・魏斯','E.WEISS'),('vera','維拉・史坦因','V.STEIN'),('mila','米拉・史坦因','M.STEIN'),('laurent','泰奧多爾・洛朗','T.LAURENT'),('gideon','基甸・沃斯','G.VOSS'),('aurelia','奧蕾莉亞・韋伯','A.WEBER'))
 def data(catalog_file,proportion_file=ROOT/'docs/character-proportions.json'):
     proportions=json.loads(Path(proportion_file).read_text(encoding='utf8'))
     values=proportions['characters'];reference=proportions['preview_reference']

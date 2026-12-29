@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1220" height="788" viewBox="0 0 1220 788" role="img" aria-labelledby="title desc">
   <title id="title">我也想知道／六人主場與彩窗</title>
-  <desc id="desc">六組彩窗、DOS 框線和翻頁游標。諾拉的透明窗、維拉的綠色水平線、米拉的紅色正方形、洛朗的藍色天文鐘、基甸的黃色稜鏡，以及奧蕾莉亞的橙紫覆寫提案。文字為構圖標註。</desc>
+  <desc id="desc">六組彩窗、DOS 框線和翻頁游標。埃斯特的透明窗、維拉的綠色水平線、米拉的紅色正方形、洛朗的藍色天文鐘、基甸的黃色稜鏡，以及奧蕾莉亞的橙紫覆寫提案。文字為構圖標註。</desc>
   <defs>
     <style>
       text { font-family: 'Noto Sans Mono CJK TC','PingFang TC','Microsoft JhengHei',monospace; fill: #e0e6e6 }
@@ -76,8 +76,8 @@
     <use xlink:href="#stone"/>
     <g transform="translate(150 27)">
       <use xlink:href="#frame"/>
-      <text xml:space="preserve" class="id" x="23" y="41">01  N.WEISS</text>
-      <text class="label" x="48" y="102">諾拉<tspan dx="21" class="note">透明</tspan></text>
+      <text xml:space="preserve" class="id" x="23" y="41">01  E.WEISS</text>
+      <text class="label" x="48" y="102">埃斯特<tspan dx="21" class="note">透明</tspan></text>
       <path d="M359 106 H377" stroke="#e4e9e8" stroke-width="3"/>
     </g>
   </g>

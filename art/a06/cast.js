@@ -1,7 +1,7 @@
 window.A06 = [
  {
   "id": "nora",
-  "name": "諾拉",
+  "name": "埃斯特",
   "cm": 162,
   "frames": [
    {

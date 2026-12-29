@@ -1,6 +1,6 @@
 (() => {
  'use strict';const A=window.IWTAssets,C=window.IWTCharacters,$=id=>document.getElementById(id),el=(tag,text)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;return x;},btn=(text,fn)=>{const b=el('button',text);b.type='button';b.onclick=fn;return b;};
- const TABS={turnarounds:'三視圖',details:'服裝五官細節',palette:'標準色票',expressions:'表情差分',poses:'姿勢配置',costumes:'服裝配置',lighting:'光影規範'};const CAST=[['nora','諾拉・魏斯','N.WEISS'],['vera','維拉・史坦因','V.STEIN'],['mila','米拉・史坦因','M.STEIN'],['laurent','泰奧多爾・洛朗','T.LAURENT'],['gideon','基甸・沃斯','G.VOSS'],['aurelia','奧蕾莉亞・韋伯','A.WEBER']];
+ const TABS={turnarounds:'三視圖',details:'服裝五官細節',palette:'標準色票',expressions:'表情差分',poses:'姿勢配置',costumes:'服裝配置',lighting:'光影規範'};const CAST=[['nora','埃斯特・魏斯','E.WEISS'],['vera','維拉・史坦因','V.STEIN'],['mila','米拉・史坦因','M.STEIN'],['laurent','泰奧多爾・洛朗','T.LAURENT'],['gideon','基甸・沃斯','G.VOSS'],['aurelia','奧蕾莉亞・韋伯','A.WEBER']];
  let project=C.fresh(),active='',tab='turnarounds',view={kind:'base',index:0},files=new Map(),catalog=[],byId=new Map(),urls=new Map(),dirty=false,seq=0,repoSeq=0,rendered=null,sampling=false;
  const char=()=>project.characters.find(c=>c.id===active),asset=id=>byId.get(id),has=a=>a&&files.has(a.path);
  const label=(text,field)=>{const l=el('label',text);l.append(field);return l;};

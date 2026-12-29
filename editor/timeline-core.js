@@ -2,7 +2,7 @@
 (function(root,factory){const api=typeof module==='object'&&module.exports?factory(require('./core.js'),require('./asset-core.js'),require('./visual-core.js')):factory(root.IWTEditor,root.IWTAssets,root.IWTVisual);if(typeof module==='object'&&module.exports)module.exports=api;else root.IWTTimeline=api;})(typeof globalThis!=='undefined'?globalThis:this,function(S,A,V){
  'use strict';
  const KIND='iwt-direction',SCHEMA=1,CHANNELS=['music','ambience','sfx','detail'],TYPES=['composition','camera','shake','transition','effect','motion','lighting','glass','audio','dialogue'];
- const SPEAKER_CODES=Object.freeze({nora:"N.WEISS",vera:"V.STEIN",mila:"M.STEIN",laurent:"T.LAURENT",gideon:"G.VOSS",aurelia:"A.WEBER",narrator:""});
+ const SPEAKER_CODES=Object.freeze({nora:"E.WEISS",vera:"V.STEIN",mila:"M.STEIN",laurent:"T.LAURENT",gideon:"G.VOSS",aurelia:"A.WEBER",narrator:""});
  const HOSTS=Object.freeze({nora:{color:'#d7dfdf',cursor:'_'},vera:{color:'#50da98',cursor:'—'},mila:{color:'#f04454',cursor:'■'},laurent:{color:'#80bbff',cursor:'◎'},gideon:{color:'#ffe362',cursor:'▲'},aurelia:{color:'#c387ff',secondary:'#ff943e',cursor:'╫'}});
  const ID=/^[a-z][a-z0-9_]{0,63}$/;const finite=n=>typeof n==='number'&&Number.isFinite(n);const inRange=(n,lo,hi)=>finite(n)&&n>=lo&&n<=hi;
  const clone=p=>JSON.parse(JSON.stringify(p));const cameraDefault=()=>({x:640,y:360,zoom:1,duration:0});

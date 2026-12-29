@@ -22,16 +22,16 @@
 
 | 角色 | 正式基礎立繪 |
 | --- | --- |
-| 諾拉 | [透明 PNG](design/approved/nora-base.png) |
+| 埃斯特 | [透明 PNG](design/approved/nora-base.png) |
 | 維拉 | [透明 PNG](design/approved/vera-base.png) |
 | 米拉 | [透明 PNG](design/approved/mila-base.png) |
 | 洛朗 | [透明 PNG](design/approved/laurent-base.png) |
 | 基甸 | [透明 PNG](design/approved/gideon-base.png) |
 | 奧蕾莉亞 | [透明 PNG](design/approved/aurelia-base.png) |
 
-## 0.11　／　諾拉早期造型參考
+## 0.11　／　埃斯特早期造型參考
 
-[![諾拉平常、看鑰匙、插袋微笑](design/nora-01.png)](design/nora-01.png)
+[![埃斯特平常、看鑰匙、插袋微笑](design/nora-01.png)](design/nora-01.png)
 
 依總監提供的概念圖重繪，以維拉、米拉的同場畫面校準輪廓線與表情。灰帽、黑色短髮、淺色外套與證件夾沿用原概念。此為三姿研究圖，正式基礎立繪使用上方的獨立短裙版定稿。鑰匙仍作姿勢參照。
 

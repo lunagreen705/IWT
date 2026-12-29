@@ -8,7 +8,7 @@
 >
 > 我也很樂意搬張椅子坐到旁邊，當那第二個點頭的人。
 
-諾拉・魏斯在國立高等工業預科學院的 04-B 終端敲進三個禁用字元。距離鎖門還有十分鐘，她朝舊校舍的燈光迎了過去。
+埃斯特・魏斯在國立高等工業預科學院的 04-B 終端敲進三個禁用字元。距離鎖門還有十分鐘，她朝舊校舍的燈光迎了過去。
 
 [V6 故事設定（含劇透）](docs/narrative-v6.md) · [新版序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
 
@@ -49,7 +49,7 @@
 
 | 類別 | 入口 |
 | --- | --- |
-| 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [諾拉](docs/protagonist.md) · [人物關係](docs/relationships.md) |
+| 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
 | A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
 | 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |

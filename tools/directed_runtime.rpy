@@ -465,7 +465,7 @@ init python:
 
     def iwt_directed_enter(scene, line, force_restore=False):
         # Host persists across interjections in the same scene. The author can
-        # explicitly override it; a new scene begins in neutral Nora host.
+        # explicitly override it; a new scene begins in neutral Esther host.
         if iwt_directed_scene != scene or line == 0:
             store.iwt_directed_host = "nora"
         store.iwt_directed_scene = scene
@@ -638,7 +638,7 @@ init python:
                         pen.rect("#ff943e",(x-1,y-9,2,18))
             return result
 
-    iwt_directed_codes = {"nora": "N.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
+    iwt_directed_codes = {"nora": "E.WEISS", "vera": "V.STEIN", "mila": "M.STEIN", "laurent": "T.LAURENT", "gideon": "G.VOSS", "aurelia": "A.WEBER", "narrator": ""}
 
 screen iwt_directed_say(who, what, actor_key="narrator"):
     $ portrait = iwt_directed_portrait(actor_key)

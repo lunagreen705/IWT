@@ -1,7 +1,7 @@
 # 獨立比較，不將試演狀態寫入劇情。台詞與動作沿用 web/cast.js。
 init python:
     iwt_profiles = (
-        ("nora", "諾拉", "N.WEISS", "#d7dfdf", "留下綠線", "冷光穿過無色的窗格，落在石地上。", "換回諾拉，維拉的綠線還在。"),
+        ("nora", "埃斯特", "E.WEISS", "#d7dfdf", "留下綠線", "冷光穿過無色的窗格，落在石地上。", "換回埃斯特，維拉的綠線還在。"),
         ("vera", "維拉", "V.STEIN", "#50da98", "換米拉說話", "我在等回信。", "姊，這本妳怎麼又借了一次？"),
         ("mila", "米拉", "M.STEIN", "#f04454", "觸碰紅框", "對方卸下心防。她臉上的笑紋絲不動。", ""),
         ("laurent", "洛朗", "T.LAURENT", "#80bbff", "告辭倒數", "聊得正投契，他低頭看了一眼懷錶。", ""),
@@ -135,7 +135,7 @@ screen iwt_cast():
     add Solid("#090c10") pos (80,365) xysize (1120,176)
     add IWTFrame(0 if voices else host, "vera" in traces if voices else moment, persistent.iwt_reduced) pos (80,365)
     if voices:
-        text "01   N.WEISS    /    留下" size 21 pos (127,395)
+        text "01   E.WEISS    /    留下" size 21 pos (127,395)
         text iwt_stay_line(traces, voice) size 30 pos (129,452)
         text "點選角色比較同一選項。僅試讀，不會改變進度。" style "iwt_note" pos (82,576)
     else:

@@ -5,8 +5,8 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：依總監 20:05 最新設定，確認諾拉也能主動染色其他人物；只同步人物、關係、V6、介面及 VFX 規範。B63 無色雙向提示維持現有技術，不聲稱反向染色旗標、色彩與觸發已實作，未修改原稿、素材、遊戲程式或上一輪 A01/A02/Sprites 入庫。依總監指示合併 A01/A02/Sprites 原附件 148 個原檔（逐位元核對）：A01 13 組 OGG/WAV、六套場景特效、三視圖／細節／色票／光影；A02 原 12 份十層 PSD、三組音效、六套主場框、五人彩窗、W-17 圖紙、標題及背景；原版 Sprites 完整 108 格組合及匯出工具；九張 CG 原 PNG。新增[視聽審查](art/source-preview.html)及[合併來源清單](art/source-import.md)。既有需求 17 個從未交轉為待審，另新增 117 個媒體列。沒有覆寫 A05/A06、B 組技術、最新版 04-B 或改正式白名單；全部是原件入庫及待接入，非已核准發行。保留最新倉庫導覽、原始三 ZIP 保存及 B 組工作。12/29 19:07 總監最新序章已逐字接入（87 行原文、72 頁、六事件、八鏡、三行扉頁題字）。A06 是 70 格神韻校色及九張 CG 的審稿庫（原檔保留）；B61～B63 差分、A03/A04 原型角色與 11 種純程式 VFX 已驗收。完整歷次變更保存於[整理前交接快照](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/HANDOFF.md)，不再逐次堆疊於本頁。
-- 測試結果：本次只更新設定與交接，無程式或素材變更；整庫交接檢查由 GitHub 工作流執行。本機 148 個來源與 ZIP SHA-256 一致；12 PSD 真實通道解碼共 120 層、預設可見性、108 格 RGBA 遮罩重組與原圖一致；16 組 WAV／OGG 格式及長度、六套場景圖集、六套主場圖集、五人彩窗、W-17 5204 個差異像素（限第 05 格含外框）均核對。視聽頁 Node 模擬驗證 16 音檔配對、293 格取樣、50 個真實路徑；134 個本次變更的媒體列檔頭／尺寸通過，原 55 引擎列與六鏡原清單不變。新增標準庫來源雜湊檢查納入整庫。未在本機跑實際 Chromium 或 Ren’Py，本機無完整 Git 工作樹，整庫驗收交由 GitHub 工作流。新版 04-B [整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52508127517)、[Windows/Linux 原生與隔離排演](https://github.com/lunagreen705/IWT/actions/runs/52508122978) 全過；[Windows 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443)／[Linux 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254) 有效至 2027-01-05 晚間。B61 [94 格四景瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52480744754)、[B62/B63 雙平台原生](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 已通過。
+- 本版變更：20:14 總監正式將 01 改名埃斯特・魏斯（Esther Weiss），同步人物資料、劇情規範、遊戲顯示／DOS 代碼 E.WEISS、編輯器、審稿頁及回歸測試；保留技術 ID `nora`、圖片路徑、原始入庫附件、存檔目錄與主線原稿。舊稿角色標籤仍可匯入，新稿顯示新名。依總監 20:05 最新設定，確認埃斯特也能主動染色其他人物；只同步人物、關係、V6、介面及 VFX 規範。B63 無色雙向提示維持現有技術，不聲稱反向染色旗標、色彩與觸發已實作，未修改原稿、素材、遊戲程式或上一輪 A01/A02/Sprites 入庫。依總監指示合併 A01/A02/Sprites 原附件 148 個原檔（逐位元核對）：A01 13 組 OGG/WAV、六套場景特效、三視圖／細節／色票／光影；A02 原 12 份十層 PSD、三組音效、六套主場框、五人彩窗、W-17 圖紙、標題及背景；原版 Sprites 完整 108 格組合及匯出工具；九張 CG 原 PNG。新增[視聽審查](art/source-preview.html)及[合併來源清單](art/source-import.md)。既有需求 17 個從未交轉為待審，另新增 117 個媒體列。沒有覆寫 A05/A06、B 組技術、最新版 04-B 或改正式白名單；全部是原件入庫及待接入，非已核准發行。保留最新倉庫導覽、原始三 ZIP 保存及 B 組工作。12/29 19:07 總監最新序章已逐字接入（87 行原文、72 頁、六事件、八鏡、三行扉頁題字）。A06 是 70 格神韻校色及九張 CG 的審稿庫（原檔保留）；B61～B63 差分、A03/A04 原型角色與 11 種純程式 VFX 已驗收。完整歷次變更保存於[整理前交接快照](https://github.com/lunagreen705/IWT/blob/770258839a0f9138d144a11d7b55b2eed5c221ae/HANDOFF.md)，不再逐次堆疊於本頁。
+- 測試結果：本次更名本機核對現行文字、來源 148 原件未被改動、兩種舊名與新名匯入均對應同一 ID；生成稿核對與八組 Node 編輯器回歸已通過。整庫、Windows/Linux 與 Chromium 待工作流驗收。本次只更新設定與交接，無程式或素材變更；整庫交接檢查由 GitHub 工作流執行。本機 148 個來源與 ZIP SHA-256 一致；12 PSD 真實通道解碼共 120 層、預設可見性、108 格 RGBA 遮罩重組與原圖一致；16 組 WAV／OGG 格式及長度、六套場景圖集、六套主場圖集、五人彩窗、W-17 5204 個差異像素（限第 05 格含外框）均核對。視聽頁 Node 模擬驗證 16 音檔配對、293 格取樣、50 個真實路徑；134 個本次變更的媒體列檔頭／尺寸通過，原 55 引擎列與六鏡原清單不變。新增標準庫來源雜湊檢查納入整庫。未在本機跑實際 Chromium 或 Ren’Py，本機無完整 Git 工作樹，整庫驗收交由 GitHub 工作流。新版 04-B [整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52508127517)、[Windows/Linux 原生與隔離排演](https://github.com/lunagreen705/IWT/actions/runs/52508122978) 全過；[Windows 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443)／[Linux 包](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254) 有效至 2027-01-05 晚間。B61 [94 格四景瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52480744754)、[B62/B63 雙平台原生](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 已通過。
 - 未完成：正式正篇逐場正文、夜裝、獨立特寫（總監另定）、事件 CG／背景審稿與實機及正式音效已有原件待審，混音與正式接入尚待核准；遠處翻頁與配樂未製作。A06 的跨版本比例、頭形與墨線差異尚需視覺核對，9 張 CG 候選需總監核定。V6 中段事件、02～05 去向、W-17 遺物與 06 保護方法未定，不擅自補寫。
 - 下一步：A 依 [A06 校色審稿](art/a06/README.md) 選片與試聽已入庫序章聲景，核對圖紙、特效與缺件；B 完成本次倉庫整理與整庫資料核對，維持 0.11-study 私人試玩，待總監正篇與 A 核准交付逐場接入。B58 的[通用編輯器](https://github.com/lunagreen705/Universal-Game-Editor)屬獨立專案，兩個遊戲的既有工具不搬遷。
 
@@ -28,7 +28,7 @@ A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engi
 | 已完成 83 | 55 個引擎素材（含 B62 的 45 個來源 PNG 位元一致接入）、1 個網頁素材、17 個參考檔與 10 張待接入圖（含舊六人基礎立繪），限其目前用途。 | 背景仍須選稿。正式發行前核對權利，保留兩張作者 WebP 為參考。打包依「使用」欄。 |
 | 待審 81 | [A06](art/a06/README.md) 校色審稿庫 | 70 個透明 PNG（17 完整＋53 差分）、9 張 WebP CG 候選、2 張 JPG 對照；不接入引擎。 |
 | 待審 116 | [A05](art/a05/README.md) 分層試鏡素材 | 94 格狀態與輔助頭像共 116 個 PNG，非引擎圖集。 |
-| 待審 1 | 諾拉舊三姿參考 `ref_nora_01` | 平常、看鑰匙、插袋微笑。與已定稿 `spr_nora_01` 分開，僅保留歷史參考。 |
+| 待審 1 | 埃斯特舊三姿參考 `ref_nora_01` | 平常、看鑰匙、插袋微笑。與已定稿 `spr_nora_01` 分開，僅保留歷史參考。 |
 | 需修正 2 | `bg_04b_room`、`bg_corridor` 的酒紅織物重複。 | 建議機室改灰書袋、長椅保留原狀；原圖均保留。 |
 | 待審 134 | [原件合併](art/source-import.md)：17 個原未製作需求到稿，117 個媒體列新增。 | 音效 OGG、圖紙、字標及主視覺待接入；PSD、圖層及其他原稿參考。 |
 | 尚未製作 2 | `sfx_page` 遠處翻頁、`bgm_old_wing` 候選配樂。 | 保留缺件靜音策略；正式 V6 差分另按場次開單。 |
@@ -43,7 +43,7 @@ A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engi
 
 - **A06 美術統一**　[半身對照試鏡](art/a06/index.html)預設原版與校正版，也可對照 A03。色彩與墨線已有第一輪修整，不等於重畫五官或角色定稿；[CG 候選](art/a06/cg-review.md)適用保留構圖及局部材質審查。
 
-- **六人定稿**　[同框對照](art/design/approved/cast-lineup.png)與[原圖目錄](art/design/approved/)是正式造型來源；同圖幅與腳底只比較風格；總監 10:12 已另定身高與頭身原值，見[詳細角色美術規範](docs/character-art-standard.md)。衍生差分另存，不覆寫原始母圖；B62 依總監指示接入 A03/A04 同組至現行原型，舊八表情圖集保留為缺件保護。V6 正篇使用五名互動角色立繪、諾拉灰階頭像及 CG、06 日夜雙造型。
+- **六人定稿**　[同框對照](art/design/approved/cast-lineup.png)與[原圖目錄](art/design/approved/)是正式造型來源；同圖幅與腳底只比較風格；總監 10:12 已另定身高與頭身原值，見[詳細角色美術規範](docs/character-art-standard.md)。衍生差分另存，不覆寫原始母圖；B62 依總監指示接入 A03/A04 同組至現行原型，舊八表情圖集保留為缺件保護。V6 正篇使用五名互動角色立繪、埃斯特灰階頭像及 CG、06 日夜雙造型。
 
 - **看圖**　下載完整倉庫，開啟[互動圖錄](web/art.html)檢視道具與十四張背景。道具畫風為歐陸古典博物圖鑑 50%、復古工業技術插畫 30%、日系懷舊手繪 20%。
 - **場景與版本**　獨立 0.7-bg01 的原圖在 [backdrops](game/art/backdrops/)。六張供 04-B，另有八張場景備選。舊試作的開場腳本不併入遊戲。0.11 主線仍使用暗底、無色窗紋及原教室。保留[六事件與八次換景對照](docs/backgrounds.md)，尤其是 `op05_return` 目前回用長廊，試作則先回拱窗再看門縫。換圖時保留原有存檔頁次，避免重送聲音事件。
@@ -69,7 +69,7 @@ A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engi
 
 ## 接手先讀
 
-- **人物**　[六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [諾拉](docs/protagonist.md) · [史坦因姊妹](docs/stein.md)。01 諾拉與 02 維拉同讀檔案檢索與系統編目科。03 米拉的學籍仍是提案。04 洛朗記得諾拉遺忘的往事。05 基甸與維拉另有私交。06 奧蕾莉亞無條件地愛諾拉，橙紫覆寫與對決等暗線仍是提案。
+- **人物**　[六人檔案](docs/world-and-cast.md) · [人物關係](docs/relationships.md) · [埃斯特](docs/protagonist.md) · [史坦因姊妹](docs/stein.md)。01 埃斯特與 02 維拉同讀檔案檢索與系統編目科。03 米拉的學籍仍是提案。04 洛朗記得埃斯特遺忘的往事。05 基甸與維拉另有私交。06 奧蕾莉亞無條件地愛埃斯特，橙紫覆寫與對決等暗線仍是提案。
 - **開場**　[04-B 原稿](writing/opening-04-b.txt) 為 12/29 19:07 最新交付；五段畫面、87 行可讀正文、三行尾頁題字逐字保留，依節拍合成 72 次閱讀，六事件與八鏡不移位。保留「快到連自己都來備忘」等原句，不擅改。[舊稿](writing/drafts/opening-05.md) 的朋友未指定為五人之一。
 - **介面**　[六人試演](web/cast.html) 按 1～6 選主場，T 看轉折，R 重設。覆寫示例未列入劇本。[主場、留痕與情緒](docs/interface.md) 各自控制；[好奇、欣喜顯色](web/06.html)沿用 04-B 原稿。
 - **素材**　[圖錄](art/README.md) 有姊妹各八格表情，程式索引 0～7 對應畫面 01～08。四版早期 Ren’Py 專案、web/00～03 與早期讀者概念圖已移出現行工作樹；[固定 Git 快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)保留可復原版本。[原始附件保存索引](docs/repository-guide.md#原始附件) 記錄 IWT-A01.zip、IWT-A02.zip 與 IWT-Sprites.zip 均保留於檔案庫，不進 Git 工作樹。IWT-Expressions.pdf、IWT-0.5.zip 是舊附件。IWT-Writer.zip、IWT-Story.docx 未合併。整合前核對 game/story/ 與 local/ 同名副本，避免帶入私人稿或覆蓋 04-B。

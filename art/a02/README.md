@@ -5,7 +5,7 @@
 ## 原始編輯檔
 
 - [A01 六份 PSD](source/A01/) · [A02 六份 PSD](source/A02/)：每份 1024 × 1536 RGBA、10 個點陣圖層（完整挖空臉部的身體加九個互斥臉層）。保留原始 PSD，未重存或轉格式。這些是歷史 A01/A02，並非 A06 修整後的圖層。
-- [Sprites 工具](../sprites/index.html)與[兩組原圖層](../sprites/README.md)：6 人 × 2 組 × 9 表情，共 108 組。若瀏覽器不允許本機 Canvas 匯出，可開本機伺服器，方式見[合併說明](../source-import.md)。
+- [Sprites 工具](../sprites/review.html)與[兩組原圖層](../sprites/README.md)：6 人 × 2 組 × 9 表情，共 108 組。若瀏覽器不允許本機 Canvas 匯出，可開本機伺服器，方式見[合併說明](../source-import.md)。
 - [角色座標](cast.json)與[六套主場框特效](effects/atlas.json)：1280 × 188，原點 (0,532)；含角色靜態替代圖，避免與既有程式框、游標重疊。
 - [彩窗](glass/)：五人各有色片、光暈，加一張無色鉛條；色片 800 × 920，合成時等比縮到 400 × 460。[疊層試片](reference/glass_layers.png)。
 - [特效原始碼](source/fx/)：hostfx.cjs、glass.cjs。從本目錄執行，依賴 Node 的 sharp 及 @napi-rs/canvas；只在副本重新輸出。原 PNG 無需安裝工具即可用於審稿。

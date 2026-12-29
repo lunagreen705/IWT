@@ -48,7 +48,7 @@ screen history():
                 spacing 17
                 for n, entry in enumerate(_history_list, 1):
                     $ line = renpy.filter_text_tags(entry.what, allow=[])
-                    $ speaker = entry.who or ("04-B" if line.startswith(">") else "諾拉")
+                    $ speaker = entry.who or ("04-B" if line.startswith(">") else "埃斯特")
                     hbox:
                         spacing 25
                         text ("%03d" % n) style "iwt_note" xsize 53 ypos 6

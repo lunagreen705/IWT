@@ -6,7 +6,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const SCHEMA = 1;
-  const CAST = Object.freeze({narrator:'旁白', nora:'諾拉', vera:'維拉', mila:'米拉', laurent:'洛朗', gideon:'基甸', aurelia:'奧蕾莉亞'});
+  const CAST = Object.freeze({narrator:'旁白', nora:'埃斯特', vera:'維拉', mila:'米拉', laurent:'洛朗', gideon:'基甸', aurelia:'奧蕾莉亞'});
   const idPattern = /^[a-z][a-z0-9_]{0,39}$/;
   const pagePattern=/^p_[0-9a-f]{32}$/,scenePattern=/^s_[0-9a-f]{32}$/;
   function assignPageIds(p){const used=new Set(p.scenes.flatMap(s=>[s.sceneKey,...s.lines.map(l=>l.pageId)].filter(Boolean)));

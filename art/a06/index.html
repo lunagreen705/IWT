@@ -42,7 +42,7 @@ async function render(){
  if(group!==2&&view<2){const old=view===0?a.frames.find(x=>x.key===f.key):a.frames[0];cols=[{a,f:old,root:'../a05/',title:view===0?'A01／A02 原差分':'A03 繪本母圖'},...cols]}
  $('headings').replaceChildren(...cols.map(c=>{const s=document.createElement('span');s.textContent=c.title;return s}));
  $('status').textContent=a.name+'・'+f.title+'　'+(index+1)+' / '+fs.length;
- $('hint').textContent=(group===2?'同畫風組保留，不作重新校色。':'保留原表情與姿勢，僅統一材質色彩與既有墨線；角色輪廓及臉形須另驗。')+(who===0?' 諾拉正篇只用灰階頭像。':'')+(f.maxView?' 夜裝足部待修，只允許半身及近景。':'');
+ $('hint').textContent=(group===2?'同畫風組保留，不作重新校色。':'保留原表情與姿勢，僅統一材質色彩與既有墨線；角色輪廓及臉形須另驗。')+(who===0?' 埃斯特正篇只用灰階頭像。':'')+(f.maxView?' 夜裝足部待修，只允許半身及近景。':'');
  try{
   const imgs=await Promise.all(cols.map(c=>restore(c.a,c.f,c.root)));if(n!==serial)return;
   ctx.clearRect(0,0,1280,720);const w=1280/cols.length;

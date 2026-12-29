@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),M=require('../editor/manuscript-core.js'),C=require('../editor/core.js'),W=require('../editor/workspace-core.js');
-const source='CH01_SC01｜技術測試（非正篇）\n\n諾拉（內心）：原文［顯色：暖橙］\n\n（動作）只作備忘\n\n奧蕾莉亞［主場=06］\n\n測試回答。\n\n【玩家選項】待定\n\nA. 測試選項\n\n下一場：CH01_SC02\n\nCH01_SC02｜次場\n\n維拉：保留內容\n\n陌生名稱：不猜角色';
+const source='CH01_SC01｜技術測試（非正篇）\n\n埃斯特（內心）：原文［顯色：暖橙］\n\n（動作）只作備忘\n\n奧蕾莉亞［主場=06］\n\n測試回答。\n\n【玩家選項】待定\n\nA. 測試選項\n\n下一場：CH01_SC02\n\nCH01_SC02｜次場\n\n維拉：保留內容\n\n陌生名稱：不猜角色';
 const p=M.v6(source,'草稿','sample.docx');
 assert.equal(p.entry,'ch01_sc01');assert.equal(p.scenes[0].next,'ch01_sc02');assert.equal(p.scenes[0].choices.length,0);
 assert.deepEqual(p.scenes[0].lines,[{speaker:'nora',text:'原文'},{speaker:'aurelia',text:'測試回答。'}]);
@@ -9,8 +9,9 @@ assert(p.manuscriptImport.warnings.some(x=>x.includes('選項備忘')));
 assert(!C.compile(p).includes('只作備忘'));assert(!C.compile(p).includes('顯色'));
 assert.deepEqual(C.parse(JSON.stringify(p)).manuscriptImport,p.manuscriptImport);
 assert.deepEqual(W.snapshot(W.accept(W.fresh(),'script',p),'script').manuscriptImport,p.manuscriptImport);
-assert.throws(()=>M.v6('CH01_SC01｜一\n\n諾拉\n\nCH01_SC02｜二\n\n旁白：文'),/沒有正文/);
+assert.throws(()=>M.v6('CH01_SC01｜一\n\n埃斯特\n\nCH01_SC02｜二\n\n旁白：文'),/沒有正文/);
 assert.throws(()=>M.v6('CH01_SC01｜一\n\n旁白：文\n\n下一場：CH99_SC99'),/不存在/);
 assert.throws(()=>M.v6('CH01_SC01｜一\n\n旁白：文\n\nCH01_SC01｜二\n\n旁白：文'),/重複/);
 const unknown=M.v6('未標記的原文。');assert.equal(unknown.scenes[0].lines[0].speaker,'narrator');
+const aliases=M.v6('CH01_SC01｜名稱相容\n\n諾拉：原稿口吻\n\n埃斯特・魏斯：正式名稱\n\nEsther Weiss：英文名稱\n\nNora Weiss：舊英文名稱');assert.deepEqual(aliases.scenes[0].lines.map(l=>l.speaker),['nora','nora','nora','nora']);assert.equal(C.CAST.nora,'埃斯特');
 console.log('OK V6 manuscript: explicit scenes/roles, exact source stage notes, no inferred branches, metadata survives workspace, invalid routes rejected.');
