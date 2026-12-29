@@ -447,3 +447,20 @@ python tools/build_rehearsal.py 新版故事.json 全新恢復排演目錄 --res
 ## B57｜排演原生特效減載
 
 雨雪保留既有 24Hz 更新。膠片顆粒原設計每秒 8 個離散畫面，異常特效每秒 2 個離散畫面，排演只在原時間刻度改變時要求刷新；若其他動畫引發重畫，重用同刻度的數值幾何。粒子隨機種子預算一次；減動態沿用原來靜態畫面。不快取 Ren’Py render surface，不改色彩、粒子數、位置公式及作者 cue，正式遊戲未改。提交本機逐樣本舊幾何完全一致測試 `python tools/test_fx_geometry.py`，原生四模式 `python tools/test_fx_engine.py <SDK>` 待雙平台驗收。不把更新請求減少當成畫面 FPS 提升。
+
+## B59｜一鍵離線啟動與私人建置
+
+解壓完整倉庫後，Windows 雙擊 `IWT-Editor.cmd`，Linux/macOS 可執行 `sh IWT-Editor.sh`；預設開啟統一工作區。瀏覽器編輯不需網路、帳號、Node 或 SDK，即使缺 Python 仍可直接開啟 `editor/workspace.html`。命令列的診斷及建置需要 Python 3.11+，建置另需 Node.js 18+ 與作者自己安裝的 Ren’Py SDK（既有 QA 使用 8.6.2）。
+
+Windows（Linux/macOS 改為 `sh IWT-Editor.sh`）：
+
+```text
+IWT-Editor.cmd --diagnostics
+IWT-Editor.cmd --studio --sdk "D:\Games\renpy-8.6.2-sdk"
+IWT-Editor.cmd --build "D:\Work\IWT-story-logic.json" --output "D:\Work\IWT-Rehearsal" --audit-only
+IWT-Editor.cmd --build "D:\Work\IWT-story-logic.json" --output "D:\Work\IWT-Rehearsal" --sdk "D:\Games\renpy-8.6.2-sdk" --package-dir "D:\Work\IWT-Private-QA"
+```
+
+SDK 選擇優先：明確指定 `--sdk`、環境變數 `IWT_RENPY_SDK`，再查倉庫內或同層的 `renpy-8.6.2-sdk`／`renpy-sdk`。工具只核對選定啟動檔，不自動下載、不安裝、不掃描使用者其他目錄，版本與實機能力由原生 Lint 確認。Studio 可先按「離線環境診斷」，指定作者匯出的邏輯 JSON、倉庫外新排演與包目錄，按「一鍵私人 QA」並確認，依序預檢、建置、Lint、打包及核對 ZIP。候選預覽與私人恢復排演不可打包。報告及輸出不覆寫，沒有公開發行或改動正式遊戲。
+
+本機測試 `python tools/test_local_launcher.py` 核對系統啟動腳本、SDK 選擇、原檔不動、實際預檢及拒絕覆寫；`python tools/test_workflow.py <SDK>` 在原生 Windows／Linux CI 驗證命令列一鍵建置、Lint 與安全包。macOS shell 啟動相容設計，未有 macOS 原生實機測試。

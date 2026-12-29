@@ -10,12 +10,17 @@ import subprocess
 import sys
 import threading
 import webbrowser
+from local_launcher import discover_sdk, workflow_command
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def command(action, story=None, project=None, sdk=None, preview=False, destination=None, root=ROOT):
     root=Path(root).resolve()
+    if action=='diagnostics':return [sys.executable,str(root/'tools/local_launcher.py'),'--diagnostics']+(['--sdk',str(sdk)] if sdk else [])
+    if action=='workflow_package':
+        if not destination:raise ValueError('請選擇全新的私人測試包目錄')
+        return workflow_command(root,story or '',project or '',sdk,preview,False,destination)
     if action=='browser_suite':return [sys.executable,str(root/'tools/browser_suite.py')]
     if action=='chapter_review':return [sys.executable,str(root/'tools/chapter_review_gui.py')]
     if action=='sprite_review':return [sys.executable,str(root/'tools/sprite_review_gui.py')]
@@ -77,6 +82,8 @@ def main():
     for id,text in [('workspace','統一工作區'),('script','劇本'),('assets','素材構圖'),('characters','角色設定'),('timeline','分鏡'),('story','條件留痕'),('graph','分支節點'),('localization','翻譯校對')]:ttk.Button(links,text=text,command=lambda key=id:webbrowser.open((ROOT/'editor'/editors[key]).as_uri())).pack(side='left',padx=3)
     form=ttk.Frame(frame);form.pack(fill='x');form.columnconfigure(1,weight=1)
     story,project,sdk,dest=(tk.StringVar() for _ in range(4));preview=tk.BooleanVar(value=False)
+    found_sdk=discover_sdk(ROOT)
+    if found_sdk:sdk.set(str(found_sdk))
     def row(i,label,var,chooser):ttk.Label(form,text=label).grid(row=i,column=0,sticky='w',padx=4,pady=5);ttk.Entry(form,textvariable=var).grid(row=i,column=1,sticky='ew',padx=4);ttk.Button(form,text='選擇',command=chooser).grid(row=i,column=2,padx=4)
     def select_file():
         sel=filedialog.askopenfilename(filetypes=[('IWT 邏輯 JSON','*.json')]);
@@ -97,7 +104,7 @@ def main():
         if running['busy']:return
         try:argv=command(action,story.get(),project.get(),sdk.get(),preview.get(),dest.get())
         except Exception as exc:messagebox.showerror('無法啟動',str(exc));return
-        if action=='package' and not messagebox.askyesno('建立私人驗收包','確認建置私人 QA 排演包？不會發布，正式發行仍需總監核可。'):return
+        if action in ('package','workflow_package') and not messagebox.askyesno('建立私人驗收包','確認建置私人 QA 排演包？不會發布，正式發行仍需總監核可。'):return
         running['busy']=True
         for button in buttons:button.state(['disabled'])
         append('\n▶ '+subprocess.list2cmdline(argv)+'\n')
@@ -109,7 +116,7 @@ def main():
             except Exception as exc:q.put(('log',str(exc)+'\n'))
             finally:q.put(('done',None))
         threading.Thread(target=worker,daemon=True).start()
-    for index,(action,text) in enumerate([('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('browser_suite','瀏覽器全回測'),('adoption','正式接入盤點'),('sprite_review','私人差分驗收'),('chapter_review','章節審閱與核准'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('test_profile','六人效能量測'),('test_performance','低負載回測'),('package','私人測試包')]):
+    for index,(action,text) in enumerate([('diagnostics','離線環境診斷'),('workflow_package','一鍵私人 QA'),('workflow','預檢＋建置＋Lint'),('build','建立排演'),('lint','Lint'),('play','試玩'),('verify','全庫檢查'),('browser_suite','瀏覽器全回測'),('adoption','正式接入盤點'),('sprite_review','私人差分驗收'),('chapter_review','章節審閱與核准'),('test_logic','邏輯回測'),('test_direction','演出回測'),('test_opening','04-B 回測'),('test_ui','UI 回測'),('test_localization','翻譯回測'),('test_visual','長文視覺回測'),('test_interaction','互動回測'),('test_evidence','證物回測'),('test_glass','彩窗回測'),('test_mask','遮罩回測'),('test_mixer','混音回測'),('test_cue_conditions','條件演出回測'),('test_profile','六人效能量測'),('test_performance','低負載回測'),('package','私人測試包')]):
         b=ttk.Button(toolbar,text=text,command=lambda a=action:run(a));b.grid(row=index//5,column=index%5,padx=2,pady=2,sticky='w');buttons.append(b)
     def poll():
         while not q.empty():

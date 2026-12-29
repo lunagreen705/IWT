@@ -1,5 +1,6 @@
 """Preflight safety, source checksums, strict ZIP and optional native one-click smoke."""
-import argparse,hashlib,json,tempfile
+import argparse,hashlib,json,tempfile,sys,subprocess
+from build_rehearsal import ROOT
 from pathlib import Path
 from zipfile import ZipFile
 from rehearsal_workflow import audit,run_workflow,verify_private_zip
@@ -32,7 +33,7 @@ def main():
             try:verify_private_zip(bad,metadata);raise AssertionError('unsafe package accepted')
             except ValueError:pass
         if a.sdk:
-            project=root/'native';result=run_workflow(source,story,project,a.sdk,package_dir=root/'package')
+            project=root/'native';subprocess.run([sys.executable,str(ROOT/'tools/local_launcher.py'),'--build',str(story),'--output',str(project),'--source',str(source),'--sdk',str(a.sdk.resolve()),'--package-dir',str(root/'package')],check=True,timeout=600);result=json.loads((root/'native-workflow.json').read_text(encoding='utf8'))
             assert result['steps']=={'audit':'passed','build':'passed','lint':'passed','package':'passed'} and result['package']['bytes']>0 and not result['formal_release_approved']
         assert story.read_bytes()==original
     print('OK workflow: audit, approval/existence/hash checks, route proof, no overwrite, strict ZIP'+(', actual native build and lint/PC package.' if a.sdk else '.'))
