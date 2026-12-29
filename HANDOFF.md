@@ -5,10 +5,10 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：Windows ZIP 惡意路徑測試資料修正；ZipInfo 建構器在 Windows 自動正規化反斜線，現在測試保證中央目錄保留原始惡意檔名。正式 ZIP 檢查不放寬，POSIX 完整回歸與模擬 Windows 正規化通過。上一輪：修正 Windows 候選匯入回歸樣本使用平台預設 CRLF、與正式素材索引 LF 位元驗證不符；改用正式生成器相同的 UTF-8 位元寫入，不放寬正式素材驗證。原離線製作中心：依總監「未來缺足量 Token」指示，以 B 組建立[零 AI 離線製作中心](editor/production.html)及 Windows 一鍵入口。第一部作者 GUI 可直接改稿、另存及生成隔離修訂；215 條原稿演出可綁核准素材，v2 媒體 SHA 鎖定及經確認的白名單遷移。新增候選素材安全審稿、總監明確核准與原件保全；私人試玩、QA、備份／驗證／還原、品質報告、第一部獨立存讀與原型相容檢查。正文、作者設定、A 組原畫及聲音、核准素材清單不變，未替總監決定 W-17。歷次工作見 [上一版完整交接](https://github.com/lunagreen705/IWT/blob/e02b06367f92ae179fe440bce4293f7b902f36b5/HANDOFF.md)。
-- 測試結果：上一版 6c2ddc1 Linux 原生與私人包通過；a2785a5 整庫及 Chromium 通過，Windows 候選與核准／品質／備份已通過，在後續 ZIP 合成測試資料失敗，修正後待重驗。此前：6c2ddc1 的整庫與 Chromium CI 通過；Windows 在合成測試索引 CRLF 比對失敗，已修正測試樣本；Linux 原生仍待完成。新提交待重驗。原本機：本機以現行作者稿核對14章、610 blocks、9組選項、18 flags、512靜態路線與215 cue；離線 Chromium 驗作者改稿、HTML/JSON往返、cue映射/遷移、素材預覽與明確候選匯入；標準庫回歸驗候選核准、雜湊/回滾、隔離建置、備份、品質及入口。這些技術測試使用合成素材或局部實檔，不代替 A 聽審；本機無完整 SDK／二進位工作樹，新版全倉庫及 Windows/Linux 原生存讀、音畫及隔離建置由 CI 驗收，尚不聲稱通過。前版已通過[整庫](https://github.com/lunagreen705/IWT/actions/runs/52536744486)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52536770312)／[原生雙平台](https://github.com/lunagreen705/IWT/actions/runs/52536763534)，舊[Windows 私人包](https://github.com/lunagreen705/IWT/actions/runs/52536763534/artifacts/18150953838)留至 2027-01-05 晚間。
+- 本版變更：總監 12/29 23:37 拍板 W-17 正式以第一部第 5 章為準：舊圖有多出的窗格，現行圖無該格。同步設定、圖紙驗收、接入與閱讀文件；原稿、引擎、已核准素材及原型不變。正式第一部發行候選製作已啟動，仍須聲畫、UI/UX、實機驗收及總監最終審核。此前的測試修正、離線工作中心及 215 條 cue 核准綁定見 [上一版完整交接](https://github.com/lunagreen705/IWT/blob/215192eacae21ce0ed6b6e8bbfe71f6f0d016529/HANDOFF.md)。
+- 測試結果： 215192e 已通過[整庫](https://github.com/lunagreen705/IWT/actions/runs/52548305721)、[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52548320154)、[Windows/Linux 原生及解壓包](https://github.com/lunagreen705/IWT/actions/runs/52548327228)；已交付 Windows 私人文字試讀包。此次變更為總監設定文件同步，未變更程式、正文、媒體，整合版待再驗。
 - 未完成：第一部正文已接入文字試讀；正式聲畫逐場接入、夜裝、獨立特寫（總監另定）、事件 CG／背景審稿與實機及正式音效已有原件待審，混音與正式接入尚待核准；遠處翻頁與配樂未製作。A06 的跨版本比例、頭形與墨線差異尚需視覺核對，9 張 CG 候選需總監核定。V6 中段事件、02～05 去向、W-17 遺物與 06 保護方法未定，不擅自補寫。
-- 下一步：B 組回歸離線工作流全套、正式原型相容、第一部存讀與核准媒體安全接入；依平台 CI 結果修正。A 組繼續獨立製作／審核，B 提供安全候選入庫、核准、綁定及私人試玩，不改正文或 A 原件。文件及入口集中見 [離線操作手冊](docs/offline-production.md)。待總監定稿 W-17、核定 A 組素材與實機演出。
+- 下一步：B 組回歸離線工作流全套、正式原型相容、第一部存讀與核准媒體安全接入；依平台 CI 結果修正。A 組繼續獨立製作／審核，B 提供安全候選入庫、核准、綁定及私人試玩，不改正文或 A 原件。文件及入口集中見 [離線操作手冊](docs/offline-production.md)。W-17 方向已拍板，待核定成對正式圖稿、A 組素材與實機演出。
 
 ## 雙組並行任務
 

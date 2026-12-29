@@ -23,7 +23,7 @@
 
 - 04-B 聲音未製作（10）：amb_crt、sfx_keys、sfx_error09、sfx_tube、amb_boiler、sfx_page、bgm_old_wing、sfx_glass、sfx_bell、sfx_capsule。
 - 其他音效／環境（5）：amb_archive、amb_attic、sfx_paper_align、sfx_ui_confirm、sfx_ui_back。
-- 圖紙（2）：sheet_w17_old、sheet_w17_new。需同座標、同尺寸；依 V6 正式現行建築多一扇窗，舊試段答案不直接沿用。B35 已準備檢視與缺件保護，現有原型程式線稿不移除。
+- 圖紙（2）：sheet_w17_old、sheet_w17_new。需同座標、同尺寸；總監 12/29 23:37 確認正式舊圖多一扇窗、現行圖無該格；舊試段雖同方向，仍不得直接當正式校樣。B35 已準備檢視與缺件保護，現有原型程式線稿不移除。
 - 標題與宣傳（2）：title_lockup、key_visual。
 - 尚需修正：bg_04b_room、bg_corridor；待審 ref_nora_01。
 - 另需作者核對六人頭像裁切、五名互動人物所需差分／閉眼、正式章節、角色站位與主場採用、正式 CG／聲音／UI，以及真人閱讀。並非每個角色或事件都需要全量差分，按正式劇本需求交付。

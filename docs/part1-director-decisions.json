@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "project": "IWT",
+  "part": "Narrow Islands",
+  "decisions": {
+    "w17_extra_window": {
+      "status": "approved",
+      "value": "old_diagram",
+      "authority": "director",
+      "decided_at": "2026-12-29T23:37:29+08:00",
+      "source": "第一部第 5 章作者正文；總監選定「以最新劇本：舊圖多出窗格」",
+      "meaning": "舊圖北翼走廊最內側多出一扇窗；現行圖該處沒有窗格。",
+      "scope": "敘事設定；不代表成對圖紙、素材或正式發行核准。"
+    }
+  }
+}
