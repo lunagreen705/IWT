@@ -9,8 +9,9 @@ try{
  for(const cue of p.direction.cues){if(cue.type==='audio'&&cue.data.action==='play')ref(cue.data.asset,'audio:'+cue.id);if(cue.type==='glass'&&cue.data.show)ref('window_card','glass:'+cue.id);if(cue.type==='transition'&&cue.data.mode==='mask')ref(cue.data.maskAsset,'mask:'+cue.id);}
  for(const adapter of p.interactions||[])for(const e of adapter.evidence||[])ref(e.asset,'evidence:'+adapter.scene);
  const check=L.validate(p,catalog);out.errors.push(...check.errors);out.warnings.push(...check.warnings);
- const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length,cueRules:(p.cueRules||[]).length};
- if(!check.errors.length){const scan=L.scan(p);out.route={visited:scan.visited,cap:10000,truncated:scan.truncated,dead:scan.dead.map(d=>d.scene),unreachable:scan.unreachable,cycles:scan.cycles};
+ const script=L.script(p);out.counts={scenes:script.scenes.length,lines:script.scenes.reduce((n,s)=>n+s.lines.length,0),choices:script.scenes.reduce((n,s)=>n+s.choices.length,0),cues:p.direction.cues.length,compositions:p.direction.compositions.length,interactions:(p.interactions||[]).length,cueRules:(p.cueRules||[]).length,continuityRules:(p.continuityRules||[]).length};
+ if(!check.errors.length){const scan=L.scan(p);out.route={visited:scan.visited,cap:10000,truncated:scan.truncated,dead:scan.dead.map(d=>d.scene),unreachable:scan.unreachable,cycles:scan.cycles,continuity:scan.continuity};
+  for(const r of scan.continuity){if(r.failures)(r.severity==='error'?out.errors:out.warnings).push('敘事檢核未通過：'+r.id+'（'+r.failures+' 個狀態）');else if(!r.checked)out.warnings.push('敘事檢核尚未觸發：'+r.id);}
   if(scan.dead.length)out.errors.push('可達狀態有無選項死路');
   if(scan.truncated)out.errors.push('路線探索達上限，未完成全路線驗證');
   if(scan.unreachable.length)out.warnings.push('存在未能由入口抵達場次');

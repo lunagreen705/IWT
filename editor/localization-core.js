@@ -56,6 +56,7 @@
   }
   for(const cue of copy.direction.cues)cue.anchor=L.lineAnchor(copy,cue.scene,cue.line);
   for(const rule of copy.lineRules)rule.anchor=L.lineAnchor(copy,rule.scene,rule.index);
+  for(const rule of copy.continuityRules||[])if(['before','after'].includes(rule.phase))rule.anchor=L.lineAnchor(copy,rule.scene,rule.index);
   for(const rule of copy.choiceRules)rule.anchor=L.choiceAnchor(copy,rule.scene,rule.index);
   for(const r of copy.interactions||[])for(const e of r.entries)e.anchor=L.choiceAnchor(copy,r.scene,e.index);
   for(const r of copy.cueRules||[])r.anchor=L.cueAnchor(copy,r.cue);

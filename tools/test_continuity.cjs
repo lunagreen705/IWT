@@ -1,0 +1,22 @@
+const A=require('node:assert/strict'),fs=require('node:fs'),S=require('../editor/core.js'),T=require('../editor/timeline-core.js'),L=require('../editor/story-core.js'),G=require('../editor/graph-core.js'),X=require('../editor/localization-core.js');
+const s=S.fresh();s.title='NON-CANON CONTINUITY';s.scenes[0].lines=[{speaker:'nora',text:'A clue may be found.'}];s.scenes[0].choices=[{text:'Read clue',target:'end'},{text:'Skip clue',target:'end'}];s.scenes.push({id:'end',title:'End',lines:[{speaker:'nora',text:'Reveal.'}],choices:[],next:''});
+const p=L.fresh(T.fresh(s));p.flags=[{id:'known',title:'Known',type:'bool',initial:false},{id:'other',title:'Other',type:'bool',initial:false}];
+p.choiceRules=[{scene:'start',index:0,anchor:L.choiceAnchor(p,'start',0),when:[],effects:[{kind:'set',flag:'known',value:true}],tones:[]}];
+p.lineRules=[{scene:'end',index:0,anchor:L.lineAnchor(p,'end',0),effects:[{kind:'set',flag:'known',value:true}]}];
+const f=(flag,value)=>({kind:'flag',flag,op:'eq',value});
+const rule=(id,phase,scene,severity,when,require)=>({id,title:id,phase,scene,kind:'knowledge',severity,when,require,index:['before','after'].includes(phase)?0:null,anchor:['before','after'].includes(phase)?L.lineAnchor(p,scene,0):null});
+p.continuityRules=[rule('before_reveal','before','end','error',[],[f('known',true)]),rule('after_reveal','after','end','error',[],[f('known',true)]),rule('end_check','ending','*','warning',[],[f('other',true)]),rule('conditional','entry','end','error',[f('other',true)],[f('known',true)])];
+A.deepEqual(L.validate(p).errors,[]);A.deepEqual(L.parse(JSON.stringify(p)),p);const r=L.scan(p),get=id=>r.continuity.find(x=>x.id===id);
+A.equal(r.visited,3);A.equal(get('before_reveal').checked,2);A.equal(get('before_reveal').failures,1);A.deepEqual(get('before_reveal').witness.path,[{scene:'start',viaChoice:null},{scene:'end',viaChoice:1}]);A.equal(get('before_reveal').witness.flags.known,false);A.equal(get('after_reveal').failures,0);A.equal(get('end_check').failures,2);A.equal(get('conditional').checked,0);
+A.throws(()=>L.compile(p,{directed:true}),/敘事檢核/);A(L.compile(p).includes('Reveal.'));A(L.scan(p,1).truncated);
+const warning=T.clone(p);warning.continuityRules[0].severity='warning';A(L.compile(warning,{directed:true}).includes('Reveal.'));
+const stale=T.clone(p);stale.direction.script.scenes[1].lines[0].text='Rewritten';A(L.validate(stale).errors.some(e=>e.includes('敘事檢核 before_reveal')&&e.includes('重新綁定')));
+const renamed=T.clone(p);G.rename(renamed,'end','finish');A.equal(renamed.continuityRules[0].scene,'finish');A.deepEqual(L.validate(renamed).errors,[]);
+let bad=T.clone(p);bad.continuityRules[0].require=[];A(L.validate(bad).errors.length);
+bad=T.clone(p);bad.continuityRules[0].require[0].flag='absent';A(L.validate(bad).errors.length);
+bad=T.clone(p);bad.continuityRules[0].index=99;A(L.validate(bad).errors.length);
+const W=require('../editor/workspace-core.js');A.throws(()=>W.buildable(W.fresh(p)),/敘事檢核/);A.deepEqual(W.buildable(W.fresh(warning)),warning);
+const tmp=fs.mkdtempSync(require('node:os').tmpdir()+'/iwt-continuity-');try{const json=tmp+'/story.json';fs.writeFileSync(json,JSON.stringify(p));const report=JSON.parse(require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'audit_story.cjs'),json,require('node:path').join(__dirname,'../docs/assets.csv')],{encoding:'utf8'}));A(report.errors.some(e=>e.includes('before_reveal')));A(report.warnings.some(e=>e.includes('end_check')));A(report.warnings.some(e=>e.includes('conditional')));A.equal(report.route.continuity[0].witness.path[1].viaChoice,1);}finally{fs.rmSync(tmp,{recursive:true,force:true});}
+const table=X.create(p,'en-US');for(const row of table.entries)row.translation=row.key==='line:end:0'?'Translated reveal.':row.source;const translated=X.apply(p,table);A.deepEqual(L.validate(translated).errors,[]);A.equal(translated.continuityRules[0].anchor.text,'Translated reveal.');A.deepEqual(L.scan(translated),r);
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(p,null,2));
+console.log('OK author-defined continuity: before/after, ending, conditions, witness path, cap, invalid anchors, translation and rename.');
