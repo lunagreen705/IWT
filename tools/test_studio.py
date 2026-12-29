@@ -11,6 +11,7 @@ with tempfile.TemporaryDirectory() as d:
     story=root/'story.json';story.write_text('{}');project=root/'rehearsal';(project/'game/editor_media').mkdir(parents=True);media=project/'game/editor_media/test.png';media.write_bytes(b'fixture')
     for name in ['draft.rpy','directed_runtime.rpy','direction_data.rpy','start.rpy','shared_trace_art.rpy','rehearsal_ui.rpy']:(project/'game'/name).touch()
     report={'kind':'IWT isolated rehearsal','package_policy':'private-qa-v1','preview_assets':False,'asset_copies':[{'id':'test','media_path':'editor_media/test.png','preview_only':False,'source_sha256':hashlib.sha256(b'fixture').hexdigest()}]};manifest=project/'rehearsal-report.json';manifest.write_text(json.dumps(report))
+    assert command('chapter_review')[-1].endswith('tools/chapter_review_gui.py') or command('chapter_review')[-1].endswith('tools\\chapter_review_gui.py')
     assert command('play',project=project,sdk=sdk)==[str(exe.resolve()),str(project.resolve())]
     assert command('lint',project=project,sdk=sdk)[-2:]==['lint','--error-code']
     assert 'distribute' in command('package',project=project,sdk=sdk,destination=root/'package')

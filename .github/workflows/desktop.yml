@@ -106,6 +106,7 @@ jobs:
           "${runner[@]}" python tools/test_cue_conditions_engine.py "$sdk"
           "${runner[@]}" python tools/test_performance_engine.py "$sdk"
           "${runner[@]}" python tools/test_workflow.py "$sdk"
+          "${runner[@]}" python tools/test_chapter_review.py "$sdk"
           "${runner[@]}" python tools/test_rehearsal_visual.py "$sdk" --screens "$RUNNER_TEMP/editor-visual"
           "${runner[@]}" python tools/test_rehearsal_package.py "$sdk" --pc "$RUNNER_TEMP/editor-out"
           "${runner[@]}" python tools/profile_rehearsal.py "$sdk" --output "$RUNNER_TEMP/iwt-profile.json"

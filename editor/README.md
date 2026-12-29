@@ -366,3 +366,22 @@ CH01_SC02｜次場
 明確場次 ID 轉小寫，只有明寫「下一場」才連接；具名角色前綴及獨立角色標記可辨識。未定義發言者維持原文旁白；【玩家選項】和未定去向文字保留待人工設定，不推測路線。主場、顯色、抽空聲音、CG、音效標記與舞台段落成為 `manuscriptImport.notes` 待核對備忘，不直接轉成 cue、台詞或遊戲規則。備忘含匯入時場次／段落／預計頁位置和原文，編輯後需再定位。核對預覽後才採用，原始 Word 不更動。
 
 草稿／工作區 JSON 保存備忘，可另外「匯出舞台備忘」成 `IWT-manuscript-review.json`；舊結構手稿文字輸出不含備忘，會提示。尚未確認的手稿預覽不是已採用工作區。Node 明確標記測試、Chromium 真 DOCX deflate/無壓縮、表格、修訂、CRC／宏／DTD 拒絕及原稿雜湊保留已本機通過。
+
+## B50｜章節審閱、明確核准與隔離接入
+
+在 `python tools/studio.py` 點「章節審閱與核准」。選候選劇情 JSON、上次已核准的基準 JSON（新章需明確勾選全新章節）、**倉庫外的全新審閱資料夾**。工具複製候選、基準，產生完整 JSON unified diff、審閱摘要與 SHA-256 指紋，綁定現行正式程式、原稿、V6 文件、素材清單及候選引用檔。原型獨立排演可忽略候選素材，但正式候選審閱不允許未核准、未接入、缺檔、不可達或不可收束的路線。舞台備忘和警告須人工核對。
+
+作者檢查完整差異後，自己輸入該審閱完整指紋，明確核准候選與確認提示；核准不是電子簽章、不是發行核准，也不自動改寫原稿或遊戲。選 SDK 及倉庫外全新排演資料夾，執行「建立核准隔離排演＋Lint」，再核對整個審閱的來源指紋；任何來源、素材、差異、候選或正式工作樹改動即停止並重新建立審閱。成功才留下 `integration-candidate.json`，供技術組按核准場次接入，不會出現自動覆寫正式 `game/`。
+
+CLI：
+
+```bash
+python tools/chapter_review.py prepare chapter.json ../review-ch01 --baseline old-ch01.json
+# 首次創建的章節可改用 --new-chapter，不假設舊版。
+python tools/chapter_review.py check ../review-ch01
+python tools/chapter_review.py approve ../review-ch01 --confirm <完整review_digest>
+# 若有提示，完整核對後才能加 --ack-warnings。
+python tools/chapter_review.py stage ../review-ch01 ../approved-ch01 --sdk /path/to/renpy-sdk
+```
+
+本機審閱包內含原文、差異及作者操作記錄，應保持私人，不提交候選資料。B50 增加純 Python 及雙平台原生 Lint 測試，測試文件使用技術假資料。

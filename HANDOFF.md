@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B49 IWT Studio 0.28 Word DOCX 離線匯入，V6 明確場次／角色及舞台備忘，不猜路線、不執行宏／外部實體、不改原稿。B48 復原能力保留；A 資產和 0.11 原型不變。
-- 測試結果：B48 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52429427751)、[Chromium 22/22](https://github.com/lunagreen705/IWT/actions/runs/52429438235) 通過。B49 Node V6 明確標記、實際 Chromium 壓縮／未壓縮 DOCX、表格／修訂、CRC／宏／DTD 拒絕及原始手稿回歸通過；新整庫與瀏覽器 CI 待驗。
+- 本版變更：B50 章節審閱／核准 GUI 與 CLI，候選基準、完整差異、正式工作樹與核准素材指紋、作者明確確認後才建隔離 Lint；未接入正式遊戲。B48/B49 與 A 組原檔保留。
+- 測試結果：B49 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52430443480)、[Chromium 23/23](https://github.com/lunagreen705/IWT/actions/runs/52430447687) 全過。B50 純 Python 真來源 lease、候選／差異竄改、錯誤核准、未核准素材與不可達拒絕測試本機通過；最新整庫和雙平台原生 Lint 待驗。
 - 未完成：V6 三部曲的中段事件、02～05 去向、W-17 具體遺物與 06 保護手法、逐場正文、正式素材及實機。04-B 四處校對之一文字與現稿不一致，已記待核對；不擅改原文。
-- 下一步：A 繼續既有視聽工作，B 準備 B50 正式接入管線（候選資料／核准／差異）、其後 V6 四層 UI 與敘事連貫性。新差分不提交。
+- 下一步：A 繼續原視聽工作；B 接續 V6 四層 UI、敘事連貫性；B50 雙平台驗收同時執行。新差分不提交。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B49 Word 匯入與明確舞台備忘本機回歸，待遠端；接續 B50 接入管線。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 原稿保持不變，明確角色及場次可核對，未定路線不推測，正式接入須批准。 |
+| B 遊戲技術開發部 | 進行中 | B50 審閱／核准與來源 lease 本機通過，遠端原生驗收；接續四層 UI。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 作者明確確認指紋、素材與差異，未核准不接入，隔離 Lint 非正式發行。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 
