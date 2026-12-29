@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IWT · 六人試鏡</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;background:#f5efdf;color:#342c29;padding:16px;font:16px/1.55 system-ui}header,nav,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}header{justify-content:space-between}strong{font:700 24px serif}small{color:#825736}button,select{font:inherit;color:inherit;padding:6px 12px;background:#fffaf0;border:1px solid #cfc2aa;border-radius:6px;cursor:pointer}button:hover{border-color:#7c3727}button[aria-pressed=true]{background:#733b2f;color:white}main{display:grid;grid-template-columns:1fr 280px;gap:16px}canvas{display:block;width:100%;background:radial-gradient(#faf6ed,#cec1a9);border-radius:8px}aside{background:#ece2ce;padding:12px;border-radius:8px}aside button{margin:3px;font-size:14px;padding:6px 9px}p{margin:.6em 0}#status{flex:1;text-align:center}section{min-width:0}@media(max-width:810px){main{display:block}button{padding:5px 8px}nav{font-size:14px}}
+</style>
+<header><strong>我也想知道　／　六人試鏡</strong><small>A05　·　1280 × 720　／　獨立審稿</small></header>
+<nav id="actors"></nav><main><section><canvas width="1280" height="720" id="stage"></canvas>
+<footer><button id="prev">←</button><span id="status"></span><button id="next">→</button></footer>
+<nav id="shots"></nav><nav><button id="compare">對照繪本母圖</button><button id="gray">灰階頭像</button><button id="shade">夜色試看</button></nav><p id="notes"></p>
+</section><aside><select aria-label="素材組" id="group"><option>繪本 · A03 ＋ A04</option><option>A01 · 表情與招牌動作</option><option>A02 · 特殊姿勢</option></select><p id="items"></p><small id="hint"></small></aside></main>
+<script src="cast.js"></script><script>
+const $=s=>document.getElementById(s),ctx=$('stage').getContext('2d'),cache=new Map()
+let who=1,g=0,index=0,shot=2,compare=false,gray=false,shade=false,serial=0
+function get(path){
+ if(!cache.has(path)){let im=new Image();im.src=path;cache.set(path,im.decode().then(()=>im))}
+ return cache.get(path)
+}
+function list(a,j){return a.frames.filter(f=>j?f.key.startsWith('A0'+j):!f.key.startsWith('A0'))}
+async function build(a,f){
+ if(f.file)return get(f.file)
+ const [base,patch]=await Promise.all([build(a,a.frames.find(p=>p.key===f.parent)),get(f.patch)])
+ const c=document.createElement('canvas');c.width=1024;c.height=1536
+ const t=c.getContext('2d');t.drawImage(base,0,0);t.clearRect(...f.rect);t.drawImage(patch,...f.rect);return c
+}
+function buttons(id,labels,selected,action){
+ $(id).replaceChildren(...labels.map((s,i)=>{let b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>{action(i);render()};return b}))
+}
+async function render(){
+ const n=++serial,a=A05[who],fs=list(a,g),f=fs[index]
+ buttons('actors',A05.map(a=>a.name),who,i=>{who=i;cache.clear();if(!list(A05[i],g).length)g=0;index=0})
+ $('group').options[2].disabled=!list(a,2).length;$('group').selectedIndex=g
+ buttons('items',fs.map(r=>r.title),index,i=>index=i)
+ buttons('shots',['全身','中景','半身','近景'],shot,i=>{shot=i;gray=false})
+ for(let [id,val] of Object.entries({compare,gray,shade}))$(id).setAttribute('aria-pressed',val)
+ const portrait=gray||f.onlyHead
+ $('hint').textContent=(g?'舊版封存，僅供比對。不同版本分開試看。':'繪本試演，未接入正篇。')+(who===0?' 諾拉正篇只用灰階頭像。':'')+(g===2&&who===5?' 披髮夜裝的腳部仍待核對。':'')
+ $('notes').textContent=(f.note||'')+(portrait?'　頭像放大檢視。':'')+(compare?'　左為 A03，右為所選狀態。':'')
+ $('status').textContent=a.name+' · '+f.title+'　'+(index+1)+' / '+fs.length
+ const frames=compare?[a.frames[0],f]:[f]
+ const sources=await Promise.all(frames.map(r=>portrait&&r.portrait?get(r.portrait):build(a,r)))
+ if(n!==serial)return
+ ctx.clearRect(0,0,1280,720)
+ const width=1280/sources.length
+ sources.forEach((im,j)=>{
+  let r=frames[j];ctx.save();ctx.beginPath();ctx.rect(j*width,0,width,720);ctx.clip()
+  let mid=width*(j+.5)
+  if(portrait){ctx.filter='grayscale(1)';ctx.drawImage(im,...(r.portrait?[0,0,134,134]:r.head),mid-175,185,350,350)}
+  else{let scale=690/[1536,1150,815,520][shot],cx=r.head[0]+r.head[2]/2
+   ctx.drawImage(im,mid-cx*scale,15,1024*scale,1536*scale)}
+  ctx.restore()
+ })
+ if(shade){ctx.fillStyle='rgba(24,35,69,.34)';ctx.fillRect(0,0,1280,720)}
+ $('stage').dataset.ready=n
+}
+$('group').onchange=e=>{g=e.target.selectedIndex;index=0;render()}
+function step(d){let len=list(A05[who],g).length;index=(index+d+len)%len;render()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+$('compare').onclick=()=>{compare=!compare;render()};$('gray').onclick=()=>{gray=!gray;render()};$('shade').onclick=()=>{shade=!shade;render()}
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowLeft'?-1:1)}
+window.onunhandledrejection=()=>{$('status').textContent='素材未能讀取，請完整解壓縮後開啟。'}
+render()
+</script></html>
