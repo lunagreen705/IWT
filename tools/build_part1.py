@@ -7,6 +7,7 @@ import io
 import json
 import re
 from dos_010 import AUTO, resolved_opening
+import part1_vfx_cues as vfx_cues
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "writing/part1-source.json"
@@ -48,7 +49,7 @@ def menu_parts(text):
     return parts
 
 
-def render(data, bindings=None, *, opening=AUTO):
+def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO):
     import dos_010 as dos
     opening = resolved_opening(opening)
     from part1_bindings import cue_rows, ID, PLAY, STOP
@@ -59,6 +60,8 @@ def render(data, bindings=None, *, opening=AUTO):
     if any(k not in {r["id"] for r in cue_list} or not isinstance(v, str) or not ID.fullmatch(v) for k,v in bindings.items()):
         raise ValueError("Invalid compiled cue binding")
     cue_iter = iter(cue_list)
+    stage_plan = vfx_cues.Plan(data, opening, vfx_cues.resolve_config(vfx) if opening is not None else None, cue_list, bindings)
+    current_scene_cue = None
     chapters = data["chapters"]
     assert len(chapters) == 14 and data["schema"] == 1
     flags = [flag for c in chapters for b in c["blocks"] if b["kind"] == "menu"
@@ -89,7 +92,10 @@ def render(data, bindings=None, *, opening=AUTO):
     lines += ["    jump iwt_p1_" + chapters[0]["id"], ""]
     if opening is not None:
         lines = [line[:-1] + ", ctc=iwt_p1_dos_caret, callback=iwt_part1_dos_callback)" if line.startswith("define iwt_p1_") and 'screen="iwt_part1_say")' in line else line for line in lines]
+    def emit_vfx(ops, indent):
+        lines.extend(indent + vfx_cues.op_script(op) for op in ops)
     def direction(text, indent, *, opening_page=None, chapter_id=None):
+        nonlocal current_scene_cue
         for line in text.splitlines():
             lines.append(indent + "# 原演出備忘｜" + line)
             cue = next(cue_iter)
@@ -114,6 +120,7 @@ def render(data, bindings=None, *, opening=AUTO):
                     lines.append(indent + "$ iwt_part1_dos_door_pair()")
                     continue
             if line.startswith("scene "):
+                current_scene_cue = cue["id"]
                 scene = SCENE_SYMBOL.fullmatch(line)
                 lines.append(indent + "$ iwt_part1_scene_symbol = " + (quote(scene[1]) if scene else "None"))
                 lines.append(indent + "$ iwt_part1_scene_speakers = ()")
@@ -155,7 +162,10 @@ def render(data, bindings=None, *, opening=AUTO):
         for view in VIEW.findall(text):
             lines.append(indent + "$ iwt_part1_view = " + quote(view))
     def reuse_hall(indent):
+        nonlocal current_scene_cue
         if opening is not None and dos.hall_reuse(bindings):
+            # This is a plate reuse, not a fresh authored scene-cue anchor.
+            current_scene_cue = None
             lines.extend((
                 indent + '# DOS 0.10｜同位元核准走廊 plate；不新增素材',
                 indent + '$ iwt_part1_scene_symbol = "bg_old_wing_archive_hall"',
@@ -164,6 +174,9 @@ def render(data, bindings=None, *, opening=AUTO):
                 indent + "$ iwt_part1_perform('scene', False, False)",
             ))
     def say(text, indent, kind="narration", chapter_id=None):
+        event = vfx_cues.key(chapter_id, kind, text)
+        emit_vfx(stage_plan.stop_ops(event), indent)
+        emit_vfx(stage_plan.start_ops(event, current_scene_cue), indent)
         if kind=="direction" or DIRECTION_LINE.match(text):
             direction(text,indent,chapter_id=chapter_id)
             if (opening is not None and chapter_id == dos.CH1
@@ -190,12 +203,17 @@ def render(data, bindings=None, *, opening=AUTO):
                     lines.append(indent + "if " + quote(actor) + " not in iwt_part1_scene_speakers:")
                     lines.append(indent + "    $ iwt_part1_scene_speakers += (" + quote(actor) + ",)")
                 amber = opening is not None and chapter_id == dos.CH1 and kind == "dialogue" and text == dos.CH1_AMBER
-                if amber:
-                    lines.append(indent + '$ iwt_part1_text_fx("amber")')
+                beat_ops, scoped_color = stage_plan.beat(event, current_scene_cue)
+                emit_vfx(beat_ops, indent)
+                color = "amber" if amber else scoped_color
+                if color:
+                    lines.append(indent + "$ iwt_part1_text_fx(" + quote(color) + ")")
                 elif opening is not None and chapter_id == dos.CH1 and match[1] == "奧蕾莉亞［顯色：暖橙］":
                     lines.append(indent + "# DOS 0.10｜原邀請句已修訂，暖橙 VFX 暫停待重核")
+                elif match[1] in ("奧蕾莉亞［顯色：暖橙］", "奧蕾莉亞［顯色：冷紫］") and stage_plan.beats:
+                    lines.append(indent + "# 原顯色錨點待核；不對改寫或缺少對應場次的句子染色")
                 lines.append(indent + "iwt_p1_" + ACTORS[speaker] + " " + quote(match[2]))
-                if amber:
+                if color:
                     lines.append(indent + "$ iwt_part1_text_fx(None)")
             elif kind=="dialogue":
                 raise ValueError("Unparsed dialogue: "+text)
@@ -204,6 +222,7 @@ def render(data, bindings=None, *, opening=AUTO):
         if kind!="direction" and not DIRECTION_LINE.match(text):
             lines.append(indent + "$ iwt_part1_performance_beat_done()")
     for i,c in enumerate(chapters):
+        current_scene_cue = None
         performance.chapter()
         lines += ["label iwt_p1_"+c["id"]+":",
                   "    $ iwt_part1_performance_reset()",
@@ -224,11 +243,14 @@ def render(data, bindings=None, *, opening=AUTO):
             # The original 0.11 dialogue remains in the protected archive.
             cues_by_page = dos.directions(c)
             for page, text in enumerate(opening["pages"], 1):
+                event = vfx_cues.key(c["id"], "opening", text, page)
+                emit_vfx(stage_plan.stop_ops(event), "    ")
                 lines.append("    $ iwt_part1_opening_page = " + str(page))
                 for original in cues_by_page.get(page, ()):
                     direction(original, "    ", opening_page=page, chapter_id=c["id"])
                 if page == 70:
                     reuse_hall("    ")
+                emit_vfx(stage_plan.start_ops(event, current_scene_cue), "    ")
                 effect = dos.PAGE_FX.get(page)
                 if effect:
                     lines.append("    $ iwt_part1_text_fx(" + quote(effect) + ")")

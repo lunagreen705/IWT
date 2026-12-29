@@ -116,7 +116,7 @@ with tempfile.TemporaryDirectory() as directory:
     temp=Path(directory)
     # Copy only the exact tool and data closure; never copy the full art
     # warehouse, editor fixture archive, or production audio for a unit test.
-    for name in ("tools/build_part1.py","tools/dos_010.py","writing/dos-010-opening.json","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py","tools/test_part1.py",
+    for name in ("tools/build_part1.py","tools/dos_010.py","writing/dos-010-opening.json","tools/part1_vfx_cues.py","writing/part1-vfx-cues.json","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py","tools/test_part1.py",
                  "game/catalog.rpy","game/menu.rpy","game/part1_ui.rpy","game/archive.rpy","docs/assets.csv","writing/part1-source.json"):
         dest=temp/name
         dest.parent.mkdir(parents=True,exist_ok=True)
@@ -145,7 +145,7 @@ print("OK actual validate/apply/check CLI and stale transaction refusal (isolate
 from part1_bindings import witness_mapping, migrate_catalog
 with tempfile.TemporaryDirectory() as directory:
     temp=Path(directory)
-    for name in ("tools/build_part1.py","tools/dos_010.py","writing/dos-010-opening.json","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py",
+    for name in ("tools/build_part1.py","tools/dos_010.py","writing/dos-010-opening.json","tools/part1_vfx_cues.py","writing/part1-vfx-cues.json","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py",
                  "game/catalog.rpy","docs/assets.csv","writing/part1-source.json"):
         dest=temp/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,dest)
     (temp/"game/art").mkdir(exist_ok=True)

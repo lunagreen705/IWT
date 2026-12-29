@@ -10,10 +10,11 @@ init python:
         "rise": "#FFE383",
         "seek": "#A3E5C1",
         "amber": "#FFC078",
+        "violet": "#C387FF",
     }
 
     def iwt_part1_text_fx(kind):
-        if kind not in (None, "rise", "seek", "amber"):
+        if kind not in (None, "rise", "seek", "amber", "violet"):
             raise ValueError("Invalid typed DOS text effect")
         store.iwt_part1_text_fx_kind = kind
         store.iwt_part1_fx_settled = False

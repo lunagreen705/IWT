@@ -16,7 +16,7 @@
 
 ## 目前版本
 
-**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與三個明示文字 VFX；有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
+**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入七種既有 B60／B63 程序環境／精神演出，[逐場配置](docs/part1-vfx-director-map.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
 | 已有內容 | 待完成 |
 | --- | --- |
@@ -24,12 +24,12 @@
 | 正式第一部：0.10 版 04-B（72 頁），無色窗扉頁；0.11 原型序章另保留，勿混用 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
 | 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
 | B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
-| B63：七組共用 VFX＋四種角色變體，皆程式化 | 依總監指定正式場次安排效果 |
+| B63：11 種技術模式，第一部依原作已使用 7 種（4 環境、3 精神單拍） | 雪、異常、留痕回響、無色觀測留待適合原稿；[正式配置](docs/part1-vfx-director-map.md) |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
 素材清單現有 **461 項**：已完成 109、待審 348、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
-上一私人候選的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52559081730)、[瀏覽器 33/33](https://github.com/lunagreen705/IWT/actions/runs/52559084508)、[完整雙平台桌面](https://github.com/lunagreen705/IWT/actions/runs/52564456869)與[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409)均通過。DOS 0.10 同步另行驗收，進度以 [HANDOFF](HANDOFF.md) 為準。
+DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。加入新 VFX 的版本須獨立回歸，進度以 [HANDOFF](HANDOFF.md) 為準。
 
 ## 快速開始
 
@@ -37,7 +37,7 @@
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
 - **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
-- **上一私人候選（DOS 同步前）**：[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52559096409/artifacts/18160497700)（截至 2027-01-06 00:10 台北有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
+- **最新私人試玩包**：以當次完整 Windows RC 驗收及總監收到的實際封包為準。未完成新演出驗收前不引用已淘汰的下載包；開啟 `IWT.exe` 後選擇第一部 DOS 0.10。
 
 | 操作／入口 | 用途 |
 | --- | --- |
@@ -57,7 +57,7 @@
 | A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
 | 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
-| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX](docs/b-vfx.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
+| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX 技術庫](docs/b-vfx.md) · [第一部 VFX 逐場配置](docs/part1-vfx-director-map.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
 | 日常開發 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
 | 獨立互動試演 | [網頁入口](web/index.html) · [六人彩窗](web/cast.html) · [顯色](web/06.html) · [VFX 實驗室](editor/vfx.html) |
 

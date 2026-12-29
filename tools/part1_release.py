@@ -25,11 +25,11 @@ REVIEW_KEYS = {
     "director_release": "總監親自核定此確切封包為可正式發行之版本",
 }
 STEPS = ("source", "catalog", "stage", "lint", "route_a", "route_b", "save_route", "reopen_route",
-         "ui_rc", "dos_vfx", "performance_w17", "package", "package_audit", "binary_lint", "binary_route_a", "binary_route_b",
-         "binary_save_route", "binary_reopen_route", "binary_ui_rc", "binary_dos_vfx", "binary_performance_w17", "unchanged")
+         "ui_rc", "dos_vfx", "environment_vfx", "performance_w17", "package", "package_audit", "binary_lint", "binary_route_a", "binary_route_b",
+         "binary_save_route", "binary_reopen_route", "binary_ui_rc", "binary_dos_vfx", "binary_environment_vfx", "binary_performance_w17", "unchanged")
 NATIVE_TESTS = ("route_a", "route_b", "save_route", "reopen_route",
                 "binary_route_a", "binary_route_b", "binary_save_route", "binary_reopen_route",
-                "ui_rc", "dos_vfx", "performance_w17", "binary_ui_rc", "binary_dos_vfx", "binary_performance_w17")
+                "ui_rc", "dos_vfx", "environment_vfx", "performance_w17", "binary_ui_rc", "binary_dos_vfx", "binary_environment_vfx", "binary_performance_w17")
 HEX = re.compile(r"[0-9a-f]{64}")
 
 
@@ -207,8 +207,11 @@ def audit_native_report(report_path, snap):
     needed |= {f"screenshots/{group}/part1_dos_{name}.png"
                for group in ("dos_vfx", "binary_dos_vfx")
                for name in ("terminal", "rise", "seek", "seek_reduced", "ordinary_dialogue", "amber", "reset")}
+    needed |= {f"screenshots/{group}/part1_env_{name}.png"
+               for group in ("environment_vfx", "binary_environment_vfx")
+               for name in ("grain", "window_light", "rain", "reduced", "clear", "paper_dust", "outward", "violet", "reciprocal", "inward", "spirit_clear")}
     if not isinstance(shots, dict) or not needed.issubset(shots):
-        raise ValueError("缺少實際 UI/UX／DOS 0.10／W-17 原生與解壓版截圖證據。")
+        raise ValueError("缺少實際 UI/UX／DOS 0.10／場景程序特效／W-17 原生與解壓版截圖證據。")
     for rel in sorted(needed):
         shot = no_links(report_path.parent, rel)
         if file_hash(shot) != shots[rel] or shot.stat().st_size > 16 * 1024 * 1024:

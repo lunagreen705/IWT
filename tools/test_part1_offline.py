@@ -270,7 +270,7 @@ def main():
             blocked=launch(root,top/'play-link','play',sdk=sdk,revision=good,revision_env=True,expect=1)
             assert blocked['steps']['play']['status']=='not-run'; bad_link.unlink()
             built=launch(root,top/'build','build',sdk=sdk)
-            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','dos_vfx','performance_w17','binary_ui_rc','binary_dos_vfx','binary_performance_w17','unchanged'))
+            assert all(built['steps'][k]['status']=='passed' for k in ('lint','route_a','route_b','save_route','reopen_route','package','package_audit','binary_lint','binary_route_a','binary_route_b','binary_save_route','binary_reopen_route','ui_rc','dos_vfx','environment_vfx','performance_w17','binary_ui_rc','binary_dos_vfx','binary_environment_vfx','binary_performance_w17','unchanged'))
             archive=top/'build'/built['artifact']['file'];assert digest(archive)==built['artifact']['sha256']
             with zipfile.ZipFile(archive) as z:
                 assert any(x.endswith('/game/cache/build_info.json') for x in z.namelist())

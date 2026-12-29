@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "source": "953d54bddce4b3cd2afdd8d0d0a258a561cabf77",
+  "referenceOpening": "bf2d3bcdfeeffa8ebb1f2307f8c61179dfc923583cb603dee50ee340f9029ce1",
+  "stage": [
+    {
+      "id": "opening_grain",
+      "chapter": "prologue_terminal_04b",
+      "start": {
+        "kind": "opening",
+        "page": 38,
+        "sha256": "5776b177f69449f62ce1850484354e15e3941461213cf4e30b440135f56b3c92"
+      },
+      "stop": {
+        "kind": "opening",
+        "page": 54,
+        "sha256": "bd4b5b6ba66f8d6d3745094e227c50e8fdc5994f76aa71dfa6360699dfa11f7c"
+      },
+      "scene": {
+        "cueId": "cue_8d48b0b55f6198d05b02a66eaba3e20f",
+        "symbol": "bg_old_wing_archive_hall",
+        "asset": "bg_old_wing_archive_hall"
+      },
+      "effect": "grain",
+      "strength": 0.12,
+      "note": "P38–53 舊書庫實拍質感；下一場窗顯影前關閉，不疊在正文"
+    },
+    {
+      "id": "opening_clear_light",
+      "chapter": "prologue_terminal_04b",
+      "start": {
+        "kind": "opening",
+        "page": 54,
+        "sha256": "bd4b5b6ba66f8d6d3745094e227c50e8fdc5994f76aa71dfa6360699dfa11f7c"
+      },
+      "stop": {
+        "kind": "opening",
+        "page": 68,
+        "sha256": "a06ef312aff8ebd72c6b756026e908d362acc9a5a2b475c614a4177c1ee97775"
+      },
+      "scene": {
+        "cueId": "cue_2d5d816812391bb4523d7714e1f3facb",
+        "symbol": "bg_gothic_clear_window",
+        "asset": "bg_gothic_clear_window"
+      },
+      "effect": "window_light",
+      "strength": 0.22,
+      "note": "P54–67 無色窗冷白光，禁用彩色、禁早染；P68 回現實前關閉"
+    },
+    {
+      "id": "attic_tea_rain",
+      "chapter": "ch02_attic_tea_and_capsule",
+      "start": {
+        "kind": "narration",
+        "sha256": "cb0ab372fa2333a706ac13e802e9641404aeba37d670674226f1471950ba5f7b"
+      },
+      "stop": {
+        "kind": "narration",
+        "sha256": "96526360844aadc5507d195f3b4cf8b29bd319eaf426dd63c30451b7ef96d36d"
+      },
+      "scene": {
+        "cueId": "cue_1a5c9a5f343cbb5377e07abce3eb5eb9",
+        "symbol": "bg_old_attic_night_lamp",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "effect": "rain",
+      "strength": 0.22,
+      "note": "第2章 B2–37 僅斜天窗域；B38 原稿雨聲稀疏，先關閉。不可在室內整場落雨"
+    },
+    {
+      "id": "attic_blueprint_dust",
+      "chapter": "ch05_attic_blueprint_overlay",
+      "start": {
+        "kind": "narration",
+        "sha256": "5e5ac9aeedad66612c81583c0ccd4f50f57ba24861b7f8b56718bd2887330c45"
+      },
+      "stop": {
+        "kind": "direction",
+        "sha256": "3ee23a88bdd65aa4ae8d38d62e1e526725617c41f7c81461bc1d1bd429fac0cd"
+      },
+      "scene": {
+        "cueId": "cue_02e14d4c667ad1309f29c63877955c84",
+        "symbol": "bg_old_attic_dusk_sun",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "effect": "paper_dust",
+      "strength": 0.25,
+      "note": "第5章 B2–8 已放晴，紙塵隨既有暮光調色；B9 圖紙前先關閉"
+    }
+  ],
+  "beats": [
+    {
+      "id": "aurelia_rare_honesty",
+      "chapter": "ch05_attic_blueprint_overlay",
+      "start": {
+        "kind": "dialogue",
+        "sha256": "5715ae24e91bc87dbe9b58b4e316209418dd90cd04520bdf448a76649b21d18c"
+      },
+      "scene": {
+        "cueId": "cue_02e14d4c667ad1309f29c63877955c84",
+        "symbol": "bg_old_attic_dusk_sun",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "textFx": "amber",
+      "effect": "aurelia_outward",
+      "strength": 0.2,
+      "note": "單句原明示暖橙，表示罕見真誠，無染色旗標"
+    },
+    {
+      "id": "aurelia_polite_boundary",
+      "chapter": "ch13_optics_clash_and_early_notice",
+      "start": {
+        "kind": "dialogue",
+        "sha256": "40b606d1b3172550806d317c34a156d1b141795a61d40c6bc7059ac2e5da2c32"
+      },
+      "scene": {
+        "cueId": "cue_9c6702106aeeba9587f29cbd74093440",
+        "symbol": "bg_optics_room_outside_morning",
+        "asset": null
+      },
+      "textFx": "violet",
+      "effect": null,
+      "strength": 0.0,
+      "note": "單句原明示冷紫文字及框；缺背景只做文字，不新增舞台效果"
+    },
+    {
+      "id": "esther_returning_promise",
+      "chapter": "ch13_optics_clash_and_early_notice",
+      "start": {
+        "kind": "dialogue",
+        "sha256": "0a10db986dce2b3edbf9916a2f71339967a452849dbb17b930ae073c4dea2f3a"
+      },
+      "scene": {
+        "cueId": "cue_a94170e3f83d26d2f9dc0c3112f479fb",
+        "symbol": "bg_old_attic_night_lamp",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "textFx": null,
+      "effect": "nora_reciprocal",
+      "strength": 0.15,
+      "note": "握手作出尋找承諾，冷白透明呼應一拍；不改留痕與選項"
+    },
+    {
+      "id": "aurelia_final_decision",
+      "chapter": "ch13_optics_clash_and_early_notice",
+      "start": {
+        "kind": "dialogue",
+        "sha256": "183b7094da36347782bffa023d26188207ef200272da0ba37a23dbf0dbd6d6df"
+      },
+      "scene": {
+        "cueId": "cue_169d2d8b31b69a3ffe50cab29d903619",
+        "symbol": "bg_old_attic_dark_alone",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "textFx": null,
+      "effect": "aurelia_inward",
+      "strength": 0.22,
+      "note": "決定壓下 04-B 異常日誌，已有深紫原主場框；紫色收束一拍，不另增染色"
+    }
+  ],
+  "continuity": [
+    {
+      "id": "diagram_to_people",
+      "chapter": "ch05_attic_blueprint_overlay",
+      "start": {
+        "kind": "narration",
+        "sha256": "1195c9380e24ea130b79edc5d69dfe59effcb55350d915cf08b5539a0384e806"
+      },
+      "scene": {
+        "cueId": "cue_02e14d4c667ad1309f29c63877955c84",
+        "symbol": "bg_old_attic_dusk_sun",
+        "asset": "bg_old_attic_night_lamp"
+      },
+      "op": "close_blueprints",
+      "note": "B15–22 保留核准 W17 highlight；B23 她的長髮與暮光／問題轉入人物，關閉圖紙強制覆蓋；不改謎題、分支或旗標"
+    }
+  ]
+}

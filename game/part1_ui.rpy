@@ -28,6 +28,7 @@ init python:
             if store.iwt_part1_motion == "push":
                 store.iwt_part1_motion = "pushed"
             store.iwt_part1_fx_settled = True
+            store.iwt_part1_stage_fx_restored = True
             store.iwt_part1_restore_pending = False
             renpy.music.stop(channel="sound")
             renpy.music.stop(channel="iwt_detail")
@@ -210,12 +211,17 @@ style iwt_p1_choice_text is button_text:
     xmaximum 996
     line_spacing 5
 
-screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False):
+screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False, art_only=False):
     add Solid("#000000")
     $ background = iwt_media(iwt_part1_bg) if iwt_part1_bg else None
     if background:
         add iwt_part1_background_display(background)
         add Solid("#11191c35")
+        if iwt_part1_stage_fx_visible(reading_top, opening, art_only, background):
+            $ fx_mode, fx_strength = iwt_part1_effective_stage_fx()
+            if not (opening and fx_mode == "window_light"):
+                $ fx_bottom = iwt_part1_stage_fx_bottom(reading_top, opening, art_only)
+                add Transform(IwtPart1StageFx(fx_mode, fx_strength, fx_bottom, iwt_part1_stage_fx_phase(fx_mode)), alpha=iwt_p1_fx_alpha(fx_mode, fx_strength)) id "p1_stage_fx" pos (0, 101)
     for actor, position in cast:
         $ half_body = iwt_part1_half_body(actor, iwt_part1_crop_height(reading_top))
         if half_body:
@@ -243,7 +249,7 @@ screen iwt_part1_say(who, what):
     $ portrait = iwt_part1_portrait(who) if not opening and not iwt_part1_sheet_pair() else None
     $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, persistent.iwt_part1_large, bool(portrait))
     $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
-    use iwt_part1_stage_layer(() if opening else cast, top, opening=opening)
+    use iwt_part1_stage_layer(() if opening else cast, top, opening=opening, art_only=art_only)
     if can_hide:
         key "hide_windows" action [Preference("auto-forward", "disable"), SetScreenVariable("art_only", not art_only)]
     else:
@@ -256,6 +262,13 @@ screen iwt_part1_say(who, what):
             add Solid("#000000")
         elif not art_only:
             add Solid("#000000AE")
+            # The original clear-window light remains a neutral four-line
+            # stage cue. Only this approved upper strip is above the dark
+            # overlay; grain remains beneath it, and text starts below it.
+            if iwt_part1_effective_stage_fx()[0] == "window_light" and iwt_part1_stage_fx_visible(top, opening=True, art_only=art_only):
+                $ fx_mode, fx_strength = iwt_part1_effective_stage_fx()
+                $ fx_bottom = iwt_part1_stage_fx_bottom(top, opening=True)
+                add Transform(IwtPart1StageFx(fx_mode, fx_strength, fx_bottom, iwt_part1_stage_fx_phase(fx_mode)), alpha=iwt_p1_fx_alpha(fx_mode, fx_strength)) id "p1_stage_fx" pos (0, 101)
         $ geometry = iwt_part1_dos_geometry_enabled() and not art_only
         $ kind = iwt_part1_text_fx_kind if geometry else None
         $ left, text_top = ((84, 62) if terminal else (137, 274) if kind == "seek" else (132, 375) if kind == "rise" else (128, 207))
@@ -289,8 +302,8 @@ screen iwt_part1_say(who, what):
     else:
         if not art_only:
             use iwt_part1_header
-        $ border = "#F1AC67" if iwt_part1_text_fx_kind == "amber" else "#B5C1C8"
-        $ inner = "#976239" if iwt_part1_text_fx_kind == "amber" else "#515B62"
+        $ border = {"amber": "#F1AC67", "violet": "#A175CF"}.get(iwt_part1_text_fx_kind, "#B5C1C8")
+        $ inner = {"amber": "#976239", "violet": "#6B4E8D"}.get(iwt_part1_text_fx_kind, "#515B62")
         $ panel_height = 636 - top
         $ reading_left = 208 if portrait else 64
         window:
@@ -306,6 +319,8 @@ screen iwt_part1_say(who, what):
                 add Solid(border) id "p1_dos_text_frame" pos (0, 0) xysize (1136, 1)
                 if iwt_part1_text_fx_kind == "amber":
                     add Solid(border) id "p1_dos_amber_border" pos (0, 0) xysize (1136, 2)
+                elif iwt_part1_text_fx_kind == "violet":
+                    add Solid(border) id "p1_dos_violet_border" pos (0, 0) xysize (1136, 2)
                 for x,y,w,h in ((0,panel_height-1,1136,1),(0,0,1,panel_height),(1135,0,1,panel_height)):
                     add Solid(border) pos (x,y) xysize (w,h)
                 for x,y,w,h in ((4,4,1128,1),(4,panel_height-5,1128,1),(4,4,1,panel_height-8),(1131,4,1,panel_height-8)):
@@ -325,7 +340,7 @@ screen iwt_part1_say(who, what):
                 if portrait:
                     add Solid("#76828A") pos (35, 72) xysize (143, 143)
                     add Transform(portrait, fit="contain", xysize=(139, 139), matrixcolor=SaturationMatrix(0.0)) id "p1_dos_portrait" pos (37, 74)
-                text ">" id "p1_dos_prompt" pos (reading_left - (24 if portrait else 35), 59) font lamp_font size 25 color ("#F1AC67" if iwt_part1_text_fx_kind == "amber" else "#ADB7BC")
+                text ">" id "p1_dos_prompt" pos (reading_left - (24 if portrait else 35), 59) font lamp_font size 25 color (border if iwt_part1_text_fx_kind in ("amber", "violet") else "#ADB7BC")
                 if overflowing:
                     text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100, 17) size 17 color "#C6CFD5"
                     $ scroll_id = "p1_text_scroll_" + str(hash(str(what)))

@@ -37,6 +37,14 @@
       "source": "A 組 IWT-DOS-010-source.zip 及總監同步指令（冷白 DOS、指定文字 VFX、0.10 舊原稿）",
       "scope": "第一部正篇序章及介面演出同步；第 1–13 章原文不改，先前核准素材不變，不等於全部 A 組候選素材或正式發行核准。",
       "source_sha256": "374a13f2b14f97b5eec9173c59676bac428b592bfba8010fac46d4a6cbe948a8"
+    },
+    "part1_vfx_placement": {
+      "status": "approved",
+      "value": "script_anchored_existing_vfx",
+      "authority": "director",
+      "decided_at": "2026-12-30T01:24:29+08:00",
+      "source": "總監要求將既有程序特效寫入第一部；依場次優先雨、紙塵、無色窗光、極淡膠片，精神演出限真實轉折。",
+      "scope": "只核准程序演出配置、原稿明示單句顯色與連戲收束，不新增劇情、永久留痕狀態、未審素材或公開發行。雪、異常、留痕回響與無色觀測暫保留工具模式；其他部次另作原稿核對。"
     }
   }
 }

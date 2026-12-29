@@ -61,6 +61,7 @@ def main():
     assert not native_qa_png(BytesIO(header + struct.pack(">II", 1280, 721)))
     assert not native_qa_png(BytesIO(b"fake PNG"))
     bad=copy.deepcopy(native);bad["steps"]["binary_dos_vfx"]["status"]="not-run";reject(check_native_report,bad,buildfiles)
+    bad=copy.deepcopy(native);bad["steps"]["binary_environment_vfx"]["status"]="not-run";reject(check_native_report,bad,buildfiles)
     bytearray_pe=bytearray(80);bytearray_pe[:2]=b"MZ";struct.pack_into("<I",bytearray_pe,60,64)
     bytearray_pe[64:70]=b"PE\0\0\x64\x86";assert pe_x64(BytesIO(bytearray_pe))
     bytearray_pe[68:70]=b"\x4c\x01";assert not pe_x64(BytesIO(bytearray_pe))

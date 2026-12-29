@@ -27,14 +27,38 @@ assert [op[1] for op in ops if op[0]=="blueprints" and op[1] is not None]==["dua
 assert len([op for op in ops if op[0]=="frame"])==14  # first-chapter invitation amber is now a single-line DOS effect
 assert len([op for op in ops if op[0]=="silence"])==4
 assert [op[1] for op in ops if op[0]=="transition" and op[1] in ("hpunch","vpunch")]==["vpunch","hpunch","vpunch"]  # 0.10 P8 source has no punch
-# Exactly three text VFX cues; no colour persists across the next beat,
-# and the prologue's two cues are identified by page number + exact line.
-fx=re.findall(r'^    \$ iwt_part1_text_fx\("([a-z]+)"\)\n(    iwt_p1_\w+ .+)\n    \$ iwt_part1_text_fx\(None\)$',script,re.M)
-assert [kind for kind,line in fx]==["rise","seek","amber"]
+# Five color/text cues: the two old geometry lines, the initial amber
+# invitation, and two exact, previously marked Ch5/Ch13 author lines.
+# The cue must bracket one and only one actual say; neighboring text is
+# never implicitly colored by an actor's chapter frame.
+fx=[]
+for marker in re.finditer(r'^    \$ iwt_part1_text_fx\("([a-z]+)"\)\n',script,re.M):
+    body=script[marker.end():].split('    $ iwt_part1_text_fx(None)',1)[0]
+    lines=re.findall(r"^    iwt_p1_\w+ .+$",body,re.M)
+    assert len(lines)==1
+    fx.append((marker[1],lines[0]))
+assert [kind for kind,line in fx]==["rise","seek","amber","amber","violet"]
 assert [line.strip().split(' ',1)[1] for _,line in fx[:2]] == ['"但我卻如此欣喜。"', '"好奇好奇好奇好奇，為什麼有些人能把自我的世界，從裡面變出多少我從沒見過的風景。"']
 assert "iwt_p1_aurelia" in fx[2][1] and "違禁紅茶" in fx[2][1]
+assert "iwt_p1_aurelia" in fx[3][1] and "甚至會偷偷希望這扇 W-17 不要太早被我們找到呢" in fx[3][1]
+assert "iwt_p1_aurelia" in fx[4][1] and "謝謝史坦因學妹費心關心" in fx[4][1]
 assert '$ iwt_part1_dos_capsule_pair()' not in script # unbound render must stay silent
 installed=(ROOT / 'game/part1_reading.rpy').read_text(encoding='utf-8')
+# Actual installed assets, never the unbound static script, permit
+# environmental and single-beat overlays. Typed operations have an exact
+# finite set and no arbitrary source expressions or new permanent flags.
+def operations(text, kind):
+    return [ast.literal_eval("(" + m.group(1) + ",)") for m in
+            re.finditer(r"^    \$ iwt_part1_perform\((.*)\)$",text,re.M)
+            if ast.literal_eval("(" + m.group(1) + ",)")[0] == kind]
+assert all(op[1]=="off" for op in operations(script,"stage_fx"))
+assert all(op[1]=="off" for op in operations(script,"beat_fx"))
+stage=[op for op in operations(installed,"stage_fx") if op[1]!="off"]
+assert stage==[("stage_fx","grain",0.12),("stage_fx","window_light",0.22),
+              ("stage_fx","rain",0.22),("stage_fx","paper_dust",0.25)]
+assert [op for op in operations(installed,"beat_fx") if op[1]!="off"]==[
+    ("beat_fx","aurelia_outward",0.20),("beat_fx","nora_reciprocal",0.15),("beat_fx","aurelia_inward",0.22)]
+assert not re.search(r"^    \$ iwt_(?:traces|clues)\s*=",installed,re.M)
 assert installed.count('$ iwt_part1_dos_capsule_pair()')==1 # installed approved bell/capsule pair
 assert '$ iwt_part1_opening_page = 28\n    $ iwt_part1_text_fx("rise")' in script
 assert '$ iwt_part1_opening_page = 47\n    $ iwt_part1_text_fx("seek")' in script
@@ -86,13 +110,17 @@ perform=context["iwt_part1_perform"]
 reset=context["iwt_part1_performance_reset"]
 beat=context["iwt_part1_performance_beat_done"]
 reset()
+assert store.iwt_part1_stage_fx == ("off", 0.0) and store.iwt_part1_beat_fx == ("off", 0.0)
 perform("frame","vera")
 perform("scene",False,True)
 assert store.iwt_part1_frame=="vera" and store.iwt_part1_motion=="push"
 assert context["iwt_part1_background_display"]("approved.png")[1]=="gentle_push"
 perform("effect","gold_align")
 assert store.iwt_part1_effect=="gold_align"
+store.iwt_part1_stage_fx=("rain",0.22)
+store.iwt_part1_beat_fx=("nora_reciprocal",0.15)
 beat()
+assert store.iwt_part1_stage_fx==("rain",0.22) and store.iwt_part1_beat_fx==("off",0.0)
 assert store.iwt_part1_effect is None and store.iwt_part1_motion=="pushed"
 assert context["iwt_part1_background_display"]("approved.png")[1]["zoom"]==1.03
 perform("transition","dissolve");assert calls[-1][0]=="transition" and calls[-1][2]=="screens"
@@ -143,8 +171,11 @@ assets["sheet_w17_new"]="art/new.png"
 assert context["iwt_part1_sheet_pair"]()==("art/old.png","art/new.png")
 perform("blueprints","highlight")
 assert store.iwt_part1_blueprints=="highlight"
+store.iwt_part1_stage_fx=("grain",0.12)
+store.iwt_part1_beat_fx=("nora_reciprocal",0.15)
 perform("scene",False,False)
 assert context["iwt_part1_sheet_pair"]() is None
+assert store.iwt_part1_stage_fx==("off",0.0) and store.iwt_part1_beat_fx==("off",0.0)
 reset()
 assert all(getattr(store,x) is None for x in ("iwt_part1_frame","iwt_part1_effect","iwt_part1_motion","iwt_part1_blueprints"))
 assert "656 * sw / 1114.0" in runtime and "81 * sh / 300.0" in runtime

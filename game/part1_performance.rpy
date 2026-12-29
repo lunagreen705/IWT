@@ -38,10 +38,18 @@ init python:
         store.iwt_part1_dos = False
         store.iwt_part1_motion = None
         store.iwt_part1_blueprints = None
+        store.iwt_part1_stage_fx = ("off", 0.0)
+        store.iwt_part1_beat_fx = ("off", 0.0)
+        store.iwt_part1_stage_fx_epoch = 0.0
+        store.iwt_part1_beat_fx_epoch = 0.0
+        store.iwt_part1_stage_fx_restored = False
 
     def iwt_part1_performance_beat_done():
         # One readable beat, not every subsequent speech by that actor.
         store.iwt_part1_effect = None
+        store.iwt_part1_beat_fx = ("off", 0.0)
+        store.iwt_part1_beat_fx_epoch = 0.0
+        store.iwt_part1_stage_fx_restored = False
         if store.iwt_part1_motion == "push":
             store.iwt_part1_motion = "pushed"
 
@@ -51,6 +59,13 @@ init python:
             store.iwt_part1_motion = "push" if extra is True else None
             store.iwt_part1_effect = None
             store.iwt_part1_blueprints = None
+            store.iwt_part1_stage_fx = ("off", 0.0)
+            store.iwt_part1_beat_fx = ("off", 0.0)
+            store.iwt_part1_stage_fx_epoch = 0.0
+            store.iwt_part1_beat_fx_epoch = 0.0
+            store.iwt_part1_stage_fx_restored = False
+        elif kind in ("stage_fx", "beat_fx"):
+            iwt_part1_set_stage_fx(kind, value, extra)
         elif kind == "frame" and value in iwt_part1_frame_colors:
             store.iwt_part1_frame = value
         elif kind == "effect" and value in ("gold_align", "clock_shift"):
