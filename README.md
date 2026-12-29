@@ -8,76 +8,54 @@
 >
 > 我也很樂意搬張椅子坐到旁邊，當那第二個點頭的人。
 
-國立高等工業預科學院的教務終端請「我」填報預計去向。我刪掉「按期升學」，敲進三個禁用字元。機器立刻給了我一個比指導教授誠實得多的回答。
+諾拉・魏斯在國立高等工業預科學院的 04-B 終端敲進三個禁用字元。距離鎖門還有十分鐘，她朝舊校舍的燈光迎了過去。
 
-距離鎖門還有十分鐘。我想往舊校舍去。
-
-[V6 最新設定（含主線劇透）](docs/narrative-v6.md) · [讀 04-B 開場](writing/opening.md) · [六人檔案](docs/world-and-cast.md) · [角色美術詳細規範](docs/character-art-standard.md) · [事件 CG 詳細規範](docs/cg-art-standard.md) · [人物關係](docs/relationships.md) · [DOS 介面與彩窗](docs/interface.md)
+[V6 故事設定（含劇透）](docs/narrative-v6.md) · [新版序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
-## 目前進度
+## 目前版本
 
-V6 已確立 `CD /Narrow Islands/Forgotten Ruins/Paradise` 三部曲與唯一頭尾鏡像主軸。現行原型僅保留既有試演；正式情節詳見設定索引。
+**0.11-study 是可玩靜音原型，不是正式第一章或發行版。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，正式正篇仍待總監逐場交件；0.12 為下一個視聽試玩里程碑。
 
-**0.11-study 是可玩、靜音的原型，不是正式第一章或發行版。** 下個里程碑為 0.12 視聽試玩版；[HANDOFF](HANDOFF.md) 為當前進度與 A／B 組任務的唯一交接入口。
-
-| 已可用 | 仍待製作或驗收 |
+| 已有內容 | 待完成 |
 | --- | --- |
-| 04-B 12/29 19:07 總監新版全文已接入：72 頁、六事件、八鏡獨立試看、PROLOGUE END／第一章扉頁 | 正式開場背景接入；V6 初遇及終點定調，正篇待寫與接入 |
-| 白天索引、黃昏檢索、W-17 深夜七格比對、五人留痕與翌晨筆記 | 真人 15 分鐘初讀與指定重玩；完整學院事件 |
-| 兩平台桌面存讀、閱讀工具、六人主場比較、回顧與排演 | 正式素材接入後再建包、實機螢幕、中文輸入法 |
-| 六人正式造型；B62 五人同組立繪／六人頭像接入現行原型，舊八表情索引保留 | V6 正式章節差分、奧蕾莉亞夜裝、事件 CG、獨立特寫及真人驗收 |
-| B16 聲道逐頁、讀檔與快轉回測；B17 測試圖成對／缺件回測 | 正式音效與混音、W-17 正式圖紙校樣、授權核對 |
+| 12/29 19:07 作者新版 04-B 序章，72 閱讀頁、六音畫事件、八鏡獨立試看及 PROLOGUE END 扉頁 | 正式背景、音效與配樂 |
+| 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
+| B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
+| B63：七組共用 VFX＋四種角色變體，皆程式化 | 依總監指定正式場次安排效果 |
+| IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單目前 221 項：83 項在其用途內完成、117 項待審、2 項需修正、19 項尚未製作；55 項核准引擎素材（含 45 個 B62 同組原圖映射），依引擎清單建包。[素材清單](docs/assets.csv)區分參考、候選與正式接入。
+素材清單現有 **302 項**：已完成 83、待審 198、需修正 2、尚未製作 19。實際引擎使用 55 項，另有網頁 1、參考 215、待接入 31。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
-前次完整 SDK 驗收：Linux 854 項、Windows 513 項；兩平台解壓版各 161 項。這是 B16/B17 基準，不代表後續所有變更都已重跑。最新的逐次驗收見[製作與版本說明](docs/development.md#本輪桌面驗收)。2026-12-28 移除早期工作樹後，[GitHub 交接與全倉庫檢查](https://github.com/lunagreen705/IWT/actions/runs/52326024660)通過。
+最新整庫、Chromium、Windows／Linux 原生遊戲及隔離排演驗收均通過：[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52508099469) · [瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52508127517) · [桌面](https://github.com/lunagreen705/IWT/actions/runs/52508122978)。後續進展以 [HANDOFF](HANDOFF.md) 為準。
 
-## B 組｜離線製作工具
+## 快速開始
 
-**快速啟動：** Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`，預設開啟離線工作區。若要檢查環境、開啟 Studio 或一鍵建置私人排演，見[離線啟動與建置](editor/README.md#b59一鍵離線啟動與私人建置)。不需登入或安裝套件才能編輯。
+- **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
+- **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
+- **私人試玩版**：[Windows](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18140680443) · [Linux](https://github.com/lunagreen705/IWT/actions/runs/52508122978/artifacts/18138199254)（截至 2027-01-05 晚間有效，非正式發行）。解壓後啟動 `IWT.exe` 或 `IWT.sh`。
 
-B48 新增工作區自動帶回、快照復原與容量失敗保護；B49 直接從 Word DOCX 匯入正文及 V6 明確標記、另存舞台備忘；B50 章節審閱與作者指紋核准、來源變更阻擋及隔離 Lint；仍建議匯出作者 JSON 長期保存。詳見[第二階段工程優化](docs/b-phase2.md)。
-
-**B61–B63 最新技術**：[差分與正式角色接入](docs/b-character-integration.md) · [角色專屬純程式 VFX](docs/b-vfx.md)。原型五人 A03/A04 同組、六人頭像、角色原生試看片；特寫另由總監決定。正式 V6 正文未接入。[全量 Chromium 29/29](https://github.com/lunagreen705/IWT/actions/runs/52480744754) · [Windows/Linux 原生與私人 QA 包](https://github.com/lunagreen705/IWT/actions/runs/52479456194)。
-
-**B60 敘事 VFX**：[獨立試看片](editor/vfx.html) · [七種效果與技術規格](docs/b-vfx.md)；新增三個程式化方案，不消耗生圖預算、只在隔離排演中使用。
-
-[B 組八大類 48 項開發路線](docs/b-engineering-roadmap.md) · [技術交付與正式接入關卡](docs/b-technical-handover.md) · [IWT Editor 0.31](editor/README.md)。下載完整倉庫後開啟 `editor/workspace.html`（獨立劇本工具為 `editor/index.html`），可編輯場次、台詞和分支、離線試讀、匯出 JSON 與獨立 Ren’Py 草稿；不會覆寫作者原稿或接入正式遊戲。B19 新增素材庫及 1280×720 構圖工作台，選取完整專案資料夾即可篩選清單、加入背景及角色、調整腳底與比例，匯出構圖 JSON 和 PNG 預覽。B20 加入頁次分鏡與演出 cue（匯入劇本及構圖、運鏡、淡接、四聲道、音畫試看），並從既有 04-B 原稿與引擎表產生可編輯排演副本。B21 第一階段提供旗標、條件、效果、五人留痕和語氣、狀態路線探索及獨立邏輯 RPY；已通過 Ren’Py SDK 原生條件與存讀／回退驗收。B21 第二階段可由 `python tools/build_rehearsal.py IWT-story-logic.json NewRehearsal` 建立隔離可玩 Ren’Py 音畫排演；預設不帶待接入素材，正式主線仍未變更。B22 已新增視覺分支節點、F3 原生除錯及 `python tools/studio.py` 一站式離線工作台；私人 QA 測試包不含候選素材和草稿源碼。B23 新增角色規格與差分工作台（三視圖、細節、色票、表情、姿勢、服裝、光影、頭像／圖集裁切、B19 構圖輸出），不改藝術母圖。B24 角色規格可直接在構圖選擇差分、服裝或姿勢和頭像，支援圖集裁切進入 B20 以及原生 Ren’Py 排演；無核准變更不接正式主線。B25 將震動、淡接／黑場／擦除及雨雪、膠片顆粒與低對比視覺異常加入時間軸／隔離 Ren’Py 排演，支援減少動態。B26 新增人物移動、縮放、透明、微呼吸及角色／場景光影、背景景深，原生排演以腳底錨點運作。B27 四聲道新增淡入／淡出、音量漸變、同循環重用與持續音量讀回，正式音檔仍待 A 組。B28 開放每個角色差分選配相同畫布的作者閉眼幀、自動眨眼週期及減少動態；缺正式差分時保持原圖。B29 隔離排演新增主選單、六格存讀、閱讀紀錄、已讀章節及已遇核准 CG／配樂的回顧、文字大小與速度、減少動態、系統朗讀和快捷鍵；正式遊戲 UI 未覆寫。B30 已新增離線翻譯校對（原稿、語氣版本、角色顯示名、翻譯表 JSON、未完成提示與獨立譯文排演）；分支、旗標、素材和演出原樣保留。正式語言與翻譯內容仍待總監核准。B31 隔離排演長台詞與多選項可捲動、留痕圖形避開閱讀文字，PNG alpha 快取及大劇本效能回測；Windows／Linux 私有 QA 工作流會驗正式原型和 04-B 編輯器排演，通過後提供私人測試包。B32 從 `editor/workspace.html` 或 Studio 開啟統一工作區，直接串聯七項既有編輯工具、另存工作區 JSON、核對及輸出可建置劇情；各工具仍可獨立使用。B33 劇本工作台支援直接貼上或載入 TXT/MD 手稿、純文字段落或結構手稿匯出入，原稿預覽核對後才採用。B34 在既有劇情分支指定 DOS 命令、檔案檢索或時段／地點呈現，沿用條件及語氣，遊戲路線不因呈現改變。B35 檔案檢索可選擇兩張證物／圖紙並排及同尺寸疊圖，唯讀檢視，正式排演僅帶核准素材，缺件明示。B36 可在時間軸指定原彩窗出現／隱藏、位置、比例及透明度，使用正式原卡和原留痕幾何，顏色取決於當下角色留痕。B37 Studio 一鍵預檢、建置與 Lint，記錄使用素材、來源 SHA-256、有限路線及私人包完整性；[48 項驗收矩陣](docs/b-acceptance-matrix.md) 明確區分已驗技術與正式依賴。B38 轉場可選作者核准的全畫面不透明 PNG 遮罩、正反方向與柔邊；缺件用普通淡接、減少動態直接切換。B39 配樂、環境、事件及細節四聲道有獨立玩家混音與總音量，時間軸試看片的增益不改劇本 cue，原生存讀保留玩家設定。B40 同一頁音畫 cue 可按布林／整數旗標、五人留痕條件選擇執行，未成立不重播且不改路線，統一工作區可帶入條件試看。B41 實際六人定稿來源的私下原生效能量測，記錄渲染回呼、間隔、記憶體與 renderer；不把候選圖包入成品。B42 共用工作區／角色工具可一鍵加入六人已定稿來源配置而不覆寫作者資料；[正式接入交件單](docs/asset-adoption-checklist.md) 整理實際腳底、未製素材及建議引擎路徑。B43 將 20 組離線 Chromium 編輯器回歸整合為一鍵及專用 QA 工作流，未安裝開發依賴也可正常使用離線編輯器。B44 可選效能優先模式，暫停動態與昂貴背景模糊，保留原 cue 狀態、色彩、構圖及劇情，真實素材壓力情境重新量測。
-
-## 如何試玩
-
-- 原始碼：使用 Ren’Py 8.6.2 Launcher，把完整倉庫放在專案目錄，啟動 **IWT**。候選背景供獨立「八鏡試看」，不隨 PC 包發行。
-- 若已取得另交的桌面試玩 ZIP，Windows 以 `IWT.exe`、Linux 以 `./IWT.sh` 啟動。已有桌面包不等同當前 Git 提交，建置方式見[製作說明](docs/development.md)。
-- **新遊戲**：從 04-B 到第一章扉頁，選進入試玩；手動、快速、自動存檔各六格。
-- **直接查圖**：獨立試演 → 檢索／圖紙對照。白天等維拉或先去機房，黃昏可輸入圖號、圖名或帶入索引。深夜選留下或收圖；疊圖後點出原圖獨有窗格。
-- **五人留痕**：獨立試演 → 留痕／借閱卡背面。先模仿米拉再模仿洛朗，諾拉的「留下」語氣轉為敬語，兩色同時留在框線；只讀回想不改語氣。兩路都可翻開翌晨筆記。
-- **其他獨立試演**：開場獨白、八種表情、學院與時段、04-B 排演台、六人主場與口氣，以及原始碼專用八鏡。獨立試演不寫主線進度。
-
-| 操作 | 用途 |
+| 操作／入口 | 用途 |
 | --- | --- |
-| 點擊／空白鍵 | 完成本句或前進 |
-| L、A、Tab、H | 閱讀紀錄、自動翻頁、快轉已讀、隱藏介面 |
-| PageUp、Esc | 回退、暫停 |
-| F5、F9 | 主線快速存讀 |
-| 系統設定 | 字速、純字色或點線面、減少動態、三路音量 |
+| 新遊戲 | 04-B → 第一章扉頁 → 獨立玩法試段 |
+| 獨立試演 | 開場、八鏡、角色立繪、六人主場、留痕、圖紙等 |
+| 點擊／空白、L、A、Tab、H | 前進、閱讀紀錄、自動、快轉、隱藏介面 |
+| PageUp、Esc、F5、F9 | 回退、暫停、快速存讀 |
 
-## 美術與試演
+試段 W-17 採舊測試圖的原圖獨有窗；V6 正式情節為現行建築多一扇窗，兩者不混用。
 
-- [美術圖錄](art/README.md)：[六人正式基礎立繪同框](art/design/approved/cast-lineup.png)、各角定稿原圖、姊妹既有八表情、道具與[14 張背景](docs/backgrounds.md)。正式原圖在 `art/design/approved/`，未接入遊戲。
-- [互動網頁目錄](web/index.html)：下載完整倉庫後在瀏覽器開啟。可看[美術圖錄](web/art.html)、[六人彩窗](web/cast.html)、[顯色](web/06.html)。GitHub HTML 檔案頁只顯示原始碼。
+## 製作文件
 
-## 製作入口
-
-| 目的 | 文件 |
+| 類別 | 入口 |
 | --- | --- |
-| 現在在做什麼 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) |
-| 玩法、世界、人物 | [玩法](docs/play.md) · [學院與六人](docs/world-and-cast.md) · [關係](docs/relationships.md) |
-| 創作原稿 | [主角](docs/protagonist.md) · [片名與創作](docs/creative.md) · [04-B 原稿](writing/opening-04-b.txt) · [分場閱讀版](writing/opening.md) |
-| 美術與聲音 | [美術規格](docs/art-direction.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [介面](docs/interface.md) · [音樂](docs/music-direction.md) · [聲音](docs/sound-direction.md) · [素材清單](docs/assets.csv) |
-| 工程及回測 | [模組](docs/engineering.md) · [驗收](docs/development.md) · [開發規則](AGENTS.md) |
+| 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [諾拉](docs/protagonist.md) · [人物關係](docs/relationships.md) |
+| A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
+| 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
+| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX](docs/b-vfx.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
+| 日常開發 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
+| 獨立互動試演 | [網頁入口](web/index.html) · [六人彩窗](web/cast.html) · [顯色](web/06.html) · [VFX 實驗室](editor/vfx.html) |
 
-提交前執行 `python3 tools/verify.py` 和 `python3 tools/verify.py --base HEAD`；更新對應文件與 HANDOFF。正式建包另依[引擎回測](docs/development.md#b16-與-b17-同版回測)。[字型保存與授權](vendor/noto/README.md)保留現行及還原來源。
+總監負責原作、編劇和最終審核。A 組製作內容、B 組維護引擎和工具。請勿把候選素材或技術試段當成正式敘事。
 
-[創作舊稿](writing/drafts/)仍保存，不自動取代正式原稿。0.1～0.4 舊遊戲與早期網頁已移出現行工作樹，需時可從[固定 Git 快照](https://github.com/lunagreen705/IWT/tree/1494fce7387a2dc367c2dd8861c357328771592a)復原。正式劇情由作者決定；V6 已確定初遇及終點，正篇逐場文字仍待交件。
+提交前執行 `python3 tools/verify.py` 與 `python3 tools/verify.py --base HEAD`，每次提交更新 HANDOFF。原始三份 ZIP 留在檔案庫，倉庫只管理選用素材與程式；歷史版本和未採用草稿見[保存規則](docs/repository-guide.md)。

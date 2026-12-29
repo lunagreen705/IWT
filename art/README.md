@@ -1,6 +1,6 @@
 # 美術圖錄
 
-[美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [A06 美術統一](a06/README.md) · [視聽清單](../docs/assets.csv) · [在本機試看](../web/art.html)
+[美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [A06 美術統一](a06/README.md) · [視聽清單](../docs/assets.csv) · [原始 ZIP 保存](../docs/repository-guide.md#原始附件) · [在本機試看](../web/art.html)
 
 ## A06　／　美術統一第一輪
 
@@ -12,7 +12,7 @@
 
 [![六人同框造型對照](design/approved/cast-lineup.png)](design/approved/cast-lineup.png)
 
-2026-12-29 總監拍板六張基礎立繪。每張 1024×1536 透明 PNG，原圖不改；對照圖採同圖幅、同足底線，不代表角色設定身高。正式母圖用於後續差分與頭像，尚未接入遊戲。
+2026-12-29 總監拍板六張基礎立繪。每張 1024×1536 透明 PNG，原圖不改；對照圖採同圖幅、同足底線，不代表角色設定身高。此處是正式造型來源與歷史審稿母圖，不等於運行時素材；B62 已以 A03/A04 同族版本接入五位互動人物與六人灰階頭像。詳見[實機接入](../docs/b-character-integration.md)，A01/A02 與 A06 仍只供審稿。
 
 | 角色 | 正式基礎立繪 |
 | --- | --- |
@@ -42,7 +42,7 @@
 
 [框線、游標與彩窗對照圖](dos-cast.svg) · [主場、留痕與情緒顯色](../docs/interface.md) · [人物造型](../docs/world-and-cast.md)
 
-[六人主場試演](../web/cast.html) 直接使用對照圖中的窗格。04、05 已有動態試演，06 的彩窗與覆寫仍是提案。
+[六人主場試演](../web/cast.html) 直接使用對照圖中的窗格。04、05 已有動態試演；B63 增加 01 無色觀測／互相影響及 06 雙色四種程式演出，正式場次觸發仍待總監決定。
 
 ## 確認的姊妹形象
 
@@ -72,7 +72,7 @@
 
 ## 0.7 史坦因姊妹
 
-[人物設定](../docs/stein.md) 收錄服裝、物件、動作與三組關係。[演出規格](../docs/interface.md) 列 01 留痕及主場切換，遊戲保留雙人八表情試看。
+[人物設定](../docs/stein.md) 收錄服裝、物件、動作與三組關係。[演出規格](../docs/interface.md) 列 01 留痕及主場切換，遊戲保留雙人八表情試看及舊圖缺件回退。
 
 ## 0.6 顯色與窗紋
 
