@@ -30,7 +30,7 @@
 
 四者只在作者顯式安排 cue 時顯示；不依人名、現有留痕、旗標或感情數值自動觸發。配合 V6 天國終幕的對等擁抱，可由總監選擇如何表演互相影響，而非預先決定正式章節。
 所有線條透明度 ≤ 0.12，限制於舞台邊緣、閱讀區上方；減少動態靜態。無圖片、音樂或生圖工具。
-新增跨端回歸共 1,824 組樣本（含 B60），本機真正離線瀏覽器的時間軸及 VFX 試看片通過，雙平台 SDK 待 CI。
+新增跨端回歸共 1,824 組樣本（含 B60），本機真正離線瀏覽器的時間軸及 VFX 試看片通過，雙平台 SDK 已通過。
 
 ## 五人精神層幾何
 
@@ -56,7 +56,7 @@
 - 新模式不修改舊資料 schema；舊編輯器版本可能拒絕新模式，應使用同版新編輯器與隔離執行器。
 
 ## 自動驗收
-B60 七模式：[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52477565497)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52477582291)／[雙平台 SDK](https://github.com/lunagreen705/IWT/actions/runs/52477586820) 全部通過。B63 追加模式遠端待驗。
+B60 七模式：[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52477565497)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52477582291)／[雙平台 SDK](https://github.com/lunagreen705/IWT/actions/runs/52477586820) 全部通過。B63 追加四模式：[真實 Chromium 29/29](https://github.com/lunagreen705/IWT/actions/runs/52480744754)、[Windows/Linux 原生十一效果](https://github.com/lunagreen705/IWT/actions/runs/52479456194) 通過（含取得留痕限制、持續回響、回退、存讀與 off）；非正式場次 cue。
 
 - `node tools/test_visual_editor.cjs`：七種效果、32 種留痕子集合、未取得角色零顯示、色彩與減動態。
 - `python tools/test_fx_geometry.py`：舊幾何逐樣本及新增三模式在兩端共 1,632 組整數幾何／透明度、取樣快取與靜態。

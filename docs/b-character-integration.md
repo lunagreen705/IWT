@@ -22,3 +22,9 @@
 - `python tools/test_a05_browser.py` 使用真實 A05 檔案與 Chromium，六人 94 格 × 四景別、灰階、快速切換、重設，不以假圖代替。
 - `tools/character_art_tests.rpy` 由原生測試工具注入暫存專案：六人及全部已接入狀態實際點選、缺件回退、靜態腳底像素、正常圖集及四種裁切；正式 QA 包不含測試腳本。
 - 正式遊戲內透過「獨立試演 → 角色立繪試看」核對，並使用既有白天索引試段檢查新維拉。在遊戲內有實際顯示不等於正式 V6 場次已寫完。
+
+## 16:23 驗收完成
+
+- [真實 Chromium 29/29](https://github.com/lunagreen705/IWT/actions/runs/52480744754)：94 格、376 種裁切渲染，116 個原素材引用，比對、灰階、夜色、快速切換、重設、無網路與無瀏覽器錯誤。
+- [Windows/Linux 雙平台原生及私人建包](https://github.com/lunagreen705/IWT/actions/runs/52479456194)：實際原生角色切換、腳底像素、缺件處理、所有 21 身體及 24 頭像狀態、原型及存讀回退保持正常。45 個來源 PNG 位元同一驗證通過；Windows/Linux 私人 QA 下載期限 2027-01-05（平台時間以 GitHub 為準）。
+- [Windows 私人 QA 包](https://github.com/lunagreen705/IWT/actions/runs/52479456194/artifacts/18127052911) · [Linux 私人 QA 包](https://github.com/lunagreen705/IWT/actions/runs/52479456194/artifacts/18127976405)。僅供內部技術試用，不是正式遊戲發行；本倉庫仍保留 V6 正文、美術原稿及各組參考。

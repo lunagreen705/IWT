@@ -40,7 +40,7 @@ V6 已確立 `CD /Narrow Islands/Forgotten Ruins/Paradise` 三部曲與唯一頭
 
 B48 新增工作區自動帶回、快照復原與容量失敗保護；B49 直接從 Word DOCX 匯入正文及 V6 明確標記、另存舞台備忘；B50 章節審閱與作者指紋核准、來源變更阻擋及隔離 Lint；仍建議匯出作者 JSON 長期保存。詳見[第二階段工程優化](docs/b-phase2.md)。
 
-**B61–B63 最新技術**：[差分與正式角色接入](docs/b-character-integration.md) · [角色專屬純程式 VFX](docs/b-vfx.md)。原型五人 A03/A04 同組、六人頭像、角色原生試看片；特寫另由總監決定。正式 V6 正文未接入。
+**B61–B63 最新技術**：[差分與正式角色接入](docs/b-character-integration.md) · [角色專屬純程式 VFX](docs/b-vfx.md)。原型五人 A03/A04 同組、六人頭像、角色原生試看片；特寫另由總監決定。正式 V6 正文未接入。[全量 Chromium 29/29](https://github.com/lunagreen705/IWT/actions/runs/52480744754) · [Windows/Linux 原生與私人 QA 包](https://github.com/lunagreen705/IWT/actions/runs/52479456194)。
 
 **B60 敘事 VFX**：[獨立試看片](editor/vfx.html) · [七種效果與技術規格](docs/b-vfx.md)；新增三個程式化方案，不消耗生圖預算、只在隔離排演中使用。
 
