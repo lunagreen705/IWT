@@ -52,7 +52,7 @@
   function startPreview(){const v=updateCheck();if(v.errors.length){alert('請先修正自動檢查中的錯誤。');return;}preview={scene:project.entry,line:0};showPreview();}
   function download(name,type,text){const url=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   $('title').oninput=()=>{project.title=$('title').value;edited();};$('entry').onchange=()=>{project.entry=$('entry').value;edited();};
-  $('scene-title').onchange=()=>{current().title=$('scene-title').value;edited();render();};
+  $('scene-title').oninput=()=>{current().title=$('scene-title').value;edited();list();};
   $('id').onchange=()=>{const value=$('id').value;const s=current();if(value===s.id)return;if(!/^[a-z][a-z0-9_]{0,39}$/.test(value)||project.scenes.some(x=>x.id===value)){alert('ID 必須是唯一的小寫英數底線字串，並以字母起頭。');$('id').value=s.id;return;}const old=s.id;s.id=value;selected=value;if(project.entry===old)project.entry=value;for(const x of project.scenes){if(x.next===old)x.next=value;for(const c of x.choices)if(c.target===old)c.target=value;}edited();render();};
   $('next').onchange=()=>{current().next=$('next').value;edited();};
   $('add-scene').onclick=()=>{let i=project.scenes.length+1;while(project.scenes.some(s=>s.id===`scene_${i}`))i++;const id=`scene_${i}`;project.scenes.push({id,title:`場次 ${i}`,lines:[{speaker:'narrator',text:''}],choices:[],next:''});selected=id;edited();render();};

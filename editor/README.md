@@ -1,4 +1,4 @@
-# IWT Editor 0.26｜離線劇本與遊戲製作工作台
+# IWT Editor 0.27｜離線劇本與遊戲製作工作台
 
 這是 B 組的離線編輯器原型，**不是正式劇本的取代品，也不是完整 Ren’Py IDE**。
 
@@ -330,3 +330,11 @@ B41 完整軟體 renderer QA 真六圖加正式教室與原卡在 CI 壓力情�
 `python tools/test_performance_browser.py`、`python tools/test_performance_engine.py <RenPy SDK 目錄>`、原 `python tools/profile_rehearsal.py <SDK>` 現在報告三種模式。正式演出和使用者硬體實測仍待總監與正式素材。
 
 [八大類開發路線](../docs/b-engineering-roadmap.md) · [目前交接](../HANDOFF.md)
+
+## B48｜工作區自動帶回與本機復原
+
+統一工作區會在編輯工具變動後自動收回資料，另有短間隔補收；切換工具、匯出工作區、匯出建置副本前先收回目前工具的已確認欄位。劇本場次標題及台詞輸入即更新；其他尚未確認的暫時欄位（例如未完成的數字或 ID）須先離開欄位，尚未採用的手稿預覽並非工作區資料。手動帶回仍可使用，工具無回應或格式不合法時不切換，也不覆寫既有有效草稿。
+
+本機復原有獨立歷史選單及「建立快照」按鈕。以本機 file:// 開啟時使用同一檔案路徑的瀏覽器 localStorage 原子日誌（最多 12 份，容量不足縮減舊快照）；HTTP 本機服務則用 IndexedDB。頁面重新開啟後選擇快照並確認復原，不自動覆蓋空白或已載入工作區。遇容量不足、停用儲存或資料損壞會明示，舊日誌保留；仍可手動匯出 JSON。復原不是 Git 備份，不跨瀏覽器、清除網站資料或不同檔案位置；瀏覽器儲存亦非加密保險箱。定期匯出才是長期可靠備份。
+
+新增測試 `node tools/test_workspace_recovery.cjs`（份數、去重、原子容量失敗及損壞保護）與 `python tools/test_workspace_recovery_browser.py`（七工具中未手按帶回的切換、重載復原、舊版選擇、立即匯出及無儲存退回）。不改正式劇本、藝術資產、Ren’Py 執行碼或現行 0.11-study 原型。
