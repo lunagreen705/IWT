@@ -11,7 +11,7 @@
  function cueRuleCurrent(p,id,direction=p.direction){const r=cueRule(p,id);if(!r)return true;const a=cueAnchor(p,id,direction);return !!a&&stable(a)===stable(r.anchor);}
  function cuePermitted(p,id,state,direction=p.direction){const r=cueRule(p,id);return !r||cueRuleCurrent(p,id,direction)&&permitted(state,r.when);}
 
- const same=(a,b,keys)=>!!a&&!!b&&keys.every(k=>a[k]===b[k]);
+ const same=(a,b,keys)=>!!a&&!!b&&keys.every(k=>a[k]===b[k])&&(!a.pageId||a.pageId===b.pageId);
  const INTERACTION_KINDS=['terminal','investigation','schedule'];
  const interaction=(p,id)=>(p.interactions||[]).find(r=>r.scene===id);
  const commandKey=value=>typeof value==='string'&&/^[A-Za-z0-9._-]{1,32}$/.test(value.trim())?value.trim().toLowerCase():'';
@@ -133,5 +133,5 @@
    else if(s.next)out.push(`    jump iwt_logic_scene_${s.next}`);else{if(directed)out.push('    $ iwt_directed_shutdown()');out.push('    return');}out.push('');}
   return out.join('\n');
  }
- return {KIND,SCHEMA,ACTORS,OPS,INTERACTION_KINDS,CONTINUITY_KINDS,CONTINUITY_PHASES,interaction,newInteraction,matchCommand,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,lineAnchor,choiceAnchor,lineRule,choiceRule,cueRule,cueAnchor,cueRuleCurrent,cuePermitted,script,scene};
+ return {KIND,SCHEMA,ACTORS,OPS,INTERACTION_KINDS,CONTINUITY_KINDS,CONTINUITY_PHASES,interaction,newInteraction,matchCommand,fresh,parse,validate,initial,apply,permitted,tone,available,afterLines,scan,compile,assignPageIds:p=>S.assignPageIds(script(p)),lineAnchor,choiceAnchor,lineRule,choiceRule,cueRule,cueAnchor,cueRuleCurrent,cuePermitted,script,scene};
 });

@@ -118,7 +118,7 @@ def main():
         m=alpha_bounds(source/'game/art/test_sprite.png');assert m==dict(w=10,h=12,left=3,top=2,right=7,bottom=10,anchorX=5,anchorY=10); assert alpha_bounds(source/'game/art/test_sprite.png',crop={'x':2,'y':1,'w':6,'h':10})==dict(w=6,h=10,left=1,top=1,right=5,bottom=9,anchorX=3,anchorY=9)
         out=root/'rehearsal';report=build(source,story,out);assert len(report['asset_copies'])==5 and all(not r['preview_only'] for r in report['asset_copies']);assert any('spr_candidate' in w for w in report['warnings']);assert not (out/'game/editor_media/spr_candidate.png').exists();assert (source/'art/candidate.png').exists()
         pre=root/'preview';report=build(source,story,pre,True);assert len(report['asset_copies'])==6 and any(r['preview_only'] for r in report['asset_copies']);assert (pre/'game/editor_media/spr_candidate.png').exists()
-        assert 'IWT-Directed-v3-approved-' in (out/'game/start.rpy').read_text(encoding='utf8') and 'IWT-Directed-v3-preview-' in (pre/'game/start.rpy').read_text(encoding='utf8')
+        assert 'IWT-Directed-v4-approved-' in (out/'game/start.rpy').read_text(encoding='utf8') and 'IWT-Directed-v4-preview-' in (pre/'game/start.rpy').read_text(encoding='utf8')
         assert (out/'game/rehearsal_ui.rpy').is_file() and (pre/'game/rehearsal_ui.rpy').is_file()
         try:build(source,story,out);raise AssertionError('Do not overwrite existing project')
         except FileExistsError:pass

@@ -27,12 +27,12 @@
   }
   function reorder(list,i,d){if(i+d<0||i+d>=list.length)return;[list[i],list[i+d]]=[list[i+d],list[i]];edited();render();}
   function render(){list();const s=current();if(!s)return;
-    $('id').value=s.id;$('scene-title').value=s.title;$('delete-scene').disabled=project.scenes.length===1;
+    $('id').value=s.id;$('scene-title').value=s.title;$('scene-key').textContent=s.sceneKey||'';$('delete-scene').disabled=project.scenes.length===1;
     $('lines').replaceChildren();
     s.lines.forEach((l,i)=>{const row=el('div');row.className='item';const speaker=el('select');speaker.setAttribute('aria-label',`第 ${i+1} 句角色`);
       for(const [id,name] of Object.entries(C.CAST)){const o=el('option',name);o.value=id;speaker.append(o);}speaker.value=l.speaker;speaker.onchange=()=>{l.speaker=speaker.value;edited();};
       const text=el('textarea');text.setAttribute('aria-label',`第 ${i+1} 句內容`);text.value=l.text;text.oninput=()=>{l.text=text.value;edited();};
-      const controls=el('div');controls.className='controls';controls.append(btn('↑',()=>reorder(s.lines,i,-1)),btn('↓',()=>reorder(s.lines,i,1)),btn('移除',()=>{s.lines.splice(i,1);edited();render();}));row.append(speaker,text,controls);$('lines').append(row);
+      const controls=el('div');controls.className='controls';controls.append(btn('↑',()=>reorder(s.lines,i,-1)),btn('↓',()=>reorder(s.lines,i,1)),btn('移除',()=>{s.lines.splice(i,1);edited();render();}));if(l.pageId)controls.append(el('small',l.pageId));row.append(speaker,text,controls);$('lines').append(row);
     });
     $('choices').replaceChildren();
     s.choices.forEach((c,i)=>{const row=el('div');row.className='item choice';const text=el('input');text.setAttribute('aria-label',`第 ${i+1} 個選項文字`);text.value=c.text;text.oninput=()=>{c.text=text.value;edited();};
@@ -55,9 +55,10 @@
   $('scene-title').oninput=()=>{current().title=$('scene-title').value;edited();list();};
   $('id').onchange=()=>{const value=$('id').value;const s=current();if(value===s.id)return;if(!/^[a-z][a-z0-9_]{0,39}$/.test(value)||project.scenes.some(x=>x.id===value)){alert('ID 必須是唯一的小寫英數底線字串，並以字母起頭。');$('id').value=s.id;return;}const old=s.id;s.id=value;selected=value;if(project.entry===old)project.entry=value;for(const x of project.scenes){if(x.next===old)x.next=value;for(const c of x.choices)if(c.target===old)c.target=value;}edited();render();};
   $('next').onchange=()=>{current().next=$('next').value;edited();};
-  $('add-scene').onclick=()=>{let i=project.scenes.length+1;while(project.scenes.some(s=>s.id===`scene_${i}`))i++;const id=`scene_${i}`;project.scenes.push({id,title:`場次 ${i}`,lines:[{speaker:'narrator',text:''}],choices:[],next:''});selected=id;edited();render();};
+  $('add-scene').onclick=()=>{let i=project.scenes.length+1;while(project.scenes.some(s=>s.id===`scene_${i}`))i++;const id=`scene_${i}`;project.scenes.push({id,title:`場次 ${i}`,lines:[{speaker:'narrator',text:''}],choices:[],next:''});selected=id;if(project.stablePages)C.assignPageIds(project);edited();render();};
   $('delete-scene').onclick=()=>{if(project.scenes.length===1||!confirm('刪除這個草稿場次？指向它的路徑會保留為待修正的錯誤。'))return;project.scenes=project.scenes.filter(s=>s.id!==selected);if(project.entry===selected)project.entry=project.scenes[0].id;selected=project.scenes[0].id;edited();render();};
-  $('add-line').onclick=()=>{current().lines.push({speaker:'narrator',text:''});edited();render();};
+  $('stable-pages').onclick=()=>{try{C.assignPageIds(project);edited();render();}catch(e){alert(e.message);}};
+  $('add-line').onclick=()=>{current().lines.push({speaker:'narrator',text:''});if(project.stablePages)C.assignPageIds(project);edited();render();};
   $('add-choice').onclick=()=>{const s=current();if(s.next&&!confirm('新增選項會清除原本的直接下一場，繼續嗎？'))return;s.next='';s.choices.push({text:'',target:''});edited();render();};
   $('restart').onclick=startPreview;
   $('new').onclick=()=>{if(dirty&&!confirm('目前草稿尚未匯出，確定開新草稿？'))return;project=C.fresh();selected=project.entry;preview=null;dirty=false;render();};

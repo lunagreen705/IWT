@@ -5,17 +5,17 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2026-12-29
-- 本版變更：B53 私人候選差分離線技術檢核，對照定稿母圖、PNG 完整性及透明／尺寸／腳底、局部輪廓與雜湊，報告僅文字，不能批准／上傳素材。B52 Editor 0.30 敘事檢核與唯一固定終點已提交；B51 四層對話仍分離；[神韻優先的角色差分提案](docs/character-performance-standard.md)仍待總監拍板。正式 0.11、劇本及素材不變。
-- 測試結果：B50 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52431041372) 通過，[Windows／Linux 雙平台原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過；[角色比例 CI](https://github.com/lunagreen705/IWT/actions/runs/52431813681) 與[瀏覽器驗收](https://github.com/lunagreen705/IWT/actions/runs/52431819128) 通過。B51 [交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52433256250) 與[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52433267057)通過，原生待驗。B52 [整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52433822478) 與 [Chromium](https://github.com/lunagreen705/IWT/actions/runs/52433836833) 通過。B53 合成 PNG 本機回歸通過，完整倉庫真母圖測試待 CI。
+- 本版變更：B54 Editor 0.31 穩定場次／頁面 ID、作者試讀跨版本可攜 JSON 進度、路線與狀態重放；原生存檔 ABI v4 僅相同生成程式與素材共用命名空間。B53 私人差分技術檢核及 B52 敘事檢核已交付；[神韻優先的角色差分提案](docs/character-performance-standard.md)仍待總監拍板。正式 0.11、正篇與素材皆不變。
+- 測試結果：B50 雙平台、B51 [原生四層對話](https://github.com/lunagreen705/IWT/actions/runs/52433271623)、B52 [交接](https://github.com/lunagreen705/IWT/actions/runs/52433822478)／[Chromium](https://github.com/lunagreen705/IWT/actions/runs/52433836833)、B53 [整庫真母圖](https://github.com/lunagreen705/IWT/actions/runs/52434195256) 通過。B54 Node、Chromium 與隔離組裝本機通過，原生跨相容版本存讀待 CI。
 - 未完成：V6 三部曲的中段事件、02～05 去向、W-17 具體遺物與 06 保護手法、逐場正文、正式素材及實機。04-B 四處校對之一文字與現稿不一致，已記待核對；不擅改原文。
-- 下一步：A 依[詳細角色美術規範](docs/character-art-standard.md)審稿，不上傳新差分；B 等待 B51／B53 驗收，接續穩定場次 ID、存檔遷移與效能。B50 雙平台驗收已通過。
+- 下一步：A 依[詳細角色美術規範](docs/character-art-standard.md)審稿，不上傳新差分；B 待 B54 原生驗收，接續跨內容的原生可攜進度與效能。B50 雙平台驗收已通過。
 
 ## 雙組並行任務
 
 | 團隊 | 狀態 | 當前任務 | 交付物 | 驗收條件 |
 | --- | --- | --- | --- | --- |
 | A 創意內容製作部 | 進行中 | 04-B 視聽製作。已查 20／38 的織物、54／55 的銀杏與 70 的門縫，對過音效頁次及圖紙座標。接續製作 `sfx_error09`、`sfx_glass` 與兩張圖紙。 | [聽樣與規格](docs/sound-direction.md)、[圖紙與審鏡](docs/art-direction.md)、[長廊試曲](docs/music-direction.md)、[素材清單](docs/assets.csv) | 兩聲各有單一起音與清楚尾音，記錄來源。原圖獨有一窗，六扇共用窗對齊。先驗無配樂版再比較試曲。 |
-| B 遊戲技術開發部 | 進行中 | B52 遠端通過；B51 原生執行中。B53 私人驗收工具本機通過，待整庫真母圖驗收。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 作者明確確認指紋、素材與差異，未核准不接入，隔離 Lint 非正式發行。 |
+| B 遊戲技術開發部 | 進行中 | B51、B52、B53 遠端驗收完成；B54 本機通過，遠端待驗。 | [第二階段工程](docs/b-phase2.md)、[編輯器手冊](editor/README.md) | 作者明確確認指紋、素材與差異，未核准不接入，隔離 Lint 非正式發行。 |
 
 A 組管理創作規範、審核與缺件，B 組維護 [技術規格](docs/engineering.md)、程式及接入路徑。A 可先用原圖與分鏡審查，B 用現有線稿與靜音獨立回測。同步前核對最新 main 與 PR，按 ID 合併清單，兩組進度都留在同次提交的本檔。[歷次交接](https://github.com/lunagreen705/IWT/commits/main/HANDOFF.md)
 

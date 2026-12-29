@@ -4,11 +4,11 @@
  const HEADER='@iwt-manuscript 1',ID=/^[a-z][a-z0-9_]{0,39}$/;
  function validated(p){const v=C.validate(p);if(v.errors.length)throw Error(v.errors.join('\n'));return p;}
  function exportText(p){
-  validated(p);const rows=[HEADER,'@title '+JSON.stringify(p.title),'@entry '+p.entry];
+  validated(p);const rows=[HEADER,'@title '+JSON.stringify(p.title),'@entry '+p.entry];if(p.stablePages)rows.push('@stable-pages');
   function block(kind,value,text){rows.push('@'+kind+' '+value);for(const line of text.replace(/\r\n|\r/g,'\n').split('\n'))rows.push(line.startsWith('@')?'@'+line:line);rows.push('@end');}
   for(const s of p.scenes){
-   rows.push('','@scene '+s.id+' '+JSON.stringify(s.title));
-   for(const l of s.lines)block('line',l.speaker,l.text);
+   rows.push('','@scene '+s.id+' '+JSON.stringify(s.title));if(s.sceneKey)rows.push('@scene-key '+s.sceneKey);
+   for(const l of s.lines)block('line',l.speaker+(l.pageId?' '+l.pageId:''),l.text);
    for(const c of s.choices)block('choice',c.target,c.text);
    if(s.next)rows.push('@next '+s.next);
    rows.push('@end-scene');
@@ -25,13 +25,13 @@
   if(lines[i++]!==HEADER)fail('不支援的手稿版本');
   if(!lines[i]?.startsWith('@title '))fail('缺少 @title');const title=quoted(lines[i++].slice(7));
   if(!lines[i]?.startsWith('@entry '))fail('缺少 @entry');const entry=lines[i++].slice(7).trim();if(!ID.test(entry))fail('入口場次 ID 無效');
-  const p={schema:1,title,entry,scenes:[]};skip();
+  const p={schema:1,title,entry,scenes:[]};if(lines[i]==='@stable-pages'){p.stablePages=true;i++;}skip();
   while(i<lines.length){
    const m=lines[i]?.match(/^@scene ([a-z][a-z0-9_]{0,39}) (.+)$/);if(!m)fail('缺少 @scene 場次 ID 與雙引號標題');
-   const s={id:m[1],title:quoted(m[2]),lines:[],choices:[],next:''};i++;
+   const s={id:m[1],title:quoted(m[2]),lines:[],choices:[],next:''};i++;const key=lines[i]?.match(/^@scene-key (s_[0-9a-f]{32})$/);if(key){s.sceneKey=key[1];i++;}
    while(i<lines.length&&lines[i]!=='@end-scene'){
     if(!lines[i].trim()){i++;continue;}
-    const line=lines[i].match(/^@line ([a-z][a-z0-9_]{0,39})$/);if(line){if(s.choices.length||s.next)fail('選項或接續後不可再寫台詞，請新增場次');if(!Object.prototype.hasOwnProperty.call(C.CAST,line[1]))fail('未知說話者 '+line[1]);s.lines.push({speaker:line[1],text:block()});continue;}
+    const line=lines[i].match(/^@line ([a-z][a-z0-9_]{0,39})(?: (p_[0-9a-f]{32}))?$/);if(line){if(s.choices.length||s.next)fail('選項或接續後不可再寫台詞，請新增場次');if(!Object.prototype.hasOwnProperty.call(C.CAST,line[1]))fail('未知說話者 '+line[1]);s.lines.push({speaker:line[1],text:block(),...(line[2]?{pageId:line[2]}:{})});continue;}
     const c=lines[i].match(/^@choice ([a-z][a-z0-9_]{0,39})$/);if(c){s.choices.push({target:c[1],text:block()});continue;}
     const n=lines[i].match(/^@next ([a-z][a-z0-9_]{0,39})$/);if(n){if(s.next)fail('同一場有兩個 @next');s.next=n[1];i++;continue;}
     fail('未知場次指令');

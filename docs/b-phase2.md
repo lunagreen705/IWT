@@ -7,9 +7,10 @@
 | B48 | 工作區自動帶回及復原 | 0.27 已實作：未手按帶回可切換及匯出、12 份容量受限歷史、重載選擇復原、失敗保留前次資料；Node 與本機 Chromium 通過；[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52429427751) 與 [22/22 瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52429438235) 通過。 |
 | B49 | Word 手稿匯入 | 0.28 已實作：離線 DOCX 正文、明確 V6 場次／角色／舞台備忘、人工採用、CRC／宏／DTD 拒絕；Node、真 Chromium DOCX 與原手稿回歸通過；[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52430443480) 與 [23/23 Chromium](https://github.com/lunagreen705/IWT/actions/runs/52430447687) 通過。 |
 | B50 | 正式接入管線 | 已實作章節審閱 GUI／CLI，候選／基準／完整差異／正式來源／資產指紋、明確作者核准和隔離 Lint，不改正式 game/；本機安全測試及 [Windows／Linux 原生驗收](https://github.com/lunagreen705/IWT/actions/runs/52431048889) 通過。 |
-| B51 | V6 四層 UI | 0.29：時間軸 0 ms 主場／單句顯色 cue，發言人／代碼／頭像獨立、主場同場延續、新場重置、長期留痕獨立；Node、真 Chromium 及隔離組裝通過；[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52433256250) 與 [24 項瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52433267057) 通過；雙平台原生存讀回退待遠端驗收。 |
+| B51 | V6 四層 UI | 0.29：時間軸 0 ms 主場／單句顯色 cue，發言人／代碼／頭像獨立、主場同場延續、新場重置、長期留痕獨立；Node、真 Chromium 及隔離組裝通過；[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52433256250) 與 [24 項瀏覽器回歸](https://github.com/lunagreen705/IWT/actions/runs/52433267057) 通過；[Windows／Linux 雙平台原生存讀回退](https://github.com/lunagreen705/IWT/actions/runs/52433271623) 通過。 |
 | B52 | 敘事連貫性 | 0.30：作者明確宣告知情／伏筆／旗標／結局、適用條件及必須成立條件，逐頁效果前後、進出場與全結局可達檢核；顯示最短可重現路線、未觸發、阻止／提醒；作者可指定唯一固定終點，自動檢查所有可達終點；失效錨點阻擋、譯本及場次改名一致。Node、真 Chromium、工作區及 B50 預檢回歸通過，[整庫 CI](https://github.com/lunagreen705/IWT/actions/runs/52433822478) 與 [Chromium](https://github.com/lunagreen705/IWT/actions/runs/52433836833) 通過；不自行推斷劇情。 |
-| B53 | 私人差分技術驗收 | 新增倉庫外 PNG 清單、現行核准母圖指紋、透明底／CRC／尺寸／腳底／局部輪廓／重複雜湊、姿勢與頭像區隔及獨立 JSON 報告。無圖檔寫入、無網路、無採用／上傳，神韻須人工核對。合成技術回歸本機通過，真母圖及整庫 CI 待驗。 |
-| 後續 | 存檔遷移、效能、共用核心、安裝與打包 | 依序實作驗收；需正式素材、作者決策或實機的部份明確保留。 |
+| B53 | 私人差分技術驗收 | 新增倉庫外 PNG 清單、現行核准母圖指紋、透明底／CRC／尺寸／腳底／局部輪廓／重複雜湊、姿勢與頭像區隔及獨立 JSON 報告。無圖檔寫入、無網路、無採用／上傳，神韻須人工核對。合成技術回歸本機及[整庫真母圖 CI](https://github.com/lunagreen705/IWT/actions/runs/52434195256) 通過。 |
+| B54 | 穩定場次／頁 ID、可攜進度與原生相容命名空間 | 0.31：不可重用的場次及頁面標識、手稿交換、跨改名／移頁的作者試讀 JSON checkpoint，重放精確選項與旗標留痕；若文本改寫須確認、缺失或狀態不同拒絕；原生存檔 ABI v4 只共用逐位元相同生成程式／素材，候選與正式用途隔離。Node、Chromium 與組裝回歸通過；遠端原生相容存讀待驗，跨內容變更的原生可攜匯入／匯出續做。 |
+| 後續 | 原生可攜進度、效能、共用核心、安裝與打包 | 依序實作驗收；需正式素材、作者決策或實機的部份明確保留。 |
 
 所有測試與備份在隔離工作區或私有 GitHub，不擅自加入新差分、公開發行或更改原作。每次提交同步更新 HANDOFF 並保留另一組成果。
