@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "reference": "9d979e74fce0a9fbfb955891588c88559a55a6b1",
-  "sourceBlob": "953d54bddce4b3cd2afdd8d0d0a258a561cabf77",
+  "reference": "00ed85fc78205a46ce2b2e90f92474f3f58cdf8f",
+  "sourceBlob": "741a17eb5dae6908eff7c721ec6eedb75477ffa8",
   "rules": [
     {
       "id": "nora_observe_door",
@@ -9,7 +9,7 @@
       "chapter": "ch01_accidental_catch",
       "anchor": {
         "kind": "inner",
-        "sha256": "4fa40d3bc51243d13a377381164bd0154689e112cbec1fe325ac3728a2cadd1b"
+        "sha256": "dbd46da0a0bbf5eca5b642e48022a14f43c26e1ead934f2e7cda39ed832f3824"
       },
       "scene": {
         "cueId": "cue_3a16ab2266e7eb964e8cfde987094f0a",
@@ -44,7 +44,7 @@
       "chapter": "ch05_attic_blueprint_overlay",
       "anchor": {
         "kind": "dialogue",
-        "sha256": "f56521ae78b530a3dce5c4be685dd263029e67a81724fbcaaddba2d50b2a1782"
+        "sha256": "06e436088a2baf2feb7d3f0adf770ef3ec710cc71f6216eb61a8001f76655a30"
       },
       "scene": {
         "cueId": "cue_02e14d4c667ad1309f29c63877955c84",
@@ -54,10 +54,10 @@
       "context": [
         {
           "kind": "narration",
-          "sha256": "1195c9380e24ea130b79edc5d69dfe59effcb55350d915cf08b5539a0384e806"
+          "sha256": "eb1a9f9cc5f5c8e9a50704ab6d1c5933f9db413a71625e037ee5949cf0f5972f"
         }
       ],
-      "note": "回想那晚意外初遇與測角尺；須已完成 Ch1 B37 邀請且 B23 已退 W17；不讀取原型 iwt_traces，不新增口氣留痕",
+      "note": "撤下圖紙後回想初遇，須已讀過邀茶原句。",
       "actor": "aurelia",
       "event": "first_tea_invite"
     },
@@ -67,15 +67,24 @@
       "chapter": "ch11_greenhouse_laurent_seven_seconds",
       "anchor": {
         "kind": "inner",
-        "sha256": "d7f8bbe6a90e43f81d8f0b5a276f1d414d92613c3cd7b493b83fd6a14a92ef0a"
+        "sha256": "ebdb8c0599d14755c4199dba8b5ae0151c885b87c2cbb0258e5868441b033086"
       },
       "scene": {
         "cueId": "cue_3f7cc205d344e1dec8826b9847774cc4",
         "symbol": "bg_courtyard_greenhouse_afternoon",
         "asset": null
       },
-      "context": [],
-      "note": "去年秋天的記憶空白，原 B22 clock_shift 已結束；只在暗底上部 DOS 抽象邊界，不假稱溫室背景",
+      "context": [
+        {
+          "kind": "dialogue",
+          "sha256": "3bd4fd157cbc8aec5140910160b70f27ee77c45a8cec64d16f8c4c20f37113fc"
+        },
+        {
+          "kind": "dialogue",
+          "sha256": "9f442e44d0c8a158ebd195b8808775c30142aa07b412d9a7f34649fea4330ef3"
+        }
+      ],
+      "note": "洛朗提到開放日，埃斯特想不起那一整個下午。",
       "strength": 0.15
     },
     {
@@ -84,7 +93,7 @@
       "chapter": "ch02_attic_tea_and_capsule",
       "anchor": {
         "kind": "dialogue",
-        "sha256": "1871b6b89d585cef3c035963c136f1880c4333f0572231b78015665715c8eec9"
+        "sha256": "9776b41b6a29c48e80fa439ec5d1346e1277f3ee62efa8dcd6c6a6d3f25ec008"
       },
       "scene": {
         "cueId": "cue_1a5c9a5f343cbb5377e07abce3eb5eb9",
@@ -94,10 +103,10 @@
       "context": [
         {
           "kind": "narration",
-          "sha256": "67db659460f8d37b3b259e61041992bad0d60192cf1f0e634d25302f10dbbc09"
+          "sha256": "9a1f91f6b8c4aa85e3299936ef514060b42a241700b6676c3701728b3f917006"
         }
       ],
-      "note": "前句明寫奧蕾莉亞眼底倦意消失、本人再發邀請；透明印記作用於她的識別框/頭像，原橙紫仍在，讀完後記錄",
+      "note": "奧蕾莉亞主動再約週三。",
       "actor": "aurelia",
       "event": "attic_tea_response",
       "pov": null
@@ -107,19 +116,28 @@
       "mode": "reverse",
       "chapter": "ch06_vera_shoes_and_ointment",
       "anchor": {
-        "kind": "inner",
-        "sha256": "14f84f8f824021c26e0196c4db1458c17df45349c8427d1a54bb0b3edf3b8aee"
+        "kind": "dialogue",
+        "sha256": "866270ffd02a7bf8cf4c49f42bd04cef3e59c8c71010c9ddbe9e857d452989a6"
       },
       "scene": {
         "cueId": "cue_6b2ae06766a0b9bf71d1abe880b192dd",
         "symbol": "bg_archive_back_corridor_overcast",
         "asset": null
       },
-      "context": [],
-      "note": "維拉本人視角明寫面對埃斯特不再有被嘲笑的窒息感；只顯已知 02 角色碼/灰階頭像透明印記；保留原綠框，不添背景",
+      "context": [
+        {
+          "kind": "dialogue",
+          "sha256": "351c6d42f33183a47b993a439459fdaf096039ef2971da514a13c64f5f82f250"
+        },
+        {
+          "kind": "narration",
+          "sha256": "29f7bff19d4bdcc5a4222bd174db280e5d3bb613ae4661fbe0a3d9fa7c4210c2"
+        }
+      ],
+      "note": "埃斯特出示勘誤表。維拉自己決定不重抄，仍是埃斯特視角。",
       "actor": "vera",
       "event": "safe_to_speak",
-      "pov": "02 維拉・史坦因"
+      "pov": "01 埃斯特・魏斯"
     },
     {
       "id": "laurent_exchange_choice",
@@ -127,7 +145,7 @@
       "chapter": "ch12_laurent_breathing_by_seconds",
       "anchor": {
         "kind": "narration",
-        "sha256": "d3da08bc5979a62eedfa3090a8fa5be882ed6fa404f7a83ebc7e15413da1017c"
+        "sha256": "e17875f9604fb47287409b0bbdc107f37801024312af6e668a26a6529b557bfd"
       },
       "scene": {
         "cueId": "cue_85e084237abe8a3a9a9b43841d7e5b5c",
@@ -136,15 +154,15 @@
       },
       "context": [
         {
-          "kind": "inner",
-          "sha256": "36b25552bec9bfee7e120c2ef6fe31db41d48265a7007066bdae14b4df56af7a"
+          "kind": "narration",
+          "sha256": "73d22493d2a52cc5af8404ce43d616c6220b155055b95f73e190eceb9affd23a"
         },
         {
           "kind": "narration",
-          "sha256": "50ae50784d3c99f285912e38187adb187c02b0d141535d3c78aeac8ddc572d57"
+          "sha256": "bb33659fb4e4ca603f47449bbd1a06959cae864455c19886f109718ff899cccd"
         }
       ],
-      "note": "洛朗本人視角『所以我遞交…交換申請』承接 B11 去年底窗戶顏色一句的回想；只顯已知 04 角色碼透明印記、不添背景/不提前預示",
+      "note": "洛朗拿自己的筆跡對照票根，核對記憶。",
       "actor": "laurent",
       "event": "exchange_choice",
       "pov": "04 洛朗"
@@ -155,9 +173,9 @@
       "chapter": "ch13_optics_clash_and_early_notice",
       "anchor": {
         "kind": "menu-response",
-        "sha256": "31718f0de06684984ccec0636cf873016b2ccef281fe9d5fdde572d46df3eba5",
+        "sha256": "e7da9fe24a3c5807fbdad471157e003774da1c050edec5e8cdbb33068acaad14",
         "flag": "flag_ch06_button_vow",
-        "menuSha256": "b9e14f4d25a0f8055937160db1cb300c62d5f7b78f557139a2fabeb698ec1e11"
+        "menuSha256": "4bdcd625c796d12ff5df54d86ed222cc6d0931c55662c0ae2f025d73bc1150ed"
       },
       "scene": {
         "cueId": "cue_a94170e3f83d26d2f9dc0c3112f479fb",
@@ -167,10 +185,10 @@
       "context": [
         {
           "kind": "dialogue",
-          "sha256": "0a10db986dce2b3edbf9916a2f71339967a452849dbb17b930ae073c4dea2f3a"
+          "sha256": "7b142d2796b288399b35b10e30928b5b38ba6ddfa4ecf7566e7150cd94dba104"
         }
       ],
-      "note": "A 支真摯承諾後奧蕾莉亞眉梢鬆開；只走實際選支回應；保留原橙紫框、單句收束",
+      "note": "只在袖扣承諾後顯示。",
       "actor": "aurelia",
       "event": "review_vow_button",
       "pov": null
@@ -183,7 +201,7 @@
         "kind": "menu-response",
         "sha256": "43f0bbd4cac320f763996c9571926fa91404b5386b335b169b664942493db3a7",
         "flag": "flag_ch06_w17_vow",
-        "menuSha256": "b9e14f4d25a0f8055937160db1cb300c62d5f7b78f557139a2fabeb698ec1e11"
+        "menuSha256": "4bdcd625c796d12ff5df54d86ed222cc6d0931c55662c0ae2f025d73bc1150ed"
       },
       "scene": {
         "cueId": "cue_a94170e3f83d26d2f9dc0c3112f479fb",
@@ -193,10 +211,10 @@
       "context": [
         {
           "kind": "dialogue",
-          "sha256": "0a10db986dce2b3edbf9916a2f71339967a452849dbb17b930ae073c4dea2f3a"
+          "sha256": "7b142d2796b288399b35b10e30928b5b38ba6ddfa4ecf7566e7150cd94dba104"
         }
       ],
-      "note": "B 支共同尋窗承諾後奧蕾莉亞說『好。都聽妳的』；只走實際選支回應；保留原橙紫框、單句收束",
+      "note": "只在共同尋窗承諾後顯示。",
       "actor": "aurelia",
       "event": "review_vow_w17",
       "pov": null

@@ -460,3 +460,117 @@ sfx_wax_scrape_and_twist,音效,已完成,引擎,game/audio/sfx/sfx_wax_scrape_a
 sfx_wooden_stairs_creak,音效,已完成,引擎,game/audio/sfx/sfx_wooden_stairs_creak.ogg,48kHz / Vorbis OGG 2.7000s 立體聲,ch01_accidental_catch #42,總監已逐項核准本機接入｜來源 art/intake/a09/intake_a09_92f573e9f87e46a61fc0.ogg｜SHA-256 92f573e9f87e46a61fc0162d819375f0d8c5c4129d0394a60aca6920629c935d｜計畫 ecc11a43f28461b65bdad3735899bc066ca4d75ccd7d2eb6b0a6a48060825f1c｜未代表正式發行
 source_bg_arch,背景,已完成,參考,game/art/backdrops/arch.png,1672x941,op04_window,P1｜0.7-bg01｜專案圖／待核｜BG 04 蒙塵拱窗。八鏡第 54、68 頁用同張。煙囪、銅管和窗心對位待試接。｜正式接入前來源保存；對應 bg_arch，原件不改
 bg_arch,背景,已完成,引擎,game/art/stage/bg_arch.png,1672x941,op04_window,總監已逐項核准本機接入｜來源 game/art/backdrops/arch.png｜SHA-256 7aa9132729a6883b96b747fa1fb90b3e25a8bbf27f37e015e72e392220901108｜計畫 b777c847b81ee097f464de7cdff9773062516ecff9bb9654fd379480ad468e3b｜未代表正式發行
+a11_png_bg_archive_back_corridor_overcast,背景,待審,待接入,art/a11/game/art/backgrounds/bg_archive_back_corridor_overcast.png,1672x941 PNG,A11｜bg_archive_back_corridor_overcast,A11 候選素材，未核准。
+a11_png_bg_basement_zone_c_dim,背景,待審,待接入,art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png,1672x941 PNG,A11｜bg_basement_zone_c_dim,A11 候選素材，未核准。
+a11_png_bg_core_corridor_window,背景,待審,待接入,art/a11/game/art/backgrounds/bg_core_corridor_window.png,1672x941 PNG,A11｜bg_core_corridor_window,A11 候選素材，未核准。
+a11_png_bg_core_drafting_hall_day,背景,待審,待接入,art/a11/game/art/backgrounds/bg_core_drafting_hall_day.png,1672x941 PNG,A11｜bg_core_drafting_hall_day,A11 候選素材，未核准。
+a11_png_bg_core_washroom_cold,背景,待審,待接入,art/a11/game/art/backgrounds/bg_core_washroom_cold.png,1672x941 PNG,A11｜bg_core_washroom_cold,A11 候選素材，未核准。
+a11_png_bg_courtyard_greenhouse_afternoon,背景,待審,待接入,art/a11/game/art/backgrounds/bg_courtyard_greenhouse_afternoon.png,1672x941 PNG,A11｜bg_courtyard_greenhouse_afternoon,A11 候選素材，未核准。
+a11_png_bg_dining_hall_evening,背景,待審,待接入,art/a11/game/art/backgrounds/bg_dining_hall_evening.png,1672x941 PNG,A11｜bg_dining_hall_evening,A11 候選素材，未核准。
+a11_png_bg_main_hall_corridor_noon,背景,待審,待接入,art/a11/game/art/backgrounds/bg_main_hall_corridor_noon.png,1672x941 PNG,A11｜bg_main_hall_corridor_noon,A11 候選素材，未核准。
+a11_png_bg_main_office_corridor_afternoon,背景,待審,待接入,art/a11/game/art/backgrounds/bg_main_office_corridor_afternoon.png,1672x941 PNG,A11｜bg_main_office_corridor_afternoon,A11 候選素材，未核准。
+a11_png_bg_main_stair_landing_light,背景,待審,待接入,art/a11/game/art/backgrounds/bg_main_stair_landing_light.png,1672x941 PNG,A11｜bg_main_stair_landing_light,A11 候選素材，未核准。
+a11_png_bg_old_attic_dark_alone,背景,待審,待接入,art/a11/game/art/backgrounds/bg_old_attic_dark_alone.png,1673x940 PNG,A11｜bg_old_attic_dark_alone,A11 候選素材，未核准。
+a11_png_bg_old_attic_dusk_sun,背景,待審,待接入,art/a11/game/art/backgrounds/bg_old_attic_dusk_sun.png,1672x941 PNG,A11｜bg_old_attic_dusk_sun,A11 候選素材，未核准。
+a11_png_bg_old_wing_corner_sunset,背景,待審,待接入,art/a11/game/art/backgrounds/bg_old_wing_corner_sunset.png,1672x941 PNG,A11｜bg_old_wing_corner_sunset,A11 候選素材，未核准。
+a11_png_bg_old_wing_corridor_dusk,背景,待審,待接入,art/a11/game/art/backgrounds/bg_old_wing_corridor_dusk.png,1672x941 PNG,A11｜bg_old_wing_corridor_dusk,A11 候選素材，未核准。
+a11_png_bg_optics_room_outside_morning,背景,待審,待接入,art/a11/game/art/backgrounds/bg_optics_room_outside_morning.png,1672x941 PNG,A11｜bg_optics_room_outside_morning,A11 候選素材，未核准。
+a11_png_cg_ch01_aurelia_catch,CG,待審,待接入,art/a11/game/art/cg/cg_ch01_aurelia_catch.png,1672x941 PNG,A11｜cg_ch01_aurelia_catch,A11 候選素材，未核准。
+a11_png_cg_ch09_corridor_standoff,CG,待審,待接入,art/a11/game/art/cg/cg_ch09_corridor_standoff.png,1672x941 PNG,A11｜cg_ch09_corridor_standoff,A11 候選素材，未核准。
+a11_png_cg_ch11_laurent_hat_brim,CG,待審,待接入,art/a11/game/art/cg/cg_ch11_laurent_hat_brim.png,1672x941 PNG,A11｜cg_ch11_laurent_hat_brim,A11 候選素材，未核准。
+a11_png_aurelia_evening,立繪,待審,待接入,art/a11/game/art/characters/aurelia_evening.png,1024x1536 PNG,A11｜aurelia_evening,A11 候選素材，未核准。
+a11_png_esther_normal,立繪,待審,待接入,art/a11/game/art/characters/esther_normal.png,1024x1536 PNG,A11｜esther_normal,A11 候選素材，未核准。
+a11_png_prop_copper_capsule,道具,待審,待接入,art/a11/game/art/props/prop_copper_capsule.png,1774x887 PNG,A11｜prop_copper_capsule,A11 候選素材，未核准。
+a11_png_prop_early_review_notice,道具,待審,待接入,art/a11/game/art/props/prop_early_review_notice.png,1480x800 PNG,A11｜prop_early_review_notice,A11 候選素材，未核准。
+a11_png_prop_silver_watch_000007,道具,待審,待接入,art/a11/game/art/props/prop_silver_watch_000007.png,1536x1024 PNG,A11｜prop_silver_watch_000007,A11 候選素材，未核准。
+a11_png_prop_w17_contents,道具,待審,待接入,art/a11/game/art/props/prop_w17_contents.png,1673x940 PNG,A11｜prop_w17_contents,A11 候選素材，未核准。
+a11_ogg_after_rain_dripping,音效,待審,待接入,art/a11/game/audio/after_rain_dripping.ogg,48 kHz Ogg Vorbis,A11｜after_rain_dripping,A11 候選素材，未核准。
+a11_ogg_attic_bolt_lock,音效,待審,待接入,art/a11/game/audio/attic_bolt_lock.ogg,48 kHz Ogg Vorbis,A11｜attic_bolt_lock,A11 候選素材，未核准。
+a11_ogg_blueprint_align_chime,音效,待審,待接入,art/a11/game/audio/blueprint_align_chime.ogg,48 kHz Ogg Vorbis,A11｜blueprint_align_chime,A11 候選素材，未核准。
+a11_ogg_boiler_pump_steady,音效,待審,待接入,art/a11/game/audio/boiler_pump_steady.ogg,48 kHz Ogg Vorbis,A11｜boiler_pump_steady,A11 候選素材，未核准。
+a11_ogg_brass_lens_click,音效,待審,待接入,art/a11/game/audio/brass_lens_click.ogg,48 kHz Ogg Vorbis,A11｜brass_lens_click,A11 候選素材，未核准。
+a11_ogg_chair_scrape_subtle,音效,待審,待接入,art/a11/game/audio/chair_scrape_subtle.ogg,48 kHz Ogg Vorbis,A11｜chair_scrape_subtle,A11 候選素材，未核准。
+a11_ogg_class_end_bell,音效,待審,待接入,art/a11/game/audio/class_end_bell.ogg,48 kHz Ogg Vorbis,A11｜class_end_bell,A11 候選素材，未核准。
+a11_ogg_classroom_chatter,音效,待審,待接入,art/a11/game/audio/classroom_chatter.ogg,48 kHz Ogg Vorbis,A11｜classroom_chatter,A11 候選素材，未核准。
+a11_ogg_cold_wind_attic_alone,音效,待審,待接入,art/a11/game/audio/cold_wind_attic_alone.ogg,48 kHz Ogg Vorbis,A11｜cold_wind_attic_alone,A11 候選素材，未核准。
+a11_ogg_core_hall_clock_tick,音效,待審,待接入,art/a11/game/audio/core_hall_clock_tick.ogg,48 kHz Ogg Vorbis,A11｜core_hall_clock_tick,A11 候選素材，未核准。
+a11_ogg_crisp_shoes_stop,音效,待審,待接入,art/a11/game/audio/crisp_shoes_stop.ogg,48 kHz Ogg Vorbis,A11｜crisp_shoes_stop,A11 候選素材，未核准。
+a11_ogg_dining_hall_murmur,音效,待審,待接入,art/a11/game/audio/dining_hall_murmur.ogg,48 kHz Ogg Vorbis,A11｜dining_hall_murmur,A11 候選素材，未核准。
+a11_ogg_dinner_bell_ring,音效,待審,待接入,art/a11/game/audio/dinner_bell_ring.ogg,48 kHz Ogg Vorbis,A11｜dinner_bell_ring,A11 候選素材，未核准。
+a11_ogg_distant_hall_footsteps,音效,待審,待接入,art/a11/game/audio/distant_hall_footsteps.ogg,48 kHz Ogg Vorbis,A11｜distant_hall_footsteps,A11 候選素材，未核准。
+a11_ogg_evening_bell_chime,音效,待審,待接入,art/a11/game/audio/evening_bell_chime.ogg,48 kHz Ogg Vorbis,A11｜evening_bell_chime,A11 候選素材，未核准。
+a11_ogg_fast_footsteps_vera,音效,待審,待接入,art/a11/game/audio/fast_footsteps_vera.ogg,48 kHz Ogg Vorbis,A11｜fast_footsteps_vera,A11 候選素材，未核准。
+a11_ogg_faucet_cold_water,音效,待審,待接入,art/a11/game/audio/faucet_cold_water.ogg,48 kHz Ogg Vorbis,A11｜faucet_cold_water,A11 候選素材，未核准。
+a11_ogg_footsteps_casual,音效,待審,待接入,art/a11/game/audio/footsteps_casual.ogg,48 kHz Ogg Vorbis,A11｜footsteps_casual,A11 候選素材，未核准。
+a11_ogg_glove_catch_soft,音效,待審,待接入,art/a11/game/audio/glove_catch_soft.ogg,48 kHz Ogg Vorbis,A11｜glove_catch_soft,A11 候選素材，未核准。
+a11_ogg_hallway_steps_approach,音效,待審,待接入,art/a11/game/audio/hallway_steps_approach.ogg,48 kHz Ogg Vorbis,A11｜hallway_steps_approach,A11 候選素材，未核准。
+a11_ogg_heavy_iron_door_creak,音效,待審,待接入,art/a11/game/audio/heavy_iron_door_creak.ogg,48 kHz Ogg Vorbis,A11｜heavy_iron_door_creak,A11 候選素材，未核准。
+a11_ogg_hurried_footsteps,音效,待審,待接入,art/a11/game/audio/hurried_footsteps.ogg,48 kHz Ogg Vorbis,A11｜hurried_footsteps,A11 候選素材，未核准。
+a11_ogg_iron_door_shut_and_steps,音效,待審,待接入,art/a11/game/audio/iron_door_shut_and_steps.ogg,48 kHz Ogg Vorbis,A11｜iron_door_shut_and_steps,A11 候選素材，未核准。
+a11_ogg_knife_scrape_plate,音效,待審,待接入,art/a11/game/audio/knife_scrape_plate.ogg,48 kHz Ogg Vorbis,A11｜knife_scrape_plate,A11 候選素材，未核准。
+a11_ogg_metal_ladder_climb,音效,待審,待接入,art/a11/game/audio/metal_ladder_climb.ogg,48 kHz Ogg Vorbis,A11｜metal_ladder_climb,A11 候選素材，未核准。
+a11_ogg_morning_wind_bell,音效,待審,待接入,art/a11/game/audio/morning_wind_bell.ogg,48 kHz Ogg Vorbis,A11｜morning_wind_bell,A11 候選素材，未核准。
+a11_ogg_muffled_glass_pen_scratch,音效,待審,待接入,art/a11/game/audio/muffled_glass_pen_scratch.ogg,48 kHz Ogg Vorbis,A11｜muffled_glass_pen_scratch,A11 候選素材，未核准。
+a11_ogg_night_wind_and_lamp,音效,待審,待接入,art/a11/game/audio/night_wind_and_lamp.ogg,48 kHz Ogg Vorbis,A11｜night_wind_and_lamp,A11 候選素材，未核准。
+a11_ogg_overcast_corridor_hum,音效,待審,待接入,art/a11/game/audio/overcast_corridor_hum.ogg,48 kHz Ogg Vorbis,A11｜overcast_corridor_hum,A11 候選素材，未核准。
+a11_ogg_paper_shuffle_desk,音效,待審,待接入,art/a11/game/audio/paper_shuffle_desk.ogg,48 kHz Ogg Vorbis,A11｜paper_shuffle_desk,A11 候選素材，未核准。
+a11_ogg_patrol_boots_approaching,音效,待審,待接入,art/a11/game/audio/patrol_boots_approaching.ogg,48 kHz Ogg Vorbis,A11｜patrol_boots_approaching,A11 候選素材，未核准。
+a11_ogg_patrol_boots_pause_leave,音效,待審,待接入,art/a11/game/audio/patrol_boots_pause_leave.ogg,48 kHz Ogg Vorbis,A11｜patrol_boots_pause_leave,A11 候選素材，未核准。
+a11_ogg_pneumatic_heavy_slam,音效,待審,待接入,art/a11/game/audio/pneumatic_heavy_slam.ogg,48 kHz Ogg Vorbis,A11｜pneumatic_heavy_slam,A11 候選素材，未核准。
+a11_ogg_pocket_watch_single_tick,音效,待審,待接入,art/a11/game/audio/pocket_watch_single_tick.ogg,48 kHz Ogg Vorbis,A11｜pocket_watch_single_tick,A11 候選素材，未核准。
+a11_ogg_pocket_watch_steady_loop,音效,待審,待接入,art/a11/game/audio/pocket_watch_steady_loop.ogg,48 kHz Ogg Vorbis,A11｜pocket_watch_steady_loop,A11 候選素材，未核准。
+a11_ogg_pocket_watch_tick_amplified,音效,待審,待接入,art/a11/game/audio/pocket_watch_tick_amplified.ogg,48 kHz Ogg Vorbis,A11｜pocket_watch_tick_amplified,A11 候選素材，未核准。
+a11_ogg_pressure_needle_drop,音效,待審,待接入,art/a11/game/audio/pressure_needle_drop.ogg,48 kHz Ogg Vorbis,A11｜pressure_needle_drop,A11 候選素材，未核准。
+a11_ogg_steam_burst_loud,音效,待審,待接入,art/a11/game/audio/steam_burst_loud.ogg,48 kHz Ogg Vorbis,A11｜steam_burst_loud,A11 候選素材，未核准。
+a11_ogg_steam_hiss_and_pump,音效,待審,待接入,art/a11/game/audio/steam_hiss_and_pump.ogg,48 kHz Ogg Vorbis,A11｜steam_hiss_and_pump,A11 候選素材，未核准。
+a11_ogg_sunset_corridor_creak,音效,待審,待接入,art/a11/game/audio/sunset_corridor_creak.ogg,48 kHz Ogg Vorbis,A11｜sunset_corridor_creak,A11 候選素材，未核准。
+a11_ogg_watch_lid_snap_close,音效,待審,待接入,art/a11/game/audio/watch_lid_snap_close.ogg,48 kHz Ogg Vorbis,A11｜watch_lid_snap_close,A11 候選素材，未核准。
+a11_ogg_watch_lid_snap_open,音效,待審,待接入,art/a11/game/audio/watch_lid_snap_open.ogg,48 kHz Ogg Vorbis,A11｜watch_lid_snap_open,A11 候選素材，未核准。
+a11_ogg_wind_chime_leaves_autumn,音效,待審,待接入,art/a11/game/audio/wind_chime_leaves_autumn.ogg,48 kHz Ogg Vorbis,A11｜wind_chime_leaves_autumn,A11 候選素材，未核准。
+a11_ogg_wind_chime_single,音效,待審,待接入,art/a11/game/audio/wind_chime_single.ogg,48 kHz Ogg Vorbis,A11｜wind_chime_single,A11 候選素材，未核准。
+a11_ogg_wood_door_open_close,音效,待審,待接入,art/a11/game/audio/wood_door_open_close.ogg,48 kHz Ogg Vorbis,A11｜wood_door_open_close,A11 候選素材，未核准。
+a11_wav_after_rain_dripping,母帶,待審,參考,art/a11/masters/audio/after_rain_dripping.wav,48 kHz 24-bit PCM,A11｜after_rain_dripping,A11 同名 OGG 母帶，製作參考。
+a11_wav_attic_bolt_lock,母帶,待審,參考,art/a11/masters/audio/attic_bolt_lock.wav,48 kHz 24-bit PCM,A11｜attic_bolt_lock,A11 同名 OGG 母帶，製作參考。
+a11_wav_blueprint_align_chime,母帶,待審,參考,art/a11/masters/audio/blueprint_align_chime.wav,48 kHz 24-bit PCM,A11｜blueprint_align_chime,A11 同名 OGG 母帶，製作參考。
+a11_wav_boiler_pump_steady,母帶,待審,參考,art/a11/masters/audio/boiler_pump_steady.wav,48 kHz 24-bit PCM,A11｜boiler_pump_steady,A11 同名 OGG 母帶，製作參考。
+a11_wav_brass_lens_click,母帶,待審,參考,art/a11/masters/audio/brass_lens_click.wav,48 kHz 24-bit PCM,A11｜brass_lens_click,A11 同名 OGG 母帶，製作參考。
+a11_wav_chair_scrape_subtle,母帶,待審,參考,art/a11/masters/audio/chair_scrape_subtle.wav,48 kHz 24-bit PCM,A11｜chair_scrape_subtle,A11 同名 OGG 母帶，製作參考。
+a11_wav_class_end_bell,母帶,待審,參考,art/a11/masters/audio/class_end_bell.wav,48 kHz 24-bit PCM,A11｜class_end_bell,A11 同名 OGG 母帶，製作參考。
+a11_wav_classroom_chatter,母帶,待審,參考,art/a11/masters/audio/classroom_chatter.wav,48 kHz 24-bit PCM,A11｜classroom_chatter,A11 同名 OGG 母帶，製作參考。
+a11_wav_cold_wind_attic_alone,母帶,待審,參考,art/a11/masters/audio/cold_wind_attic_alone.wav,48 kHz 24-bit PCM,A11｜cold_wind_attic_alone,A11 同名 OGG 母帶，製作參考。
+a11_wav_core_hall_clock_tick,母帶,待審,參考,art/a11/masters/audio/core_hall_clock_tick.wav,48 kHz 24-bit PCM,A11｜core_hall_clock_tick,A11 同名 OGG 母帶，製作參考。
+a11_wav_crisp_shoes_stop,母帶,待審,參考,art/a11/masters/audio/crisp_shoes_stop.wav,48 kHz 24-bit PCM,A11｜crisp_shoes_stop,A11 同名 OGG 母帶，製作參考。
+a11_wav_dining_hall_murmur,母帶,待審,參考,art/a11/masters/audio/dining_hall_murmur.wav,48 kHz 24-bit PCM,A11｜dining_hall_murmur,A11 同名 OGG 母帶，製作參考。
+a11_wav_dinner_bell_ring,母帶,待審,參考,art/a11/masters/audio/dinner_bell_ring.wav,48 kHz 24-bit PCM,A11｜dinner_bell_ring,A11 同名 OGG 母帶，製作參考。
+a11_wav_distant_hall_footsteps,母帶,待審,參考,art/a11/masters/audio/distant_hall_footsteps.wav,48 kHz 24-bit PCM,A11｜distant_hall_footsteps,A11 同名 OGG 母帶，製作參考。
+a11_wav_evening_bell_chime,母帶,待審,參考,art/a11/masters/audio/evening_bell_chime.wav,48 kHz 24-bit PCM,A11｜evening_bell_chime,A11 同名 OGG 母帶，製作參考。
+a11_wav_fast_footsteps_vera,母帶,待審,參考,art/a11/masters/audio/fast_footsteps_vera.wav,48 kHz 24-bit PCM,A11｜fast_footsteps_vera,A11 同名 OGG 母帶，製作參考。
+a11_wav_faucet_cold_water,母帶,待審,參考,art/a11/masters/audio/faucet_cold_water.wav,48 kHz 24-bit PCM,A11｜faucet_cold_water,A11 同名 OGG 母帶，製作參考。
+a11_wav_footsteps_casual,母帶,待審,參考,art/a11/masters/audio/footsteps_casual.wav,48 kHz 24-bit PCM,A11｜footsteps_casual,A11 同名 OGG 母帶，製作參考。
+a11_wav_glove_catch_soft,母帶,待審,參考,art/a11/masters/audio/glove_catch_soft.wav,48 kHz 24-bit PCM,A11｜glove_catch_soft,A11 同名 OGG 母帶，製作參考。
+a11_wav_hallway_steps_approach,母帶,待審,參考,art/a11/masters/audio/hallway_steps_approach.wav,48 kHz 24-bit PCM,A11｜hallway_steps_approach,A11 同名 OGG 母帶，製作參考。
+a11_wav_heavy_iron_door_creak,母帶,待審,參考,art/a11/masters/audio/heavy_iron_door_creak.wav,48 kHz 24-bit PCM,A11｜heavy_iron_door_creak,A11 同名 OGG 母帶，製作參考。
+a11_wav_hurried_footsteps,母帶,待審,參考,art/a11/masters/audio/hurried_footsteps.wav,48 kHz 24-bit PCM,A11｜hurried_footsteps,A11 同名 OGG 母帶，製作參考。
+a11_wav_iron_door_shut_and_steps,母帶,待審,參考,art/a11/masters/audio/iron_door_shut_and_steps.wav,48 kHz 24-bit PCM,A11｜iron_door_shut_and_steps,A11 同名 OGG 母帶，製作參考。
+a11_wav_knife_scrape_plate,母帶,待審,參考,art/a11/masters/audio/knife_scrape_plate.wav,48 kHz 24-bit PCM,A11｜knife_scrape_plate,A11 同名 OGG 母帶，製作參考。
+a11_wav_metal_ladder_climb,母帶,待審,參考,art/a11/masters/audio/metal_ladder_climb.wav,48 kHz 24-bit PCM,A11｜metal_ladder_climb,A11 同名 OGG 母帶，製作參考。
+a11_wav_morning_wind_bell,母帶,待審,參考,art/a11/masters/audio/morning_wind_bell.wav,48 kHz 24-bit PCM,A11｜morning_wind_bell,A11 同名 OGG 母帶，製作參考。
+a11_wav_muffled_glass_pen_scratch,母帶,待審,參考,art/a11/masters/audio/muffled_glass_pen_scratch.wav,48 kHz 24-bit PCM,A11｜muffled_glass_pen_scratch,A11 同名 OGG 母帶，製作參考。
+a11_wav_night_wind_and_lamp,母帶,待審,參考,art/a11/masters/audio/night_wind_and_lamp.wav,48 kHz 24-bit PCM,A11｜night_wind_and_lamp,A11 同名 OGG 母帶，製作參考。
+a11_wav_overcast_corridor_hum,母帶,待審,參考,art/a11/masters/audio/overcast_corridor_hum.wav,48 kHz 24-bit PCM,A11｜overcast_corridor_hum,A11 同名 OGG 母帶，製作參考。
+a11_wav_paper_shuffle_desk,母帶,待審,參考,art/a11/masters/audio/paper_shuffle_desk.wav,48 kHz 24-bit PCM,A11｜paper_shuffle_desk,A11 同名 OGG 母帶，製作參考。
+a11_wav_patrol_boots_approaching,母帶,待審,參考,art/a11/masters/audio/patrol_boots_approaching.wav,48 kHz 24-bit PCM,A11｜patrol_boots_approaching,A11 同名 OGG 母帶，製作參考。
+a11_wav_patrol_boots_pause_leave,母帶,待審,參考,art/a11/masters/audio/patrol_boots_pause_leave.wav,48 kHz 24-bit PCM,A11｜patrol_boots_pause_leave,A11 同名 OGG 母帶，製作參考。
+a11_wav_pneumatic_heavy_slam,母帶,待審,參考,art/a11/masters/audio/pneumatic_heavy_slam.wav,48 kHz 24-bit PCM,A11｜pneumatic_heavy_slam,A11 同名 OGG 母帶，製作參考。
+a11_wav_pocket_watch_single_tick,母帶,待審,參考,art/a11/masters/audio/pocket_watch_single_tick.wav,48 kHz 24-bit PCM,A11｜pocket_watch_single_tick,A11 同名 OGG 母帶，製作參考。
+a11_wav_pocket_watch_steady_loop,母帶,待審,參考,art/a11/masters/audio/pocket_watch_steady_loop.wav,48 kHz 24-bit PCM,A11｜pocket_watch_steady_loop,A11 同名 OGG 母帶，製作參考。
+a11_wav_pocket_watch_tick_amplified,母帶,待審,參考,art/a11/masters/audio/pocket_watch_tick_amplified.wav,48 kHz 24-bit PCM,A11｜pocket_watch_tick_amplified,A11 同名 OGG 母帶，製作參考。
+a11_wav_pressure_needle_drop,母帶,待審,參考,art/a11/masters/audio/pressure_needle_drop.wav,48 kHz 24-bit PCM,A11｜pressure_needle_drop,A11 同名 OGG 母帶，製作參考。
+a11_wav_steam_burst_loud,母帶,待審,參考,art/a11/masters/audio/steam_burst_loud.wav,48 kHz 24-bit PCM,A11｜steam_burst_loud,A11 同名 OGG 母帶，製作參考。
+a11_wav_steam_hiss_and_pump,母帶,待審,參考,art/a11/masters/audio/steam_hiss_and_pump.wav,48 kHz 24-bit PCM,A11｜steam_hiss_and_pump,A11 同名 OGG 母帶，製作參考。
+a11_wav_sunset_corridor_creak,母帶,待審,參考,art/a11/masters/audio/sunset_corridor_creak.wav,48 kHz 24-bit PCM,A11｜sunset_corridor_creak,A11 同名 OGG 母帶，製作參考。
+a11_wav_watch_lid_snap_close,母帶,待審,參考,art/a11/masters/audio/watch_lid_snap_close.wav,48 kHz 24-bit PCM,A11｜watch_lid_snap_close,A11 同名 OGG 母帶，製作參考。
+a11_wav_watch_lid_snap_open,母帶,待審,參考,art/a11/masters/audio/watch_lid_snap_open.wav,48 kHz 24-bit PCM,A11｜watch_lid_snap_open,A11 同名 OGG 母帶，製作參考。
+a11_wav_wind_chime_leaves_autumn,母帶,待審,參考,art/a11/masters/audio/wind_chime_leaves_autumn.wav,48 kHz 24-bit PCM,A11｜wind_chime_leaves_autumn,A11 同名 OGG 母帶，製作參考。
+a11_wav_wind_chime_single,母帶,待審,參考,art/a11/masters/audio/wind_chime_single.wav,48 kHz 24-bit PCM,A11｜wind_chime_single,A11 同名 OGG 母帶，製作參考。
+a11_wav_wood_door_open_close,母帶,待審,參考,art/a11/masters/audio/wood_door_open_close.wav,48 kHz 24-bit PCM,A11｜wood_door_open_close,A11 同名 OGG 母帶，製作參考。

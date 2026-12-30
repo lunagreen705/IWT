@@ -12,7 +12,7 @@ from part1_performance import Performance, BLUEPRINTS, PUSH_NOTE, PUSH_SCENE, RE
 ROOT=Path(__file__).resolve().parents[1]
 data=json.loads(SOURCE.read_text(encoding="utf8"))
 cues=cue_rows(data)
-assert len(cues)==215
+assert len(cues)==232
 script=render(data)
 assert "define iwt_part1_performance_revision" in script
 assert script.count("$ iwt_part1_performance_reset()")==15
@@ -24,9 +24,9 @@ for line in script.splitlines():
 assert len(ops)>=100
 assert [op[1] for op in ops if op[0]=="effect"]==["gold_align","gold_align","clock_shift"]
 assert [op[1] for op in ops if op[0]=="blueprints" and op[1] is not None]==["dual","highlight"]
-assert len([op for op in ops if op[0]=="frame"])==14  # first-chapter invitation amber is now a single-line DOS effect
+assert len([op for op in ops if op[0]=="frame"])==13  # no character frame in the new silent finale
 assert len([op for op in ops if op[0]=="silence"])==4
-assert [op[1] for op in ops if op[0]=="transition" and op[1] in ("hpunch","vpunch")]==["vpunch","hpunch","vpunch"]  # 0.10 P8 source has no punch
+assert [op[1] for op in ops if op[0]=="transition" and op[1] in ("hpunch","vpunch")]==["vpunch","hpunch","vpunch","vpunch"]  # 0.10 P8 source has no punch
 # Five color/text cues: the two old geometry lines, the initial amber
 # invitation, and two exact, previously marked Ch5/Ch13 author lines.
 # The cue must bracket one and only one actual say; neighboring text is
@@ -41,7 +41,7 @@ assert [kind for kind,line in fx]==["rise","seek","amber","amber","violet"]
 assert [line.strip().split(' ',1)[1] for _,line in fx[:2]] == ['"但我卻如此欣喜。"', '"好奇好奇好奇好奇，為什麼有些人能把自我的世界，從裡面變出多少我從沒見過的風景。"']
 assert "iwt_p1_aurelia" in fx[2][1] and "違禁紅茶" in fx[2][1]
 assert "iwt_p1_aurelia" in fx[3][1] and "甚至會偷偷希望這扇 W-17 不要太早被我們找到呢" in fx[3][1]
-assert "iwt_p1_aurelia" in fx[4][1] and "謝謝史坦因學妹費心關心" in fx[4][1]
+assert "iwt_p1_aurelia" in fx[4][1] and "勞史坦因學妹費心了" in fx[4][1]
 assert '$ iwt_part1_dos_capsule_pair()' not in script # unbound render must stay silent
 installed=(ROOT / 'game/part1_reading.rpy').read_text(encoding='utf-8')
 # Actual installed assets, never the unbound static script, permit

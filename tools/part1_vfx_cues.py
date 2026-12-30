@@ -36,7 +36,7 @@ def good_anchor(anchor):
             and isinstance(anchor.get("sha256"), str) and bool(HEX64.fullmatch(anchor["sha256"]))
             and ((anchor.get("kind") == "opening" and set(anchor) == {"kind", "page", "sha256"}
                   and type(anchor["page"]) is int and 1 <= anchor["page"] <= 72)
-                 or (anchor.get("kind") in {"narration", "inner", "dialogue", "direction", "system"}
+                 or (anchor.get("kind") in {"narration", "inner", "dialogue", "direction", "system", "shot"}
                      and set(anchor) == {"kind", "sha256"})))
 
 def good_scene(scene):
@@ -86,7 +86,10 @@ def validate_config(config):
                     raise ValueError("環境演出只能由可讀頁的精確原文觸發")
             elif group == "beats":
                 text_fx, effect, strength = row["textFx"], row["effect"], row["strength"]
-                if row["start"]["kind"] != "dialogue" or text_fx not in (None, "amber", "violet"):
+                shot = (row["start"]["kind"] == "shot" and row["chapter"] == "ch13_optics_clash_and_early_notice"
+                        and row["scene"]["symbol"] == "bg_old_attic_dark_alone"
+                        and effect == "aurelia_inward" and text_fx is None)
+                if (row["start"]["kind"] != "dialogue" and not shot) or text_fx not in (None, "amber", "violet"):
                     raise ValueError("VFX 單句顯色 cue 錯誤")
                 if effect is None:
                     if not text_fx or type(strength) not in (int,float) or strength != 0.0:

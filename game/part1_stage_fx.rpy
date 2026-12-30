@@ -176,7 +176,7 @@ init python:
     # must register an exact reviewed scene/asset here before activation.
     iwt_part1_reverse_events = {
         ("aurelia", "attic_tea_response"): ("第2章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
-        ("vera", "safe_to_speak"): ("第6章", "bg_archive_back_corridor_overcast", "02", None, None),
+        ("vera", "safe_to_speak"): ("第6章", "bg_archive_back_corridor_overcast", "01", None, None),
         ("laurent", "exchange_choice"): ("第12章", "bg_main_office_corridor_afternoon", "04", None, None),
         ("aurelia", "review_vow_button"): ("第13章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),
         ("aurelia", "review_vow_w17"): ("第13章", "bg_old_attic_night_lamp", "01", "bg_old_attic_night_lamp", "art/stage/bg_old_attic_night_lamp.png"),

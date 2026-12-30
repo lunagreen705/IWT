@@ -13,7 +13,7 @@ from part1_bindings import ROOT, reference, empty, validate, cue_rows, read_mapp
 
 data=json.loads(SOURCE.read_text(encoding="utf8"))
 ref=reference(data)
-assert len(ref["rows"])==215
+assert len(ref["rows"])==232
 assert TARGET.read_text(encoding="utf8")==render_ref(ref)
 assert len(ref["assets"])>=1
 assert all(a["id"] != "unregistered_test_asset" for a in ref["assets"])
@@ -116,6 +116,7 @@ with tempfile.TemporaryDirectory() as directory:
     temp=Path(directory)
     # Copy only the exact tool and data closure; never copy the full art
     # warehouse, editor fixture archive, or production audio for a unit test.
+    shutil.copytree(ROOT/"writing/manuscripts",temp/"writing/manuscripts")
     for name in ("tools/build_part1.py","tools/dos_010.py","writing/dos-010-opening.json","tools/part1_vfx_cues.py","writing/part1-vfx-cues.json","tools/part1_vfx_completion.py","writing/part1-vfx-completion.json","tools/part1_bindings.py","tools/build_part1_bindings.py","tools/part1_performance.py","tools/test_part1.py",
                  "game/catalog.rpy","game/menu.rpy","game/part1_ui.rpy","game/archive.rpy","docs/assets.csv","writing/part1-source.json"):
         dest=temp/name

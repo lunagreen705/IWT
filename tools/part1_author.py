@@ -97,8 +97,8 @@ def protected_spine(chapter, validate_text=False):
         kind, text = block["kind"], block["text"]
         if not isinstance(text, str):
             raise ValueError(where + "：段落不是文字")
-        if kind == "direction":
-            result.append(("direction", text))
+        if kind in ("direction", "recall", "shot"):
+            result.append((kind, text))
         elif kind == "menu":
             parts = menu_parts(text)
             branches = []

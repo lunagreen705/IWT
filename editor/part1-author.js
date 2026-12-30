@@ -8,8 +8,8 @@ let archivedDraft=false;
 let data=clone(embedded), restored=false;
 try{const s=localStorage.getItem(baseKey);if(s){const x=JSON.parse(s);if(validateDraft(x,false).length===0){data=x;restored=true}}else if(frozenOpening){const prior=localStorage.getItem(legacyKey);if(prior){const x=JSON.parse(prior);if(validateDraft(x,false).length===0){data=x;restored=true}else archivedDraft=true}}}catch{}
 let active=0, showCues=false, query="", currentPage=0, history=[], queue=[], autosave=null;
-const labels={narration:"旁白",inner:"內心",dialogue:"對話",direction:"演出備忘",menu:"選項分支",system:"終端／系統",reference:"製作附錄"};
-const app=document.getElementById("app");app.innerHTML=`<header><div class="brand"><div class="icon">I</div><div><small>I WONDER, TOO · AUTHOR DESK</small><strong>第一部　劇本工作台</strong></div></div><div class="actions"><span id="status"></span><button id="save" class="primary">儲存可編輯版本</button><button id="export">匯出文本</button><div class="more"><details><summary>更多 ▾</summary><div class="dropdown"><button id="json">匯出給製作組（JSON）</button><button id="import">開啟已儲存 JSON</button><button id="validate">檢查修訂稿</button><button id="original">下載原 Word 序章文字</button></div></details></div><input id="import-file" type="file" accept=".json,application/json" hidden></div></header><div class="layout"><aside id="chapters" aria-label="章節"></aside><main><div class="eyebrow" id="eyebrow"></div><h1 id="chapter-title"></h1><div class="view" id="pov"></div><div class="bar"><input id="search" type="search" placeholder="搜尋本章文字" aria-label="搜尋本章文字"><label><input id="show-cues" type="checkbox"> 顯示演出備忘</label><button class="btn" id="add">＋ 新增段落</button><span id="count" class="muted"></span></div><div id="validation" role="status" hidden></div><div id="blocks"></div><div class="footerline"><button class="btn" id="next-chapter">下一章 →</button><span class="muted" id="footer-note">文字修改會暫存在本機；使用上方儲存下載完整新副本。</span></div></main><section class="preview"><div class="p-head"><span>劇本試讀</span><button class="btn" id="start-preview">從本章開始</button></div><div class="p-body"><div class="frame"><div id="reading-pov" class="pov"></div><div class="talk"><div id="speaker" class="speaker"></div><div id="reading" class="reading"></div><div id="choices" class="choices"></div></div></div><div class="p-nav"><button id="prev-page">← 上一頁</button><span id="pos"></span><button id="next-page">下一頁 →</button></div><p class="note">試讀依照已編輯的文字呈現。選項會顯示該分支原文，音效、立繪、旗標不在此處執行；正式接入由 B 組處理。</p></div></section></div>`;
+const labels={narration:"旁白",inner:"內心",dialogue:"對話",direction:"演出備忘",menu:"選項分支",system:"終端／系統",reference:"製作附錄",recall:"先前選項回應",shot:"無旁白鏡頭"};
+const app=document.getElementById("app");app.innerHTML=`<header><div class="brand"><div class="icon">I</div><div><small>I WONDER, TOO · AUTHOR DESK</small><strong>第一部　劇本工作台</strong></div></div><div class="actions"><span id="status"></span><button id="save" class="primary">儲存可編輯版本</button><button id="export">匯出文本</button><div class="more"><details><summary>更多 ▾</summary><div class="dropdown"><button id="json">匯出給製作組（JSON）</button><button id="import">開啟已儲存 JSON</button><button id="validate">檢查修訂稿</button><button id="original">下載原 Word 序章文字</button></div></details></div><input id="import-file" type="file" accept=".json,application/json" hidden></div></header><div class="layout"><aside id="chapters" aria-label="章節"></aside><main><div class="eyebrow" id="eyebrow"></div><h1 id="chapter-title"></h1><div class="view" id="pov"></div><div class="bar"><input id="search" type="search" placeholder="搜尋本章文字" aria-label="搜尋本章文字"><label><input id="show-cues" type="checkbox"> 顯示演出備忘</label><button class="btn" id="add">＋ 新增段落</button><span id="count" class="muted"></span></div><div id="validation" role="status" hidden></div><div id="blocks"></div><div class="footerline"><button class="btn" id="next-chapter">下一章 →</button><span class="muted" id="footer-note">文字修改會暫存在本機；使用上方儲存下載完整新副本。</span></div></main><section class="preview"><div class="p-head"><span>劇本試讀</span><button class="btn" id="start-preview">從本章開始</button></div><div class="p-body"><div class="frame"><div id="reading-pov" class="pov"></div><div class="talk"><div id="speaker" class="speaker"></div><div id="reading" class="reading"></div><div id="choices" class="choices"></div></div></div><div class="p-nav"><button id="prev-page">← 上一頁</button><span id="pos"></span><button id="next-page">下一頁 →</button></div><p class="note">試讀依照已編輯的文字呈現。試讀會記住已點選的分支。跨章略讀時，未選過的分支可在「先前選項回應」對照，音畫以遊戲為準。</p></div></section></div>`;
 const $=id=>document.getElementById(id);
 const escJson=x=>JSON.stringify(x).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
 function toast(t){document.querySelector(".toast")?.remove();let e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),3500)}
@@ -17,7 +17,7 @@ function status(t){$("status").textContent=t}
 function persist(){clearTimeout(autosave);try{localStorage.setItem(baseKey,JSON.stringify(data));status("已暫存在本機")}catch{status("本機暫存不可用，請儲存副本")}}
 function dirty(){$("validation").hidden=true;status("正在編輯…");clearTimeout(autosave);autosave=setTimeout(persist,250)}
 function openingChapter(){return {...data.chapters[0],blocks:frozenOpening.pages.map((text,i)=>({kind:i===0||i===7?"system":"narration",text}))}}
-function chapter(){return lockedOpening()?openingChapter():active===14?{id:"appendix",title:"製作附錄",view:"原 Word 附錄｜特殊立繪、CG、道具與旗標",blocks:data.appendix}:data.chapters[active]}
+function chapter(){return lockedOpening()?openingChapter():active===14?{id:"appendix",title:"製作附錄",view:"原 Word 附錄｜五色留痕、時間軸與演出備忘",blocks:data.appendix}:data.chapters[active]}
 function nav(){const n=$("chapters");n.replaceChildren();const title=document.createElement("div");title.className="aside-title";title.textContent="CD /NARROW ISLANDS";n.append(title);
 data.chapters.concat([{id:"appendix",title:"製作附錄"}]).forEach((c,i)=>{if(i===7||i===14){let d=document.createElement("div");d.className="sep";d.textContent=i===7?"下冊":"製作參照";n.append(d)}let b=document.createElement("button");b.type="button";b.className="chap"+(active===i?" active":"");b.setAttribute("aria-current",active===i?"page":"false");let s=document.createElement("span");s.textContent=i===0?"PROLOGUE":i===14?"APPENDIX":"CH "+String(i).padStart(2,"0");b.append(s,document.createTextNode(c.title.replace(/^第\d+章\s*/,"")));b.onclick=()=>{persist();active=i;query="";$("search").value="";render();if(innerWidth<781)window.scrollTo({top:0});else window.scrollTo({top:0})};n.append(b)})}
 function autoSize(ta){ta.style.height="auto";if(ta.offsetWidth)ta.style.height=Math.max(35,ta.scrollHeight+2)+"px"}
@@ -47,7 +47,7 @@ function validateDraft(candidate,checkTextFields=true){
   for(const k of protectedKeys)if(!same(candidate[k],embedded[k]))errors.push("原始來源、附錄或版本規格被修改："+k);
   if(typeof candidate.revision!=="string"||!/^[A-Za-z0-9_-]{1,100}$/.test(candidate.revision))errors.push("版本識別無效");
   if(!Array.isArray(candidate.chapters)||candidate.chapters.length!==14)return errors.concat("必須保留序章及十三章");
-  const actors=["埃斯特","奧蕾莉亞","維拉","米拉","基甸","洛朗","？？？","教務主任","女學生甲","女學生乙","結構科教授","高年級首席助教","核心區女生甲","核心區女生乙"];
+  const actors=["埃斯特","奧蕾莉亞","維拉","米拉","基甸","洛朗","？？？","教務主任","評議會書記官","女學生甲","女學生乙","結構科教授","高年級首席助教","核心區女生甲","核心區女生乙"];
   function checkText(t,kind,where){
     if(typeof t!=="string"||!t.trim()||t.length>20000||/[\x00-\x08\x0b-\x1f\x7f]/.test(t)||/\n/.test(t))errors.push(where+"：正文請使用非空的單段文字、勿含控制字元；要換段請新增段落。");
     else if(isDirectionLine(t)||/^(?:\s*\$|\s*▸ 選項)/.test(t))errors.push(where+"：正文不能冒充演出指令或旗標");
@@ -62,7 +62,7 @@ function validateDraft(candidate,checkTextFields=true){
     for(const [i,b] of c.blocks.entries()){
       const where=c.id+" 第 "+(i+1)+" 段";
       if(!b||Object.keys(b).sort().join(",")!=="kind,text"||typeof b.text!=="string"){errors.push(where+"：格式無效");continue}
-      if(b.kind==="direction")result.push(["direction",b.text]);
+      if(["direction","recall","shot"].includes(b.kind))result.push([b.kind,b.text]);
       else if(b.kind==="menu"){
         try{
           const parts=strictMenu(b.text);
@@ -135,15 +135,50 @@ function addBlock(i){if(active===14||lockedOpening())return;chapter().blocks.spl
 function renderBlocks(){const root=$("blocks");root.replaceChildren();chapter().blocks.forEach((b,i)=>root.append(makeBlock(b,i)));filter()}
 function render(){$("validation").hidden=true;$("add").disabled=active===14||lockedOpening();$("show-cues").disabled=lockedOpening();$("footer-note").textContent=lockedOpening()?"現行正式序章：核准的 DOS 0.10 共 72 頁，唯讀；如需修訂請另提原稿。原 Word 序章和舊暫存保留，第一至十三章仍可編輯。":"文字修改會暫存在本機；使用上方儲存下載完整新副本。";nav();const c=chapter();$("eyebrow").textContent=active===0?(frozenOpening?"PROLOGUE · 04-B / DOS 0.10":"PROLOGUE · 04-B"):active===14?"APPENDIX":"NARROW ISLANDS · CH "+String(active).padStart(2,"0");$("chapter-title").textContent=c.title;$("pov").textContent=c.view+(lockedOpening()?" ｜ 正式 0.10 原文 72 頁・唯讀・舊稿與暫存保留":"");$("next-chapter").disabled=active>=14;$("next-chapter").textContent=active===13?"製作附錄 →":"下一章 →";renderBlocks();resetPreview()}
 function classify(t){if(/^內心｜/.test(t))return"inner";if(/^[^\n「]{1,16}\s+「/.test(t))return"dialogue";if(/^(scene|show|hide|play|stop|with|pause|jump|call|return|label)\b|^#|^\$/.test(t))return"direction";return"narration"}
-function parseMenu(text){let opts=[],cur=null;for(let row of text.split("\n")){let m=row.match(/^▸\s*選項\s*([A-Z])｜(.*)$/);if(m){cur={label:m[1],text:m[2].replace(/\s*\$\s*flag_\w+\s*=.*$/,"").trim(),pages:[]};opts.push(cur)}else if(cur&&row.trim()&&classify(row)!=="direction")cur.pages.push({kind:classify(row),text:row})}return opts}
-function buildQueue(){let out=[],pov=chapter().view;chapter().blocks.forEach((b,i)=>{if(b.kind==="direction"){const m=b.text.match(/【視角切換｜([^】]+)】/g);if(m)pov=m.at(-1).replace(/^【視角切換｜|】$/g,"");return}if(b.kind==="reference"||!b.text.trim())return;if(b.kind==="menu"){const options=parseMenu(b.text);if(options.length)out.push({type:"menu",options,block:i,pov});else out.push({type:"text",kind:"system",text:"（此選項格式待核對；原稿完整保留。）",block:i,pov});return}out.push({type:"text",kind:b.kind,text:b.text,block:i,pov})});return out}
+// Preview only. Keep flag history local to the rehearsal, never the manuscript.
+const previewFlags = new Set();
+function selectPreview(option) {
+  if (!option.flag) return;
+  for(const c of data.chapters) for(const b of c.blocks) if(b.kind==="menu") {
+    const pair=parseMenu(b.text);
+    if(pair.some(o=>o.flag===option.flag)) {
+      for(const o of pair)previewFlags.delete(o.flag);
+      previewFlags.add(option.flag);
+      return;
+    }
+  }
+}
+function recallPages(text,flags){
+  let show=false,matched=false,pages=[];
+  for(const line of text.split("\n")){
+    const m=line.match(/^(?:if|elif) (flag_[a-z0-9_]+(?: and flag_[a-z0-9_]+)*):$/);
+    if(m){show=!matched&&m[1].split(" and ").every(x=>flags.has(x));matched=matched||show}
+    else if(show&&line)pages.push({kind:classify(line),text:line});
+  }
+  return pages;
+}
+function parseMenu(text){let opts=[],cur=null;for(let row of text.split("\n")){let m=row.match(/^▸\s*選項\s*([A-Z])｜(.*)$/);if(m){cur={label:m[1],flag:row.match(/\$ (flag_[a-z0-9_]+) = True$/)?.[1],text:m[2].replace(/\s*\$\s*flag_\w+\s*=.*$/,"").trim(),pages:[]};opts.push(cur)}else if(cur&&row.trim()&&classify(row)!=="direction")cur.pages.push({kind:classify(row),text:row})}return opts}
+function buildQueue(){let out=[],pov=chapter().view;chapter().blocks.forEach((b,i)=>{if(b.kind==="direction"){const m=b.text.match(/【視角切換｜([^】]+)】/g);if(m)pov=m.at(-1).replace(/^【視角切換｜|】$/g,"");return}if(b.kind==="reference"||!b.text.trim())return;
+if(b.kind==="recall"){
+  const current=chapter().blocks.filter(b=>b.kind==="menu").flatMap(b=>parseMenu(b.text).map(o=>o.flag));
+  if(!current.some(flag=>flag&&b.text.includes(flag)))for(const p of recallPages(b.text,previewFlags))out.push({...p,type:"text",block:i,pov});
+  return;
+}
+if(b.kind==="shot")pov="無旁白鏡頭";if(b.kind==="menu"){const options=parseMenu(b.text);if(options.length)out.push({type:"menu",options,block:i,pov});else out.push({type:"text",kind:"system",text:"（此選項格式待核對；原稿完整保留。）",block:i,pov});return}out.push({type:"text",kind:b.kind,text:b.text,block:i,pov})});return out}
 function resetPreview(){queue=buildQueue();history=[];currentPage=0;renderPreview()}
 function renderPreview(){const q=queue[currentPage];$("reading-pov").textContent=q?.pov||chapter().view;$("speaker").textContent="";$("reading").textContent="";$("choices").replaceChildren();$("prev-page").disabled=!history.length;$("next-page").disabled=(!q||q.type==="menu"||currentPage>=queue.length-1);$("pos").textContent=queue.length?(currentPage+1)+" / "+queue.length:"—";
 if(!q){$("reading").textContent=active===14?"此處是製作參考，不列入遊戲試讀。":"本章沒有可閱讀的正文。";return}
-if(q.type==="menu"){$("speaker").textContent="選項";$("reading").textContent="你會怎麼回答？";q.options.forEach(o=>{let btn=document.createElement("button");btn.textContent=o.label+"　"+o.text;btn.onclick=()=>{history.push({queue:queue.slice(),at:currentPage});const p=o.pages.map(x=>({...x,type:"text",pov:q.pov,block:q.block}));queue.splice(currentPage,1,...p);renderPreview()};$("choices").append(btn)});return}
+if(q.type==="menu"){$("speaker").textContent="選項";$("reading").textContent="你會怎麼回答？";q.options.forEach(o=>{let btn=document.createElement("button");btn.textContent=o.label+"　"+o.text;btn.onclick=()=>{history.push({queue:queue.slice(),at:currentPage,flags:[...previewFlags]});selectPreview(o);
+const p=o.pages.map(x=>({...x,type:"text",pov:q.pov,block:q.block}));
+queue.splice(currentPage,1,...p);
+chapter().blocks.forEach((b,i)=>{
+  if(b.kind!=="recall"||i<=q.block||!parseMenu(chapter().blocks[q.block].text).some(y=>y.flag&&b.text.includes(y.flag)))return;
+  const at=queue.findIndex(x=>x.block>i);
+  queue.splice(at<0?queue.length:at,0,...recallPages(b.text,previewFlags).map(x=>({...x,type:"text",block:i,pov:q.pov})));
+});renderPreview()};$("choices").append(btn)});return}
 let t=q.text;if(q.kind==="dialogue"){const m=t.match(/^([^\n「]{1,16})\s*「/);if(m){$("speaker").textContent=m[1].trim();t=t.slice(m[0].length).replace(/」$/,"")}}else if(q.kind==="inner")t=t.replace(/^內心｜/,"");else if(q.kind==="system")$("speaker").textContent="04-B / SYSTEM";$("reading").textContent=t}
-function next(){if(currentPage<queue.length-1&&queue[currentPage]?.type!=="menu"){history.push({queue:queue.slice(),at:currentPage});currentPage++;renderPreview()}}
-function prev(){if(history.length){const h=history.pop();queue=h.queue;currentPage=h.at;renderPreview()}}
+function next(){if(currentPage<queue.length-1&&queue[currentPage]?.type!=="menu"){history.push({queue:queue.slice(),at:currentPage,flags:[...previewFlags]});currentPage++;renderPreview()}}
+function prev(){if(history.length){const h=history.pop();queue=h.queue;currentPage=h.at;previewFlags.clear();for(const f of h.flags)previewFlags.add(f);renderPreview()}}
 function download(name,content,type){const blob=new Blob([content],{type});const u=URL.createObjectURL(blob), a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 function safeStamp(){return new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")}
 function save(){const okay=showValidation();if(!okay&&validateDraft(data,false).length)return;persist();const x=clone(data);x.revision=globalThis.crypto?.randomUUID?.().replaceAll("-","")||String(Date.now());let doc=document.documentElement.cloneNode(true);doc.querySelector("#app").replaceChildren();doc.querySelector("#manuscript").textContent=escJson(x);doc.querySelectorAll(".toast").forEach(e=>e.remove());download("IWT-NarrowIslands-劇本-"+safeStamp()+".html","<!doctype html>\n"+doc.outerHTML,"text/html;charset=utf-8");toast(okay?"已下載完整可編輯副本，下次直接雙擊該檔。":"已下載未完成草稿；修正檢查問題後才能匯出製作稿。")}
@@ -157,7 +192,7 @@ $("import-file").onchange=async event=>{
     const x=JSON.parse(await file.text()), errors=validateDraft(x);
     if(errors.length)throw Error(errors.slice(0,3).join("；"));
     if(!window.confirm("載入此修訂稿將取代工作台中的暫存。已下載的舊版本不受影響。"))return;
-    data=clone(x);active=0;query="";$("search").value="";persist();render();toast("已成功載入原件相容的修訂稿");
+    previewFlags.clear();data=clone(x);active=0;query="";$("search").value="";persist();render();toast("已成功載入原件相容的修訂稿");
   }catch(e){toast("無法載入："+e.message)}
 };$("original").onclick=()=>download("IWT-原Word序章.txt",[data.originalPrologue.heading,data.originalPrologue.title,data.originalPrologue.view,...data.originalPrologue.blocks.map(b=>b.text)].join("\n\n"),"text/plain;charset=utf-8");$("search").oninput=()=>{query=$("search").value.trim();filter()};$("show-cues").onchange=()=>{showCues=$("show-cues").checked;filter()};$("add").onclick=()=>addBlock(chapter().blocks.length);$("next-chapter").onclick=()=>{if(active<14){persist();active++;query="";$("search").value="";render();window.scrollTo({top:0})}};$("start-preview").onclick=resetPreview;$("prev-page").onclick=prev;$("next-page").onclick=next;
 window.addEventListener("resize",()=>filter());window.addEventListener("pagehide",persist);document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();save()}});

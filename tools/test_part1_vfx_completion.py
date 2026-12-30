@@ -48,15 +48,15 @@ def checks(root, configroot):
     def within(i,n1,n2):
         return sections[data["chapters"][i]["id"]].split(source_quote(i,n1),1)[1].split(source_quote(i,n2),1)[0]
     assert "'beat_fx', 'nora_observe', 0.2" in within(1,2,3)
-    assert "'memory_fx', 'aurelia', 'first_tea_invite'" in within(1,37,39)
-    assert "'trace_fx', 'aurelia', 'first_tea_invite'" in within(5,23,24)
-    assert "'blueprints', None" in within(5,22,23)
-    # Existing original clock_shift only B22, then new abstract anomaly B26.
-    assert "clock_shift" in sections[data["chapters"][11]["id"]].split(source_quote(11,22),1)[0]
-    assert "'beat_fx', 'anomaly', 0.15" in within(11,25,26)
-    assert "clock_shift" not in within(11,25,26)
+    assert "'memory_fx', 'aurelia', 'first_tea_invite'" in within(1,38,40)
+    assert "'trace_fx', 'aurelia', 'first_tea_invite'" in within(5,27,28)
+    assert "'blueprints', None" in within(5,26,27)
+    # Existing original clock_shift only B25, then new abstract anomaly B31.
+    assert "clock_shift" in sections[data["chapters"][11]["id"]].split(source_quote(11,25),1)[0]
+    assert "'beat_fx', 'anomaly', 0.15" in within(11,30,31)
+    assert "clock_shift" not in within(11,30,31)
     for actor,event,i,n in (
-      ("aurelia","attic_tea_response",2,36),("vera","safe_to_speak",6,35),("laurent","exchange_choice",12,13)):
+      ("aurelia","attic_tea_response",2,42),("vera","safe_to_speak",6,20),("laurent","exchange_choice",12,14)):
         s=sections[data["chapters"][i]["id"]]
         q=source_quote(i,n);before,after=s.split(q,1)
         assert "$ iwt_part1_perform('reverse_fx', '"+actor+"', '"+event+"')" in before.split("\n    iwt_p1_",1)[-1]
@@ -64,8 +64,8 @@ def checks(root, configroot):
     # Each original branch's target response before/after mark remains in
     # that branch block, so both cannot become acquired on one traversal.
     s13=sections[data["chapters"][13]["id"]]
-    b42=data["chapters"][13]["blocks"][41]
-    for _,_,flag,res in menu_parts(b42["text"]):
+    vows=data["chapters"][13]["blocks"][61]
+    for _,_,flag,res in menu_parts(vows["text"]):
         event={"flag_ch06_button_vow":"review_vow_button","flag_ch06_w17_vow":"review_vow_w17"}[flag]
         r=quote(DIALOGUE.match(res[0])[2])
         chosen=s13.split("$ "+flag+" = True",1)[1].split("            $ iwt_part1_performance_beat_done()",1)[0]
@@ -85,15 +85,15 @@ def checks(root, configroot):
     def mutate(i,n,fn):
         d=deepcopy(data);fn(d["chapters"][i]["blocks"],n-1)
         return render_it(data=d)
-    assert "'memory_fx'" not in mutate(1,37,lambda b,n:b[n].update(text=b[n]["text"].replace("違禁","溫熱")))
-    assert "'trace_fx'" not in mutate(1,37,lambda b,n:b[n].update(text=b[n]["text"].replace("違禁","溫熱")))
-    assert "'trace_fx'" not in mutate(5,24,lambda b,n:b.insert(n,deepcopy(b[n])))
-    assert "'beat_fx', 'anomaly'" not in mutate(11,26,lambda b,n:b[n].update(text=b[n]["text"]+"（改寫）"))
-    assert "attic_tea_response" not in mutate(2,35,lambda b,n:b[n].update(text=b[n]["text"]+"（改寫）"))
-    assert "review_vow_button" not in mutate(13,41,lambda b,n:b[n].update(text=b[n]["text"].replace("怕什麼啊","別怕啊")))
-    assert "review_vow_w17" not in mutate(13,42,lambda b,n:b[n].update(text=b[n]["text"].replace("笑著轉了","輕輕轉了")))
+    assert "'memory_fx'" not in mutate(1,38,lambda b,n:b[n].update(text=b[n]["text"].replace("違禁","溫熱")))
+    assert "'trace_fx'" not in mutate(1,38,lambda b,n:b[n].update(text=b[n]["text"].replace("違禁","溫熱")))
+    assert "'trace_fx'" not in mutate(5,28,lambda b,n:b.insert(n,deepcopy(b[n])))
+    assert "'beat_fx', 'anomaly'" not in mutate(11,31,lambda b,n:b[n].update(text=b[n]["text"]+"（改寫）"))
+    assert "attic_tea_response" not in mutate(2,41,lambda b,n:b[n].update(text=b[n]["text"]+"（改寫）"))
+    assert "review_vow_button" not in mutate(13,61,lambda b,n:b[n].update(text=b[n]["text"].replace("怕什麼啊","別怕啊")))
+    assert "review_vow_w17" not in mutate(13,62,lambda b,n:b[n].update(text=b[n]["text"].replace("都聽妳的","聽妳的")))
     assert "'beat_fx', 'nora_observe'" in mutate(1,3,lambda b,n:b.insert(n,{"kind":"narration","text":"補一個無關段落。"}))
-    c=data["chapters"][6];b=c["blocks"][34]
+    c=data["chapters"][6];b=c["blocks"][19]
     assert not plan.before(key(c["id"],b["kind"],b["text"]),"cue_00000000000000000000000000000000")
     d=deepcopy(data);d["chapters"][6]["view"]="敘事視角｜03 米拉・史坦因"
     assert "safe_to_speak" not in render_it(data=d)

@@ -13,6 +13,10 @@ FRAMES = {
     ("05", "暗赭黃框"): "gideon",
     ("06", "暖橙框"): "aurelia_orange",
     ("06", "暖橙框線浮現"): "aurelia_orange",
+    ("06", "冷紫細框"): "aurelia_violet",
+    ("02", "鼠尾草綠框・微冷灰調"): "vera",
+    ("05", "暗赭黃細框"): "gideon",
+    ("04", "冷鋼藍細框"): "laurent",
     ("06", "冷紫邊框"): "aurelia_violet",
     ("06", "深紫冷框"): "aurelia_deep",
 }
@@ -100,7 +104,10 @@ class Performance:
         elif line in GOLD:
             ops.append(("effect","gold_align"))
             audit="已接入單句淡金對位幾何線；不新增判定或答案"
-        elif line==CLOCK:
+        elif line == "# UI 主場入侵：03 M.STEIN 磚紅雙層框線由右側強行壓過 06 A.WEBER 暖橙框線":
+            ops.append(("frame", "mila"))
+            audit="已接入米拉框線；滑入動態待審"
+        elif line==CLOCK or line=="# UI 背叛演出（解離錯位）：畫面邊緣幾何錯位 0.4 秒，對話框短暫閃回 04-B 黑白終端字體":
             ops.append(("effect","clock_shift"))
             audit="已接入單句邊緣幾何錯位；風聲拉遠及走時素材待審"
         elif line in SILENCE:

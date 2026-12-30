@@ -44,7 +44,8 @@ testcase iwt_part1_a:
     advance until screen "iwt_part1_choices" timeout 100.0
     click id "p1_choice_0"
     assert eval (flag_ch06_button_vow and not flag_ch06_w17_vow) timeout 5.0
-    advance until eval (iwt_part1_view == "06 奧蕾莉亞・韋伯") timeout 100.0
+    advance until eval (iwt_part1_view == "無旁白鏡頭") timeout 100.0
+    assert eval (iwt_part1_stains == ("orange", "green", "amber", "red", "blue"))
     assert screen "iwt_part1_say" timeout 5.0
     advance until screen "main_menu" timeout 100.0
 
@@ -93,7 +94,8 @@ testcase iwt_part1_b:
     advance until screen "iwt_part1_choices" timeout 100.0
     click id "p1_choice_1"
     assert eval (flag_ch06_w17_vow and not flag_ch06_button_vow) timeout 5.0
-    advance until eval (iwt_part1_view == "06 奧蕾莉亞・韋伯") timeout 100.0
+    advance until eval (iwt_part1_view == "無旁白鏡頭") timeout 100.0
+    assert eval (iwt_part1_stains == ("orange", "green", "amber", "red", "blue"))
     assert screen "iwt_part1_say" timeout 5.0
     advance until screen "main_menu" timeout 100.0
 

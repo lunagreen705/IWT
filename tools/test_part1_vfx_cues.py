@@ -61,18 +61,18 @@ def checks(root, config_root):
         return sec.split(text(n1),1)[1].split(text(n2),1)[0]
     ch2=sections[data["chapters"][2]["id"]]
     assert ch2.index("'stage_fx', 'rain', 0.22")<ch2.index(quote(data["chapters"][2]["blocks"][1]["text"]))
-    assert "'stage_fx', 'off', 0.0" in between(2,23,38)
+    assert "'stage_fx', 'off', 0.0" in between(2,41,44)
     ch5=sections[data["chapters"][5]["id"]]
     assert ch5.index("'stage_fx', 'paper_dust', 0.25")<ch5.index(quote(data["chapters"][5]["blocks"][1]["text"]))
     assert ch5.index("'stage_fx', 'off', 0.0")<ch5.index("'blueprints', 'dual'")
-    assert ch5.index("'blueprints', 'highlight'")<ch5.index(quote(data["chapters"][5]["blocks"][14]["text"]))
-    assert "'blueprints', None" in between(5,22,23)
-    assert "'blueprints', None" not in between(5,15,22)
-    assert "'beat_fx', 'aurelia_outward', 0.2" in between(5,27,29)
-    assert '$ iwt_part1_text_fx(None)' in between(5,29,30)
+    assert ch5.index("'blueprints', 'highlight'")<ch5.index(quote(data["chapters"][5]["blocks"][18]["text"]))
+    assert "'blueprints', None" in between(5,26,27)
+    assert "'blueprints', None" not in between(5,19,26)
+    assert "'beat_fx', 'aurelia_outward', 0.2" in between(5,31,33)
+    assert '$ iwt_part1_text_fx(None)' in between(5,33,34)
     ch13=sections[data["chapters"][13]["id"]]
-    assert "'beat_fx', 'nora_reciprocal', 0.15" in between(13,40,41)
-    assert "'beat_fx', 'aurelia_inward', 0.22" in between(13,52,53)
+    assert "'beat_fx', 'nora_reciprocal', 0.15" in between(13,60,61)
+    assert "'beat_fx', 'aurelia_inward', 0.22" in between(13,74,75)
     assert '$ iwt_part1_text_fx("violet")' in ch13
     assert "'stage_fx'" not in ch13
     assert "PROLOGUE END" not in p
@@ -90,15 +90,15 @@ def checks(root, config_root):
         blocks=x["chapters"][i]["blocks"]
         fn(blocks,n-1)
         return render(x,binding,opening=opening,vfx=config)
-    assert "'stage_fx', 'rain'" not in changed(2,38,lambda b,k:b[k].update(text=b[k]["text"]+"（修改）"))
+    assert "'stage_fx', 'rain'" not in changed(2,44,lambda b,k:b[k].update(text=b[k]["text"]+"（修改）"))
     assert "'stage_fx', 'rain'" not in changed(2,2,lambda b,k:b.insert(k,deepcopy(b[k])))
     shifted=changed(2,2,lambda b,k:b.insert(k,{"kind":"narration","text":"補上一句測試。"}))
     assert shifted.count("'stage_fx', 'rain'")==1
-    mutated=changed(5,29,lambda b,k:b[k].update(text=b[k]["text"].replace("找到呢","找到嗎")))
+    mutated=changed(5,33,lambda b,k:b[k].update(text=b[k]["text"].replace("找到呢","找到嗎")))
     assert "'beat_fx', 'aurelia_outward'" not in mutated and mutated.count('iwt_part1_text_fx("amber")')==1
-    missing_close=changed(5,23,lambda b,k:b[k].update(text=b[k]["text"]+"（修改）"))
+    missing_close=changed(5,27,lambda b,k:b[k].update(text=b[k]["text"]+"（修改）"))
     assert "'beat_fx', 'aurelia_outward'" not in missing_close and missing_close.count('iwt_part1_text_fx("amber")')==2
-    assert "'beat_fx', 'nora_reciprocal'" not in changed(13,41,lambda b,k:b[k].update(text=b[k]["text"].replace("怕什麼啊","學姊別怕")))
+    assert "'beat_fx', 'nora_reciprocal'" not in changed(13,61,lambda b,k:b[k].update(text=b[k]["text"].replace("怕什麼啊","學姊別怕")))
     # Dynamic scene context check even if an exact prose hash is found elsewhere.
     ev=key(data["chapters"][2]["id"],"narration",data["chapters"][2]["blocks"][1]["text"])
     assert not plan.start_ops(ev, "cue_00000000000000000000000000000000")

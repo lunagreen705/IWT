@@ -18,7 +18,7 @@ MENU_HEADER = re.compile(r"▸ 選項 ([AB])｜(.+?)\s+\$ (flag_[a-z0-9_]+) = Tr
 DIALOGUE = re.compile(r"^([^\s「]+)\s+(「.+)$")
 VIEW = re.compile(r"【視角切換｜(\d\d .+?)】")
 ACTORS = {"埃斯特": "esther", "奧蕾莉亞": "aurelia", "維拉": "vera", "米拉": "mira",
-          "基甸": "gideon", "洛朗": "laurent", "？？？": "unknown", "教務主任": "director", "女學生甲": "student_a", "女學生乙": "student_b", "結構科教授": "professor", "高年級首席助教": "assistant", "核心區女生甲": "core_student_a", "核心區女生乙": "core_student_b"}
+          "基甸": "gideon", "洛朗": "laurent", "？？？": "unknown", "評議會書記官": "clerk", "教務主任": "director", "女學生甲": "student_a", "女學生乙": "student_b", "結構科教授": "professor", "高年級首席助教": "assistant", "核心區女生甲": "core_student_a", "核心區女生乙": "core_student_b"}
 # Direction script is source data, never executed. Exact comments retain every cue.
 STAGED = {"vera": "vera", "mira": "mila", "laurent": "laurent", "gideon": "gideon", "aurelia": "aurelia"}
 SCENE_SYMBOL = re.compile(r"^scene ([a-z][a-z0-9_]*)(?: with [a-z]+)?$")
@@ -50,6 +50,30 @@ def menu_parts(text):
     return parts
 
 
+# Only menu flags that have already occurred are legal. Parse names and
+# literal responses, never interpret the imported manuscript as Python.
+def recall_parts(text, known):
+    result = []
+    for row in text.splitlines():
+        m = re.fullmatch(r"(if|elif) (flag_[a-z0-9_]+(?: and flag_[a-z0-9_]+)*):", row)
+        if m:
+            names = m[2].split(" and ")
+            if m[1] != ("elif" if result else "if") or not set(names) <= known:
+                raise ValueError("條件引用尚未出現的選項或缺少 if")
+            result.append((tuple(names), []))
+        elif (not result or not row.strip() or row != row.strip()
+              or DIRECTION_LINE.match(row) or row.startswith(("$", "if ", "elif ", "else:", "menu:", "▸"))):
+            raise ValueError("不合法的條件回應")
+        else:
+            result[-1][1].append(row)
+    if not result or any(not lines for _, lines in result):
+        raise ValueError("條件回應不可空白")
+    return result
+
+
+STAINS = {"ch05": "orange", "ch06": "green", "ch07": "amber", "ch09": "red", "ch11": "blue"}
+
+
 def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=completion_cues.AUTO):
     import dos_010 as dos
     opening = resolved_opening(opening)
@@ -76,10 +100,11 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
              "default iwt_part1_title = \"\"", "default iwt_part1_view = \"\"", "default iwt_part1_stage = ()",
              "default iwt_part1_bg = None", "default iwt_part1_prop = None",
              "default iwt_part1_scene_symbol = None", "default iwt_part1_scene_speakers = ()",
-             "default iwt_part1_special_actor = None",
+             "default iwt_part1_special_actor = None", "default iwt_part1_stains = ()",
              "define iwt_part1_performance_revision = " + quote(REVISION)]
     lines += [f"default {flag} = False" for flag in flags]
     lines += ["", 'define iwt_p1_narrator = Character(None, screen="iwt_part1_say")',
+              'define iwt_p1_shot = Character(None, screen="iwt_part1_say")',
               'define iwt_p1_system = Character("系統", screen="iwt_part1_say")']
     for actor, key in ACTORS.items():
         lines.append(f'define iwt_p1_{key} = Character({quote(actor)}, screen="iwt_part1_say")')
@@ -90,7 +115,7 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
               '    $ renpy.music.stop(channel="sound")',
               '    $ renpy.music.stop(channel="iwt_room")',
               '    $ renpy.music.stop(channel="iwt_detail")',
-              "    scene iwt dark",
+              "    scene iwt dark", "    $ iwt_part1_stains = ()",
               "    $ iwt_part1_performance_reset()"]
     if extra_config is not None:
         lines += ["    $ iwt_part1_visited_echo = ()", "    $ iwt_part1_reverse_marks = ()"]
@@ -109,6 +134,12 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
             cue = next(cue_iter)
             assert cue["text"] == line
             asset = bindings.get(cue["id"])
+            color = STAINS.get((chapter_id or "")[:4])
+            if color and line == "$ ui_stain_" + color + " = True":
+                lines.append(indent + "if " + quote(color) + " not in iwt_part1_stains:")
+                lines.append(indent + "    $ iwt_part1_stains += (" + quote(color) + ",)")
+            if line.startswith("# 【無旁白冷鏡頭演出") and chapter_id == "ch13_optics_clash_and_early_notice":
+                lines.append(indent + '$ iwt_part1_view = "無旁白鏡頭"')
             if opening is not None and opening_page == 8 and line == "with vpunch":
                 lines.append(indent + "# DOS 0.10｜舊序章僅蜂鳴；0.11 震動備忘保留，不執行")
                 continue
@@ -168,7 +199,7 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
                 lines.append(indent + "iwt_p1_system " + quote(notice[1]))
                 lines.append(indent + "$ iwt_part1_performance_beat_done()")
         for view in VIEW.findall(text):
-            lines.append(indent + "$ iwt_part1_view = " + quote(view))
+            lines.append(indent + "$ iwt_part1_view = " + quote(view.split("（", 1)[0]))
     def reuse_hall(indent):
         nonlocal current_scene_cue
         if opening is not None and dos.hall_reuse(bindings):
@@ -192,6 +223,12 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
                     and 'play sound "audio/door_swing_sudden.ogg"' in text.splitlines()
                     and 'play sound "audio/capsule_roll.ogg"' in text.splitlines()):
                 reuse_hall(indent)
+        elif kind == "shot":
+            # Private text reader displays camera descriptions without a speaker,
+            # portrait or inner voice. The final motion has its own exact cue.
+            ops, _ = stage_plan.beat(event, current_scene_cue)
+            emit_vfx(ops, indent)
+            lines.append(indent + "iwt_p1_shot " + quote(text))
         elif kind=="system":
             emit_extra(completion_plan.before(extra_event,current_scene_cue),indent)
             lines.append(indent + "iwt_p1_system " + quote(text))
@@ -238,6 +275,7 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
             # It is ordinary rollback/save store data, no plot flags.
             emit_extra(completion_plan.after(extra_event,current_scene_cue),indent)
             lines.append(indent + "$ iwt_part1_performance_beat_done()")
+    known_flags = set()
     for i,c in enumerate(chapters):
         current_scene_cue = None
         performance.chapter()
@@ -285,9 +323,15 @@ def render(data, bindings=None, *, opening=AUTO, vfx=vfx_cues.AUTO, completion=c
             if b["kind"] == "menu":
                 lines.append('    menu (screen="iwt_part1_choices"):')
                 for _letter, prompt, flag, responses in menu_parts(b["text"]):
+                    known_flags.add(flag)
                     lines += ["        "+quote(prompt)+":", "            $ "+flag+" = True"]
                     for response in responses:
                         say(response, "            ", "menu-response", chapter_id=c["id"], branch_flag=flag, menu_sha=completion_cues.sha(b["text"]))
+            elif b["kind"] == "recall":
+                for index, (names, responses) in enumerate(recall_parts(b["text"], known_flags)):
+                    lines.append("    " + ("elif " if index else "if ") + " and ".join(names) + ":")
+                    for response in responses:
+                        say(response, "        ", "menu-response", chapter_id=c["id"])
             else:
                 say(b["text"], "    ", b["kind"], chapter_id=c["id"])
         if i+1<len(chapters):
@@ -365,6 +409,10 @@ def cue_inventory(data, bindings=None, *, opening=AUTO):
             state = ("已接入單句琥珀色文字與暖橙框；選項復原黑白" if has_exact else "原邀請句已修訂；暖橙 VFX 暫停待重核")
         elif opening is not None and chapter == dos.CH1 and cue["id"] in (dos.DOOR_CUE, dos.ROLL_CUE) and dos.paired_door(bindings):
             state = "已接入核准素材｜" + asset + "；雙聲道開門後0.46秒膠囊連戲"
+        if chapter[:4] in STAINS and line == "$ ui_stain_" + STAINS[chapter[:4]] + " = True":
+            state = "已接入本輪五色留痕，與原型分開"
+        if line.startswith("# UI 幻影演出："):
+            state = "已接入 0.3 秒殘句，無第三選項"
         writer.writerow((chapter,block,branch,line,state))
     for c in data["chapters"]:
         performance.chapter()

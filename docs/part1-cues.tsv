@@ -40,79 +40,86 @@ ch01_accidental_catch	7		hide esther_key	原演出備忘；待核准實作
 ch01_accidental_catch	7		"play sound ""audio/door_swing_sudden.ogg"""	已接入核准素材｜sfx_door_swing_sudden；雙聲道開門後0.46秒膠囊連戲
 ch01_accidental_catch	7		"play sound ""audio/capsule_roll.ogg"""	已接入核准素材｜sfx_capsule_roll；雙聲道開門後0.46秒膠囊連戲
 ch01_accidental_catch	7		with vpunch	已接入原稿輕微震動；減少動態時不震動
-ch01_accidental_catch	11		scene cg_ch01_aurelia_catch with dissolve	已接入明示場景轉場；缺件仍暗底
-ch01_accidental_catch	11		# CG #01（電影劇照型）：暖黃檯燈斜切出門檻光影，06 奧蕾莉亞主動伸手接住跌進懷裡的埃斯特；她白天的盤髮被撞散半截，一縷長髮滑過立領白襯衫肩頭，雙手穩穩托住埃斯特後背。	原演出備忘；待核准實作
-ch01_accidental_catch	27		stop ambient fadeout 0.3	已接入聲道停止；音檔仍須各自核准綁定
-ch01_accidental_catch	27		# 抽空環境音 0.5 秒	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
-ch01_accidental_catch	27		"play sound ""audio/aurelia_soft_laugh.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch01_accidental_catch	36		# 主場框切換：06 A.WEBER 暖橙框線浮現	已接入單句琥珀色文字與暖橙框；選項復原黑白
-ch01_accidental_catch	36		"play ambient ""audio/rain_soft_loop.ogg"" fadein 1.5"	已接入核准素材｜amb_rain_soft_loop；原轉場／同步效果待審
-ch01_accidental_catch	42		"play sound ""audio/wooden_stairs_creak.ogg"""	已接入核准素材｜sfx_wooden_stairs_creak；原轉場／同步效果待審
-ch01_accidental_catch	42		scene black with fade	已接入明示場景轉場／原稿黑場
+ch01_accidental_catch	12		scene cg_ch01_aurelia_catch with dissolve	已接入明示場景轉場；缺件仍暗底
+ch01_accidental_catch	12		# CG #01（電影劇照型）：暖黃檯燈斜切出門檻光影，06 奧蕾莉亞主動伸手接住跌進懷裡的埃斯特；她白天的盤髮被撞散半截，一縷長髮滑過立領白襯衫肩頭，雙手穩穩托住埃斯特後背。	原演出備忘；待核准實作
+ch01_accidental_catch	28		stop ambient fadeout 0.3	已接入聲道停止；音檔仍須各自核准綁定
+ch01_accidental_catch	28		# 抽空環境音 0.5 秒	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
+ch01_accidental_catch	28		"play sound ""audio/aurelia_soft_laugh.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch01_accidental_catch	37		# 主場框切換：06 A.WEBER 暖橙框線浮現	已接入單句琥珀色文字與暖橙框；選項復原黑白
+ch01_accidental_catch	37		"play ambient ""audio/rain_soft_loop.ogg"" fadein 1.5"	已接入核准素材｜amb_rain_soft_loop；原轉場／同步效果待審
+ch01_accidental_catch	43		"play sound ""audio/wooden_stairs_creak.ogg"""	已接入核准素材｜sfx_wooden_stairs_creak；原轉場／同步效果待審
+ch01_accidental_catch	43		scene black with fade	已接入明示場景轉場／原稿黑場
 ch02_attic_tea_and_capsule	1		scene bg_old_attic_night_lamp with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場
 ch02_attic_tea_and_capsule	1		"play ambient ""audio/rain_on_tin_roof.ogg"" fadein 1.5"	已接入核准素材｜amb_rain_on_tin_roof；原轉場／同步效果待審
 ch02_attic_tea_and_capsule	1		"play sound ""audio/alcohol_lamp_ignite.ogg"""	已接入核准素材｜sfx_alcohol_lamp_ignite；原轉場／同步效果待審
-ch02_attic_tea_and_capsule	14		show prop_copper_capsule at center with dissolve	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	14		"play sound ""audio/wax_scrape_and_twist.ogg"""	已接入核准素材｜sfx_wax_scrape_and_twist；原轉場／同步效果待審
-ch02_attic_tea_and_capsule	16		show prop_w17_contents at center with dissolve	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	16		# 道具特寫：捲緊的泛黃調撥單、暗色手工彩色玻璃碎片、細長摺紙便條	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	22		show esther_key at narrow_eyes_crop with dissolve	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	22		# 演出：特殊立繪「拿著鑰匙看著」僅裁切雙眼與握物手部窄框，環境音降半格	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	26		hide esther_key	原演出備忘；待核准實作
-ch02_attic_tea_and_capsule	26		"play sound ""audio/blueprint_unroll.ogg"""	已接入核准素材｜sfx_blueprint_unroll；原轉場／同步效果待審
-ch02_attic_tea_and_capsule	41		"play sound ""audio/dorm_lock_click.ogg"""	已接入核准素材｜sfx_dorm_lock_click；原轉場／同步效果待審
-ch02_attic_tea_and_capsule	41		scene black with fade	已接入明示場景轉場／原稿黑場
+ch02_attic_tea_and_capsule	17		show prop_copper_capsule at center with dissolve	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	17		"play sound ""audio/wax_scrape_and_twist.ogg"""	已接入核准素材｜sfx_wax_scrape_and_twist；原轉場／同步效果待審
+ch02_attic_tea_and_capsule	19		show prop_w17_contents at center with dissolve	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	19		# 道具特寫：捲緊的泛黃調撥單、暗色手工彩色玻璃碎片、細長摺紙便條	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	25		show esther_key at narrow_eyes_crop with dissolve	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	25		# 演出：特殊立繪「拿著鑰匙看著」僅裁切雙眼與握物手部窄框，環境音降半格	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	29		hide esther_key	原演出備忘；待核准實作
+ch02_attic_tea_and_capsule	29		"play sound ""audio/blueprint_unroll.ogg"""	已接入核准素材｜sfx_blueprint_unroll；原轉場／同步效果待審
+ch02_attic_tea_and_capsule	49		"play sound ""audio/dorm_lock_click.ogg"""	已接入核准素材｜sfx_dorm_lock_click；原轉場／同步效果待審
+ch02_attic_tea_and_capsule	49		scene black with fade	已接入明示場景轉場／原稿黑場
 ch03_morning_vera_and_gloves	1		show esther_hat at slide_right_to_left_cool with dissolve	原演出備忘；待核准實作
 ch03_morning_vera_and_gloves	1		# 演出：特殊立繪「扶帽子」微冷晨光，由右向左緩慢平移淡出，配清晨風聲與遠處早課預備鐘	原演出備忘；待核准實作
 ch03_morning_vera_and_gloves	1		"play sound ""audio/morning_wind_bell.ogg"""	靜音；A01/A02 等原素材待匹配與審核
 ch03_morning_vera_and_gloves	1		scene bg_archive_classroom_morning with dissolve	已接入核准素材｜bg_classroom；已接入明示場景轉場；核准教室取景避開錯時掛鐘
-ch03_morning_vera_and_gloves	5		show vera_default at left with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
-ch03_morning_vera_and_gloves	5		# 主場框切換：02 V.STEIN 鼠尾草綠框	已接入明示主場框線；不改發言人或留痕
-ch03_morning_vera_and_gloves	16		"play sound ""audio/class_end_bell.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch03_morning_vera_and_gloves	16		"play ambient ""audio/classroom_chatter.ogg"" fadein 0.8"	靜音；A01/A02 等原素材待匹配與審核
-ch03_morning_vera_and_gloves	25		stop ambient fadeout 0.8	已接入聲道停止；音檔仍須各自核准綁定
-ch03_morning_vera_and_gloves	25		scene bg_main_hall_corridor_noon with dissolve	已接入明示場景轉場；缺件仍暗底
-ch03_morning_vera_and_gloves	25		"play ambient ""audio/distant_hall_footsteps.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
-ch03_morning_vera_and_gloves	30		"play sound ""audio/pocket_watch_single_tick.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch03_morning_vera_and_gloves	34		scene black with fade	已接入明示場景轉場／原稿黑場
+ch03_morning_vera_and_gloves	7		show vera_default at left with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch03_morning_vera_and_gloves	7		# 主場框切換：02 V.STEIN 鼠尾草綠框	已接入明示主場框線；不改發言人或留痕
+ch03_morning_vera_and_gloves	19		"play sound ""audio/class_end_bell.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch03_morning_vera_and_gloves	19		"play ambient ""audio/classroom_chatter.ogg"" fadein 0.8"	靜音；A01/A02 等原素材待匹配與審核
+ch03_morning_vera_and_gloves	28		stop ambient fadeout 0.8	已接入聲道停止；音檔仍須各自核准綁定
+ch03_morning_vera_and_gloves	28		scene bg_main_hall_corridor_noon with dissolve	已接入明示場景轉場；缺件仍暗底
+ch03_morning_vera_and_gloves	28		"play ambient ""audio/distant_hall_footsteps.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
+ch03_morning_vera_and_gloves	33		"play sound ""audio/pocket_watch_single_tick.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch03_morning_vera_and_gloves	38		scene black with fade	已接入明示場景轉場／原稿黑場
 ch04_aurelia_collar_button	1		scene bg_core_drafting_hall_day with dissolve	已接入明示場景轉場；缺件仍暗底
-ch04_aurelia_collar_button	1		# 【視角切換｜06 奧蕾莉亞・韋伯】	原演出備忘；待核准實作
-ch04_aurelia_collar_button	1		# 主場框線：06 A.WEBER（冷紫邊框）	已接入明示主場框線；不改發言人或留痕
+ch04_aurelia_collar_button	1		# 【視角切換｜06 奧蕾莉亞・韋伯（去解說化・純行為冷切片）】	原演出備忘；待核准實作
+ch04_aurelia_collar_button	1		# 主場框線：06 A.WEBER（冷紫細框）	已接入明示主場框線；不改發言人或留痕
 ch04_aurelia_collar_button	1		"play ambient ""audio/core_hall_clock_tick.ogg"" fadein 1.2"	靜音；A01/A02 等原素材待匹配與審核
 ch04_aurelia_collar_button	7		stop ambient fadeout 0.2	已接入聲道停止；音檔仍須各自核准綁定
 ch04_aurelia_collar_button	7		"play sound ""audio/chair_scrape_subtle.ogg"""	靜音；A01/A02 等原素材待匹配與審核
 ch04_aurelia_collar_button	13		scene bg_core_washroom_cold with dissolve	已接入明示場景轉場；缺件仍暗底
+ch04_aurelia_collar_button	13		"play sound ""audio/washroom_lock_bolt.ogg"""	靜音；A01/A02 等原素材待匹配與審核
 ch04_aurelia_collar_button	13		"play sound ""audio/faucet_cold_water.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch04_aurelia_collar_button	25		"play sound ""audio/paper_shuffle_desk.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch04_aurelia_collar_button	25		scene bg_core_corridor_window with dissolve	已接入明示場景轉場；缺件仍暗底
-ch04_aurelia_collar_button	31		scene black with fade	已接入明示場景轉場／原稿黑場
+ch04_aurelia_collar_button	22		"play sound ""audio/paper_shuffle_desk.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch04_aurelia_collar_button	22		scene bg_core_corridor_window with dissolve	已接入明示場景轉場；缺件仍暗底
+ch04_aurelia_collar_button	22		# 時間轉場：週二傍晚，窗外北廊亮燈	原演出備忘；待核准實作
+ch04_aurelia_collar_button	28		scene black with fade	已接入明示場景轉場／原稿黑場
 ch05_attic_blueprint_overlay	1		scene bg_old_attic_dusk_sun with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；核准閣樓重用／暮光取景調色
 ch05_attic_blueprint_overlay	1		# 【視角切換｜01 埃斯特・魏斯】	原演出備忘；待核准實作
 ch05_attic_blueprint_overlay	1		# 主場框線：06 A.WEBER（暖橙框）	已接入明示主場框線；不改發言人或留痕
 ch05_attic_blueprint_overlay	1		"play ambient ""audio/after_rain_dripping.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	9		show prop_w17_dual_blueprints at center with dissolve	已接入核准成對圖紙；原稿選項前並列
-ch05_attic_blueprint_overlay	9		"play sound ""audio/brass_lens_click.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	9		# 互動演出：W-17 疊圖定位小遊戲	原演出備忘；待核准實作
-ch05_attic_blueprint_overlay	13	A	"play sound ""audio/blueprint_align_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	13	A	# VFX：淡金色對位幾何線在畫面上亮起，兩張圖層嚴絲合縫鎖定	已接入單句淡金對位幾何線；不新增判定或答案
-ch05_attic_blueprint_overlay	13	B	"play sound ""audio/blueprint_align_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	13	B	# VFX：淡金色對位幾何線亮起	已接入單句淡金對位幾何線；不新增判定或答案
-ch05_attic_blueprint_overlay	14		show prop_w17_highlighted at center with dissolve	已接入核准成對圖紙；依原稿顯示舊圖獨有第5格
-ch05_attic_blueprint_overlay	28		stop ambient fadeout 0.4	已接入聲道停止；音檔仍須各自核准綁定
-ch05_attic_blueprint_overlay	28		# 抽空環境音 0.5 秒	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
-ch05_attic_blueprint_overlay	31		"play ambient ""audio/after_rain_dripping.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	37		"play sound ""audio/evening_bell_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch05_attic_blueprint_overlay	37		scene black with fade	已接入明示場景轉場／原稿黑場
+ch05_attic_blueprint_overlay	12		show prop_w17_dual_blueprints at center with dissolve	已接入核准成對圖紙；原稿選項前並列
+ch05_attic_blueprint_overlay	12		"play sound ""audio/brass_lens_click.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch05_attic_blueprint_overlay	12		# 互動演出：W-17 疊圖定位小遊戲	原演出備忘；待核准實作
+ch05_attic_blueprint_overlay	17	A	"play sound ""audio/blueprint_align_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch05_attic_blueprint_overlay	17	A	# VFX：淡金色對位幾何線在畫面上亮起，兩張圖層嚴絲合縫鎖定	已接入單句淡金對位幾何線；不新增判定或答案
+ch05_attic_blueprint_overlay	17	B	"play sound ""audio/blueprint_align_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch05_attic_blueprint_overlay	17	B	# VFX：淡金色對位幾何線亮起	已接入單句淡金對位幾何線；不新增判定或答案
+ch05_attic_blueprint_overlay	18		show prop_w17_highlighted at center with dissolve	已接入核准成對圖紙；依原稿顯示舊圖獨有第5格
+ch05_attic_blueprint_overlay	32		stop ambient fadeout 0.4	已接入聲道停止；音檔仍須各自核准綁定
+ch05_attic_blueprint_overlay	32		# 抽空環境音 0.5 秒	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
+ch05_attic_blueprint_overlay	35		"play ambient ""audio/after_rain_dripping.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
+ch05_attic_blueprint_overlay	39		$ ui_stain_orange = True	已接入本輪五色留痕，與原型分開
+ch05_attic_blueprint_overlay	39		# UI 留痕染色（1/5）：埃斯特透明對話框左上角永久卡入一小塊洗不掉的低飽和【暖橙】色漬	原演出備忘；待核准實作
+ch05_attic_blueprint_overlay	39		# 口氣汙染演出：選項框邊角浮現微弱暖橙色跡，選項 B 無意識借用奧蕾莉亞慣用的「適宜／妥當」措辭	原演出備忘；待核准實作
+ch05_attic_blueprint_overlay	44		"play sound ""audio/evening_bell_chime.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch05_attic_blueprint_overlay	44		scene black with fade	已接入明示場景轉場／原稿黑場
 ch06_vera_shoes_and_ointment	1		scene bg_archive_back_corridor_overcast with dissolve	已接入明示場景轉場；缺件仍暗底
-ch06_vera_shoes_and_ointment	1		# 【視角切換｜02 維拉・史坦因】	原演出備忘；待核准實作
-ch06_vera_shoes_and_ointment	1		# 主場框線：02 V.STEIN（鼠尾草綠框）	已接入明示主場框線；不改發言人或留痕
+ch06_vera_shoes_and_ointment	1		# 【維持 01 埃斯特・魏斯視角｜保留他者性與冰山結構】	原演出備忘；待核准實作
+ch06_vera_shoes_and_ointment	1		# 主場框線：02 V.STEIN（鼠尾草綠框・微冷灰調）	已接入明示主場框線；不改發言人或留痕
 ch06_vera_shoes_and_ointment	1		"play ambient ""audio/overcast_corridor_hum.ogg"" fadein 1.2"	靜音；A01/A02 等原素材待匹配與審核
-ch06_vera_shoes_and_ointment	11		"play sound ""audio/footsteps_casual.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch06_vera_shoes_and_ointment	11		show esther_normal at right with dissolve	原演出備忘；待核准實作
-ch06_vera_shoes_and_ointment	33		"play sound ""audio/hurried_footsteps.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch06_vera_shoes_and_ointment	33		hide esther_normal with dissolve	原演出備忘；待核准實作
-ch06_vera_shoes_and_ointment	37		scene black with fade	已接入明示場景轉場／原稿黑場
-ch06_vera_shoes_and_ointment	37		# 第一部上冊（序章＋第1～6章）至此結束，下冊承接地下維運層丙區	原演出備忘；待核准實作
+ch06_vera_shoes_and_ointment	13		"play sound ""audio/door_creak_open_casual.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch06_vera_shoes_and_ointment	13		show vera_default at left with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch06_vera_shoes_and_ointment	41		"play sound ""audio/hurried_footsteps.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch06_vera_shoes_and_ointment	41		hide vera_default with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch06_vera_shoes_and_ointment	43		$ ui_stain_green = True	已接入本輪五色留痕，與原型分開
+ch06_vera_shoes_and_ointment	43		# UI 留痕染色（2/5）：埃斯特透明對話框左下角永久卡入一小塊洗不掉的低飽和【鼠尾草綠】色漬	原演出備忘；待核准實作
+ch06_vera_shoes_and_ointment	46		scene black with fade	已接入明示場景轉場／原稿黑場
+ch06_vera_shoes_and_ointment	46		# 第一部上冊（序章＋第1～6章）至此結束，下冊承接地下維運層丙區	原演出備忘；待核准實作
 ch07_basement_gideon_steam	1		show esther_hat at slide_left_to_right_amber with dissolve	原演出備忘；待核准實作
 ch07_basement_gideon_steam	1		# 演出：特殊立繪「扶帽子」冷灰藍轉微黃暗調，由左向右緩移，疊合厚鐵門推開軋軋聲與地下蒸氣低鳴	原演出備忘；待核准實作
 ch07_basement_gideon_steam	1		"play sound ""audio/heavy_iron_door_creak.ogg"""	靜音；A01/A02 等原素材待匹配與審核
@@ -123,70 +130,79 @@ ch07_basement_gideon_steam	10		# 主場框切換：05 GIDEON 暗赭黃框	已接
 ch07_basement_gideon_steam	13		"play sound ""audio/pressure_needle_drop.ogg"""	靜音；A01/A02 等原素材待匹配與審核
 ch07_basement_gideon_steam	18		"play sound ""audio/steam_burst_loud.ogg"""	靜音；A01/A02 等原素材待匹配與審核
 ch07_basement_gideon_steam	18		with hpunch	已接入原稿輕微震動；減少動態時不震動
-ch07_basement_gideon_steam	40		"play sound ""audio/iron_door_shut_and_steps.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch07_basement_gideon_steam	40		scene black with fade	已接入明示場景轉場／原稿黑場
+ch07_basement_gideon_steam	45		$ ui_stain_amber = True	已接入本輪五色留痕，與原型分開
+ch07_basement_gideon_steam	45		# UI 留痕染色（3/5）：埃斯特透明對話框右下角永久卡入一小塊洗不掉的低飽和【暗赭黃】色漬	原演出備忘；待核准實作
+ch07_basement_gideon_steam	46		"play sound ""audio/iron_door_shut_and_steps.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch07_basement_gideon_steam	46		scene black with fade	已接入明示場景轉場／原稿黑場
 ch08_gideon_pipes_and_thermos	1		scene bg_basement_zone_c_dim with dissolve	已接入明示場景轉場；缺件仍暗底
-ch08_gideon_pipes_and_thermos	1		# 【視角切換｜05 基甸】	原演出備忘；待核准實作
-ch08_gideon_pipes_and_thermos	1		# 主場框線：05 GIDEON（暗赭黃框）	已接入明示主場框線；不改發言人或留痕
+ch08_gideon_pipes_and_thermos	1		# 【視角切換｜05 基甸（去解說化・純行為冷切片）】	原演出備忘；待核准實作
+ch08_gideon_pipes_and_thermos	1		# 主場框線：05 GIDEON（暗赭黃細框）	已接入明示主場框線；不改發言人或留痕
 ch08_gideon_pipes_and_thermos	1		"play ambient ""audio/boiler_pump_steady.ogg"" fadein 1.2"	靜音；A01/A02 等原素材待匹配與審核
-ch08_gideon_pipes_and_thermos	15		"play sound ""audio/metal_ladder_climb.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch08_gideon_pipes_and_thermos	24		scene black with fade	已接入明示場景轉場／原稿黑場
+ch08_gideon_pipes_and_thermos	11		"play sound ""audio/metal_ladder_climb.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch08_gideon_pipes_and_thermos	18		scene black with fade	已接入明示場景轉場／原稿黑場
 ch09_patrol_hide_and_mira	1		scene bg_old_wing_corner_sunset with dissolve	已接入明示場景轉場；缺件仍暗底
 ch09_patrol_hide_and_mira	1		# 【視角切換｜01 埃斯特・魏斯】	原演出備忘；待核准實作
 ch09_patrol_hide_and_mira	1		# 主場框線：06 A.WEBER（暖橙框）	已接入明示主場框線；不改發言人或留痕
 ch09_patrol_hide_and_mira	1		"play ambient ""audio/sunset_corridor_creak.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	6		"play sound ""audio/patrol_boots_approaching.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	13		stop ambient fadeout 0.3	已接入聲道停止；音檔仍須各自核准綁定
-ch09_patrol_hide_and_mira	13		"play sound ""audio/patrol_boots_pause_leave.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	13		# 抽空環境音 0.5 秒：皮鞋聲在書櫃轉角停頓五秒，隨即轉向另一頭樓梯漸遠	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
-ch09_patrol_hide_and_mira	18		"play sound ""audio/crisp_shoes_stop.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	18		show mira_default at center with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
-ch09_patrol_hide_and_mira	18		# 主場框切換：03 M.STEIN 磚紅雙層框	已接入明示主場框線；不改發言人或留痕
-ch09_patrol_hide_and_mira	22		"play sound ""audio/fast_footsteps_vera.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	22		show vera_default at left with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
-ch09_patrol_hide_and_mira	28		scene cg_ch09_corridor_standoff with dissolve	已接入明示場景轉場；缺件仍暗底
-ch09_patrol_hide_and_mira	28		# CG #02（紙墨圖像小說型／走廊斜光對峙）：前景 03 米拉抱高書本笑得溫和帶刺，中景 02 維拉手攥背包背帶微微緊繃，背景 06 奧蕾莉亞神色平靜地向前擋開半步。	原演出備忘；待核准實作
-ch09_patrol_hide_and_mira	34		scene bg_old_wing_corner_sunset with dissolve	已接入明示場景轉場；缺件仍暗底
-ch09_patrol_hide_and_mira	34		hide mira_default	已接入基礎立繪／位置；動畫待審
-ch09_patrol_hide_and_mira	34		hide vera_default	已接入基礎立繪／位置；動畫待審
-ch09_patrol_hide_and_mira	34		show aurelia_evening at center with dissolve	原演出備忘；待核准實作
-ch09_patrol_hide_and_mira	41		"play sound ""audio/dinner_bell_ring.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch09_patrol_hide_and_mira	41		scene black with fade	已接入明示場景轉場／原稿黑場
+ch09_patrol_hide_and_mira	8		"play sound ""audio/patrol_boots_approaching.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch09_patrol_hide_and_mira	16		stop ambient fadeout 0.3	已接入聲道停止；音檔仍須各自核准綁定
+ch09_patrol_hide_and_mira	16		"play sound ""audio/patrol_boots_pause_leave.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch09_patrol_hide_and_mira	16		# 抽空環境音 0.5 秒：皮鞋聲在書櫃轉角停頓五秒，隨即轉向另一頭樓梯漸遠	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
+ch09_patrol_hide_and_mira	23		"play sound ""audio/crisp_shoes_stop.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch09_patrol_hide_and_mira	23		show mira_default at center with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch09_patrol_hide_and_mira	23		# UI 主場入侵：03 M.STEIN 磚紅雙層框線由右側強行壓過 06 A.WEBER 暖橙框線	已接入米拉框線；滑入動態待審
+ch09_patrol_hide_and_mira	27		"play sound ""audio/fast_footsteps_vera.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch09_patrol_hide_and_mira	27		show vera_default at left with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch09_patrol_hide_and_mira	34		scene cg_ch09_corridor_standoff with dissolve	已接入明示場景轉場；缺件仍暗底
+ch09_patrol_hide_and_mira	34		# CG #02（紙墨圖像小說型／走廊斜光對峙）：前景 03 米拉抱高書本笑得溫和帶刺，中景 02 維拉手攥背包背帶微微緊繃，背景 06 奧蕾莉亞神色平靜地向前擋開半步。	原演出備忘；待核准實作
+ch09_patrol_hide_and_mira	42		scene bg_old_wing_corner_sunset with dissolve	已接入明示場景轉場；缺件仍暗底
+ch09_patrol_hide_and_mira	42		hide mira_default	已接入基礎立繪／位置；動畫待審
+ch09_patrol_hide_and_mira	42		hide vera_default	已接入基礎立繪／位置；動畫待審
+ch09_patrol_hide_and_mira	42		show aurelia_evening at center with dissolve	原演出備忘；待核准實作
+ch09_patrol_hide_and_mira	48		$ ui_stain_red = True	已接入本輪五色留痕，與原型分開
+ch09_patrol_hide_and_mira	48		# UI 留痕染色（4/5）：埃斯特透明對話框右上角永久卡入一小塊洗不掉的低飽和【磚紅】色漬	原演出備忘；待核准實作
+ch09_patrol_hide_and_mira	50		"play sound ""audio/dinner_bell_ring.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch09_patrol_hide_and_mira	50		scene black with fade	已接入明示場景轉場／原稿黑場
 ch10_mira_cliff_ledger	1		scene bg_dining_hall_evening with dissolve	已接入明示場景轉場；缺件仍暗底
-ch10_mira_cliff_ledger	1		# 【視角切換｜03 米拉・史坦因】	原演出備忘；待核准實作
+ch10_mira_cliff_ledger	1		# 【視角切換｜03 米拉・史坦因（去解說化・純行為冷切片）】	原演出備忘；待核准實作
 ch10_mira_cliff_ledger	1		# 主場框線：03 M.STEIN（磚紅雙層框）	已接入明示主場框線；不改發言人或留痕
 ch10_mira_cliff_ledger	1		"play ambient ""audio/dining_hall_murmur.ogg"" fadein 1.2"	靜音；A01/A02 等原素材待匹配與審核
-ch10_mira_cliff_ledger	18		"play sound ""audio/knife_scrape_plate.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch10_mira_cliff_ledger	18		# 音效：餐刀在瓷盤上劃過一記極輕卻刺耳的摩擦聲	原演出備忘；待核准實作
-ch10_mira_cliff_ledger	29		scene black with fade	已接入明示場景轉場／原稿黑場
+ch10_mira_cliff_ledger	21		"play sound ""audio/knife_scrape_plate.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch10_mira_cliff_ledger	21		# 音效：餐刀在冰冷瓷盤上劃過一記尖銳刺耳的摩擦聲	原演出備忘；待核准實作
+ch10_mira_cliff_ledger	32		scene black with fade	已接入明示場景轉場／原稿黑場
 ch11_greenhouse_laurent_seven_seconds	1		show esther_key at right_narrow_window_sun with dissolve	原演出備忘；待核准實作
 ch11_greenhouse_laurent_seven_seconds	1		# 演出：特殊立繪「拿著鑰匙看著」右側細長垂直窗格框切入，微暖午後日光，Slow Zoom 1.00→1.04	原演出備忘；待核准實作
 ch11_greenhouse_laurent_seven_seconds	1		scene bg_courtyard_greenhouse_afternoon with dissolve	已接入明示場景轉場；缺件仍暗底
 ch11_greenhouse_laurent_seven_seconds	1		"play ambient ""audio/wind_chime_leaves_autumn.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	6		hide esther_key	原演出備忘；待核准實作
-ch11_greenhouse_laurent_seven_seconds	6		"play sound ""audio/glove_catch_soft.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	9		show laurent_default at center with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
-ch11_greenhouse_laurent_seven_seconds	9		# 主場框切換：04 LAURENT 冷鋼藍框	已接入明示主場框線；不改發言人或留痕
-ch11_greenhouse_laurent_seven_seconds	21		stop ambient fadeout 0.4	已接入聲道停止；音檔仍須各自核准綁定
-ch11_greenhouse_laurent_seven_seconds	21		"play sound ""audio/pocket_watch_tick_amplified.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	21		# VFX：畫面邊緣出現極細微的幾何錯位（時間暈眩演出），環境風聲拉遠，只餘銀懷錶清脆規律的走時聲	已接入單句邊緣幾何錯位；風聲拉遠及走時素材待審
-ch11_greenhouse_laurent_seven_seconds	28		"play sound ""audio/watch_lid_snap_open.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	28		show prop_silver_watch_000007 at center with dissolve	原演出備忘；待核准實作
-ch11_greenhouse_laurent_seven_seconds	28		# 道具特寫：銀質懷錶掀開錶蓋，細長秒針精準劃過倒數 00:00:07 刻度	原演出備忘；待核准實作
-ch11_greenhouse_laurent_seven_seconds	34		scene cg_ch11_laurent_hat_brim with dissolve	已接入明示場景轉場；缺件仍暗底
-ch11_greenhouse_laurent_seven_seconds	34		# CG #03（電影劇照型／中庭日光微風）：04 洛朗微微傾身，以戴著薄棉白手套的食指與中指輕輕替埃斯特撥正微歪的帽簷；眼神溫柔而克制，始終保持著一步之外的禮貌距離。	原演出備忘；待核准實作
-ch11_greenhouse_laurent_seven_seconds	37		"play sound ""audio/watch_lid_snap_close.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	37		scene bg_courtyard_greenhouse_afternoon with dissolve	已接入明示場景轉場；缺件仍暗底
-ch11_greenhouse_laurent_seven_seconds	37		"play ambient ""audio/wind_chime_leaves_autumn.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	41		"play sound ""audio/wind_chime_single.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch11_greenhouse_laurent_seven_seconds	41		scene black with fade	已接入明示場景轉場／原稿黑場
+ch11_greenhouse_laurent_seven_seconds	9		hide esther_key	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	9		"play sound ""audio/glove_catch_soft.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	12		show laurent_default at center with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch11_greenhouse_laurent_seven_seconds	12		# 主場框切換：04 LAURENT 冷鋼藍框	已接入明示主場框線；不改發言人或留痕
+ch11_greenhouse_laurent_seven_seconds	24		stop ambient fadeout 0.4	已接入聲道停止；音檔仍須各自核准綁定
+ch11_greenhouse_laurent_seven_seconds	24		"play sound ""audio/pocket_watch_tick_amplified.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	24		"play sound ""audio/dos_glitch_brief.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	24		# UI 背叛演出（解離錯位）：畫面邊緣幾何錯位 0.4 秒，對話框短暫閃回 04-B 黑白終端字體	已接入單句邊緣幾何錯位；風聲拉遠及走時素材待審
+ch11_greenhouse_laurent_seven_seconds	36		"play sound ""audio/watch_lid_snap_open.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	36		show prop_silver_watch_000007 at center with dissolve	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	36		# 道具特寫：銀質懷錶掀開錶蓋，細長秒針精準劃過倒數 00:00:07 刻度	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	42		scene cg_ch11_laurent_hat_brim with dissolve	已接入明示場景轉場；缺件仍暗底
+ch11_greenhouse_laurent_seven_seconds	42		# CG #03（電影劇照型／中庭日光微風）：04 洛朗微微傾身，以戴著薄棉白手套的食指與中指輕輕替埃斯特撥正微歪的帽簷；眼神溫柔而克制，始終保持著一步之外的禮貌距離。	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	45		"play sound ""audio/watch_lid_snap_close.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	45		scene bg_courtyard_greenhouse_afternoon with dissolve	已接入明示場景轉場；缺件仍暗底
+ch11_greenhouse_laurent_seven_seconds	45		"play ambient ""audio/wind_chime_leaves_autumn.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	47		$ ui_stain_blue = True	已接入本輪五色留痕，與原型分開
+ch11_greenhouse_laurent_seven_seconds	47		# UI 留痕染色（5/5）：埃斯特透明對話框頂端中線永久卡入一小塊洗不掉的低飽和【冷鋼藍】色漬	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	47		# 五塊低飽和雜色至此全數附著於埃斯特透明框線邊緣（尚未透光，呈微濁異物感）	原演出備忘；待核准實作
+ch11_greenhouse_laurent_seven_seconds	48		# UI 幻影演出：選項欄彈出瞬間，第三列極快閃現一句不屬於當下對話的殘句「▸ 如果這棟樓裡真的有不照菜單活著的人——」0.3 秒後立即抹除，僅留正常選項 A / B	已接入 0.3 秒殘句，無第三選項
+ch11_greenhouse_laurent_seven_seconds	53		"play sound ""audio/wind_chime_single.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch11_greenhouse_laurent_seven_seconds	53		scene black with fade	已接入明示場景轉場／原稿黑場
 ch12_laurent_breathing_by_seconds	1		scene bg_main_office_corridor_afternoon with dissolve	已接入明示場景轉場；缺件仍暗底
-ch12_laurent_breathing_by_seconds	1		# 【視角切換｜04 洛朗】	原演出備忘；待核准實作
-ch12_laurent_breathing_by_seconds	1		# 主場框線：04 LAURENT（冷鋼藍框）	已接入明示主場框線；不改發言人或留痕
+ch12_laurent_breathing_by_seconds	1		# 【視角切換｜04 洛朗（去解說化・純行為冷切片）】	原演出備忘；待核准實作
+ch12_laurent_breathing_by_seconds	1		# 主場框線：04 LAURENT（冷鋼藍細框）	已接入明示主場框線；不改發言人或留痕
 ch12_laurent_breathing_by_seconds	1		"play ambient ""audio/pocket_watch_steady_loop.ogg"" fadein 1.0"	靜音；A01/A02 等原素材待匹配與審核
-ch12_laurent_breathing_by_seconds	18		"play sound ""audio/hallway_steps_approach.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch12_laurent_breathing_by_seconds	18		scene bg_main_stair_landing_light with dissolve	已接入明示場景轉場；缺件仍暗底
-ch12_laurent_breathing_by_seconds	22		scene black with fade	已接入明示場景轉場／原稿黑場
+ch12_laurent_breathing_by_seconds	17		"play sound ""audio/hallway_steps_approach.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch12_laurent_breathing_by_seconds	17		scene bg_main_stair_landing_light with dissolve	已接入明示場景轉場；缺件仍暗底
+ch12_laurent_breathing_by_seconds	20		scene black with fade	已接入明示場景轉場／原稿黑場
 ch13_optics_clash_and_early_notice	1		scene bg_optics_room_outside_morning with dissolve	已接入明示場景轉場；缺件仍暗底
 ch13_optics_clash_and_early_notice	1		# 【視角切換｜01 埃斯特・魏斯】	原演出備忘；待核准實作
 ch13_optics_clash_and_early_notice	1		# 主場框線：03 M.STEIN（磚紅雙層框）	已接入明示主場框線；不改發言人或留痕
@@ -194,23 +210,24 @@ ch13_optics_clash_and_early_notice	1		"play ambient ""audio/muffled_glass_pen_sc
 ch13_optics_clash_and_early_notice	10		stop ambient fadeout 0.3	已接入聲道停止；音檔仍須各自核准綁定
 ch13_optics_clash_and_early_notice	10		# 抽空環境音 0.5 秒	已接入原稿0.5秒短停留；原聲道停止與音檔綁定另行處理
 ch13_optics_clash_and_early_notice	12		"play ambient ""audio/muffled_glass_pen_scratch.ogg"" fadein 0.8"	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	16		"play sound ""audio/wood_door_open_close.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	16		show mira_default at right with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
-ch13_optics_clash_and_early_notice	20		scene bg_old_attic_night_lamp with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場
-ch13_optics_clash_and_early_notice	20		# 主場框線：06 A.WEBER（暖橙框）	已接入明示主場框線；不改發言人或留痕
-ch13_optics_clash_and_early_notice	20		"play ambient ""audio/night_wind_and_lamp.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	29		"play sound ""audio/pneumatic_heavy_slam.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	29		with vpunch	已接入原稿輕微震動；減少動態時不震動
-ch13_optics_clash_and_early_notice	32		show prop_early_review_notice at center with dissolve	公告可讀文字已接入；道具圖待審
-ch13_optics_clash_and_early_notice	32		# 道具特寫：教務處緊急公告單，粗黑鉛字印著「因本年度外部評核期程調整，全院寄宿生學期分流預備審查，自下週一起提前三週啟動。」	公告可讀文字已接入；道具圖待審
-ch13_optics_clash_and_early_notice	44		show esther_key at center_right_desaturate with dissolve	原演出備忘；待核准實作
-ch13_optics_clash_and_early_notice	44		# 演出：特殊立繪「拿著鑰匙看著」於畫面中央偏右浮現，色彩在 3 秒內由原本暖黃光影緩慢褪冷為低飽和冷灰藍	原演出備忘；待核准實作
-ch13_optics_clash_and_early_notice	46		hide esther_key with fade	原演出備忘；待核准實作
-ch13_optics_clash_and_early_notice	46		scene bg_old_attic_dark_alone with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；核准閣樓重用／熄燈取景調色
-ch13_optics_clash_and_early_notice	46		# 【視角切換｜06 奧蕾莉亞・韋伯】	原演出備忘；待核准實作
-ch13_optics_clash_and_early_notice	46		# 主場框線：06 A.WEBER（深紫冷框）	已接入明示主場框線；不改發言人或留痕
-ch13_optics_clash_and_early_notice	46		"play ambient ""audio/cold_wind_attic_alone.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	55		"play sound ""audio/attic_bolt_lock.ogg"""	靜音；A01/A02 等原素材待匹配與審核
-ch13_optics_clash_and_early_notice	55		stop ambient fadeout 1.0	已接入聲道停止；音檔仍須各自核准綁定
-ch13_optics_clash_and_early_notice	55		scene black with fade	已接入明示場景轉場／原稿黑場
-ch13_optics_clash_and_early_notice	55		# Title Card: CD /Narrow Islands — END  //  NEXT DIRECTORY: /Forgotten Ruins	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	18		"play sound ""audio/wood_door_open_close.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch13_optics_clash_and_early_notice	18		show mira_default at right with dissolve	已接入明示基礎靜態演出轉場；特殊姿勢待審
+ch13_optics_clash_and_early_notice	23		scene bg_old_attic_night_lamp with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場
+ch13_optics_clash_and_early_notice	23		# 主場框線：06 A.WEBER（暖橙框）	已接入明示主場框線；不改發言人或留痕
+ch13_optics_clash_and_early_notice	23		"play ambient ""audio/night_wind_and_lamp.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
+ch13_optics_clash_and_early_notice	43		"play sound ""audio/pneumatic_heavy_slam.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch13_optics_clash_and_early_notice	43		with vpunch	已接入原稿輕微震動；減少動態時不震動
+ch13_optics_clash_and_early_notice	46		show prop_early_review_notice at center with dissolve	公告可讀文字已接入；道具圖待審
+ch13_optics_clash_and_early_notice	46		# 道具特寫：教務處緊急公告單，粗黑鉛字印著「因本年度外部評核期程調整，全院寄宿生學期分流預備審查，自下週一起提前三週啟動。」	公告可讀文字已接入；道具圖待審
+ch13_optics_clash_and_early_notice	65		show esther_key at center_right_desaturate with dissolve	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	65		# 演出：特殊立繪「拿著鑰匙看著」於畫面中央偏右浮現，色彩在 3 秒內由原本暖黃光影緩慢褪冷為低飽和冷灰藍	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	71		hide esther_key with fade	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	71		scene bg_old_attic_dark_alone with dissolve	已接入核准素材｜bg_old_attic_night_lamp；已接入明示場景轉場；核准閣樓重用／熄燈取景調色
+ch13_optics_clash_and_early_notice	71		# 【無旁白冷鏡頭演出｜不揭示動機，製造純粹不安與電波懸疑】	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	71		"play ambient ""audio/cold_wind_attic_alone.ogg"" fadein 1.5"	靜音；A01/A02 等原素材待匹配與審核
+ch13_optics_clash_and_early_notice	77		"play sound ""audio/attic_bolt_lock.ogg"""	靜音；A01/A02 等原素材待匹配與審核
+ch13_optics_clash_and_early_notice	77		with vpunch	已接入原稿輕微震動；減少動態時不震動
+ch13_optics_clash_and_early_notice	77		# 音效：生鏽的厚重鐵插栓，從門板外側被穩穩、徹底地推進鐵環裡——咔嗒落死。	原演出備忘；待核准實作
+ch13_optics_clash_and_early_notice	77		stop ambient fadeout 1.0	已接入聲道停止；音檔仍須各自核准綁定
+ch13_optics_clash_and_early_notice	77		scene black with fade	已接入明示場景轉場／原稿黑場
+ch13_optics_clash_and_early_notice	77		# Title Card: CD /Narrow Islands — END  //  NEXT DIRECTORY: /Forgotten Ruins	原演出備忘；待核准實作

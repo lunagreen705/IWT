@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "953d54bddce4b3cd2afdd8d0d0a258a561cabf77",
+  "source": "741a17eb5dae6908eff7c721ec6eedb75477ffa8",
   "referenceOpening": "bf2d3bcdfeeffa8ebb1f2307f8c61179dfc923583cb603dee50ee340f9029ce1",
   "stage": [
     {
@@ -52,11 +52,11 @@
       "chapter": "ch02_attic_tea_and_capsule",
       "start": {
         "kind": "narration",
-        "sha256": "cb0ab372fa2333a706ac13e802e9641404aeba37d670674226f1471950ba5f7b"
+        "sha256": "d4e3c609d025cad4f9e4f7ba79e39b4d841713ad065274b93e45608c4df22a7a"
       },
       "stop": {
         "kind": "narration",
-        "sha256": "96526360844aadc5507d195f3b4cf8b29bd319eaf426dd63c30451b7ef96d36d"
+        "sha256": "d1773c96a0c4f628bf2ceb69807f37256078ba723f1308745e175726f91c7695"
       },
       "scene": {
         "cueId": "cue_1a5c9a5f343cbb5377e07abce3eb5eb9",
@@ -65,7 +65,7 @@
       },
       "effect": "rain",
       "strength": 0.22,
-      "note": "第2章 B2–37 僅斜天窗域；B38 原稿雨聲稀疏，先關閉。不可在室內整場落雨"
+      "note": "閣樓斜天窗雨勢在收圖時減弱"
     },
     {
       "id": "attic_blueprint_dust",
@@ -85,7 +85,7 @@
       },
       "effect": "paper_dust",
       "strength": 0.25,
-      "note": "第5章 B2–8 已放晴，紙塵隨既有暮光調色；B9 圖紙前先關閉"
+      "note": "紙塵在雙圖出現前收束"
     }
   ],
   "beats": [
@@ -111,7 +111,7 @@
       "chapter": "ch13_optics_clash_and_early_notice",
       "start": {
         "kind": "dialogue",
-        "sha256": "40b606d1b3172550806d317c34a156d1b141795a61d40c6bc7059ac2e5da2c32"
+        "sha256": "67a2505cc27f1a053be872294c919595c480889a601b30ff87143694a678fe44"
       },
       "scene": {
         "cueId": "cue_9c6702106aeeba9587f29cbd74093440",
@@ -128,7 +128,7 @@
       "chapter": "ch13_optics_clash_and_early_notice",
       "start": {
         "kind": "dialogue",
-        "sha256": "0a10db986dce2b3edbf9916a2f71339967a452849dbb17b930ae073c4dea2f3a"
+        "sha256": "7b142d2796b288399b35b10e30928b5b38ba6ddfa4ecf7566e7150cd94dba104"
       },
       "scene": {
         "cueId": "cue_a94170e3f83d26d2f9dc0c3112f479fb",
@@ -141,11 +141,11 @@
       "note": "握手作出尋找承諾，冷白透明呼應一拍；不改留痕與選項"
     },
     {
-      "id": "aurelia_final_decision",
+      "id": "aurelia_final_button",
       "chapter": "ch13_optics_clash_and_early_notice",
       "start": {
-        "kind": "dialogue",
-        "sha256": "183b7094da36347782bffa023d26188207ef200272da0ba37a23dbf0dbd6d6df"
+        "kind": "shot",
+        "sha256": "ecba05ce69ec4469390cb854c1dec8ea75de252fc898300d3f3d41e472fd9d07"
       },
       "scene": {
         "cueId": "cue_169d2d8b31b69a3ffe50cab29d903619",
@@ -155,7 +155,7 @@
       "textFx": null,
       "effect": "aurelia_inward",
       "strength": 0.22,
-      "note": "決定壓下 04-B 異常日誌，已有深紫原主場框；紫色收束一拍，不另增染色"
+      "note": "終幕挽髮、扣領扣的無旁白鏡頭。收束一拍，保留動機的空白。"
     }
   ],
   "continuity": [
@@ -164,7 +164,7 @@
       "chapter": "ch05_attic_blueprint_overlay",
       "start": {
         "kind": "narration",
-        "sha256": "1195c9380e24ea130b79edc5d69dfe59effcb55350d915cf08b5539a0384e806"
+        "sha256": "eb1a9f9cc5f5c8e9a50704ab6d1c5933f9db413a71625e037ee5949cf0f5972f"
       },
       "scene": {
         "cueId": "cue_02e14d4c667ad1309f29c63877955c84",
@@ -172,7 +172,7 @@
         "asset": "bg_old_attic_night_lamp"
       },
       "op": "close_blueprints",
-      "note": "B15–22 保留核准 W17 highlight；B23 她的長髮與暮光／問題轉入人物，關閉圖紙強制覆蓋；不改謎題、分支或旗標"
+      "note": "疊圖與檢修道查證結束，轉回分食肉桂捲的兩人時撤圖。"
     }
   ]
 }

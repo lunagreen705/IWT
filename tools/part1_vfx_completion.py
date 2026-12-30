@@ -22,7 +22,7 @@ REVERSE = {
     ("aurelia","attic_tea_response"): None,
     ("aurelia","review_vow_button"): None,
     ("aurelia","review_vow_w17"): None,
-    ("vera","safe_to_speak"): "02 維拉・史坦因",
+    ("vera","safe_to_speak"): "01 埃斯特・魏斯",
     ("laurent","exchange_choice"): "04 洛朗",
 }
 ROUTE_EVENTS = {"review_vow_button":"flag_ch06_button_vow", "review_vow_w17":"flag_ch06_w17_vow"}
@@ -98,6 +98,9 @@ def validate_config(cfg):
             elif pair[0]=="aurelia":
                 if a["kind"]!="dialogue" or sc["asset"] is None:
                     raise ValueError("奧蕾莉亞反向敘事必須使用核准場次")
+            elif pair[0]=="vera":
+                if a["kind"]!="dialogue" or sc["asset"] is not None:
+                    raise ValueError("維拉須親口回應，沿用無背景場次")
             elif a["kind"] not in ("inner","narration") or sc["asset"] is not None:
                 raise ValueError("角色 POV 反向印記只允許已知目標 UI")
     if len(ids)!=len(rules):
@@ -149,6 +152,8 @@ class Plan:
             if mode in ("witness","reverse"):
                 actor=r["actor"];text=events[k]
                 if mode=="reverse" and r["pov"]:
+                    if actor=="vera" and not re.match(r"^維拉\s+「", text):
+                        self.disabled.append((r["id"],"回應者不是維拉"));continue
                     if not chapter_by_id[cid]["view"].startswith("敘事視角｜"+r["pov"]):
                         self.disabled.append((r["id"],"視角不是受影響者"));continue
                 elif not re.match("^"+re.escape(TALKERS[actor])+r"(?:［[^］]+］)?\s+「",text):

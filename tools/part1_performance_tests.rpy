@@ -135,16 +135,16 @@ testcase iwt_part1_dos_vfx:
     # reveals the following ordinary line, never suppressing the prose.
     run Preference("text speed", 14)
     move pos (600, 395)
-    advance until eval (iwt_part1_opening_page == 0 and renpy.get_screen("iwt_part1_say") is not None and "晚安，裡面的未知生物" in renpy.get_screen_variable("what", screen="iwt_part1_say")) timeout 60.0
+    advance until eval (iwt_part1_opening_page == 0 and renpy.get_screen("iwt_part1_say") is not None and "晚安，裡面的未知住戶" in renpy.get_screen_variable("what", screen="iwt_part1_say")) timeout 60.0
     assert eval (renpy.get_screen_variable("who", screen="iwt_part1_say") == "埃斯特" and iwt_part1_dos_line_color() == "#EDF1F3")
     assert eval (renpy.get_widget("iwt_part1_say", "p1_dos_portrait") is not None and iwt_part1_speaker_code("埃斯特") == "01 / E.WEISS")
     assert eval renpy.get_widget("iwt_part1_say", "what").slow timeout 2.0
     click pos (600, 450)
-    assert eval ("晚安，裡面的未知生物" in renpy.get_screen_variable("what", screen="iwt_part1_say") and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 3.0
+    assert eval ("晚安，裡面的未知住戶" in renpy.get_screen_variable("what", screen="iwt_part1_say") and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 3.0
     pause 0.3
     screenshot "part1_dos_ordinary_dialogue"
     click pos (600, 450)
-    assert eval renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("這顯然是一個糟糕的開場白") timeout 8.0
+    assert eval renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("這顯然是一個極度糟糕") timeout 8.0
     run SetField(persistent, "iwt_reduced", True)
     move pos (600, 395)
     advance until eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("風衣外袋裡的銅質膠囊率先叛逃")) timeout 20.0
@@ -215,11 +215,11 @@ testcase iwt_part1_environment_vfx:
     assert eval flag_ch01_tea_bold timeout 5.0
     run Preference("text speed", 14)
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("舊翼四樓的閣樓比樓下長廊更冷")) timeout 50.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("到了四樓，奧蕾莉亞朝門外那根老鐵栓")) timeout 50.0
     assert eval (iwt_part1_scene_symbol == "bg_old_attic_night_lamp" and iwt_part1_stage_fx == ("rain", 0.22) and iwt_part1_stage_fx_visible(356))
     assert eval (iwt_part1_text_fx_kind is None and renpy.get_widget("iwt_part1_say", "what").slow) timeout 3.0
     click pos (600, 450)
-    assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("舊翼四樓的閣樓比樓下長廊更冷") and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 3.0
+    assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("到了四樓，奧蕾莉亞朝門外那根老鐵栓") and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 3.0
     pause 0.7
     screenshot "part1_env_rain"
     click id "p1_art_only"
@@ -240,7 +240,7 @@ testcase iwt_part1_environment_vfx:
     assert screen "confirm" timeout 5.0
     click "確認"
     assert screen "iwt_part1_say" timeout 5.0
-    assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("舊翼四樓的閣樓比樓下長廊更冷") and iwt_part1_stage_fx == ("rain", 0.22))
+    assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("到了四樓，奧蕾莉亞朝門外那根老鐵栓") and iwt_part1_stage_fx == ("rain", 0.22))
     assert eval (iwt_part1_stage_fx_quiet() and iwt_part1_stage_fx_phase("rain") == 0.0)
     click id "p1_skip"
     assert screen "iwt_part1_choices" timeout 30.0
@@ -285,7 +285,7 @@ testcase iwt_part1_environment_vfx:
     move pos (600, 395)
     advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我把最後一小塊肉桂捲塞進嘴裡")) timeout 40.0
     assert eval (iwt_part1_blueprints is None and iwt_part1_sheet_pair() is None)
-    # Marked Ch5 B29 warmth: a single beat, independent of relationship flags.
+    # Marked Ch5 B33 warmth: a single beat, independent of relationship flags.
     move pos (600, 395)
     advance until eval (renpy.get_screen("iwt_part1_say") is not None and "大概不會吧。妳每天窩在" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 60.0
     assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_text_fx_kind is None and iwt_part1_frame == "aurelia_orange")
@@ -298,7 +298,7 @@ testcase iwt_part1_environment_vfx:
     keysym "K_F5"
     assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 10.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延調查進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 10.0
     assert eval (iwt_part1_beat_fx == ("off", 0.0) and iwt_part1_text_fx_kind is None and iwt_part1_frame == "aurelia_orange")
     keysym "K_F9"
     assert screen "confirm" timeout 5.0
@@ -306,12 +306,12 @@ testcase iwt_part1_environment_vfx:
     assert screen "iwt_part1_say" timeout 5.0
     assert eval (iwt_part1_beat_fx == ("aurelia_outward", 0.20) and iwt_part1_text_fx_kind == "amber" and iwt_part1_stage_fx_quiet() and iwt_part1_stage_fx_phase("aurelia_outward") == 0.0 and not iwt_traces and not iwt_clues)
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 20.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延調查進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 20.0
     assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_text_fx_kind is None)
     click id "p1_rollback"
     assert eval (iwt_part1_beat_fx == ("aurelia_outward", 0.20) and iwt_part1_text_fx_kind == "amber" and not iwt_traces) timeout 5.0
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 20.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "派來拖延調查進度" in (renpy.get_screen_variable("what", screen="iwt_part1_say") or "")) timeout 20.0
     assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_text_fx_kind is None)
     click id "p1_skip"
     assert screen "iwt_part1_choices" timeout 30.0
@@ -325,6 +325,7 @@ testcase iwt_part1_environment_vfx:
     click id "p1_skip"
     assert screen "iwt_part1_choices" timeout 30.0
     click id "p1_choice_0"
+    assert eval (iwt_part1_stains == ("orange","green","amber","red","blue"))
     # Explicit cold-purple text reply at Ch13 B11. Missing BG must stay dark,
     # and no spirit or atmosphere layer is authorized for this sentence.
     move pos (600, 395)
@@ -332,7 +333,7 @@ testcase iwt_part1_environment_vfx:
     assert eval (iwt_part1_text_fx_kind is None and iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_frame == "mila")
     move pos (600, 395)
     advance until eval (iwt_part1_text_fx_kind == "violet") timeout 30.0
-    assert eval ("謝謝史坦因學妹費心關心" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_dos_line_color() == "#C387FF")
+    assert eval ("勞史坦因學妹費心了" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_dos_line_color() == "#C387FF")
     assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and not iwt_part1_stage_fx_visible(356) and iwt_part1_frame == "mila")
     pause 0.5
     screenshot "part1_env_violet"
@@ -342,7 +343,7 @@ testcase iwt_part1_environment_vfx:
     # The protagonist's hand and promise: transparent/white reciprocal feeling,
     # only the explicit gesture, no new permanent trace or branch decision.
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我低頭看著她停在我袖口上的手背")) timeout 100.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我翻過手，摸到她的指尖")) timeout 100.0
     assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_text_fx_kind is None and iwt_part1_frame == "aurelia_orange")
     move pos (600, 395)
     advance until eval (iwt_part1_beat_fx == ("nora_reciprocal", 0.15)) timeout 30.0
@@ -355,17 +356,17 @@ testcase iwt_part1_environment_vfx:
     assert eval (iwt_part1_beat_fx == ("off", 0.0) and not flag_ch06_button_vow and not flag_ch06_w17_vow)
     click id "p1_choice_0"
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("良久，我把那半截短短的黑棉線")) timeout 80.0
-    assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_frame == "aurelia_deep" and not iwt_traces)
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("一隻白皙修長的手伸進月光裡")) timeout 80.0
+    assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_view == "無旁白鏡頭" and not iwt_traces)
     move pos (600, 395)
     advance until eval (iwt_part1_beat_fx == ("aurelia_inward", 0.22)) timeout 30.0
-    assert eval ("先把 04-B 的異常日誌從核心區後台壓下來吧" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_view.startswith("06"))
-    assert eval (iwt_part1_stage_fx_visible(356) and iwt_part1_frame == "aurelia_deep" and iwt_part1_text_fx_kind is None and not iwt_traces and not iwt_clues)
+    assert eval ("將白襯衫最頂端那顆母貝扣扣回喉頭" in renpy.get_screen_variable("what", screen="iwt_part1_say") and renpy.get_screen_variable("who", screen="iwt_part1_say") is None)
+    assert eval (iwt_part1_stage_fx_visible(356) and iwt_part1_view == "無旁白鏡頭" and iwt_part1_text_fx_kind is None and not iwt_traces and not iwt_clues)
     pause 0.7
     screenshot "part1_env_inward"
     move pos (600, 395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我吹掉桌面殘留的幾粒肉桂糖屑")) timeout 30.0
-    assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_frame == "aurelia_deep" and not iwt_traces and not iwt_clues and flag_ch06_button_vow and not flag_ch06_w17_vow)
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("深駝色大衣的背影步出閣樓")) timeout 30.0
+    assert eval (iwt_part1_effective_stage_fx() == ("off", 0.0) and iwt_part1_view == "無旁白鏡頭" and not iwt_traces and not iwt_clues and flag_ch06_button_vow and not flag_ch06_w17_vow)
     pause 0.4
     screenshot "part1_env_spirit_clear"
     move pos (600, 395)
@@ -476,7 +477,7 @@ testcase iwt_part1_extended_vfx:
     click id "p1_choice_0"
     move pos (600,395)
     advance until eval (iwt_part1_beat_fx == ("trace_echo",0.30)) timeout 60.0
-    assert eval ("或者那晚沒在檔案室門口差點撞斷妳的測角尺" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_trace_targets == ("aurelia",) and iwt_part1_stage_fx_visible(356))
+    assert eval ("或者前天晚上沒在檔案室門口差點撞斷妳的測角尺" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_trace_targets == ("aurelia",) and iwt_part1_stage_fx_visible(356))
     assert eval (iwt_part1_visited_echo == (("aurelia","first_tea_invite"),) and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),) and not iwt_traces and not iwt_clues and iwt_part1_dos_line_color() == "#EDF1F3")
     pause 0.6
     screenshot "part1_extended_trace_echo"
@@ -488,12 +489,12 @@ testcase iwt_part1_extended_vfx:
     click id "p1_choice_0"
     move pos (600,395)
     advance until eval (iwt_part1_reverse_target == "vera") timeout 100.0
-    assert eval (iwt_part1_reverse_event == "safe_to_speak" and iwt_part1_view.startswith("02") and "沒有那種被嘲笑的窒息感" in renpy.get_screen_variable("what", screen="iwt_part1_say"))
+    assert eval (iwt_part1_reverse_event == "safe_to_speak" and iwt_part1_view.startswith("01") and renpy.get_screen_variable("who", screen="iwt_part1_say") == "維拉" and "那我不重抄了" in renpy.get_screen_variable("what", screen="iwt_part1_say"))
     assert eval (iwt_part1_reverse_ui_visible() and not iwt_part1_stage_fx_visible(356) and iwt_part1_bg is None and iwt_part1_dos_line_color() == "#EDF1F3" and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),))
     pause 0.5
     screenshot "part1_extended_vera"
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我把酒紅圍巾重新拉好")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("維拉整理合訂本書脊的動作")) timeout 30.0
     assert eval (iwt_part1_reverse_target is None and not iwt_part1_reverse_ui_visible() and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),("vera","safe_to_speak")) and not iwt_traces)
     click id "p1_skip"
     assert screen "iwt_part1_choices" timeout 30.0
@@ -503,10 +504,10 @@ testcase iwt_part1_extended_vfx:
     click id "p1_choice_0"
     move pos (600,395)
     advance until eval (iwt_part1_effect == "clock_shift") timeout 100.0
-    assert eval ("溫室屋簷下的小銅風鈴剛好在這一刻停了下來" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_effective_stage_fx() == ("off",0.0))
+    assert eval ("［記憶檢索異常］區段" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_effective_stage_fx() == ("off",0.0))
     move pos (600,395)
     advance until eval (iwt_part1_beat_fx == ("anomaly",0.15)) timeout 60.0
-    assert eval ("腦海裡那一段時間空蕩蕩的" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_bg is None and iwt_part1_effect is None and iwt_part1_dos_line_color() == "#EDF1F3")
+    assert eval ("中間那一整個下午呢" in renpy.get_screen_variable("what", screen="iwt_part1_say") and iwt_part1_bg is None and iwt_part1_effect is None and iwt_part1_dos_line_color() == "#EDF1F3")
     assert eval (iwt_part1_trace_targets == () and iwt_part1_reverse_target is None and not iwt_traces and not iwt_clues)
     assert eval (iwt_part1_anomaly_ui_visible() and not iwt_part1_stage_fx_visible(356) and renpy.get_widget("iwt_part1_say","p1_anomaly_ui") is not None)
     pause 0.6
@@ -516,19 +517,19 @@ testcase iwt_part1_extended_vfx:
     run SetField(persistent, "iwt_reduced", False)
     run Preference("text speed", 0)
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "沒關係，不記得再正常不過了" in renpy.get_screen_variable("what", screen="iwt_part1_say")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and "沒關係。妳那天忙著看玻璃" in renpy.get_screen_variable("what", screen="iwt_part1_say")) timeout 30.0
     assert eval (iwt_part1_effective_stage_fx() == ("off",0.0) and iwt_part1_effect is None and not iwt_part1_anomaly_ui_visible())
     click id "p1_skip"
     assert screen "iwt_part1_choices" timeout 30.0
     click id "p1_choice_0"
     move pos (600,395)
     advance until eval (iwt_part1_reverse_target == "laurent") timeout 90.0
-    assert eval (iwt_part1_reverse_event == "exchange_choice" and iwt_part1_view.startswith("04") and "遞交了讓整個家族大跌眼鏡的交換申請" in renpy.get_screen_variable("what", screen="iwt_part1_say"))
+    assert eval (iwt_part1_reverse_event == "exchange_choice" and iwt_part1_view.startswith("04") and "兩個「4」都沒封口" in renpy.get_screen_variable("what", screen="iwt_part1_say"))
     assert eval (iwt_part1_reverse_ui_visible() and not iwt_part1_stage_fx_visible(356) and iwt_part1_bg is None and iwt_part1_dos_line_color() == "#EDF1F3" and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),("vera","safe_to_speak")))
     pause 0.5
     screenshot "part1_extended_laurent"
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("而就在剛才，在舊溫室午後乾燥的陽光底下")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("隔壁教室的鐘擺又走了七下")) timeout 30.0
     assert eval (iwt_part1_reverse_target is None and not iwt_part1_reverse_ui_visible() and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),("vera","safe_to_speak"),("laurent","exchange_choice")) and not iwt_traces)
     move pos (600,395)
     advance until screen "iwt_part1_choices" timeout 100.0
@@ -539,7 +540,7 @@ testcase iwt_part1_extended_vfx:
     pause 0.5
     screenshot "part1_extended_recipient_a"
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們把壺裡最後一點微溫的紅茶分喝乾淨")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們分掉壺裡最後一點紅茶")) timeout 30.0
     assert eval (iwt_part1_reverse_target is None and iwt_part1_reverse_marks[-1] == ("aurelia","review_vow_button") and len(iwt_part1_reverse_marks)==4 and not iwt_part1_reverse_ui_visible())
     click id "p1_rollback"
     assert eval (iwt_part1_reverse_event == "review_vow_button" and len(iwt_part1_reverse_marks) == 3) timeout 5.0
@@ -559,7 +560,7 @@ testcase iwt_part1_extended_vfx:
     click "返回"
     assert screen "iwt_part1_say" timeout 5.0
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們把壺裡最後一點微溫的紅茶分喝乾淨")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們分掉壺裡最後一點紅茶")) timeout 30.0
     assert eval (iwt_part1_reverse_target is None and not iwt_part1_reverse_ui_visible() and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),("vera","safe_to_speak"),("laurent","exchange_choice"),("aurelia","review_vow_w17")) and flag_ch06_w17_vow and not flag_ch06_button_vow and not iwt_traces and not iwt_clues)
     pause 0.5
     screenshot "part1_extended_recipient_reset"
@@ -579,7 +580,7 @@ testcase iwt_part1_extended_vfx_reopen:
     pause 0.5
     screenshot "part1_extended_reopen"
     move pos (600,395)
-    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們把壺裡最後一點微溫的紅茶分喝乾淨")) timeout 30.0
+    advance until eval (renpy.get_screen("iwt_part1_say") is not None and renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("我們分掉壺裡最後一點紅茶")) timeout 30.0
     assert eval (iwt_part1_reverse_target is None and not iwt_part1_reverse_ui_visible() and iwt_part1_reverse_marks == (("aurelia","attic_tea_response"),("vera","safe_to_speak"),("laurent","exchange_choice"),("aurelia","review_vow_w17")) and flag_ch06_w17_vow and not flag_ch06_button_vow and not iwt_traces and not iwt_clues)
     run MainMenu(confirm=False,save=False)
     assert screen "main_menu" timeout 5.0

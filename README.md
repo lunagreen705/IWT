@@ -16,7 +16,7 @@
 
 ## 目前版本
 
-**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已交付（序章＋13 章），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入全部十一種既有 B60／B63 程序 VFX（十種依正篇原文發動，雪保留獨立非正史試演），並接入埃斯特主動影響三位角色的五筆原文證據（末章兩選支互斥）。[逐場配置](docs/part1-vfx-director-map.md) · [補完與反向印記](docs/part1-vfx-completion.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
+**0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已同步[五色留痕融合修訂版](docs/part1-reading.md)（序章＋13 章，六處選擇回應），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入全部十一種既有 B60／B63 程序 VFX（十種依正篇原文發動，雪保留獨立非正史試演），並接入埃斯特主動影響三位角色的五筆原文證據（末章兩選支互斥）。[逐場配置](docs/part1-vfx-director-map.md) · [補完與反向印記](docs/part1-vfx-completion.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
 | 已有內容 | 待完成 |
 | --- | --- |
@@ -27,7 +27,7 @@
 | B63：11 種技術模式，第一部依原作已使用 7 種（4 環境、3 精神單拍） | 雪、異常、留痕回響、無色觀測留待適合原稿；[正式配置](docs/part1-vfx-director-map.md) |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單現有 **461 項**：已完成 109、待審 348、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
+素材清單現有 **575 項**：已完成 109、待審 462、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
 DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。加入新 VFX 的版本須獨立回歸，進度以 [HANDOFF](HANDOFF.md) 為準。
 

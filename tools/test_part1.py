@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import re
 from hashlib import sha256
-from build_part1 import SOURCE, TARGET, render, menu_parts, VIEW, quote, ACTORS, cue_inventory, CUES
+from build_part1 import SOURCE, TARGET, render, menu_parts, recall_parts, VIEW, quote, ACTORS, cue_inventory, CUES
 
 ROOT = SOURCE.parents[1]
 source = json.loads(SOURCE.read_text(encoding="utf-8"))
@@ -14,8 +14,8 @@ installed = ROOT / "writing/part1-bindings.json"
 compiled = validate(read_mapping(installed), reference(source)) if installed.exists() else {}
 assert script == render(source,compiled)
 assert CUES.read_text(encoding="utf-8")==cue_inventory(source,compiled)
-assert script.count("$ iwt_part1_stage = iwt_part1_place(")==6
-assert script.count("$ iwt_part1_stage = iwt_part1_hide(")==2
+assert script.count("$ iwt_part1_stage = iwt_part1_place(")==7
+assert script.count("$ iwt_part1_stage = iwt_part1_hide(")==3
 assert 'iwt_part1_place(iwt_part1_stage, "mila", "center")' in script
 stage_ui=(ROOT/"game/part1_ui.rpy").read_text(encoding="utf8")
 assert "iwt_part1_half_body" in stage_ui and 'iwt_character_crop(actor, "base", 2)' in stage_ui
@@ -35,7 +35,7 @@ for c in chapters:
             continue # archived 0.11 prose; explicit director-selected 0.10 overlay is checked below
         elif b["kind"]=="dialogue":
             expected[quote("「"+text.split("「",1)[1])] += 1
-        elif b["kind"]!="menu":
+        elif b["kind"] not in ("menu","recall"):
             expected[quote(text)] += 1
 # Exact source from the updated A-group DOS 0.10 archive; this digest pins
 # all 72 visible pages, including punctuation, terminal prompts and original typo.
@@ -53,7 +53,7 @@ for text in old: expected[quote(text)]+=1
 actual = Counter(re.findall(r"^    iwt_p1_\w+ (.+)$",script,re.M))
 assert not (expected-actual), expected-actual
 assert len(chapters) == 14
-assert sum(len(c["blocks"]) for c in chapters) == 610
+assert sum(len(c["blocks"]) for c in chapters) == 680
 labels = re.findall(r"^label iwt_p1_(\w+):", script, re.M)
 assert labels == [c["id"] for c in chapters]
 assert 'Start("iwt_part1_reading")' in (ROOT/"game/menu.rpy").read_text(encoding="utf-8")
@@ -70,6 +70,42 @@ for menu, actual in zip(menus,generated_menus):
         assert f"        {quote(prompt)}:\n            $ {flag} = True" in actual
         for response in responses:
             assert response in actual or any(quote(response.split("「",1)[1].join(["「",""])) in actual for _ in [0] if "「" in response), response
+# Check conditional text as emitted, including every line in a response.
+# The six moments occur after their source decisions and cannot set new flags.
+for bad in ("elif flag_ch01_toast_w17:\nX", "if flag_missing:\nX",
+            "if flag_ch01_toast_w17 or flag_ch01_doubt_w17:\nX",
+            "if flag_ch01_toast_w17:\n$ flag_ch01_doubt_w17 = True"):
+    try:
+        recall_parts(bad, set(flags))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(bad)
+recalls = []
+seen_flags = set()
+for i,c in enumerate(chapters):
+    section = script.split("label iwt_p1_"+c["id"]+":\n",1)[1].split("\nlabel iwt_p1_",1)[0]
+    native = re.findall(r'^    (if|elif) (flag_\w+(?: and flag_\w+)*):\n((?:        .*\n)+)',section,re.M)
+    for block in c["blocks"]:
+        if block["kind"] == "menu":
+            seen_flags.update(r[2] for r in menu_parts(block["text"]))
+        if block["kind"] != "recall":
+            continue
+        choices = []
+        for j,(required,lines) in enumerate(recall_parts(block["text"],seen_flags)):
+            op,condition,body = native.pop(0)
+            assert op == ("elif" if j else "if") and condition == " and ".join(required)
+            says = re.findall(r'^        iwt_p1_\w+ (.+)$',body,re.M)
+            assert says == [quote(re.sub(r"^\S+\s+「","「",line)) for line in lines]
+            choices.append(required)
+        recalls.append((i,choices))
+    assert not native
+assert [i for i,_ in recalls] == [3,5,8,9,13,13]
+assert re.findall(r'^\s*\$ iwt_part1_stains \+= \("(\w+)",\)',script,re.M) == ["orange","green","amber","red","blue"]
+assert script.count("$ iwt_part1_stains = ()") == 1
+for key in ("source","sourceLower"):
+    doc = ROOT / "writing" / "manuscripts" / source[key]["name"]
+    assert sha256(doc.read_bytes()).hexdigest() == source[key]["sha256"]
 # Simulate authored static control flow for every A/B combination (512 paths).
 for bits in range(512):
     state = dict.fromkeys(flags,False)
@@ -85,13 +121,25 @@ for bits in range(512):
                 state[branch[2]]=True
                 cursor+=1
     assert cursor==9 and sum(state.values())==9
+    hits = [[j for j,required in enumerate(options) if all(state[k] for k in required)]
+            for _,options in recalls]
+    assert hits == [[0 if state["flag_ch02_bun_vera"] else 1],
+                    [0 if state["flag_ch01_toast_w17"] else 1],
+                    [0 if state["flag_ch04_coffee_gideon"] else 1],
+                    [0] if state["flag_ch01_tea_bold"] and state["flag_ch04_shield_vera"] else [],
+                    [0 if state["flag_ch05_call_laurent"] else 1],
+                    [0 if state["flag_ch03_promise_tea"] else 1]]
 assert script.count('iwt_p1_unknown "「') == 6
 end=script.split("label iwt_p1_ch13_optics_clash_and_early_notice:",1)[1]
-assert end.index('$ iwt_part1_view = "01 埃斯特・魏斯"') < end.index('$ iwt_part1_view = "06 奧蕾莉亞・韋伯"') < end.index("樓梯間的腳步聲徹底遠去")
+assert end.index('$ iwt_part1_view = "01 埃斯特・魏斯"') < end.index('$ iwt_part1_view = "無旁白鏡頭"') < end.index("樓下最後一點腳步聲也消失了")
 assert "因本年度外部評核期程調整" in end
+cold=end.split('$ iwt_part1_view = "無旁白鏡頭"',1)[1].split('audio/attic_bolt_lock.ogg',1)[0]
+assert cold.count("    iwt_p1_shot ")==5 and "iwt_p1_narrator " not in cold and "iwt_p1_aurelia " not in cold
+assert "先把 04-B 的異常日誌" not in script
+assert "明天放學，我要去北廊。有人在那裡等我。" in end
 # No source-authored audio/image loads or unapproved paths executed.
 assert not re.search(r"^\s*(?:play|show|hide|stop) ",script,re.M)
-print("Part1: exact 72 DOS 010 pages, unchanged 14-section source / 610 blocks, 9 menus, 18 flags, 512 static routes and safe media fallback OK")
+print("Part1: exact 72 DOS 010 pages, five-stain 14-section source / 680 blocks, 9 menus, 18 flags, 512 static routes and safe media fallback OK")
 
 
 # Independent save namespace: a text change or bound cue cannot consume an

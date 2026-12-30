@@ -27,8 +27,8 @@ def main():
             external=[]
             page.on("request",lambda req:external.append(req.url) if req.url.startswith(("http:","https:")) else None)
             page.goto((root/"editor/part1-cues.html").as_uri())
-            expect(page.locator("#summary")).to_contain_text("215 條原稿 cue")
-            expect(page.locator("#rows article")).to_have_count(215)
+            expect(page.locator("#summary")).to_contain_text("232 條原稿 cue")
+            expect(page.locator("#rows article")).to_have_count(232)
             page.select_option("#filter","bindable")
             first=page.locator("#rows article").filter(has_text="scene bg_dos_terminal_black").first
             first.locator("select").select_option("bg_classroom")
@@ -75,7 +75,7 @@ def main():
             page.locator("#import").set_input_files({"name":"saved.json","mimeType":"application/json","buffer":exported.encode()})
             expect(page.locator("#summary")).to_contain_text("1 已綁定")
             browser.close()
-        print("PASS offline Chromium: 215 rows, approved asset select/real PNG preview, v2 export/import, stale refusal, explicit catalog migration, changed bytes refusal, file check, mobile, zero network.")
+        print("PASS offline Chromium: 232 rows, approved asset select/real PNG preview, v2 export/import, stale refusal, explicit catalog migration, changed bytes refusal, file check, mobile, zero network.")
 
 
 if __name__=="__main__": main()

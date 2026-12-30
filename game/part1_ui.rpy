@@ -246,6 +246,20 @@ screen iwt_part1_header():
     text iwt_part1_title pos (72, 51) size 25 color "#f2f3ef" xmaximum 1085
     text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 20) size 18 color "#dce5e1"
 
+# Stains persist in this playthrough only. No actor colour, prototype
+# collection or affection score changes. Fixed offsets stay clear of text.
+screen iwt_part1_stain_edges(edge_top, edge_height):
+    if iwt_part1_view.startswith("01"):
+        for hue, left, depth, pigment in (("orange", 0, 0, "#B08060"), ("green", 0, edge_height-6, "#829682"), ("amber", 1108, edge_height-6, "#A88B4E"), ("red", 1108, 0, "#9D6059"), ("blue", 554, 0, "#65829B")):
+            if hue in iwt_part1_stains:
+                add Solid(pigment) id ("p1_stain_" + hue) pos (72+left, edge_top+depth) xysize (28, 6)
+                add Solid(pigment) pos (78+left, edge_top+depth-2) xysize (12, 10)
+
+transform iwt_part1_phantom_fade:
+    alpha 0.78
+    pause 0.30
+    alpha 0.0
+
 screen iwt_part1_say(who, what):
     default art_only = False
     $ opening = iwt_part1_opening_page > 0
@@ -304,6 +318,23 @@ screen iwt_part1_say(who, what):
                 slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
                 outlines []
                 language "unicode"
+    elif iwt_part1_view == "無旁白鏡頭":
+        # Reader-only shot captions, no speaker, face, inner voice or POV.
+        window:
+            id "window"
+            at Transform(alpha=(0.0 if art_only else 1.0))
+            pos (72, 446)
+            xysize (1136, 176)
+            padding (30, 16)
+            background Solid("#03070AC0")
+            text what:
+                id "what"
+                font lamp_font
+                size (30 if persistent.iwt_part1_large else 26)
+                xmaximum 1076
+                line_spacing 5
+                color "#D9DFE4"
+                slow_cps 0
     else:
         if not art_only:
             use iwt_part1_header
@@ -385,6 +416,8 @@ screen iwt_part1_say(who, what):
                         xmaximum reading_width
                         line_spacing 5
                         slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
+        if not art_only:
+            use iwt_part1_stain_edges(top, panel_height)
     if art_only:
         key "K_m" action Preference("all mute", "toggle")
         key "dismiss" action SetScreenVariable("art_only", False)
@@ -440,6 +473,10 @@ screen iwt_part1_choices(items):
         top_bar Solid("#334441")
         bottom_bar Solid("#334441")
         thumb Solid("#c0cbc5")
+    use iwt_part1_stain_edges(choice_top, choice_height)
+    # An overlay only. No button, third action or input gate.
+    if iwt_part1_title.startswith("第11章 ") and "blue" in iwt_part1_stains and not persistent.iwt_reduced and not renpy.is_skipping():
+        text "▸ 如果這棟樓裡真的有不照菜單活著的人——" id "p1_phantom" at iwt_part1_phantom_fade pos (108, 601) size 19 font lamp_font color "#9EAFBC"
     use iwt_part1_controls(choosing=True)
 
 screen iwt_part1_storage_keys():
