@@ -233,6 +233,8 @@ testcase iwt_part1_environment_vfx:
     pause 0.4
     screenshot "part1_env_reduced"
     click pos (600, 450)
+    assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("閣樓比樓下長廊更冷") and iwt_part1_stage_fx == ("rain", 0.22) and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 5.0
+    click pos (600, 450)
     assert eval (renpy.get_screen_variable("what", screen="iwt_part1_say").startswith("奧蕾莉亞熟門熟路") and iwt_part1_stage_fx == ("rain", 0.22) and not renpy.get_widget("iwt_part1_say", "what").slow) timeout 5.0
     run SetField(persistent, "iwt_reduced", False)
     run Preference("text speed", 0)
