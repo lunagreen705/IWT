@@ -331,6 +331,8 @@ testcase duo_dos_a11y:
     assert eval (duo_dos_text_kind() is None and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3")
     click id "p1_rollback"
     assert eval (duo_event==64 and duo_dos_text_kind()=="rise") timeout 5.0
+    # Move dismissal off the still-focused rollback button.
+    click pos (600,300)
     advance until eval (duo_event==65) timeout 10.0
     keysym "K_F9"
     assert screen "confirm" timeout 5.0
