@@ -95,8 +95,8 @@ init python:
     def iwt_part1_quicksave_action():
         slot = iwt_part1_slot("quick")
         if iwt_mode == "part1" and not main_menu and iwt_part1_writeable(slot):
-            return FileSave(slot, slot=True, confirm=False, action=Notify("第一部已快速存檔"))
-        return Notify("第一部快速槽無法寫入；原有存檔保留。")
+            return FileSave(slot, slot=True, confirm=False, action=Notify("連讀已快速存檔"))
+        return Notify("連讀快速槽無法寫入；原有存檔保留。")
 
     def iwt_part1_quickload_action():
         slot = iwt_part1_slot("quick")
@@ -242,7 +242,7 @@ screen iwt_part1_header():
     add Solid("#758381") pos (72, 100) xysize (1136, 1)
     add Solid("#c7d1ce") pos (72, 96) xysize (1, 9)
     add Solid("#c7d1ce") pos (1207, 96) xysize (1, 9)
-    text "IWT    /    NARROW ISLANDS" pos (72, 21) size 17 color "#b8c4c1"
+    text "IWT    /    ISLANDS + RUINS" pos (72, 21) size 17 color "#b8c4c1"
     text iwt_part1_title pos (72, 51) size 25 color "#f2f3ef" xmaximum 1085
     text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 20) size 18 color "#dce5e1"
 
@@ -432,8 +432,8 @@ screen iwt_part1_choices(items):
     modal True
     on "show" action Function(iwt_part1_stop_fast_skip, _update_screens=False)
     $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
-    $ choice_top = 304 if iwt_part1_sheet_pair() else 330
-    use iwt_part1_stage_layer(cast, choice_top)
+    $ choice_top = 213 if len(items)==3 else 330
+    use duo_plate
     use iwt_part1_header
     # Choice plate always returns to cold mono; a preceding text VFX
     # cannot affect a branch's labels, borders or focus states.
@@ -443,7 +443,7 @@ screen iwt_part1_choices(items):
         add Solid("#B5C1C8") pos (72+x, choice_top+y) xysize (w,h)
     for x,y,w,h in ((4,4,1128,1),(4,choice_height-5,1128,1),(4,4,1,choice_height-8),(1131,4,1,choice_height-8)):
         add Solid("#515B62") pos (72+x, choice_top+y) xysize (w,h)
-    text "請選擇回應    /    A、B、1、2 或方向鍵" pos (100, choice_top + 14) size 20 color "#EDF1F3"
+    text "請選擇回應    /    字母、數字或方向鍵" pos (100, choice_top + 14) size 20 color "#EDF1F3"
     text "滾輪捲動" xanchor 1.0 pos (1180, choice_top + 15) size 17 color "#A9B2B9"
     if len(items) >= 1:
         key "K_1" action items[0].action
@@ -451,6 +451,9 @@ screen iwt_part1_choices(items):
     if len(items) >= 2:
         key "K_2" action items[1].action
         key "K_b" action items[1].action
+    if len(items) == 3:
+        key "K_3" action items[2].action
+        key "K_c" action items[2].action
     viewport:
         id "p1_choice_view"
         pos (100, choice_top + 48)
@@ -461,7 +464,7 @@ screen iwt_part1_choices(items):
             for index, item in enumerate(items):
                 if index:
                     add Solid("#444F55") xysize (1048, 1)
-                textbutton (("A  /  " if index == 0 else "B  /  ") + item.caption):
+                textbutton (("ABC"[index] + "  /  ") + item.caption):
                     id ("p1_choice_" + str(index))
                     action item.action
                     style "iwt_p1_choice"
@@ -476,7 +479,7 @@ screen iwt_part1_choices(items):
     use iwt_part1_stain_edges(choice_top, choice_height)
     # An overlay only. No button, third action or input gate.
     if iwt_part1_title.startswith("第11章 ") and "blue" in iwt_part1_stains and not persistent.iwt_reduced and not renpy.is_skipping():
-        text "▸ 如果這棟樓裡真的有不照菜單活著的人——" id "p1_phantom" at iwt_part1_phantom_fade pos (108, 601) size 19 font lamp_font color "#9EAFBC"
+        text "{size=13}▶{/size} 如果這棟樓裡真的有不照菜單活著的人——" id "p1_phantom" at iwt_part1_phantom_fade pos (108, 601) size 19 font lamp_font color "#9EAFBC"
     use iwt_part1_controls(choosing=True)
 
 screen iwt_part1_storage_keys():
@@ -484,7 +487,7 @@ screen iwt_part1_storage_keys():
         key "K_F5" action iwt_part1_quicksave_action()
         key "K_F9" action iwt_part1_quickload_action()
 
-screen iwt_part1_controls(choosing=False):
+screen iwt_part1_controls(choosing=False, investigation=False):
     use iwt_part1_storage_keys
     key "K_m" action Preference("all mute", "toggle")
     key "K_l" action ShowMenu("history")
@@ -494,7 +497,7 @@ screen iwt_part1_controls(choosing=False):
     else:
         key "K_TAB" action NullAction()
     key "game_menu" action ShowMenu("iwt_pause")
-    text ("A/B 或1/2 選擇｜M 靜音｜F5/F9" if choosing else "點擊補完／續讀") pos (72, 664) size 17 color "#A9B2B9"
+    text ("M 靜音｜F5/F9" if investigation else "選擇回應｜M 靜音｜F5/F9" if choosing else "點擊補完／續讀") pos (72, 664) size 17 color "#A9B2B9"
     hbox:
         pos (424, 650)
         spacing 8
@@ -508,9 +511,9 @@ screen iwt_part1_controls(choosing=False):
         textbutton "選單" id "p1_pause" style "iwt_p1_tool" action ShowMenu("iwt_pause")
 
 screen iwt_part1_pause_contents():
-    use iwt_panel("第一部暫停", "NARROW ISLANDS  /  SYSTEM")
+    use iwt_panel("連讀暫停", "ISLANDS + RUINS  /  SYSTEM")
     text iwt_part1_title pos (86, 120) size 30
-    text "第一部正式候選版｜獨立存檔，從目前段落繼續。" pos (87, 165) style "iwt_note"
+    text "從目前段落繼續。" pos (87, 165) style "iwt_note"
     vbox:
         pos (85, 215)
         spacing 10
@@ -540,8 +543,8 @@ screen iwt_part1_load():
     use iwt_part1_file_contents(False)
 
 screen iwt_part1_file_contents(saving):
-    use iwt_panel("第一部儲存進度" if saving else "第一部讀取進度", "NARROW ISLANDS  /  " + ("SAVE" if saving else "LOAD"))
-    text "六個手動槽位｜與原型、不同修訂版分開" pos (78, 108) size 23
+    use iwt_panel("連讀儲存進度" if saving else "連讀讀取進度", "ISLANDS + RUINS  /  " + ("SAVE" if saving else "LOAD"))
+    text "六個手動槽位｜請選擇存檔位置" pos (78, 108) size 23
     $ quick = iwt_part1_slot("quick")
     if saving:
         textbutton "快速存檔" id "p1_quick_save" style "iwt_small" pos (1028, 96) action iwt_part1_quicksave_action()
@@ -555,7 +558,7 @@ screen iwt_part1_file_contents(saving):
             $ info = FileJson(slot, slot=True)
             $ occupied = FileLoadable(slot, slot=True) or bool(info)
             $ compatible = iwt_part1_loadable(slot)
-            $ task = FileSave(slot, slot=True, action=Notify("第一部已儲存至 %02d" % n)) if saving else FileLoad(slot, slot=True)
+            $ task = FileSave(slot, slot=True, action=Notify("連讀已儲存至 %02d" % n)) if saving else FileLoad(slot, slot=True)
             fixed:
                 xysize (554, 136)
                 button:

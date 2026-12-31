@@ -2,10 +2,11 @@
 
 我也想知道 · I Wonder, Too（IWT）　／　Ren’Py 8　／　繁體中文
 
-## 目前版本 0.11-study
+## 目前版本 0.12-DUO30
 
 - 更新日期：2027-01-01
-- 本版變更：準備將已驗收的三十章版本匯入 game/。
+- 本版變更：game/ 改用三十章正式劇本與完整媒體。新遊戲從 04-B 開始，保留前版存檔目錄。
+- 上版變更：準備將已驗收的三十章版本匯入 game/。
 - 原發行紀錄：依總監指示將 [IWT-0.11-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.11-DUO30/IWT-0.11-DUO30-pc.zip) 設為 main 正式發行基準，使用已驗收 ZIP 原件，版本 0.11-DUO30。上方 0.11-study 對應 game/script.rpy 的十三章製作底稿。詳見[發行紀錄](release/DUO30.md)。桌面 QA 大型 ZIP 改由手動選擇保存一天。
 - 儲存清理：[移除 50 份舊成品](https://github.com/lunagreen705/IWT/actions/runs/53026106477)，保留雙平台最新 QA、第一部最新 RC 與全部瀏覽器報告，共 32 份、473444581 位元組。保留工作流日誌與發行包。
 - 前次變更：整合三組導航、交接與素材統計。C 組新增[同版重建工具](tools/duet/rebuild.py)，使用原包保留 Ren’Py 語句識別碼。修正第 28、29 章 WebM 音訊時間戳重複，逐包驗證內容不變。team/integration-duo 從 main 快轉整合 B03，再加入 C 組[兩部連讀生成與驗收](tools/duet/README.md)。依 A 組《孤島》《廢墟》30 章與 B03 建立獨立 0.11-DUO30。含 60 首動態章詩、22 組選擇、W-17 雙圖定位和三場無旁白試剪。既有遊戲、白名單、正式存檔及十五章排演保留。整合分支包含 [PR #6](https://github.com/lunagreen705/IWT/pull/6) 的 B03 提交，已隨 #6、#7 合併至 main。兩組內容均限隔離排演。

@@ -42,7 +42,7 @@ screen iwt_memories():
     hbox:
         pos (82,105)
         spacing 14
-        for key, label_text in (("story","重讀"),("art","圖鑑"),("music","音樂"),("results","試玩紀錄")):
+        for key, label_text in (("story","重讀"),("art","圖鑑"),("music","音樂"),("results","遊戲紀錄")):
             textbutton label_text style "iwt_small" id ("review_" + key) selected (section == key) action [Stop("music",fadeout=0.25), SetScreenVariable("section",key), SetScreenVariable("chosen",0)]
     if section == "story":
         text "重讀已完成的段落" pos (85,214) size 31
@@ -60,7 +60,7 @@ screen iwt_memories():
                 if key in seen:
                     text title size 27
             if "trial" not in seen:
-                text "尚無試玩紀錄。" size 25
+                text "尚無遊戲紀錄。" size 25
         text "只記錄試段的收尾方式，正式結局未定。" pos (85,546) style "iwt_note"
     else:
         $ chart = section == "art"

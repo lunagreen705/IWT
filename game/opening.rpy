@@ -339,7 +339,7 @@ label iwt_resume_chapter:
         jump iwt_day
     return
 
-# 僅供排演台取用。台詞仍只從 04-B 生成。
+# 僅供分鏡台取用。台詞仍只從 04-B 生成。
 init python:
     iwt_page_index = {
         1: ('04-B', 'op01_terminal', 'terminal', '國立高等工業預科學院｜中央教務終端 04-B'),
