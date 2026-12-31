@@ -46,6 +46,52 @@ class OfflineTests(unittest.TestCase):
                 self.assertIn("lint", cmd.call_args.args[0])
                 self.assertTrue((out / "offline.log").is_file())
 
+    def test_resume_reuses_compiled_preview_and_private_saves(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            source = root / "source"
+            (source / "game").mkdir(parents=True)
+            (source / "game/script.rpy").write_bytes(b"label start:\n    return\n")
+            out = root / "preview"
+            seen = []
+            def stage(_media, project):
+                (project / "game").mkdir(parents=True)
+                (project / "game/script.rpy").write_bytes((source / "game/script.rpy").read_bytes())
+            def command(args, **kw):
+                if "lint" in args:
+                    (out / "IWT/game/script.rpyc").write_bytes(b"same compiled statement id")
+                elif args[-1] == str(out / "IWT"):
+                    private = Path(kw["env"]["RENPY_PATH_TO_SAVES"])
+                    self.assertEqual(private, out / "preview-saves")
+                    slot = private / "synthetic.save"
+                    if slot.exists():
+                        self.assertEqual(slot.read_bytes(), b"unchanged slot")
+                        seen.append("resume")
+                    else:
+                        slot.write_bytes(b"unchanged slot")
+                        seen.append("new")
+            with patch("offline.ROOT", source), patch("offline.MODULES", ["script"]), patch("offline.resources", return_value=set()), patch("offline.discover_sdk", return_value=root), patch("offline.build", side_effect=stage) as build, patch("offline.subprocess.run", side_effect=command) as cmd:
+                run("play", out)
+                original = (out / "IWT/game/script.rpyc").read_bytes()
+                run("resume", out)
+                self.assertEqual(seen, ["new", "resume"])
+                self.assertEqual(build.call_count, 1)
+                self.assertEqual(sum("lint" in c.args[0] for c in cmd.call_args_list), 1)
+                self.assertEqual((out / "IWT/game/script.rpyc").read_bytes(), original)
+                self.assertFalse((out / "preview.lock").exists())
+                # A changed compiled script or source must not touch the save.
+                (out / "IWT/game/script.rpyc").write_bytes(b"mismatch")
+                before = cmd.call_count
+                with self.assertRaisesRegex(ValueError, "已改變"):
+                    run("resume", out)
+                self.assertEqual(cmd.call_count, before)
+                (out / "IWT/game/script.rpyc").write_bytes(original)
+                (source / "game/script.rpy").write_bytes(b"label start:\n    pass\n")
+                with self.assertRaisesRegex(ValueError, "來源不同"):
+                    run("resume", out)
+                self.assertEqual(cmd.call_count, before)
+                self.assertEqual((out / "preview-saves/synthetic.save").read_bytes(), b"unchanged slot")
+
     def test_build_requires_baseline_before_output(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "dist"

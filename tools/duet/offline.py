@@ -1,6 +1,8 @@
 """Offline DUO30 validation, isolated preview and local-only package."""
 import argparse
 from datetime import datetime
+from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -9,6 +11,7 @@ import tempfile
 
 from build import ROOT, build
 from local_launcher import discover_sdk
+from test_engine import MODULES, resources
 from rebuild import rebuild
 
 HERE = Path(__file__).resolve().parent
@@ -21,8 +24,73 @@ def output_path(raw):
     return out
 
 
+def hash_file(path):
+    digest = sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def preview_signature(project):
+    """Check the exact source checkout and the same local compiled statements."""
+    game = project / "game"
+    if project.is_symlink() or game.is_symlink() or not game.is_dir():
+        raise ValueError("私人試玩資料夾不完整")
+    if any(p.is_symlink() for p in project.rglob("*")):
+        raise ValueError("私人試玩含有符號連結，請使用原始獨立副本")
+    expected = resources() | {"game/" + name + ".rpy" for name in MODULES}
+    expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "game/duet").rglob("*") if p.is_file())
+    compiled = {"game/" + name + ".rpyc" for name in MODULES}
+    actual = {p.relative_to(project).as_posix() for p in game.rglob("*") if p.is_file()}
+    unexpected = {p for p in actual - expected - compiled
+                  if (not p.startswith("game/cache/") or Path(p).suffix.lower() in (".rpy",".rpyc",".py",".pyc",".rpa")) and p != "game/script_version.txt"}
+    if unexpected or not (expected | compiled) <= actual:
+        raise ValueError("私人試玩檔案不完整或含有額外檔案；不執行")
+    sources = {}
+    for rel in sorted(expected):
+        source = hash_file(ROOT / rel)
+        if hash_file(project / rel) != source:
+            raise ValueError("私人試玩與本版來源不同：" + rel)
+        sources[rel] = source
+    return {"format": 1, "sources": sources,
+            "compiled": {rel: hash_file(project / rel) for rel in sorted(compiled)}}
+
+
+def write_preview(out, project):
+    signature = preview_signature(project)
+    marker = out / "preview.json"
+    if marker.is_symlink():
+        raise ValueError("私人試玩識別檔不可為符號連結")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=out,
+                                     prefix=".preview-", delete=False) as stream:
+        temp = Path(stream.name)
+        json.dump(signature, stream, sort_keys=True)
+    try:
+        os.replace(temp, marker)
+    finally:
+        if temp.exists():
+            temp.unlink()
+
+
+def resume_path(raw):
+    out = Path(raw).expanduser().resolve()
+    if not out.is_dir() or out.is_relative_to(ROOT) or ROOT.is_relative_to(out):
+        raise ValueError("請選擇倉庫外既有的私人試玩輸出資料夾")
+    marker = out / "preview.json"
+    saves = out / "preview-saves"
+    log = out / "offline.log"
+    if any(p.is_symlink() for p in (marker, saves, log)) or not marker.is_file() or not saves.is_dir() or not log.is_file():
+        raise ValueError("不支援此資料夾：找不到同版私人試玩識別、存檔或報告")
+    if any(p.is_symlink() for p in saves.rglob("*")):
+        raise ValueError("私人存檔含符號連結，不讀寫")
+    if json.loads(marker.read_text(encoding="utf-8")) != preview_signature(out / "IWT"):
+        raise ValueError("試玩程式版本或已編譯語句已改變；請保留原存檔，不強行讀取")
+    return out
+
+
 def run(mode, output=None, sdk_path=None, baseline=None):
-    if mode not in ("check", "stage", "lint", "play", "build"):
+    if mode not in ("check", "stage", "lint", "play", "resume", "build"):
         raise ValueError("未知模式")
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     command = [sys.executable, str(HERE / "check.py")]
@@ -31,8 +99,8 @@ def run(mode, output=None, sdk_path=None, baseline=None):
         return
     if not output:
         raise ValueError("請指定 --output")
-    out = output_path(output)
-    if mode in ("lint", "play", "build"):
+    out = resume_path(output) if mode == "resume" else output_path(output)
+    if mode in ("lint", "play", "resume", "build"):
         sdk = discover_sdk(ROOT, explicit=sdk_path)
         if not sdk:
             raise ValueError("請指定已安裝 Ren’Py 8.6.2 SDK 根目錄；不會下載")
@@ -41,24 +109,52 @@ def run(mode, output=None, sdk_path=None, baseline=None):
         if not baseline or not Path(baseline).is_file():
             raise ValueError("建包須提供 0.11-DUO30 原版 ZIP（--baseline），以維持語句 ID")
         baseline = Path(baseline).resolve()
-    out.mkdir()
+    if mode != "resume":
+        out.mkdir()
+        (out / "preview-saves").mkdir()
     project = out / "IWT"
     env["RENPY_PATH_TO_SAVES"] = str(out / "preview-saves")
-    (out / "preview-saves").mkdir()
-    with (out / "offline.log").open("x", encoding="utf-8") as log:
+    # Refuse concurrent launches of the same private save root.
+    lock = out / "preview.lock"
+    try:
+        with lock.open("x"):
+            pass
+    except FileExistsError as exc:
+        raise ValueError("私人試玩仍在執行，或前次中斷留有 preview.lock；請先確認遊戲已關閉。") from exc
+    try:
+        execute(mode, out, project, env, command, exe if mode in ("lint","play","resume","build") else None,
+                sdk if mode in ("lint","play","resume","build") else None, baseline)
+    finally:
+        lock.unlink()
+    print("完成（只在本機）：", out)
+    if mode == "build":
+        print("私人包；尚未做跨版本存檔／真人／另一平台驗收，不是正式發行。")
+
+
+def execute(mode, out, project, env, command, exe, sdk, baseline):
+    with (out / "offline.log").open("a" if mode == "resume" else "x", encoding="utf-8") as log:
         def step(*args, cwd=ROOT):
             print("RUN", *map(str, args), file=log, flush=True)
             subprocess.run([str(a) for a in args], cwd=cwd, env=env, stdout=log,
                            stderr=subprocess.STDOUT, check=True)
         step(*command)
+        if mode == "resume":
+            # Re-check after acquiring the lock; never regenerate .rpyc.
+            resume_path(out)
+            step(exe, project, cwd=out)
+            write_preview(out, project)
+            return
         if mode == "build":
             rebuild(ROOT / "game/duet", project, baseline)
         else:
             build(ROOT / "game/duet", project)
         if mode in ("lint", "play", "build"):
             step(exe, project, "lint", "--error-code", cwd=out)
+        if mode in ("lint", "play"):
+            write_preview(out, project)
         if mode == "play":
             step(exe, project, cwd=out)
+            write_preview(out, project)
         if mode == "build":
             dist = out / "dist"
             step(exe, sdk / "launcher", "distribute", project, "--package", "pc", "--no-update", "--destination", dist, cwd=out)
@@ -66,9 +162,7 @@ def run(mode, output=None, sdk_path=None, baseline=None):
             if len(archives) != 1:
                 raise ValueError("沒有唯一 PC ZIP，不交付")
             step(*command, project, archives[0])
-    print("完成（只在本機）：", out)
-    if mode == "build":
-        print("私人包；尚未做跨版本存檔／真人／另一平台驗收，不是正式發行。")
+
 
 
 def gui():
@@ -85,7 +179,7 @@ def gui():
         return "IWT-DUO30-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     dest = tk.StringVar(value=str(ROOT.parent / name()))
     sdk = tk.StringVar(value=str(discover_sdk(ROOT) or ""))
-    status = tk.StringVar(value="靜態檢查不需 SDK。私人試玩只使用新資料夾中的獨立存檔，不會發布。")
+    status = tk.StringVar(value="靜態檢查不需 SDK。私人試玩可再開原輸出資料夾續讀，不碰正式存檔。")
     def pick_sdk():
         d = filedialog.askdirectory(title="選擇 Ren’Py 8.6.2 SDK 根目錄")
         if d:
@@ -108,6 +202,10 @@ def gui():
             return
         cmd = [sys.executable, str(Path(__file__).resolve()), mode]
         selected = dest.get()
+        if mode == "resume":
+            selected = filedialog.askdirectory(title="選擇原私人試玩輸出資料夾（含 preview.json）")
+            if not selected:
+                return
         if mode != "check":
             cmd += ["--output", selected]
             if sdk.get():
@@ -140,7 +238,7 @@ def gui():
             if mode != "check" and dest.get() == selected and Path(selected).exists():
                 dest.set(str(Path(selected).parent / name()))
         window.after(300, poll)
-    for mode, label in (("check", "靜態檢查"), ("lint", "隔離 Lint"), ("play", "私人試玩")):
+    for mode, label in (("check", "靜態檢查"), ("lint", "隔離 Lint"), ("play", "私人試玩"), ("resume", "繼續私人試玩")):
         b = ttk.Button(buttons, text=label, command=lambda m=mode: launch(m))
         b.pack(side="left", padx=4)
         widgets.append(b)
@@ -158,7 +256,7 @@ def gui():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", nargs="?", default="gui", choices=("gui", "check", "stage", "lint", "play", "build"))
+    parser.add_argument("mode", nargs="?", default="gui", choices=("gui", "check", "stage", "lint", "play", "resume", "build"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--sdk", type=Path)
     parser.add_argument("--baseline", type=Path)
