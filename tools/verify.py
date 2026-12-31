@@ -12,7 +12,7 @@ def check_project(base=None):
     story = (game / "script.rpy").read_text(encoding="utf8")
     assert re.search(r'textbutton "新遊戲".*action Start\(\)', menu)
     assert 'label start:\n    jump iwt_part1_reading' in story
-    assert 'IWT-QA-53024348650-1' in story
+    assert 'IWT-QA-53024348650-1-4b45039a81fcdd4a' in story
     for p in game.glob("*.rpy"):
         assert not re.search('試玩|排演|試讀|PRIVATE REVIEW|NOT YET RELEASED',p.read_text(encoding='utf8')),p
     subprocess.run([sys.executable, "tools/duet/check.py"],cwd=ROOT,check=True)
