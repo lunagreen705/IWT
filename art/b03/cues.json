@@ -1,0 +1,3981 @@
+{
+ "revision": "B03",
+ "status": "candidate",
+ "source": "601e717645717a01e91b38e3cc1e3602ec2ab4d5",
+ "source_sha256": "1f61820ce7733458508e112069818567d08ce79dca5f4585ff0cc1c071147ff6",
+ "assets": {
+  "@art/a11/game/art/backgrounds/bg_archive_back_corridor_overcast.png": "728d2155f60994118ec18d3abada72e91181278e0ffc6fa26f809de1c493c41d",
+  "@art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png": "3b0b2fd379a444b7c2d076d2194d0115ac03a52b4c333d9cb089b66d48a82d1e",
+  "@art/a11/game/art/backgrounds/bg_core_drafting_hall_day.png": "3e9d55b86237ca76647885c69173acec4202546e17c66e495155ea3ae46b1d75",
+  "@art/a11/game/art/backgrounds/bg_dining_hall_evening.png": "d2613fc554d940fdddccfa89a8700d1be01d4f1912c612fefcf789b0382c992d",
+  "@art/a11/game/art/backgrounds/bg_main_hall_corridor_noon.png": "7144502e3940e0c5493fcf623e8816a254a201377d5582c6fe857e4197f77988",
+  "@art/a11/game/art/backgrounds/bg_main_office_corridor_afternoon.png": "812d6ac8365b3cacf4d9d01f2c541e56890357a0585317af602b64be9e73bb5a",
+  "@art/a11/game/art/backgrounds/bg_old_wing_corridor_dusk.png": "be914491d9e1fe13b80443a73c19ce11c489e578d637a74de52438fa5a8733f0",
+  "@art/a11/game/art/cg/cg_ch01_aurelia_catch.png": "6fdbab26d40ccda51604c2c7c5b4c82f4405d1a9de066863d52fa25d971ac84e",
+  "@art/a11/game/art/cg/cg_ch09_corridor_standoff.png": "198b6330a24e5a8bc0e0188c04373fa18f7ecf6f8a8d63a7909da08495839561",
+  "@art/a11/game/art/cg/cg_ch11_laurent_hat_brim.png": "1ff9f96a8791d1b2e87e1b8848d3ae6507729488448cf67cccd2a5243589cc10",
+  "@art/a11/game/art/props/prop_silver_watch_000007.png": "ab7e876cf88916958b2080c54574870b46a5b4a9b67b3288c0b940750ad79b21",
+  "@game/art/backdrops/duty.png": "36acba467d8e5535bdc99e9313fe654fe5629e0153a4709989d217e39c55a485",
+  "@game/art/backdrops/landing.png": "cd8c0e25333f85d9954a6276f7b696405bfbfeb30066f08f277786245858c385",
+  "@game/art/backdrops/lecture.png": "70710d1a63d661343ff4e0ca24c971eda39e83a7169ac0f4e75056ecbdfff15c",
+  "@game/art/stage/bg_gothic_clear_window.webp": "e356b77cf72b8ef0abdeefcf9f135d0fd53d29a954643283d8c9154d81b4b82e",
+  "@game/art/stage/bg_old_archive_door_night.png": "79595272a732a4d32cc56bff9cd573e230b8dc3d7440c0f0d8061b09c60e94fb",
+  "@game/art/stage/bg_old_attic_night_lamp.png": "e457be55ca2acf5d645391dd27e43edce166f154dcfe9ac8cee39f8af4e8dc25",
+  "@game/art/stage/bg_old_wing_archive_hall.png": "8918de2dd8b94b229f1cd4caf7e1c5d4ab0b935b8f3a31caf4e6b6c967dbd655",
+  "images/ajar.webp": "49cf1afe66f634175ddd7d5480b31bc7b91ecbb11852aa7ccffe1861e7307e40",
+  "images/align.webp": "b3df7ae1cfc78d0dcd57f9a580d7bfc0b1829f747980c07ac537ce22977cc99c",
+  "images/attic.webp": "28ef215e73bfc841c90ac37513e974b679da7a9b700417b9fbb07a297a5b93e8",
+  "images/aurelia_attic.webp": "a3e36e06f6164869ea921ffc171d009fd61c1b3af0d8f3006a3cf54d34069f05",
+  "images/aurelia_loose.webp": "95ad589b0ed98da04f07f183b260ef573d46c3dd4505618bcd7b3b42318a8c22",
+  "images/bakery.webp": "952c38d2c5235bb4d5780c6402aee42cd01eec35ceccbc4f982efc5a243d74fd",
+  "images/barber.webp": "135858b2699b5dcb36f583b9dc4e84590e1d99eb2036445ad4d1330b2eddccda",
+  "images/binder.webp": "64f08178d34f803e241031056f5ed4814e11e0b306f99c1e87abb006cffe87fc",
+  "images/bindery.webp": "dbef64813f3dfe3a69ea84db51a225c3e34078e5b6ad45352e1b046928db99e2",
+  "images/blot.webp": "b0e8aada74b7c0870cdd9be723f419cb3b374d68991a6c45f26afab5dfcda9b4",
+  "images/bolt.webp": "a9bef3d473bcc348f4799b370848fbd2b7749a89beacec83fd4cc96bb6d3f243",
+  "images/bridge.webp": "13f2770d7ad2d62c24e53ab807a3002b36e382ffa954c75eb1f9005df2a54409",
+  "images/bubble.webp": "50bf9b7af6c475ca182bc7e080292e73f443cc68f2006c3020b5e67bb406bcb6",
+  "images/bus.webp": "e498af400549cbbf7f6ef0180090ceebcaa7506a189b67bd9300dcf57ae75e04",
+  "images/canteen.webp": "55fb298c93f9cdaafce86a13d7c36ea0238afafff5f7ebee3f5eae3bfddeba96",
+  "images/capsule.webp": "59afec338e7ea7f5852d5f78f08ab22fdeac75474ed52d048ca6a3c0a2cfa7b5",
+  "images/card.webp": "6871e6ac6651670cf82bd4a4e1471c31f0a6ae66e05277a40b3e43557c306fb7",
+  "images/carton.webp": "71b7dfe80943365a25cca00174ead2c613ae4721f5699ace1644fb3989fccd0c",
+  "images/caught.webp": "e3426233f6dc556da7f1a565ff0aa49fdf2abb5222862bc06975feb857187be6",
+  "images/circle.webp": "8cea70f25e405908fda7741f367a35f3fd4f9bc5eabe14b592fb940b60fe7356",
+  "images/closed.webp": "d45b3da044530cbf85555dd5c6d2e1b6e19f5d2e123ae64a29903f7cc2d1de7d",
+  "images/collar.webp": "e42de5adf43b704b60bd558a1d6322d5ab2d961341207a39d89b5453b60ddca4",
+  "images/cork.webp": "85b3561caacc78b013abf1e5a673b98b3eb5cf5bc7c971da9554ae9c81a7d1bd",
+  "images/cottage.webp": "c488fc41ab0b717db492dec3b35974f45b814551d4089ae28e2b57068c481001",
+  "images/cuff.webp": "f97595b7e3c5052705fa14cc4d5eeef8b2bad01d72ff280b99e9d40bf0fff075",
+  "images/curtain.webp": "574fac838aefdc0a311e66f72cb0cf742ac833912a0b7e47ea341a3da6fe7eab",
+  "images/cycle.webp": "437dc74edb39a2edb162eb3f2f00e828b32c05afd58b551987f2ebdb81051d27",
+  "images/dam.webp": "1ec22e4e85417465b9f4a3c58e0a9f67d7df5df3546ab691b53fc5f5fc224a64",
+  "images/desk.webp": "4d9d30cc76cd9ec1d20ecd2c38651d851bbd3fcfa1b7f40c97afa521aabede63",
+  "images/door.webp": "3919a1fbcb65add4004469e4446e43adb74aa4aca4a09a631fca8ed8785a2ea6",
+  "images/dorm_day.webp": "e3ca8746668d377f123f8d1223a15ea16d11bb81215382bcff00894a3e22bc77",
+  "images/dorm_night.webp": "982cb53ee23c1391a75acad0ffc8df9dd22dc97d0e29af45daca60a026de74c5",
+  "images/double.webp": "e61f5b37d919276c7fb8ed1801579f325320a77c9cfdf9aa2fb200710de9da34",
+  "images/empty.webp": "5ab0b6a6e4ba2b79ab575a8937730923764446d09462516c56dcc3b4e2138fa2",
+  "images/exit.webp": "8d33710250844a2cdb6ea34048b6d4885a9539ba5df03c40bbb9754153584538",
+  "images/flags.webp": "e30935977dc4330334b5c676dead49c4d8b81c70bf0efd062e83db1dae192162",
+  "images/fold.webp": "4e9c4be87b62711b83a48f93dea2e62fd28c0375e3fa7684fe079b80629b771d",
+  "images/fork.webp": "9405f87f9accce4697846eba4c26af5e4ba934f9c6a099c943e2bd3491e8270c",
+  "images/gate.webp": "e01a13835085d0e2e2377e333bbc4709a2b138fe73183061dfce65ae202fc499",
+  "images/goose.webp": "1ad011b922636bf2d2c22e36ad17cf207d7a07fba5f529611b9dc738d22536c1",
+  "images/greenhouse.webp": "8592675c33878bc0010135cf8a1ce59519049c39c648093165ca5dc72bf04868",
+  "images/hall.webp": "4941727daee0d069cffb80918c3da11d4d39c95d25109dbb9089d2c38ef89f35",
+  "images/hand.webp": "b03ee6fbfaed0f92cf0f6610843e8f2811c950bc30751b719c2b667bb1f38130",
+  "images/kitchen.webp": "2918e24403638dff99f630e02e8b89e81f719f9f1379e0e2ed0a098b916dd805",
+  "images/knee.webp": "f83ccf92690df04ab1c75fffddd35452a1918c5b71f2acdb5393063895636daf",
+  "images/lamp.webp": "2e0d05ece6688d1796b56054ee21826a4b37576bb95d3830483a4c96c2c14d04",
+  "images/leaf.webp": "786b8db3d5082741920b064cdb4c5ce82245c099f1bef9d657c8e146b0901793",
+  "images/lens.webp": "c3093afb97d9d32a91c3d96411d631a4c48003e846d987507961a3cd153b37b0",
+  "images/letter.webp": "002d87ac89d7182697a148be2243e8bcd1f67915e2afb354b8c1118b869b6ec4",
+  "images/library.webp": "c74d67665015df0f431aac9915e64659ac3ee37c984253855672b5f725deb7ec",
+  "images/listen.webp": "1d4e318d91a4433bf89bf2e12215df75677dca98406526ca35c04dcf82dd7d53",
+  "images/mail.webp": "b40b3d33ce40723f49afabddc6a88b0ef91db5481ccb001835d56b06c7081dff",
+  "images/maps.webp": "4000b61bb6d0e602e93ba337d6b3ff878beb0dc7d567cff564e42aa5afdd91f5",
+  "images/mila.webp": "0fb26794683850cedb71e9f3934ae45ceb9d38ef7bbe61c0507d4d4dc1744bc2",
+  "images/mila_books.webp": "09a3cabaf34145bdf202dc595df8c2fe34b482bb878a7d669cbf0000515860cc",
+  "images/nape.webp": "38b8dbe680f9d489118ada2c5bf729bb2ce9b4968c044bf4f2bdd68a6f40256d",
+  "images/needle.webp": "8d587dede65d956452f06bb58bcc64f9e7fd0f6375e6793dd001e82e9636cdf1",
+  "images/newsroom.webp": "2d9bb82efc5b85a57700d315f8dd7a1a7bdc963d53c98aa8077195528f1aca22",
+  "images/night.webp": "b28298eb09f6633d15df7c0c587690ce83f84a803174dfbaf47e15564b979bd1",
+  "images/northwall.webp": "38916fcf141be6e69b08c172b53055da2a0e9efe7e57f4f467a162b8f6a32311",
+  "images/oil.webp": "a3d6936f851f383cd4a5134222557b402f7ae2200eb298899fa11819c50d8a67",
+  "images/one.webp": "ec2d2751e8f00bc6c1a071e7c61180c446a20ef7eabc8d64acd61ea98527cfc8",
+  "images/open.webp": "c9bb6d839479f1a5d9c87587034c2de9273cb9842a64c75869888e6068031d37",
+  "images/optics.webp": "fd173f3d7e831ec159e3420a220d1b78b15f92ee1492c8b122171aa7a0148775",
+  "images/passage.webp": "77b0fcb1a909ec1055fd2bcdc16d4ff1313efe6c1be7f515af2cd86fbee83a85",
+  "images/pear.webp": "88d59d5a93f64caa6ea62882461e47e29878e947ef98de891c0ce3f49a789c10",
+  "images/pencil.webp": "15904cbf644ae0be2d3867afc95ec7683d83f6099381c5ff7b3a89f8c8414570",
+  "images/phone.webp": "744f298716f06ba943994ee495f615da800fbee4aeebe6322988f0930778004f",
+  "images/pin.webp": "465cc8f5ac518d62e2f03676a691fa010a78b560a781dcae83933d9fbaabe2fc",
+  "images/pin_knee.webp": "24b570ae9d8ec7e77ffab8b1a7b9c5d447f5ad12fa921ec7d7ecd362a9e8ba53",
+  "images/ribs.webp": "8023a3326f8ef2e1e6abea4e3b410fc067287d50307cbda2d953276910294057",
+  "images/scarf.webp": "1f6bcc1a83ca426a7081b9aa6d14c202aa7a1aedf5c1f93c6dca6aa90fcb738a",
+  "images/seat.webp": "59c19af52878556a7256e0da3f2d42faed58c698200b75f29c693beb75b57a95",
+  "images/shoe.webp": "f9791a88a0eaba37598c5d335212bc38392ecbaf650c37babd17b91e48c3f2ee",
+  "images/sleeve.webp": "b0212f9f3622f73ac0170e0b86fe881eda7647d3eed867891459b973c6327fae",
+  "images/spill.webp": "d07ca6f68224d7a35552492d349f784a03fab8a27cad00ecf09457f5c16901ce",
+  "images/station.webp": "6c60191fbb80ab21eb1a5260a447de851e4fb906950547c9536eccd76a663e32",
+  "images/stool.webp": "1e2687513d69a4c9aaf57883c194c3beb4cd1e08e210e371f65552632184d71e",
+  "images/storage.webp": "b527f8af4ec8521f30cd0404638e93fca2f48b82b31e2e276a71e331ae55021b",
+  "images/table.webp": "20a084b494526706b23080f74679e081b4f2f7189149c1453ad0a9e31a26acda",
+  "images/tank.webp": "44b9c7618ea0bc3f08c281a1050f37e72f4ef4358a80eb45f1e0852ca030aac7",
+  "images/thread.webp": "7452afe6c2f0a47cfc84c982bfc51bc036e9be4a354d9cbdf729dd114a5b1c7e",
+  "images/tram.webp": "994202f42d59f19bd3c7483ffbca51a8fe786a173278360232f4719c479970c1",
+  "images/turkey.webp": "e938c587d44a4deec2bc42983b9bbec817b1c705588d469fc8931df7ee2efee7",
+  "images/turn.webp": "731eeb5652859eb15286731ff7d8a8cb7a0b2ba3914287bccf26352889efa561",
+  "images/unsent.webp": "fd04c967eb5c8206402f1513749d2f8a1d717c0a967690ca50cfb78bf426e775",
+  "images/vera.webp": "323e3a974badf384d6c27392c7814247d1d6076d964c62c63a062f4beb981079",
+  "images/vera29.webp": "22597f0a6905ce7d268360225a06849cce542f7fc8aba3a93470a98bb62c08b4",
+  "images/vera_short.webp": "8c3a2b1a9c17a9f7f2da3b541880207d4123404190343820e242b4c5fc372903",
+  "images/wash.webp": "ac0f26e99a652babfffb95ad41580a2182d66e165cd472a6f94596744554c812",
+  "images/wharf.webp": "8af3be0a146089d3254dfcc4493e4979212a9432c5efccff8ec95256b666b4f8",
+  "images/window.webp": "9195009290c19d243586aee61f9d5ace061b00d1d6feef4092d1050c7242a7e8",
+  "plans/bookmark.png": "273d1ceea4874c67914d379b83c741135acbc6c4d88407fb05618d65718b60da",
+  "plans/handler.png": "ef3a078e71922dec8849b2aa1edd018c96929091bb63fba7cd7d760f82021739",
+  "plans/trace.png": "e78595665b37eed75e78262e567da6cff09586a401384d9d1e7723d9e9c1d7c5",
+  "plans/w17_now.png": "51ea4e38b37584e751c283d278436f61873620d7642bc424cf9d73ea1aff6a3f",
+  "plans/w17_old.png": "efbec347446f4b05d38449409450b5054e5303f3467c625390dca558d730d8b3",
+  "plans/w17_section.png": "08a09257c1b81501b0a2f397d60917cbac6bc7d605a37ab0765da77c7957e288",
+  "sound/b15_bag.ogg": "5ed7f19b411170d0afe28fc8d87af9af533b5ae1f0caf3881f3f7ee472b6db49",
+  "sound/b15_boil.ogg": "c2ae3cb7812c35f2e8d82f1e2cdae730a0e966ea187430a558b9e9317adbd224",
+  "sound/b15_bolt.ogg": "f17c7047a68b3ffb80eee2b14300d5ecface8751a47f3d0ccc8468fa4ba0f050",
+  "sound/b15_comb.ogg": "2c0a405473a89e640c2a2ee6c9c0f64d6127c3741b8234ddadb0bf86584e69a2",
+  "sound/b15_grind.ogg": "306ac8e23c5984277b87324617d66a6a8ff31406c69c391499e52008f8d3546e",
+  "sound/b15_hair.ogg": "41287ac18c687f6f084255e344c25558d724d2fffa5dc219f5ea3bc7a223924a",
+  "sound/b15_key.ogg": "99b8480ad4161f8862c9eb58ef1a1d940f4fe4f02b086b37e16d13bc26c2bba8",
+  "sound/b15_keys.ogg": "0b8c0f7a02c4ae2a2ba417dcde822fb6e69a27b71ca6b7afea16bd45f94c2668",
+  "sound/b15_knock.ogg": "e12bc562aed622baa3ca372a8d55b2348f3754ec7f69a1df3aff53a5aee00df2",
+  "sound/b15_latch.ogg": "7ee9ab304892c57c55a615f36b554a65ac7be41cdbd8a1686b40cb12f051145d",
+  "sound/b15_lid.ogg": "a67da2c632be267f5f80c7119ef036fcbf034dd00bb69d35681fd5d30429ff6c",
+  "sound/b15_news.ogg": "d121c73e68cf608730199225383eb33c4a1637398280134eea850d13d0036be1",
+  "sound/b15_pail.ogg": "2d734e5116060b8766762139ac3a3ff053c2aeb38add4943d7bf4ed154f95280",
+  "sound/b15_quilt.ogg": "8d954f037f4c7c2c348fde14c80024f832f6a7ae72d684867be8a4c5675f6413",
+  "sound/b15_rim.ogg": "ea4f6da4520f3db76c717a0fe147fae3a2a7fa2dad83634521bdac47ebff166a",
+  "sound/b15_sew.ogg": "ee294f04180b777625b4e64e51cf85aeb44b4e0d044db2ca13a96a4050545cac",
+  "sound/b15_snip_air.ogg": "3e9f81b8df083dc68d1291a84b27132fe8a20d859ab6378529b0e29542209ae9",
+  "sound/b15_snip_cut.ogg": "d435362338b4ddbbf684a00e20739106fd78d659c320b50b57a8e12078f95a91",
+  "sound/b15_stamp.ogg": "ac58e355aaf29249c3e499f20fdf0efc3f20b480d70de162346c45a6afbdf87e",
+  "sound/b15_steps.ogg": "bcce5a4ccadf7239a4cf002739fdb5c93e3cdd426759289bb29010fa958d3b51",
+  "sound/b15_wind.ogg": "f02c8f0b2b7a296e63e9245fd4e9d317b08d9143d2d45f8a5ba9bf5f038e70cc",
+  "sound/b15_wood.ogg": "dddf5fd3fc96d03bb7c874dca59d62780de0d2dc866567a6f67dcd6d9ab53a48",
+  "sound/b15_wool.ogg": "7365b418f1501e6466b66742145d8dfddfb64b9070fb58704382285f2fbe8ccf",
+  "sound/b30_basin.ogg": "6d739f91d7334051ae3d78dba2694abbaee032f5b33c758fc63213b14cb710bd",
+  "sound/b30_bread.ogg": "f91ac2b1f2615c2b645d2ffa56c68b28661c413252b38b656cc6bf27182523c4",
+  "sound/b30_bus.ogg": "7d8d0617d5b734b8118f9b94ba7f4b718a7c72a5a78426cfc3e4b1b7ccde3fdb",
+  "sound/b30_curtain.ogg": "87c4db6e29d446c3d10111e4d6bb3ba64421561db9b3f8584e255f73f2744c4b",
+  "sound/b30_cycle.ogg": "faa13ca6a94ed2caac161cef63ecd47337c5c4c1fa3e48ba76e9910035be1e43",
+  "sound/b30_drawer.ogg": "cffba31bc530be01dd043a3bbf344992b6d1210a71b8044a56fc139577d79d5c",
+  "sound/b30_envelope.ogg": "fe4284cf6d41511036dd804d36d7f7c711b063b8fb16aa0142fbb6c725dad9a7",
+  "sound/b30_ferry.ogg": "ed163b6b36ab083dfb8606b39181521600f0efd70a5e8d08b6b0d3966f8de504",
+  "sound/b30_hinge.ogg": "c356a9699b8ec4f53129335fbce00904880ab2837e2ef247f1449c14efc49965",
+  "sound/b30_pencil.ogg": "3e76f8d98ea7f47232a1b70e510e2e4d4138fc6efdbfa989160d240d75d5c607",
+  "sound/b30_phone.ogg": "73a9468ee39f07063130778f0670a0f790237421860030b1f79c2a4a429e8acb",
+  "sound/b30_pipe.ogg": "7ee0ae92f8b35ee200a64b6fd1502df65cd78075e6aa72e564e21a1b0e4e33fa",
+  "sound/b30_pour.ogg": "5cb5bf172bba5d251af00827aab5f31ac67a302350c62ec97ad9b1a410248f42",
+  "sound/b30_river.ogg": "dfa55394601ddbe15624af6084399bd147efc7d404720e7e940a40878015568f",
+  "sound/b30_seat.ogg": "953d21fde6e1f1b9b74da4ee0a33eba902b517fa633e4bee197bce131dbe8cb3",
+  "sound/b30_stool.ogg": "e9acdd09e5f16ec2dc208d4639da7e485378e79e7dadb305e03759cfef1440ab",
+  "sound/b30_ticket.ogg": "8f2af0d4d20b66daae18cdd6c6787a577f738b68206b549652016d44cb86cb53",
+  "sound/b30_tram.ogg": "3f8c987bd450e39360aa7263c286cba2f719d60760108a10780e1fa96d1e7d66",
+  "sound/b30_wall.ogg": "268799b75d84ce723a4a022aa03d7d1f406fd382e902ce7ba5b970ad449b09cd",
+  "sound/cue105.ogg": "7d5c1ccb6019743f703f9f8060663fb7e648c38fe27dec61cbede8cf9a26fb56",
+  "sound/cue1125.ogg": "a98a8c1b6c2eb59fdba7f03220db9f936be6be6a7aea348041c9fa3cb6783294",
+  "sound/cue119.ogg": "35916e828b7294dabb2d0f461245ef078ff7665e655186fe760bdd86a096df9a",
+  "sound/cue120.ogg": "d91addee682782ba5f8c7a4210c14afe815859f611bd851ecc3a9647df17882d",
+  "sound/cue1245.ogg": "17f89f79651ef003385416cdbb6746e4e88c39bee151bf2bd5c181bcd397895c",
+  "sound/cue129.ogg": "64cf230ed452b8c3f5b3af7cbbe4513f5cedf53fbac6ce51c6553b03c8d1b21f",
+  "sound/cue1332.ogg": "939f04814d1bc1b9ea476e2a237e2e8dd50d94ac3f7234f2a9b8cf0be87159dd",
+  "sound/cue1351.ogg": "b7578f987a63b69ab8bd7961b446eeecb9301af88e03a60020f4aa8fe96b0c0a",
+  "sound/cue1360.ogg": "23386f3b2d8c993f84169c7cf4dd234eddf64c145b315f3c12e622e6309931e8",
+  "sound/cue1481.ogg": "88430016fc81c14d9c675bdac08a2c1e5ae401625753d1c5598071f9ce5e25e4",
+  "sound/cue1495.ogg": "eb21f4eb6c06bbe4dc060a9ec8476d4c230442bce6ef159d960286ef9d694455",
+  "sound/cue1541.ogg": "88c90ecc544a84de9a9b72de5c15ceb798ec91ab020cedfef290c2b16c17f6d5",
+  "sound/cue1561.ogg": "fe5411a5cf3dd0b7c386b1b12b667af0b91e694967e4b2f3f90ad83d88c541a7",
+  "sound/cue161.ogg": "3b6f4fa87e2a2791e4d537e3e70dae8ec658033925d3b2cb062692033ec3a7bb",
+  "sound/cue1628.ogg": "b09e1847a1cdcde7c44a9b11fddf3d11b8f70c105ee33573216f2fe61c713823",
+  "sound/cue1648.ogg": "9fdaf0b4115ebe27b0f6190035d53057c8c18aac48a86910b635a9ea418d1aa9",
+  "sound/cue1662.ogg": "4dc19388910d703cf2520d47b9e88b138993862faef4a5dd3108d47b5a7e95b1",
+  "sound/cue1797.ogg": "73423fefaca8ada3998471954a3425ece0e0bf6197edf8525ab0a6c925cc367c",
+  "sound/cue2.ogg": "9495c0ad72451e275eac3f5192aaf05a98ea8be3a487b8c81aa1fe2c6b46c490",
+  "sound/cue2070.ogg": "6d763978edcab36fd362ebab6ae7635bb6a452597a2cb3423f0c7e959b6f2815",
+  "sound/cue2113.ogg": "b9a4799e4bb483f33182c1f709f24f938f033393bb5b5426277e8c25c3b76d4f",
+  "sound/cue33.ogg": "1b2865e62f5ac5ffd85a0462fdc7a6b0003100998d8080b5bd07be29535c1754",
+  "sound/cue373.ogg": "3b14a27f07a3a1f4e98ebab81bfd0624251dea9d90af6f4a09eb4415cee2f5d6",
+  "sound/cue397.ogg": "7b1544f1ba881162c96e79c30829fa384ffde317c1e1c6359ff94a9186e4212b",
+  "sound/cue404.ogg": "175ca2622eb0052878c071691a94620af1984600cc0d0a9e6bb37dc231a70c8d",
+  "sound/cue524.ogg": "26c1101e47d555be8b70af662c1b29d6892a9bdabf61a2ac102f63dff94d98b6",
+  "sound/cue54.ogg": "6b3d760f1eae177d08505fdbc1feda30ba2866e93feec9708f92b556dcca70a6",
+  "sound/cue558.ogg": "bd2bbd86d387ce37d5530d8591ab08c9d4b901e04d34ae188801ffbc693cf86c",
+  "sound/cue597.ogg": "9c8b95b6b44495465af275b0688c8c41910e7c0e6e528bb07895f4bf9f68c677",
+  "sound/cue79.ogg": "db32e9e7e9edfa571e3aceefa263d2f7d8a01fe8e8079b6c2e7463c6b1e800e0",
+  "sound/cue801.ogg": "2c6b9617c644ec6ea809c50b80bc76f6fb381b094dfd17a7270d22110bed0476",
+  "sound/cue833.ogg": "3861790f61989bc5e42553a80476f69cedfb6ee759181dca0bb0c461252b214c",
+  "sound/cue871.ogg": "9f264dfb516dd8436d85cebecb781c83cbb490207ab9f32febf9876a6a1d12e9"
+ },
+ "events": [
+  {
+   "event": 2,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【黑底。電流聲。】",
+   "requires": [],
+   "files": [
+    "sound/cue2.ogg"
+   ]
+  },
+  {
+   "event": 6,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【四項可依任意順序選取。每次輸入後，埃斯特按退格鍵，已試過的去向從選單消失。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 22,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【選單清空。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 33,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【短促的蜂鳴。】",
+   "requires": [],
+   "files": [
+    "sound/cue33.ogg"
+   ]
+  },
+  {
+   "event": 54,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【終端機熄滅。】",
+   "requires": [],
+   "files": [
+    "sound/cue54.ogg"
+   ]
+  },
+  {
+   "event": 79,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【遠處有人翻書。】",
+   "requires": [],
+   "files": [
+    "sound/cue79.ogg"
+   ]
+  },
+  {
+   "event": 105,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【腳步聲停下。鍋爐聲漸遠。玻璃輕響。高聳的拱窗上，鉛條交錯，窗格皆透明無色。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_gothic_clear_window.webp",
+    "sound/cue105.ogg"
+   ]
+  },
+  {
+   "event": 119,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【預備鐘響。頭頂的氣送筒咚地一聲，一枚銅質膠囊滾到舊皮鞋前。一隻手將它拾起。】",
+   "requires": [],
+   "files": [
+    "sound/cue119.ogg",
+    "images/capsule.webp"
+   ]
+  },
+  {
+   "event": 120,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【鍋爐聲湧回。木門底下漏出一線暖光。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_archive_door_night.png",
+    "sound/cue120.ogg"
+   ]
+  },
+  {
+   "event": 124,
+   "chapter": 0,
+   "kind": "s",
+   "anchor": "【足音。淡出。】",
+   "requires": [],
+   "files": [
+    "sound/b15_steps.ogg"
+   ]
+  },
+  {
+   "event": 127,
+   "chapter": 1,
+   "kind": "poem",
+   "anchor": "人類以皮膚為國境，\n終其一生，\n捍衛一座渴望被入侵的孤島。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch01_opening",
+    "slot": "opening",
+    "effect": "E1",
+    "film": "films/00.mp4",
+    "still": "frames/00.png"
+   }
+  },
+  {
+   "event": 129,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【舊翼檔案室外。窗外下起了雨。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_wing_archive_hall.png",
+    "sound/cue129.ogg"
+   ]
+  },
+  {
+   "event": 161,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【木門向內拉開。】",
+   "requires": [],
+   "files": [
+    "sound/cue161.ogg"
+   ]
+  },
+  {
+   "event": 167,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【初遇。門內的少女伸手接住埃斯特，雙臂繞過她的肩膀，將她攬進懷裡。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/cg/cg_ch01_aurelia_catch.png"
+   ]
+  },
+  {
+   "event": 220,
+   "chapter": 1,
+   "kind": "p",
+   "anchor": "她抬手摸了摸腦後歪掉的木簪，索性將它抽了下來。",
+   "requires": [],
+   "files": [
+    "images/aurelia_loose.webp"
+   ]
+  },
+  {
+   "event": 336,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【環境音漸低。暖橙色細線沿著對話框邊緣浮現。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 373,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【遠處傳來宿舍正門落栓的聲音。】",
+   "requires": [],
+   "files": [
+    "sound/cue373.ogg"
+   ]
+  },
+  {
+   "event": 397,
+   "chapter": 1,
+   "kind": "s",
+   "anchor": "【木製樓梯傳來踩踏聲。】",
+   "requires": [],
+   "files": [
+    "sound/cue397.ogg"
+   ]
+  },
+  {
+   "event": 400,
+   "chapter": 1,
+   "kind": "poem",
+   "anchor": "伸手去接一件墜落的東西。\n在得知它有多重以前，\n雙臂已經合攏了。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch01_closing",
+    "slot": "closing",
+    "effect": "O2",
+    "film": "films/01.mp4",
+    "still": "frames/01.png"
+   }
+  },
+  {
+   "event": 402,
+   "chapter": 2,
+   "kind": "poem",
+   "anchor": "磚匠砌完最後一塊磚，\n退後幾步，\n看一看窗。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch02_opening",
+    "slot": "opening",
+    "effect": "E3",
+    "film": "films/02.mp4",
+    "still": "frames/02.png"
+   }
+  },
+  {
+   "event": 404,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【舊翼四樓。雨水落在鐵皮屋簷上。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png",
+    "sound/cue404.ogg"
+   ]
+  },
+  {
+   "event": 427,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【木椅輕響。】",
+   "requires": [],
+   "files": [
+    "sound/b30_stool.ogg"
+   ]
+  },
+  {
+   "event": 429,
+   "chapter": 2,
+   "kind": "p",
+   "anchor": "奧蕾莉亞在門邊脫掉皮鞋，從木箱裡翻出一雙淺灰色的毛線襪套上，隨後跪坐到矮桌旁。",
+   "requires": [],
+   "files": [
+    "images/aurelia_attic.webp"
+   ]
+  },
+  {
+   "event": 455,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【水沸的聲音。】",
+   "requires": [],
+   "files": [
+    "sound/b15_boil.ogg"
+   ]
+  },
+  {
+   "event": 508,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【桌面。銅質膠囊、舊報紙、黃銅裁紙刀。】",
+   "requires": [],
+   "files": [
+    "images/capsule.webp"
+   ]
+  },
+  {
+   "event": 524,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【金屬旋開的聲音。】",
+   "requires": [],
+   "files": [
+    "sound/cue524.ogg"
+   ]
+  },
+  {
+   "event": 558,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【雨聲。】",
+   "requires": [],
+   "files": [
+    "sound/cue558.ogg"
+   ]
+  },
+  {
+   "event": 597,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【圖紙在矮桌上展開。】",
+   "requires": [],
+   "files": [
+    "sound/cue597.ogg"
+   ]
+  },
+  {
+   "event": 690,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【瓷器輕響。】",
+   "requires": [
+    "A2"
+   ],
+   "files": [
+    "sound/b30_bread.ogg"
+   ]
+  },
+  {
+   "event": 720,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【雨勢漸歇。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 737,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【宿舍區岔路口。】",
+   "requires": [],
+   "files": [
+    "images/fork.webp"
+   ]
+  },
+  {
+   "event": 757,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【值班室。】",
+   "requires": [],
+   "files": [
+    "@game/art/backdrops/duty.png"
+   ]
+  },
+  {
+   "event": 765,
+   "chapter": 2,
+   "kind": "s",
+   "anchor": "【宿舍單人房。黃銅鑰匙轉動。】",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp",
+    "sound/b15_key.ogg"
+   ]
+  },
+  {
+   "event": 793,
+   "chapter": 2,
+   "kind": "poem",
+   "anchor": "茶涼得真慢。\n原來整個冬天，\n都得從這麼小的杯口出去。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch02_closing",
+    "slot": "closing",
+    "effect": "O1",
+    "film": "films/03.mp4",
+    "still": "frames/03.png"
+   }
+  },
+  {
+   "event": 795,
+   "chapter": 3,
+   "kind": "poem",
+   "anchor": "我替每一頁書撫平摺角。\n再也沒有人知道，\n上回讀到哪裡。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch03_opening",
+    "slot": "opening",
+    "effect": "V3",
+    "film": "films/04.mp4",
+    "still": "frames/04.png"
+   }
+  },
+  {
+   "event": 801,
+   "chapter": 3,
+   "kind": "s",
+   "anchor": "【早課鐘。舊翼講堂。】",
+   "requires": [],
+   "files": [
+    "@game/art/backdrops/lecture.png",
+    "sound/cue801.ogg"
+   ]
+  },
+  {
+   "event": 820,
+   "chapter": 3,
+   "kind": "p",
+   "anchor": "維拉把耳邊的頭髮往金色銀杏髮夾底下塞了塞。",
+   "requires": [],
+   "files": [
+    "images/vera.webp"
+   ]
+  },
+  {
+   "event": 833,
+   "chapter": 3,
+   "kind": "s",
+   "anchor": "【下課。教室前排。】",
+   "requires": [],
+   "files": [
+    "sound/cue833.ogg"
+   ]
+  },
+  {
+   "event": 863,
+   "chapter": 3,
+   "kind": "s",
+   "anchor": "【主樓。午休前。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_main_hall_corridor_noon.png"
+   ]
+  },
+  {
+   "event": 871,
+   "chapter": 3,
+   "kind": "s",
+   "anchor": "【金屬滴答一聲。】",
+   "requires": [],
+   "files": [
+    "sound/cue871.ogg"
+   ]
+  },
+  {
+   "event": 883,
+   "chapter": 3,
+   "kind": "h",
+   "anchor": "章末場｜奧蕾莉亞・韋伯｜同日上午・結構評議室",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_core_drafting_hall_day.png"
+   ]
+  },
+  {
+   "event": 896,
+   "chapter": 3,
+   "kind": "p",
+   "anchor": "我把門栓上，擰開水龍頭。圖筒靠著牆立不穩，一連倒了幾次。最後我就讓它躺著。",
+   "requires": [],
+   "files": [
+    "sound/b15_latch.ogg"
+   ]
+  },
+  {
+   "event": 904,
+   "chapter": 3,
+   "kind": "poem",
+   "anchor": "我原以為，等待是一件\n坐著就能做的事。\n直到腳步聲從門前走過，\n全身的血都追了出去。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch03_closing",
+    "slot": "closing",
+    "effect": "O3",
+    "film": "films/05.mp4",
+    "still": "frames/05.png"
+   }
+  },
+  {
+   "event": 906,
+   "chapter": 4,
+   "kind": "poem",
+   "anchor": "從前，海一直延伸到畫框。\n自從畫被取下，\n海就一直延伸。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch04_opening",
+    "slot": "opening",
+    "effect": "L2",
+    "film": "films/06.mp4",
+    "still": "frames/06.png"
+   }
+  },
+  {
+   "event": 908,
+   "chapter": 4,
+   "kind": "s",
+   "anchor": "【舊藏書室。退架書車停在過道上。】",
+   "requires": [],
+   "files": [
+    "images/library.webp"
+   ]
+  },
+  {
+   "event": 911,
+   "chapter": 4,
+   "kind": "p",
+   "anchor": "我翻了翻它的借閱袋，又去抽屜裡查舊卡。沒有換過卡，沒有送修過，也沒有借給別館。",
+   "requires": [],
+   "files": [
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 937,
+   "chapter": 4,
+   "kind": "p",
+   "anchor": "我繼續翻。圖版上有的雞站在籬笆前面，有的踩在一塊木板上。到了鵝的部分，印刷的人似乎出了點岔子，對頁的字反印在池塘裡。",
+   "requires": [],
+   "files": [
+    "images/goose.webp"
+   ]
+  },
+  {
+   "event": 957,
+   "chapter": 4,
+   "kind": "p",
+   "anchor": "他把書翻到最後，抽出那張空白卡。",
+   "requires": [],
+   "files": [
+    "images/card.webp"
+   ]
+  },
+  {
+   "event": 964,
+   "chapter": 4,
+   "kind": "p",
+   "anchor": "「經手人　埃斯特・魏斯」。",
+   "requires": [],
+   "files": [
+    "plans/handler.png"
+   ]
+  },
+  {
+   "event": 987,
+   "chapter": 4,
+   "kind": "p",
+   "anchor": "那個洗衣服的人另外還在火雞那頁出現過。",
+   "requires": [],
+   "files": [
+    "images/turkey.webp"
+   ]
+  },
+  {
+   "event": 989,
+   "chapter": 4,
+   "kind": "poem",
+   "anchor": "空白的借閱卡。\n有多少雙手，\n曾把這一頁翻得這麼薄？",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch04_closing",
+    "slot": "closing",
+    "effect": "E2",
+    "film": "films/07.mp4",
+    "still": "frames/07.png"
+   }
+  },
+  {
+   "event": 991,
+   "chapter": 5,
+   "kind": "poem",
+   "anchor": "把麵包放在窗臺上。\n明天，\n鳥會以為是春天\n使牠折返。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch05_opening",
+    "slot": "opening",
+    "effect": "M1",
+    "film": "films/08.mp4",
+    "still": "frames/08.png"
+   }
+  },
+  {
+   "event": 992,
+   "chapter": 5,
+   "kind": "h",
+   "anchor": "週二・傍晚",
+   "requires": [],
+   "files": [
+    "images/bakery.webp"
+   ]
+  },
+  {
+   "event": 997,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "北廊烘焙房每天收攤前，會把烤得不大好看的麵包擺到最外面那盤，便宜賣給學生。",
+   "requires": [],
+   "files": [
+    "images/bakery.webp"
+   ]
+  },
+  {
+   "event": 1045,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "米拉隔著滿屋子的人，指了指自己的耳朵。",
+   "requires": [],
+   "files": [
+    "images/mila.webp"
+   ]
+  },
+  {
+   "event": 1046,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "維拉伸手摸了摸，把快滑下來的髮夾推回去。",
+   "requires": [],
+   "files": [
+    "images/vera.webp"
+   ]
+  },
+  {
+   "event": 1048,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "維拉要我明早吃的那個，隔著紙袋還是熱的。",
+   "requires": [],
+   "files": [
+    "sound/b15_bag.ogg"
+   ]
+  },
+  {
+   "event": 1052,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "我低頭看了一眼錶，從公文夾底下抽出早上多印的那張防火描圖紙。背面角落，紅鉛筆寫的第一行還很清楚。我在底下添了第二行。",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 1053,
+   "chapter": 5,
+   "kind": "p",
+   "anchor": "「07:53　舊翼後門　／　17:40　北廊烘焙房」",
+   "requires": [],
+   "files": [
+    "plans/trace.png"
+   ]
+  },
+  {
+   "event": 1060,
+   "chapter": 5,
+   "kind": "poem",
+   "anchor": "今日售罄。\n我在這四個字裡，\n又等了一會兒。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch05_closing",
+    "slot": "closing",
+    "effect": "O2",
+    "film": "films/09.mp4",
+    "still": "frames/09.png"
+   }
+  },
+  {
+   "event": 1062,
+   "chapter": 6,
+   "kind": "poem",
+   "anchor": "隔著一張薄紙，\n兩座城市終於重合。\n最先失蹤的\n是城與城之間的路。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch06_opening",
+    "slot": "opening",
+    "effect": "E1",
+    "film": "films/10.mp4",
+    "still": "frames/10.png"
+   }
+  },
+  {
+   "event": 1063,
+   "chapter": 6,
+   "kind": "h",
+   "anchor": "週三・放學後",
+   "requires": [],
+   "files": [
+    "images/attic.webp"
+   ]
+  },
+  {
+   "event": 1074,
+   "chapter": 6,
+   "kind": "p",
+   "anchor": "她挑走底下那顆，把紙袋攤在桌上接糖屑，這才騰出手來抽掉木簪。長髮掉進領子裡，她咬住麵包，兩隻手都伸到背後去撈。",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 1095,
+   "chapter": 6,
+   "kind": "s",
+   "anchor": "【疊圖。兩張平面圖可移動、旋轉。】",
+   "requires": [],
+   "files": [
+    "plans/w17_old.png",
+    "plans/w17_now.png"
+   ]
+  },
+  {
+   "event": 1117,
+   "chapter": 6,
+   "kind": "p",
+   "anchor": "她從圖筒裡抽出同一套舊圖的剖面圖，沿著剛才對好的樓梯找過去。紅鉛筆從 W-17 底下那截小尾巴出發，穿過兩層樓板，又往下走了一段，在地下二層停住。",
+   "requires": [],
+   "files": [
+    "plans/w17_section.png"
+   ]
+  },
+  {
+   "event": 1125,
+   "chapter": 6,
+   "kind": "s",
+   "anchor": "【雨後的水滴從屋簷落下。】",
+   "requires": [],
+   "files": [
+    "sound/cue1125.ogg"
+   ]
+  },
+  {
+   "event": 1135,
+   "chapter": 6,
+   "kind": "s",
+   "anchor": "【雨滴聲暫停。暖橙。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 1144,
+   "chapter": 6,
+   "kind": "s",
+   "anchor": "【留痕・暖橙。框線左上角。】",
+   "requires": [],
+   "files": [],
+   "trace": "orange"
+  },
+  {
+   "event": 1160,
+   "chapter": 6,
+   "kind": "poem",
+   "anchor": "我把相逢的日子\n過得極慢。\n慢到一枚鈕扣，\n足夠一雙手忙到夜裡。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch06_closing",
+    "slot": "closing",
+    "effect": "O1",
+    "film": "films/11.mp4",
+    "still": "frames/11.png"
+   }
+  },
+  {
+   "event": 1162,
+   "chapter": 7,
+   "kind": "poem",
+   "anchor": "世界在一顆水珠裡倒立。\n我也倒立。\n現在，誰來扶正天空？",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch07_opening",
+    "slot": "opening",
+    "effect": "E2",
+    "film": "films/12.mp4",
+    "still": "frames/12.png"
+   }
+  },
+  {
+   "event": 1164,
+   "chapter": 7,
+   "kind": "s",
+   "anchor": "【閣樓。圖紙已收好。】",
+   "requires": [],
+   "files": [
+    "images/attic.webp"
+   ]
+  },
+  {
+   "event": 1179,
+   "chapter": 7,
+   "kind": "p",
+   "anchor": "紙上有一小片朦朧的磚紅色。",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 1188,
+   "chapter": 7,
+   "kind": "p",
+   "anchor": "窗外整排房子都跑到我手裡來了。",
+   "requires": [],
+   "files": [
+    "images/lens.webp"
+   ]
+  },
+  {
+   "event": 1245,
+   "chapter": 7,
+   "kind": "s",
+   "anchor": "【晚點名前的預備鐘。】",
+   "requires": [],
+   "files": [
+    "sound/cue1245.ogg"
+   ]
+  },
+  {
+   "event": 1253,
+   "chapter": 7,
+   "kind": "poem",
+   "anchor": "空杯子洗乾淨以後，\n還得想個辦法，\n留住它身旁的空位。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch07_closing",
+    "slot": "closing",
+    "effect": "O3",
+    "film": "films/13.mp4",
+    "still": "frames/13.png"
+   }
+  },
+  {
+   "event": 1255,
+   "chapter": 8,
+   "kind": "poem",
+   "anchor": "園丁蹲下來，\n才看見被踐踏的草\n全朝著同一個方向生長。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch08_opening",
+    "slot": "opening",
+    "effect": "V1",
+    "film": "films/14.mp4",
+    "still": "frames/14.png"
+   }
+  },
+  {
+   "event": 1261,
+   "chapter": 8,
+   "kind": "s",
+   "anchor": "【舊校舍後廊。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_archive_back_corridor_overcast.png"
+   ]
+  },
+  {
+   "event": 1281,
+   "chapter": 8,
+   "kind": "p",
+   "anchor": "維拉低頭看了很久，從鉛筆盒裡抽了張小紙條，在那一頁做了記號。",
+   "requires": [],
+   "files": [
+    "sound/b30_ticket.ogg"
+   ]
+  },
+  {
+   "event": 1325,
+   "chapter": 8,
+   "kind": "p",
+   "anchor": "我跑過去，壓住了那扇老往回彈的木門。",
+   "requires": [],
+   "files": [
+    "images/door.webp"
+   ]
+  },
+  {
+   "event": 1326,
+   "chapter": 8,
+   "kind": "s",
+   "anchor": "【留痕・鼠尾草綠。框線左下角。】",
+   "requires": [],
+   "files": [],
+   "trace": "sage"
+  },
+  {
+   "event": 1328,
+   "chapter": 8,
+   "kind": "poem",
+   "anchor": "我生來膽小。\n直到有一天，\n身後傳來了\n比我更輕的腳步聲。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch08_closing",
+    "slot": "closing",
+    "effect": "V2",
+    "film": "films/15.mp4",
+    "still": "frames/15.png"
+   }
+  },
+  {
+   "event": 1330,
+   "chapter": 9,
+   "kind": "poem",
+   "anchor": "皮膚比人聰明。\n火還在昨日，\n它已經替明日\n長好了畏懼。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch09_opening",
+    "slot": "opening",
+    "effect": "G1",
+    "film": "films/16.mp4",
+    "still": "frames/16.png"
+   }
+  },
+  {
+   "event": 1332,
+   "chapter": 9,
+   "kind": "s",
+   "anchor": "【地下二層維運丙區。厚鐵門開，水泵聲。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png",
+    "sound/cue1332.ogg"
+   ]
+  },
+  {
+   "event": 1351,
+   "chapter": 9,
+   "kind": "s",
+   "anchor": "【測壓針掉在鐵桌上，滾到螺絲盒旁。】",
+   "requires": [],
+   "files": [
+    "sound/cue1351.ogg"
+   ]
+  },
+  {
+   "event": 1360,
+   "chapter": 9,
+   "kind": "s",
+   "anchor": "【尖銳的嗤鳴。白霧從右側橫噴出來。】",
+   "requires": [],
+   "files": [
+    "sound/cue1360.ogg"
+   ]
+  },
+  {
+   "event": 1369,
+   "chapter": 9,
+   "kind": "p",
+   "anchor": "右邊袖口上印著四道深灰色的機油指印。",
+   "requires": [],
+   "files": [
+    "images/oil.webp"
+   ]
+  },
+  {
+   "event": 1423,
+   "chapter": 9,
+   "kind": "s",
+   "anchor": "【留痕・暗赭黃。框線右下角。】",
+   "requires": [],
+   "files": [],
+   "trace": "ochre"
+  },
+  {
+   "event": 1435,
+   "chapter": 9,
+   "kind": "poem",
+   "anchor": "藥膏用完了。\n我把空管攤平，\n好讓上頭的字\n再活一陣子。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch09_closing",
+    "slot": "closing",
+    "effect": "G3",
+    "film": "films/17.mp4",
+    "still": "frames/17.png"
+   }
+  },
+  {
+   "event": 1437,
+   "chapter": 10,
+   "kind": "poem",
+   "anchor": "夜裡，我挨個試過門鎖。\n試到最後一扇，\n才發覺自己在門外。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch10_opening",
+    "slot": "opening",
+    "effect": "G2",
+    "film": "films/18.mp4",
+    "still": "frames/18.png"
+   }
+  },
+  {
+   "event": 1446,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【樓梯間空無一人。聲音留在門內。】",
+   "requires": [],
+   "files": [
+    "@game/art/backdrops/landing.png"
+   ]
+  },
+  {
+   "event": 1449,
+   "chapter": 10,
+   "kind": "h",
+   "anchor": "正篇｜埃斯特・魏斯｜舊翼二樓",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_old_wing_corridor_dusk.png"
+   ]
+  },
+  {
+   "event": 1457,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【樓梯井下方傳來皮鞋聲。鑰匙串碰上欄杆。】",
+   "requires": [],
+   "files": [
+    "sound/b15_keys.ogg"
+   ]
+  },
+  {
+   "event": 1481,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【腳步聲往北側樓梯遠去。】",
+   "requires": [],
+   "files": [
+    "sound/cue1481.ogg"
+   ]
+  },
+  {
+   "event": 1495,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【轉角。鞋底在石磚上停住。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_old_wing_corridor_dusk.png",
+    "sound/cue1495.ogg"
+   ]
+  },
+  {
+   "event": 1496,
+   "chapter": 10,
+   "kind": "p",
+   "anchor": "星期二在北廊烘焙房裡替人編辮子的那個女孩，正抱著三本精裝書站在我們面前。",
+   "requires": [],
+   "files": [
+    "images/mila_books.webp"
+   ]
+  },
+  {
+   "event": 1501,
+   "chapter": 10,
+   "kind": "p",
+   "anchor": "維拉把酒紅圍巾拉到下巴。她妹妹也把書往上抱了抱。",
+   "requires": [],
+   "files": [
+    "images/scarf.webp"
+   ]
+  },
+  {
+   "event": 1502,
+   "chapter": 10,
+   "kind": "p",
+   "anchor": "中間那本書滑出來一點。米拉用兩手拇指把三個書角推齊，指甲背沿著最外面那道書衣的摺線，從頭刮到尾。眼睛始終沒離開我的袖口。",
+   "requires": [],
+   "files": [
+    "images/align.webp",
+    "images/fold.webp"
+   ]
+  },
+  {
+   "event": 1503,
+   "chapter": 10,
+   "kind": "p",
+   "anchor": "一左一右，兩枚金色的銀杏髮夾。",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/cg/cg_ch09_corridor_standoff.png"
+   ]
+  },
+  {
+   "event": 1507,
+   "chapter": 10,
+   "kind": "p",
+   "anchor": "學姊把製圖鉛筆抽了下來。",
+   "requires": [],
+   "files": [
+    "images/pencil.webp"
+   ]
+  },
+  {
+   "event": 1541,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【留痕・磚紅。框線右上角。晚餐鐘響。】",
+   "requires": [],
+   "files": [
+    "sound/cue1541.ogg"
+   ],
+   "trace": "brick"
+  },
+  {
+   "event": 1542,
+   "chapter": 10,
+   "kind": "h",
+   "anchor": "章末場｜米拉・史坦因｜主樓餐廳",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_dining_hall_evening.png"
+   ]
+  },
+  {
+   "event": 1561,
+   "chapter": 10,
+   "kind": "s",
+   "anchor": "【刀鋒刮過瓷盤。】",
+   "requires": [],
+   "files": [
+    "sound/cue1561.ogg"
+   ]
+  },
+  {
+   "event": 1569,
+   "chapter": 10,
+   "kind": "poem",
+   "anchor": "平分一顆心，\n得有多鋒利的刀，\n才能讓兩邊都相信\n自己分得了較大的那塊？",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch10_closing",
+    "slot": "closing",
+    "effect": "M2",
+    "film": "films/19.mp4",
+    "still": "frames/19.png"
+   }
+  },
+  {
+   "event": 1571,
+   "chapter": 11,
+   "kind": "poem",
+   "anchor": "鐘響以前，\n我已替所有人撥好指針。\n準時，\n真是令人愉快的美德。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch11_opening",
+    "slot": "opening",
+    "effect": "M1",
+    "film": "films/20.mp4",
+    "still": "frames/20.png"
+   }
+  },
+  {
+   "event": 1573,
+   "chapter": 11,
+   "kind": "h",
+   "anchor": "章首場｜米拉・史坦因｜前一晚・餐廳",
+   "requires": [],
+   "files": [
+    "images/canteen.webp"
+   ]
+  },
+  {
+   "event": 1577,
+   "chapter": 11,
+   "kind": "h",
+   "anchor": "正篇｜埃斯特・魏斯｜中庭溫室",
+   "requires": [],
+   "files": [
+    "images/greenhouse.webp"
+   ]
+  },
+  {
+   "event": 1628,
+   "chapter": 11,
+   "kind": "s",
+   "anchor": "【錶聲放大。介面邊緣短暫錯位。04-B 字體。】",
+   "requires": [],
+   "files": [
+    "sound/cue1628.ogg"
+   ]
+  },
+  {
+   "event": 1648,
+   "chapter": 11,
+   "kind": "s",
+   "anchor": "【懷錶彈開。銀色錶面，倒數 00:00:07。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/props/prop_silver_watch_000007.png",
+    "sound/cue1648.ogg"
+   ]
+  },
+  {
+   "event": 1656,
+   "chapter": 11,
+   "kind": "p",
+   "anchor": "他從內袋取出一張壓著乾葉的舊書籤，遞到我手裡。",
+   "requires": [],
+   "files": [
+    "images/leaf.webp"
+   ]
+  },
+  {
+   "event": 1659,
+   "chapter": 11,
+   "kind": "s",
+   "anchor": "【風掀起帽簷。】",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/cg/cg_ch11_laurent_hat_brim.png",
+    "sound/b15_wind.ogg"
+   ]
+  },
+  {
+   "event": 1662,
+   "chapter": 11,
+   "kind": "s",
+   "anchor": "【錶蓋合上。洛朗沿著石徑離去。】",
+   "requires": [],
+   "files": [
+    "sound/cue1662.ogg"
+   ]
+  },
+  {
+   "event": 1663,
+   "chapter": 11,
+   "kind": "s",
+   "anchor": "【留痕・冷鋼藍。框線頂端。五色尚未透光。】",
+   "requires": [],
+   "files": [],
+   "trace": "steel"
+  },
+  {
+   "event": 1671,
+   "chapter": 11,
+   "kind": "d",
+   "anchor": "北翼舊藏書室登記冊・缺頁附錄，別用正式申請單查。",
+   "requires": [
+    "B8"
+   ],
+   "files": [
+    "plans/bookmark.png"
+   ]
+  },
+  {
+   "event": 1695,
+   "chapter": 11,
+   "kind": "poem",
+   "anchor": "永恆，\n是僅剩一人記得的\n那一瞬間。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch11_closing",
+    "slot": "closing",
+    "effect": "L1",
+    "film": "films/21.mp4",
+    "still": "frames/21.png"
+   }
+  },
+  {
+   "event": 1697,
+   "chapter": 12,
+   "kind": "poem",
+   "anchor": "有些人離去得很慢。\n火車早已越過群山，\n手套裡的手\n還在道別。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch12_opening",
+    "slot": "opening",
+    "effect": "L3",
+    "film": "films/22.mp4",
+    "still": "frames/22.png"
+   }
+  },
+  {
+   "event": 1704,
+   "chapter": 12,
+   "kind": "h",
+   "anchor": "正篇｜埃斯特・魏斯｜舊報刊庫",
+   "requires": [],
+   "files": [
+    "images/newsroom.webp"
+   ]
+  },
+  {
+   "event": 1705,
+   "chapter": 12,
+   "kind": "s",
+   "anchor": "【窗戶敞著。風把攤在地上的報紙吹得窸窣作響。】",
+   "requires": [],
+   "files": [
+    "images/newsroom.webp",
+    "sound/b15_news.ogg"
+   ]
+  },
+  {
+   "event": 1719,
+   "chapter": 12,
+   "kind": "p",
+   "anchor": "我一放，繩子中間垂了下去。老先生的下巴浸回水桶裡。",
+   "requires": [],
+   "files": [
+    "sound/b15_pail.ogg"
+   ]
+  },
+  {
+   "event": 1797,
+   "chapter": 12,
+   "kind": "s",
+   "anchor": "【放學鐘。】",
+   "requires": [],
+   "files": [
+    "sound/cue1797.ogg"
+   ]
+  },
+  {
+   "event": 1804,
+   "chapter": 12,
+   "kind": "poem",
+   "anchor": "把濕透的紙一張張揭開。\n這時候，\n溫柔也得有指甲。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch12_closing",
+    "slot": "closing",
+    "effect": "V3",
+    "film": "films/23.mp4",
+    "still": "frames/23.png"
+   }
+  },
+  {
+   "event": 1806,
+   "chapter": 13,
+   "kind": "poem",
+   "anchor": "禮貌是一門古老的劍術。\n行禮時，\n後頸露得最深。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch13_opening",
+    "slot": "opening",
+    "effect": "M3",
+    "film": "films/24.mp4",
+    "still": "frames/24.png"
+   }
+  },
+  {
+   "event": 1807,
+   "chapter": 13,
+   "kind": "h",
+   "anchor": "週六・上午",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_main_office_corridor_afternoon.png"
+   ]
+  },
+  {
+   "event": 1818,
+   "chapter": 13,
+   "kind": "s",
+   "anchor": "【印章落下。環境音抽離。冷紫。】",
+   "requires": [],
+   "files": [
+    "sound/b15_stamp.ogg"
+   ]
+  },
+  {
+   "event": 1820,
+   "chapter": 13,
+   "kind": "s",
+   "anchor": "【隔壁桌傳來磨玻璃的沙沙聲。】",
+   "requires": [],
+   "files": [
+    "sound/b15_grind.ogg"
+   ]
+  },
+  {
+   "event": 1829,
+   "chapter": 13,
+   "kind": "s",
+   "anchor": "【木門開啟。】",
+   "requires": [],
+   "files": [
+    "sound/b30_hinge.ogg"
+   ]
+  },
+  {
+   "event": 1837,
+   "chapter": 13,
+   "kind": "s",
+   "anchor": "【光學製圖室。】",
+   "requires": [],
+   "files": [
+    "images/optics.webp"
+   ]
+  },
+  {
+   "event": 1856,
+   "chapter": 13,
+   "kind": "poem",
+   "anchor": "何必在門上裝鎖。\n只消使門外的人\n相信屋裡很冷。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch13_closing",
+    "slot": "closing",
+    "effect": "P1",
+    "film": "films/25.mp4",
+    "still": "frames/25.png"
+   }
+  },
+  {
+   "event": 1858,
+   "chapter": 14,
+   "kind": "poem",
+   "anchor": "剪下來的頭髮\n仍彎向耳後。\n多麼漫長的習慣，\n多麼短的春天。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch14_opening",
+    "slot": "opening",
+    "effect": "V1",
+    "film": "films/26.mp4",
+    "still": "frames/26.png"
+   }
+  },
+  {
+   "event": 1865,
+   "chapter": 14,
+   "kind": "s",
+   "anchor": "【舊藏書室後方的庫房。】",
+   "requires": [],
+   "files": [
+    "images/storage.webp"
+   ]
+  },
+  {
+   "event": 1910,
+   "chapter": 14,
+   "kind": "s",
+   "anchor": "【北廊。午後。】",
+   "requires": [],
+   "files": [
+    "images/bakery.webp"
+   ]
+  },
+  {
+   "event": 1929,
+   "chapter": 14,
+   "kind": "s",
+   "anchor": "【街角理髮店。】",
+   "requires": [],
+   "files": [
+    "images/barber.webp"
+   ]
+  },
+  {
+   "event": 1934,
+   "chapter": 14,
+   "kind": "p",
+   "anchor": "細碎的藍黑色頭髮從白布上一路滑下去。",
+   "requires": [],
+   "files": [
+    "images/nape.webp",
+    "sound/b15_hair.ogg"
+   ]
+  },
+  {
+   "event": 1941,
+   "chapter": 14,
+   "kind": "p",
+   "anchor": "回去的車上，她拿手摸了好幾次露在外面的後頸。",
+   "requires": [],
+   "files": [
+    "images/vera_short.webp"
+   ]
+  },
+  {
+   "event": 1942,
+   "chapter": 14,
+   "kind": "s",
+   "anchor": "【校門。天色漸暗。】",
+   "requires": [],
+   "files": [
+    "images/gate.webp"
+   ]
+  },
+  {
+   "event": 1970,
+   "chapter": 14,
+   "kind": "p",
+   "anchor": "我向維拉揮手道別，走到校門裡頭，聽見後面紙袋窸窸窣窣地響了。",
+   "requires": [],
+   "files": [
+    "sound/b15_comb.ogg"
+   ]
+  },
+  {
+   "event": 1973,
+   "chapter": 14,
+   "kind": "s",
+   "anchor": "【晚間。舊翼四樓。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png"
+   ]
+  },
+  {
+   "event": 1999,
+   "chapter": 14,
+   "kind": "poem",
+   "anchor": "我只挪動了一面鏡子。\n滿屋子的人\n都忙著整理自己。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch14_closing",
+    "slot": "closing",
+    "effect": "M2",
+    "film": "films/27.mp4",
+    "still": "frames/27.png"
+   }
+  },
+  {
+   "event": 2001,
+   "chapter": 15,
+   "kind": "poem",
+   "anchor": "針從衣裳的背面穿過。\n每一次靠近心臟，\n都得先退回黑暗裡。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch15_opening",
+    "slot": "opening",
+    "effect": "O2",
+    "film": "films/28.mp4",
+    "still": "frames/28.png"
+   }
+  },
+  {
+   "event": 2003,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【宿舍。上午。窗外有人拍打棉被。】",
+   "requires": [],
+   "files": [
+    "images/dorm_day.webp",
+    "sound/b15_quilt.ogg"
+   ]
+  },
+  {
+   "event": 2031,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【舊翼閣樓。深夜。風拍在木牆外。】",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png",
+    "sound/b15_wind.ogg"
+   ]
+  },
+  {
+   "event": 2068,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "我老老實實把左手伸過去。她拆掉將斷未斷的舊線，把磨裂的扣子擱進鐵盒，換上那枚小小的黃銅鈕扣。細黑棉線穿過厚實的風衣布料，發出一點沙沙聲。",
+   "requires": [],
+   "files": [
+    "images/cuff.webp",
+    "sound/b15_sew.ogg"
+   ]
+  },
+  {
+   "event": 2070,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【氣送總管猛地一響。】",
+   "requires": [],
+   "files": [
+    "sound/cue2070.ogg"
+   ]
+  },
+  {
+   "event": 2074,
+   "chapter": 15,
+   "kind": "d",
+   "anchor": "因本年度外部評核期程調整，全院寄宿生學期分流預備審查，自下週一起提前三週啟動。",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 2088,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "她把剪刀拿起來。刃口張開了，又合上。線還好好地留在我袖子上。",
+   "requires": [],
+   "files": [
+    "sound/b15_snip_air.ogg"
+   ]
+  },
+  {
+   "event": 2090,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "第二下，喀嚓。多出來的黑線頭落在桌沿。她的手卻還覆在我左邊袖口上。",
+   "requires": [],
+   "files": [
+    "sound/b15_snip_cut.ogg"
+   ]
+  },
+  {
+   "event": 2101,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "她把小剪刀收回鐵盒。",
+   "requires": [
+    "A9"
+   ],
+   "files": []
+  },
+  {
+   "event": 2104,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "她手裡的小剪刀在盒沿碰了一下，才放進去。",
+   "requires": [
+    "B9"
+   ],
+   "files": [
+    "sound/b15_rim.ogg"
+   ]
+  },
+  {
+   "event": 2108,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "我折回去，朝她身旁的門板補敲了兩下。",
+   "requires": [
+    "A5"
+   ],
+   "files": [
+    "sound/b15_knock.ogg"
+   ]
+  },
+  {
+   "event": 2113,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "她站在門裡朝我揮手。我往下走，到了那塊一向盡忠職守的第三階，特地踩得響了點。頭頂上果然傳來很輕的一聲笑。",
+   "requires": [],
+   "files": [
+    "sound/cue2113.ogg"
+   ]
+  },
+  {
+   "event": 2114,
+   "chapter": 15,
+   "kind": "p",
+   "anchor": "走到宿舍岔路口，我才發現自己一路捏著那枚黃銅鈕扣。右袖的機油還沒洗乾淨，左袖倒多了點茶漬。口袋裡那張收據，給我揉了一路，鬆開手，還是順著原來的摺線乖乖地合了回去。",
+   "requires": [],
+   "files": [
+    "images/fork.webp"
+   ]
+  },
+  {
+   "event": 2124,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【樓下最後一點腳步聲也消失了。】",
+   "requires": [],
+   "files": [
+    "sound/b15_steps.ogg"
+   ]
+  },
+  {
+   "event": 2125,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【斜天窗透進月光。桌上攤著藍圖和蓋了紅章的通知單。桌沿留著半截黑棉線。】",
+   "requires": [],
+   "files": [
+    "images/desk.webp",
+    "images/thread.webp"
+   ]
+  },
+  {
+   "event": 2126,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【一隻手伸進月光裡，捏起黑棉線，放進舊鐵盒。盒蓋合上。】",
+   "requires": [],
+   "files": [
+    "images/hand.webp",
+    "images/closed.webp",
+    "sound/b15_lid.ogg"
+   ]
+  },
+  {
+   "event": 2127,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【長髮挽回腦後，深色木簪插進髮間。指尖停在鎖骨上方，將白襯衫最頂端那顆母貝扣扣回喉頭。順時針，半圈。】",
+   "requires": [],
+   "files": [
+    "images/pin.webp",
+    "images/turn.webp",
+    "images/collar.webp"
+   ]
+  },
+  {
+   "event": 2128,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【深駝色大衣的背影步出閣樓。木門在身後合攏。】",
+   "requires": [],
+   "files": [
+    "images/exit.webp",
+    "sound/b15_wool.ogg",
+    "sound/b15_wood.ogg"
+   ]
+  },
+  {
+   "event": 2129,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【門外。鐵栓推進鐵環。咔嗒。】",
+   "requires": [],
+   "files": [
+    "images/bolt.webp",
+    "sound/b15_bolt.ogg"
+   ]
+  },
+  {
+   "event": 2130,
+   "chapter": 15,
+   "kind": "s",
+   "anchor": "【黑畫面。】",
+   "requires": [],
+   "files": []
+  },
+  {
+   "event": 2131,
+   "chapter": 15,
+   "kind": "poem",
+   "anchor": "神啊，\n可否只讓明天\n降臨在別處？",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch15_closing",
+    "slot": "closing",
+    "effect": "P3",
+    "film": "films/29.mp4",
+    "still": "frames/29.png"
+   }
+  },
+  {
+   "event": 2136,
+   "chapter": 16,
+   "kind": "poem",
+   "anchor": "地圖上最令人嚮往的地方，\n是摺痕。\n哪一座城都能\n在那裡與故鄉接壤。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch16_opening",
+    "slot": "opening",
+    "effect": "E3",
+    "film": "films/30.mp4",
+    "still": "frames/30.png"
+   }
+  },
+  {
+   "event": 2141,
+   "chapter": 16,
+   "kind": "h",
+   "anchor": "星期一早上｜食堂",
+   "requires": [],
+   "files": [
+    "images/canteen.webp"
+   ]
+  },
+  {
+   "event": 2186,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "我拿起桌上的鉛筆，在分流簡章背面畫了個歪歪斜斜的長方形。",
+   "requires": [],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 2191,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "等到食堂裡的人走得差不多了，我們已經替那間不知道坐落在哪座城市、甚至還沒決定要用什麼來付房租的屋子，添了張很大的餐桌。",
+   "requires": [],
+   "files": [
+    "images/table.webp"
+   ]
+  },
+  {
+   "event": 2192,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "早課鐘響了。",
+   "requires": [],
+   "files": [
+    "sound/cue801.ogg"
+   ]
+  },
+  {
+   "event": 2193,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "維拉匆匆忙忙地把餐具收進托盤，臨走前又把簡章從我手裡抽了過去。",
+   "requires": [],
+   "files": [
+    "sound/b30_bread.ogg"
+   ]
+  },
+  {
+   "event": 2199,
+   "chapter": 16,
+   "kind": "h",
+   "anchor": "中央教務大廳",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 2225,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "他從抽屜裡翻出一疊薄薄的招募單，又塞給我一張學生乘車減費證的申請書。",
+   "requires": [
+    "A16"
+   ],
+   "files": [
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 2231,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "他把抽屜拉開，示意我自己拿。裡頭還有一本去年畢業生寄回來的通訊錄。我問能不能借，他說抄地址可以，別把書拿走。",
+   "requires": [
+    "B16"
+   ],
+   "files": [
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 2237,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "他給了我一張可以旁聽留校說明會的入場券，接著把幾張招募單推到我面前。",
+   "requires": [
+    "C16"
+   ],
+   "files": [
+    "sound/b30_ticket.ogg"
+   ]
+  },
+  {
+   "event": 2274,
+   "chapter": 16,
+   "kind": "h",
+   "anchor": "北廊｜放學後",
+   "requires": [],
+   "files": [
+    "images/bakery.webp"
+   ]
+  },
+  {
+   "event": 2293,
+   "chapter": 16,
+   "kind": "p",
+   "anchor": "她從紙袋裡掰了塊麵包塞進我嘴裡。",
+   "requires": [],
+   "files": [
+    "sound/b15_bag.ogg"
+   ]
+  },
+  {
+   "event": 2319,
+   "chapter": 16,
+   "kind": "h",
+   "anchor": "章末場｜奧蕾莉亞・韋伯｜宿舍",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp"
+   ]
+  },
+  {
+   "event": 2336,
+   "chapter": 16,
+   "kind": "poem",
+   "anchor": "喜歡上一個人以後，\n連素未謀面的冬天\n都值得打聽。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch16_closing",
+    "slot": "closing",
+    "effect": "O1",
+    "film": "films/31.mp4",
+    "still": "frames/31.png"
+   }
+  },
+  {
+   "event": 2338,
+   "chapter": 17,
+   "kind": "poem",
+   "anchor": "把明日的口糧\n縫進今日的鞋底。\n往後每一步，\n都踩著飢餓。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch17_opening",
+    "slot": "opening",
+    "effect": "G2",
+    "film": "films/32.mp4",
+    "still": "frames/32.png"
+   }
+  },
+  {
+   "event": 2339,
+   "chapter": 17,
+   "kind": "h",
+   "anchor": "章首場｜基甸・沃斯｜洗衣房後門",
+   "requires": [],
+   "files": [
+    "images/shoe.webp"
+   ]
+  },
+  {
+   "event": 2345,
+   "chapter": 17,
+   "kind": "h",
+   "anchor": "星期二｜北門外",
+   "requires": [],
+   "files": [
+    "images/gate.webp"
+   ]
+  },
+  {
+   "event": 2368,
+   "chapter": 17,
+   "kind": "p",
+   "anchor": "鞋店門口有匹等著釘掌的馬。",
+   "requires": [],
+   "files": [
+    "images/shoe.webp"
+   ]
+  },
+  {
+   "event": 2378,
+   "chapter": 17,
+   "kind": "p",
+   "anchor": "她從櫃檯下摸出一只用布包著的鐵輪，往桌上一放。基甸用袖口擦了擦，對著門外的光轉給我看。",
+   "requires": [],
+   "files": [
+    "sound/b30_pipe.ogg"
+   ]
+  },
+  {
+   "event": 2391,
+   "chapter": 17,
+   "kind": "h",
+   "anchor": "河岸｜回程",
+   "requires": [],
+   "files": [
+    "images/bridge.webp",
+    "sound/b30_river.ogg"
+   ]
+  },
+  {
+   "event": 2422,
+   "chapter": 17,
+   "kind": "h",
+   "anchor": "章末場｜基甸・沃斯｜丙區",
+   "requires": [],
+   "files": [
+    "@art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png"
+   ]
+  },
+  {
+   "event": 2428,
+   "chapter": 17,
+   "kind": "poem",
+   "anchor": "換班表薄得透光。\n拿到太陽底下，\n看得見背面\n另一個人的晚餐。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch17_closing",
+    "slot": "closing",
+    "effect": "G1",
+    "film": "films/33.mp4",
+    "still": "frames/33.png"
+   }
+  },
+  {
+   "event": 2430,
+   "chapter": 18,
+   "kind": "poem",
+   "anchor": "我有一面失敗的鏡子。\n整座山都留不住，\n偏偏留得住\n低頭來看它的人。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch18_opening",
+    "slot": "opening",
+    "effect": "O3",
+    "film": "films/34.mp4",
+    "still": "frames/34.png"
+   }
+  },
+  {
+   "event": 2436,
+   "chapter": 18,
+   "kind": "h",
+   "anchor": "週三傍晚｜舊翼",
+   "requires": [],
+   "files": [
+    "images/wash.webp"
+   ]
+  },
+  {
+   "event": 2459,
+   "chapter": 18,
+   "kind": "p",
+   "anchor": "閣樓裡很快就暖得待不住了。她去推天窗，我抱著那盆濁水，一步一挪，總算把水倒進走廊盡頭的水槽。",
+   "requires": [],
+   "files": [
+    "sound/b30_basin.ogg"
+   ]
+  },
+  {
+   "event": 2474,
+   "chapter": 18,
+   "kind": "p",
+   "anchor": "我從她手裡接過梳子，先把髮尾打結的地方挑開。她頭往後一靠，恰恰靠在我的膝蓋上。",
+   "requires": [],
+   "files": [
+    "images/knee.webp"
+   ]
+  },
+  {
+   "event": 2485,
+   "chapter": 18,
+   "kind": "p",
+   "anchor": "她坐起來，用手上的水在牆板上抹了個圈。",
+   "requires": [],
+   "files": [
+    "images/circle.webp"
+   ]
+  },
+  {
+   "event": 2491,
+   "chapter": 18,
+   "kind": "p",
+   "anchor": "她往我身後指。我扶著牆往床底下看。酒精燈底下那塊老是給我拿來敲核桃的厚玻璃，邊緣還有一圈沒磨掉的白砂。",
+   "requires": [],
+   "files": [
+    "images/lamp.webp"
+   ]
+  },
+  {
+   "event": 2494,
+   "chapter": 18,
+   "kind": "h",
+   "anchor": "入夜",
+   "requires": [],
+   "files": [
+    "images/night.webp"
+   ]
+  },
+  {
+   "event": 2524,
+   "chapter": 18,
+   "kind": "h",
+   "anchor": "章末場｜埃斯特・魏斯｜回房以後",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp"
+   ]
+  },
+  {
+   "event": 2527,
+   "chapter": 18,
+   "kind": "p",
+   "anchor": "隔壁有人敲牆，問我明天要不要一起去洗澡。",
+   "requires": [],
+   "files": [
+    "sound/b30_wall.ogg"
+   ]
+  },
+  {
+   "event": 2531,
+   "chapter": 18,
+   "kind": "poem",
+   "anchor": "用一根頭髮量過無名指。\n圈住的地方，\n從此特別怕冷。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch18_closing",
+    "slot": "closing",
+    "effect": "E2",
+    "film": "films/35.mp4",
+    "still": "frames/35.png"
+   }
+  },
+  {
+   "event": 2533,
+   "chapter": 19,
+   "kind": "poem",
+   "anchor": "一封信得走多遠，\n才能把同一屋簷下的兩個人\n送到可以說話的地方？",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch19_opening",
+    "slot": "opening",
+    "effect": "V2",
+    "film": "films/36.mp4",
+    "still": "frames/36.png"
+   }
+  },
+  {
+   "event": 2538,
+   "chapter": 19,
+   "kind": "h",
+   "anchor": "週四午後｜檔案科",
+   "requires": [],
+   "files": [
+    "images/library.webp"
+   ]
+  },
+  {
+   "event": 2551,
+   "chapter": 19,
+   "kind": "p",
+   "anchor": "信是從「我已經問過了」開始的。少了前頭的稱呼，後面連落款都沒有，讀起來像是有人把一場很長的談話從中間剪了下來。",
+   "requires": [],
+   "files": [
+    "images/letter.webp"
+   ]
+  },
+  {
+   "event": 2560,
+   "chapter": 19,
+   "kind": "p",
+   "anchor": "她打開抽屜，拿出一張起了霉斑的薄紙。好幾個人的姓名擠在一塊，右邊寫著領取物品。棉被、搪瓷杯、木箱。最底下一個人，只有一扇門。",
+   "requires": [],
+   "files": [
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 2580,
+   "chapter": 19,
+   "kind": "p",
+   "anchor": "維拉低下頭，筆尖抵著那行字，過了一會兒，在「星期天」前面加了「有些」。",
+   "requires": [],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 2581,
+   "chapter": 19,
+   "kind": "h",
+   "anchor": "晚飯前｜收發室",
+   "requires": [],
+   "files": [
+    "images/mail.webp"
+   ]
+  },
+  {
+   "event": 2614,
+   "chapter": 19,
+   "kind": "p",
+   "anchor": "我們合力把那個已經開開合合好幾次的信封封牢了。",
+   "requires": [],
+   "files": [
+    "sound/b30_envelope.ogg"
+   ]
+  },
+  {
+   "event": 2627,
+   "chapter": 19,
+   "kind": "poem",
+   "anchor": "我把最想得到的答覆\n從信裡擦去。\n紙薄了，\n光得以穿過。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch19_closing",
+    "slot": "closing",
+    "effect": "V3",
+    "film": "films/37.mp4",
+    "still": "frames/37.png"
+   }
+  },
+  {
+   "event": 2629,
+   "chapter": 20,
+   "kind": "poem",
+   "anchor": "我記得那天所有的風景。\n直到有人問起\n風從哪裡吹來。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch20_opening",
+    "slot": "opening",
+    "effect": "L2",
+    "film": "films/38.mp4",
+    "still": "frames/38.png"
+   }
+  },
+  {
+   "event": 2630,
+   "chapter": 20,
+   "kind": "h",
+   "anchor": "章首場｜泰奧多爾・洛朗｜北線車站",
+   "requires": [],
+   "files": [
+    "images/station.webp"
+   ]
+  },
+  {
+   "event": 2636,
+   "chapter": 20,
+   "kind": "h",
+   "anchor": "星期六｜舊翼北牆外",
+   "requires": [],
+   "files": [
+    "images/northwall.webp"
+   ]
+  },
+  {
+   "event": 2681,
+   "chapter": 20,
+   "kind": "p",
+   "anchor": "他把票翻回去，用指甲將翹起的紙角推齊，沿著摺線刮到尾端。我口袋裡的手也正做著同樣的事。薄薄的借閱收據隔著指腹，給我捏得發熱。",
+   "requires": [],
+   "files": [
+    "sound/b30_ticket.ogg"
+   ]
+  },
+  {
+   "event": 2689,
+   "chapter": 20,
+   "kind": "h",
+   "anchor": "裝訂間外",
+   "requires": [],
+   "files": [
+    "images/bindery.webp"
+   ]
+  },
+  {
+   "event": 2717,
+   "chapter": 20,
+   "kind": "h",
+   "anchor": "章末場｜埃斯特・魏斯｜回程",
+   "requires": [],
+   "files": [
+    "images/station.webp"
+   ]
+  },
+  {
+   "event": 2723,
+   "chapter": 20,
+   "kind": "poem",
+   "anchor": "在人群裡找一個\n不知姓名的人，\n只好讓每一張陌生的臉\n都親愛片刻。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch20_closing",
+    "slot": "closing",
+    "effect": "E1",
+    "film": "films/39.mp4",
+    "still": "frames/39.png"
+   }
+  },
+  {
+   "event": 2725,
+   "chapter": 21,
+   "kind": "poem",
+   "anchor": "魚線鬆下來的時候，\n連握竿的手\n也嚐到了自由。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch21_opening",
+    "slot": "opening",
+    "effect": "M1",
+    "film": "films/40.mp4",
+    "still": "frames/40.png"
+   }
+  },
+  {
+   "event": 2726,
+   "chapter": 21,
+   "kind": "h",
+   "anchor": "章首場｜米拉・史坦因｜主樓餐廳",
+   "requires": [],
+   "files": [
+    "images/canteen.webp"
+   ]
+  },
+  {
+   "event": 2733,
+   "chapter": 21,
+   "kind": "h",
+   "anchor": "隔週｜典藏室",
+   "requires": [],
+   "files": [
+    "images/library.webp"
+   ]
+  },
+  {
+   "event": 2750,
+   "chapter": 21,
+   "kind": "h",
+   "anchor": "午休｜主樓餐廳",
+   "requires": [],
+   "files": [
+    "images/canteen.webp"
+   ]
+  },
+  {
+   "event": 2759,
+   "chapter": 21,
+   "kind": "p",
+   "anchor": "維拉坐下來，拿起湯匙。",
+   "requires": [],
+   "files": [
+    "sound/b30_bread.ogg"
+   ]
+  },
+  {
+   "event": 2787,
+   "chapter": 21,
+   "kind": "h",
+   "anchor": "傍晚｜教員室外",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 2795,
+   "chapter": 21,
+   "kind": "p",
+   "anchor": "回到座位，我提起筆，在一整排整整齊齊的分派地點之間，端端正正地寫上「請洽本人」。",
+   "requires": [],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 2796,
+   "chapter": 21,
+   "kind": "h",
+   "anchor": "章末場｜米拉・史坦因｜雙人寢室",
+   "requires": [],
+   "files": [
+    "images/double.webp"
+   ]
+  },
+  {
+   "event": 2804,
+   "chapter": 21,
+   "kind": "poem",
+   "anchor": "我有許多種方法\n使人心甘情願。\n唯獨被愛的時候，\n但願我一種也不會。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch21_closing",
+    "slot": "closing",
+    "effect": "M3",
+    "film": "films/41.mp4",
+    "still": "frames/41.png"
+   }
+  },
+  {
+   "event": 2806,
+   "chapter": 22,
+   "kind": "poem",
+   "anchor": "天塌下來的時候，\n我居然鬆了口氣。\n終於，\n可以把手放下了。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch22_opening",
+    "slot": "opening",
+    "effect": "G3",
+    "film": "films/42.mp4",
+    "still": "frames/42.png"
+   }
+  },
+  {
+   "event": 2810,
+   "chapter": 22,
+   "kind": "h",
+   "anchor": "星期天｜北門",
+   "requires": [],
+   "files": [
+    "images/gate.webp"
+   ]
+  },
+  {
+   "event": 2817,
+   "chapter": 22,
+   "kind": "p",
+   "anchor": "我從書包裡掏出鐵輪。從上回借到現在，凹溝裡已經卡了好幾根我試著套上去的棉線。",
+   "requires": [
+    "B17"
+   ],
+   "files": [
+    "sound/b30_pipe.ogg"
+   ]
+  },
+  {
+   "event": 2848,
+   "chapter": 22,
+   "kind": "h",
+   "anchor": "鞋店｜午後",
+   "requires": [],
+   "files": [
+    "images/shoe.webp"
+   ]
+  },
+  {
+   "event": 2869,
+   "chapter": 22,
+   "kind": "h",
+   "anchor": "黃昏｜卸貨碼頭",
+   "requires": [],
+   "files": [
+    "images/wharf.webp",
+    "sound/b30_river.ogg"
+   ]
+  },
+  {
+   "event": 2897,
+   "chapter": 22,
+   "kind": "h",
+   "anchor": "章末場｜基甸・沃斯｜渡船",
+   "requires": [],
+   "files": [
+    "images/wharf.webp",
+    "sound/b30_ferry.ogg"
+   ]
+  },
+  {
+   "event": 2903,
+   "chapter": 22,
+   "kind": "poem",
+   "anchor": "在汽笛最響的時候，\n我敢把一生的願望\n說得像一頓晚飯那麼輕。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch22_closing",
+    "slot": "closing",
+    "effect": "G1",
+    "film": "films/43.mp4",
+    "still": "frames/43.png"
+   }
+  },
+  {
+   "event": 2905,
+   "chapter": 23,
+   "kind": "poem",
+   "anchor": "我把所有的椅子\n都搬到向陽的地方。\n黃昏時，\n它們各自坐著一個影子。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch23_opening",
+    "slot": "opening",
+    "effect": "E3",
+    "film": "films/44.mp4",
+    "still": "frames/44.png"
+   }
+  },
+  {
+   "event": 2910,
+   "chapter": 23,
+   "kind": "h",
+   "anchor": "放假日｜女舍",
+   "requires": [],
+   "files": [
+    "images/dorm_day.webp"
+   ]
+  },
+  {
+   "event": 2920,
+   "chapter": 23,
+   "kind": "h",
+   "anchor": "河邊",
+   "requires": [],
+   "files": [
+    "images/bridge.webp",
+    "sound/b30_river.ogg"
+   ]
+  },
+  {
+   "event": 2926,
+   "chapter": 23,
+   "kind": "p",
+   "anchor": "河岸有幾個孩子拿漂流木築水壩。高個子的蹲在上游往下丟草。草從哪裡鑽出來，小個子的就搬石頭去堵。",
+   "requires": [],
+   "files": [
+    "images/dam.webp"
+   ]
+  },
+  {
+   "event": 2941,
+   "chapter": 23,
+   "kind": "h",
+   "anchor": "宿舍公共廚房",
+   "requires": [],
+   "files": [
+    "images/kitchen.webp"
+   ]
+  },
+  {
+   "event": 2965,
+   "chapter": 23,
+   "kind": "p",
+   "anchor": "我用蘸水筆把信補完。末尾有句話寫得太靠邊，只好沿著紙邊往上爬。",
+   "requires": [
+    "A23"
+   ],
+   "files": [
+    "images/letter.webp",
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 2978,
+   "chapter": 23,
+   "kind": "poem",
+   "anchor": "夜裡，豆子在水中膨脹。\n明早若多來一個人，\n就說早算進去了。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch23_closing",
+    "slot": "closing",
+    "effect": "E3",
+    "film": "films/45.mp4",
+    "still": "frames/45.png"
+   }
+  },
+  {
+   "event": 2980,
+   "chapter": 24,
+   "kind": "poem",
+   "anchor": "我留給世人一整個下午。\n門房替我保管得很好。\n連一分鐘也沒有少。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch24_opening",
+    "slot": "opening",
+    "effect": "L1",
+    "film": "films/46.mp4",
+    "still": "frames/46.png"
+   }
+  },
+  {
+   "event": 2981,
+   "chapter": 24,
+   "kind": "h",
+   "anchor": "章首場｜泰奧多爾・洛朗｜未寄的家書",
+   "requires": [],
+   "files": [
+    "images/letter.webp"
+   ]
+  },
+  {
+   "event": 2985,
+   "chapter": 24,
+   "kind": "h",
+   "anchor": "評核週｜交換生休息室",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 2996,
+   "chapter": 24,
+   "kind": "p",
+   "anchor": "我坐在那兒聽人打電話。",
+   "requires": [],
+   "files": [
+    "images/phone.webp",
+    "sound/b30_phone.ogg"
+   ]
+  },
+  {
+   "event": 3012,
+   "chapter": 24,
+   "kind": "h",
+   "anchor": "平房外｜午後",
+   "requires": [],
+   "files": [
+    "images/cottage.webp"
+   ]
+  },
+  {
+   "event": 3013,
+   "chapter": 24,
+   "kind": "p",
+   "anchor": "我們替他把魚缸抬到洗衣房。魚早就另外裝在果醬瓶裡了，裡面剩下厚厚的沙子跟一個陶土做的小城堡。",
+   "requires": [],
+   "files": [
+    "images/tank.webp"
+   ]
+  },
+  {
+   "event": 3044,
+   "chapter": 24,
+   "kind": "p",
+   "anchor": "我去接那支聽筒。他往邊上挪了挪，把電話號碼指給我看。",
+   "requires": [],
+   "files": [
+    "sound/b30_phone.ogg"
+   ]
+  },
+  {
+   "event": 3050,
+   "chapter": 24,
+   "kind": "p",
+   "anchor": "我把信封放進大衣口袋。去車站以前，先去那條街走一趟吧。",
+   "requires": [],
+   "files": [
+    "sound/b30_envelope.ogg"
+   ]
+  },
+  {
+   "event": 3051,
+   "chapter": 24,
+   "kind": "poem",
+   "anchor": "郵差用鉛筆\n在「查無此人」的旁邊\n寫下了另一條街。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch24_closing",
+    "slot": "closing",
+    "effect": "L3",
+    "film": "films/47.mp4",
+    "still": "frames/47.png"
+   }
+  },
+  {
+   "event": 3053,
+   "chapter": 25,
+   "kind": "poem",
+   "anchor": "手心裡寫滿了瑣事。\n洗手時，\n水有一點藍，\n一點甜。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch25_opening",
+    "slot": "opening",
+    "effect": "O1",
+    "film": "films/48.mp4",
+    "still": "frames/48.png"
+   }
+  },
+  {
+   "event": 3054,
+   "chapter": 25,
+   "kind": "h",
+   "anchor": "章首場｜奧蕾莉亞・韋伯｜製圖室",
+   "requires": [],
+   "files": [
+    "images/optics.webp"
+   ]
+  },
+  {
+   "event": 3059,
+   "chapter": 25,
+   "kind": "h",
+   "anchor": "深秋｜北廊",
+   "requires": [],
+   "files": [
+    "images/bakery.webp"
+   ]
+  },
+  {
+   "event": 3110,
+   "chapter": 25,
+   "kind": "h",
+   "anchor": "教務大廳｜當晚",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 3120,
+   "chapter": 25,
+   "kind": "h",
+   "anchor": "舊翼閣樓",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png"
+   ]
+  },
+  {
+   "event": 3144,
+   "chapter": 25,
+   "kind": "p",
+   "anchor": "她從書堆裡抽出一封早已拆過的信。信封上歪歪斜斜地寫著幾個地址，其中一個後面還畫了個冒著熱氣的浴缸。",
+   "requires": [
+    "B25"
+   ],
+   "files": [
+    "images/letter.webp",
+    "sound/b30_envelope.ogg"
+   ]
+  },
+  {
+   "event": 3161,
+   "chapter": 25,
+   "kind": "h",
+   "anchor": "章末場｜奧蕾莉亞・韋伯｜洗手臺",
+   "requires": [],
+   "files": [
+    "sound/b30_basin.ogg"
+   ]
+  },
+  {
+   "event": 3167,
+   "chapter": 25,
+   "kind": "poem",
+   "anchor": "人類多麼擅長算術。\n從今天算到開春，\n竟能把一場雪\n算成一生。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch25_closing",
+    "slot": "closing",
+    "effect": "P2",
+    "film": "films/49.mp4",
+    "still": "frames/49.png"
+   }
+  },
+  {
+   "event": 3169,
+   "chapter": 26,
+   "kind": "poem",
+   "anchor": "我喜歡河流改道以後\n留在原處的橋。\n站在上面，\n能看見梨花從腳下流過。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch26_opening",
+    "slot": "opening",
+    "effect": "E2",
+    "film": "films/50.mp4",
+    "still": "frames/50.png"
+   }
+  },
+  {
+   "event": 3174,
+   "chapter": 26,
+   "kind": "h",
+   "anchor": "星期四｜河工圖籍室",
+   "requires": [],
+   "files": [
+    "images/maps.webp"
+   ]
+  },
+  {
+   "event": 3187,
+   "chapter": 26,
+   "kind": "p",
+   "anchor": "那是一幅大水退去以後的測繪圖。每棵淹死的樹都有個小小的紅圈。還活著的沒畫，得從紅圈之間那些空隙去猜。",
+   "requires": [],
+   "files": [
+    "images/pear.webp"
+   ]
+  },
+  {
+   "event": 3213,
+   "chapter": 26,
+   "kind": "h",
+   "anchor": "沿河電車",
+   "requires": [],
+   "files": [
+    "images/tram.webp",
+    "sound/b30_tram.ogg"
+   ]
+  },
+  {
+   "event": 3228,
+   "chapter": 26,
+   "kind": "p",
+   "anchor": "車子兜回原來那一站。我口袋裡那張票已經剪過了，售票員走過來，要我補票。",
+   "requires": [],
+   "files": [
+    "sound/b30_ticket.ogg"
+   ]
+  },
+  {
+   "event": 3230,
+   "chapter": 26,
+   "kind": "h",
+   "anchor": "女舍｜深夜",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp"
+   ]
+  },
+  {
+   "event": 3246,
+   "chapter": 26,
+   "kind": "poem",
+   "anchor": "我替鳥籠挑了\n世上最美的一處風景。\n如今，每一根欄杆\n都值得原諒。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch26_closing",
+    "slot": "closing",
+    "effect": "P1",
+    "film": "films/51.mp4",
+    "still": "frames/51.png"
+   }
+  },
+  {
+   "event": 3248,
+   "chapter": 27,
+   "kind": "poem",
+   "anchor": "一個座位怎樣才算空著？\n得先有個人，\n相信我會來。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch27_opening",
+    "slot": "opening",
+    "effect": "E1",
+    "film": "films/52.mp4",
+    "still": "frames/52.png"
+   }
+  },
+  {
+   "event": 3253,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "校門外停了輛很髒的車。車燈還亮著，司機蹲在輪子邊拿樹枝摳泥。",
+   "requires": [],
+   "files": [
+    "images/bus.webp",
+    "sound/b30_bus.ogg"
+   ]
+  },
+  {
+   "event": 3256,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "我把過夜的小包往背後挪，伸手摸著口袋裡那張已經軟掉的回條，跟著幾個背著行李來見習的人進去。",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 3263,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "他問我叫什麼名字。我給他看回條。他把紙袋倒過來抖了一下，連桌子底下都替我找了。",
+   "requires": [],
+   "files": [
+    "sound/b30_envelope.ogg"
+   ]
+  },
+  {
+   "event": 3284,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "車門關起來的時候，我還站在窗口前面。那個女孩子在最後一排挨著玻璃的位置坐下，把圍巾解開，墊到脖子後面。",
+   "requires": [],
+   "files": [
+    "images/seat.webp",
+    "sound/b30_seat.ogg"
+   ]
+  },
+  {
+   "event": 3286,
+   "chapter": 27,
+   "kind": "h",
+   "anchor": "值班室",
+   "requires": [],
+   "files": [
+    "images/hall.webp"
+   ]
+  },
+  {
+   "event": 3299,
+   "chapter": 27,
+   "kind": "h",
+   "anchor": "材料光學與工業製圖科",
+   "requires": [],
+   "files": [
+    "images/optics.webp"
+   ]
+  },
+  {
+   "event": 3311,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "我借電話打去主任家。她還沒去開會。聽我說完，她說昨天下午接過老師來電，說我已經決定。她把今天要見的人都推掉了。",
+   "requires": [
+    "A26"
+   ],
+   "files": [
+    "images/phone.webp",
+    "sound/b30_phone.ogg"
+   ]
+  },
+  {
+   "event": 3314,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "主任從會場打電話來找學姊，隔壁桌把電話遞給我。她一聽見我的名字，立刻問昨天說的話還算不算數。",
+   "requires": [
+    "B26"
+   ],
+   "files": [
+    "images/phone.webp",
+    "sound/b30_phone.ogg"
+   ]
+  },
+  {
+   "event": 3330,
+   "chapter": 27,
+   "kind": "p",
+   "anchor": "我在車站等到路燈亮起來。",
+   "requires": [],
+   "files": [
+    "images/station.webp"
+   ]
+  },
+  {
+   "event": 3335,
+   "chapter": 27,
+   "kind": "poem",
+   "anchor": "那一夜，我睡得極好。\n夢裡一場大雪，\n天下的道路\n都白得一乾二淨。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch27_closing",
+    "slot": "closing",
+    "effect": "P3",
+    "film": "films/53.mp4",
+    "still": "frames/53.png"
+   }
+  },
+  {
+   "event": 3337,
+   "chapter": 28,
+   "kind": "poem",
+   "anchor": "一張嘴，\n竟有那麼多種形狀\n可以說出「好」。\n我把它咬破了。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch28_opening",
+    "slot": "opening",
+    "effect": "E1",
+    "film": "films/54.mp4",
+    "still": "frames/54.png"
+   }
+  },
+  {
+   "event": 3338,
+   "chapter": 28,
+   "kind": "h",
+   "anchor": "章首場｜埃斯特・魏斯｜宿舍",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp"
+   ]
+  },
+  {
+   "event": 3343,
+   "chapter": 28,
+   "kind": "h",
+   "anchor": "舊翼閣樓｜夜",
+   "requires": [],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png"
+   ]
+  },
+  {
+   "event": 3402,
+   "chapter": 28,
+   "kind": "p",
+   "anchor": "我把簪子擱在膝上，一直抱著她，等到肩膀上那小塊濕掉的布漸漸涼了。",
+   "requires": [
+    "A28"
+   ],
+   "files": [
+    "sound/b15_wool.ogg",
+    "images/pin_knee.webp"
+   ]
+  },
+  {
+   "event": 3406,
+   "chapter": 28,
+   "kind": "p",
+   "anchor": "她的手指在我背上鬆開了。我把木簪交回她手裡。",
+   "requires": [
+    "A28"
+   ],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png"
+   ]
+  },
+  {
+   "event": 3408,
+   "chapter": 28,
+   "kind": "p",
+   "anchor": "她立刻放開我。頭髮滑進領口，她試了好幾回都沒把它撥出來。",
+   "requires": [
+    "B28"
+   ],
+   "files": [
+    "sound/b15_wool.ogg",
+    "images/caught.webp"
+   ]
+  },
+  {
+   "event": 3409,
+   "chapter": 28,
+   "kind": "v",
+   "anchor": "埃斯特　「我剛才差點想跟妳說，好啦，我哪裡都不去了。妳再抱我一下就好。」",
+   "requires": [
+    "B28"
+   ],
+   "files": [
+    "@game/art/stage/bg_old_attic_night_lamp.png"
+   ]
+  },
+  {
+   "event": 3414,
+   "chapter": 28,
+   "kind": "p",
+   "anchor": "我自己的聲音嚇了我一跳。樓底下有張椅子往後拖開，接著又靜了。",
+   "requires": [],
+   "files": [
+    "sound/b30_stool.ogg"
+   ]
+  },
+  {
+   "event": 3433,
+   "chapter": 28,
+   "kind": "h",
+   "anchor": "宿舍",
+   "requires": [],
+   "files": [
+    "images/dorm_night.webp"
+   ]
+  },
+  {
+   "event": 3438,
+   "chapter": 28,
+   "kind": "p",
+   "anchor": "明天早上她要是來找我，我也可以不開門。我把鑰匙在鎖裡轉了一圈，躺下去，鞋子還穿在腳上。",
+   "requires": [],
+   "files": [
+    "sound/b15_key.ogg"
+   ]
+  },
+  {
+   "event": 3442,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【桌上留著一杯茶。杯耳朝左。對面一圈淺淺的水印。】",
+   "requires": [],
+   "files": [
+    "images/one.webp"
+   ]
+  },
+  {
+   "event": 3443,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【奧蕾莉亞提起壺，往杯子裡添茶。茶從杯沿流到桌面。】",
+   "requires": [],
+   "files": [
+    "images/spill.webp",
+    "sound/b30_pour.ogg"
+   ]
+  },
+  {
+   "event": 3444,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【她擱下壺，跪到桌邊，用衣袖去吸沿著桌縫往下淌的水。】",
+   "requires": [],
+   "files": [
+    "images/blot.webp",
+    "sound/b15_wool.ogg"
+   ]
+  },
+  {
+   "event": 3445,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【樓梯傳來腳步。她抬起頭。】",
+   "requires": [],
+   "files": [
+    "images/listen.webp",
+    "sound/b15_steps.ogg"
+   ]
+  },
+  {
+   "event": 3446,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【腳步停在下一層。鑰匙響，房門合上。】",
+   "requires": [],
+   "files": [
+    "sound/b15_key.ogg",
+    "sound/b15_wood.ogg"
+   ]
+  },
+  {
+   "event": 3447,
+   "chapter": 28,
+   "kind": "s",
+   "anchor": "【她將那條濕袖子翻到手肘上方。】",
+   "requires": [],
+   "files": [
+    "images/sleeve.webp",
+    "sound/b15_wool.ogg"
+   ]
+  },
+  {
+   "event": 3448,
+   "chapter": 28,
+   "kind": "poem",
+   "anchor": "擁抱結束以後，\n兩臂之間\n仍有一個人那麼大的\n深淵。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch28_closing",
+    "slot": "closing",
+    "effect": "P2",
+    "film": "films/55.mp4",
+    "still": "frames/55.png"
+   }
+  },
+  {
+   "event": 3450,
+   "chapter": 29,
+   "kind": "poem",
+   "anchor": "我把剪去姓名的紙屑\n一片片種進土裡。\n等到春天，\n總該知道怎麼稱呼它們。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch29_opening",
+    "slot": "opening",
+    "effect": "V1",
+    "film": "films/56.mp4",
+    "still": "frames/56.png"
+   }
+  },
+  {
+   "event": 3451,
+   "chapter": 29,
+   "kind": "h",
+   "anchor": "章首場｜裝訂間｜寄放簿",
+   "requires": [],
+   "files": [
+    "images/bindery.webp"
+   ]
+  },
+  {
+   "event": 3454,
+   "chapter": 29,
+   "kind": "h",
+   "anchor": "初冬｜食堂",
+   "requires": [],
+   "files": [
+    "images/canteen.webp"
+   ]
+  },
+  {
+   "event": 3464,
+   "chapter": 29,
+   "kind": "p",
+   "anchor": "我把自己的那份收進抽屜。再打開來，確認了一回她確實簽了。",
+   "requires": [
+    "A27"
+   ],
+   "files": [
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 3480,
+   "chapter": 29,
+   "kind": "h",
+   "anchor": "西岸來車",
+   "requires": [],
+   "files": [
+    "images/gate.webp"
+   ]
+  },
+  {
+   "event": 3481,
+   "chapter": 29,
+   "kind": "p",
+   "anchor": "維拉跳下車，頭髮長過耳朵一點，圍巾換了個顏色。她在車門邊一個個接過紙箱，再遞給站在下面的人。",
+   "requires": [],
+   "files": [
+    "images/vera29.webp"
+   ]
+  },
+  {
+   "event": 3482,
+   "chapter": 29,
+   "kind": "p",
+   "anchor": "米拉跑到她旁邊，伸手接了一箱。維拉沒鬆手。",
+   "requires": [],
+   "files": [
+    "images/carton.webp"
+   ]
+  },
+  {
+   "event": 3486,
+   "chapter": 29,
+   "kind": "p",
+   "anchor": "箱子這才到了米拉手上。",
+   "requires": [],
+   "files": [
+    "images/gate.webp"
+   ]
+  },
+  {
+   "event": 3499,
+   "chapter": 29,
+   "kind": "h",
+   "anchor": "丙區外",
+   "requires": [],
+   "files": [
+    "images/northwall.webp"
+   ]
+  },
+  {
+   "event": 3518,
+   "chapter": 29,
+   "kind": "h",
+   "anchor": "檢修道",
+   "requires": [],
+   "files": [
+    "images/passage.webp"
+   ]
+  },
+  {
+   "event": 3540,
+   "chapter": 29,
+   "kind": "p",
+   "anchor": "我拆了一本。裝訂線底下夾著裁剩的半截評語，淡紫色的複寫紙一碰就染了我一手。",
+   "requires": [
+    "A29"
+   ],
+   "files": [
+    "sound/b30_envelope.ogg"
+   ]
+  },
+  {
+   "event": 3549,
+   "chapter": 29,
+   "kind": "s",
+   "anchor": "【一扇舊木門向內打開。】",
+   "requires": [],
+   "files": [
+    "images/ajar.webp",
+    "sound/b30_hinge.ogg"
+   ]
+  },
+  {
+   "event": 3550,
+   "chapter": 29,
+   "kind": "s",
+   "anchor": "【走廊盡頭，裝訂師傅捲起圍裙，靠在暖氣管邊掏菸。】",
+   "requires": [],
+   "files": [
+    "images/binder.webp"
+   ]
+  },
+  {
+   "event": 3551,
+   "chapter": 29,
+   "kind": "s",
+   "anchor": "【門裡傳出一聲木凳刮過地面的響聲。】",
+   "requires": [],
+   "files": [
+    "images/stool.webp",
+    "sound/b30_stool.ogg"
+   ]
+  },
+  {
+   "event": 3552,
+   "chapter": 29,
+   "kind": "v",
+   "anchor": "埃斯特　「學姊，妳看。」",
+   "requires": [],
+   "files": [
+    "images/ajar.webp"
+   ]
+  },
+  {
+   "event": 3553,
+   "chapter": 29,
+   "kind": "s",
+   "anchor": "【門外沒有人。】",
+   "requires": [],
+   "files": [
+    "images/empty.webp"
+   ]
+  },
+  {
+   "event": 3554,
+   "chapter": 29,
+   "kind": "poem",
+   "anchor": "我以為，\n第一個看見奇蹟的人\n會大聲喊叫。\n原來喊的是名字。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch29_closing",
+    "slot": "closing",
+    "effect": "E3",
+    "film": "films/57.mp4",
+    "still": "frames/57.png"
+   }
+  },
+  {
+   "event": 3556,
+   "chapter": 30,
+   "kind": "poem",
+   "anchor": "砌牆的人\n在磚縫裡留了一線天。\n那是他一生中\n最窄的門。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch30_opening",
+    "slot": "opening",
+    "effect": "O1",
+    "film": "films/58.mp4",
+    "still": "frames/58.png"
+   }
+  },
+  {
+   "event": 3557,
+   "chapter": 30,
+   "kind": "h",
+   "anchor": "章首場｜未裝訂的紙頁｜藍墨水",
+   "requires": [],
+   "files": [
+    "images/letter.webp"
+   ]
+  },
+  {
+   "event": 3565,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "我走近些，才發現那雙鞋是用兩塊削過的軟木做的，底下墊氈，腳面穿著寬寬的布帶。",
+   "requires": [],
+   "files": [
+    "images/cork.webp"
+   ]
+  },
+  {
+   "event": 3570,
+   "chapter": 30,
+   "kind": "s",
+   "anchor": "【布料落地。】",
+   "requires": [],
+   "files": [
+    "images/curtain.webp",
+    "sound/b30_curtain.ogg"
+   ]
+  },
+  {
+   "event": 3575,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "牆外那層磚砌得很近。多數玻璃黑沉沉的。只有北牆那道斜斜的縫，把最靠邊的一排照亮了。",
+   "requires": [],
+   "files": [
+    "images/window.webp"
+   ]
+  },
+  {
+   "event": 3579,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "涼的。玻璃上有個氣泡，拖著細長的一條尾巴，好像裡面有什麼東西在還能游的時候，拼命想往上跑。",
+   "requires": [],
+   "files": [
+    "images/bubble.webp"
+   ]
+  },
+  {
+   "event": 3587,
+   "chapter": 30,
+   "kind": "h",
+   "anchor": "窗下",
+   "requires": [],
+   "files": [
+    "images/window.webp"
+   ]
+  },
+  {
+   "event": 3600,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "下一張是車床咬進銅料時捲起來的金屬屑。原來那一圈圈尖牙是這個。接著是洗衣房把剛燙過的床單整幅抖開，天空從底下露出一角。",
+   "requires": [],
+   "files": [
+    "images/needle.webp"
+   ]
+  },
+  {
+   "event": 3620,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "再下一本，壓著細細的船肋骨，連水線底下的部分也畫全了。我拿鉛筆在空中順著它走了一遍。",
+   "requires": [
+    "A29"
+   ],
+   "files": [
+    "images/ribs.webp"
+   ]
+  },
+  {
+   "event": 3622,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "我趕在光挪走以前，終於看清那格透明玻璃上細細的刮痕。一根根斜線在光裡接起來，像曬衣服的繩子，繩子底下懸著一排小小的旗。",
+   "requires": [
+    "B29"
+   ],
+   "files": [
+    "images/flags.webp"
+   ]
+  },
+  {
+   "event": 3623,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "我拿薄紙貼上去，把它們描下來。",
+   "requires": [
+    "B29"
+   ],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 3624,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "等我再下去問那疊習作，師傅說紙車已經拉走了。我追到北門，只看見車轍壓過路邊積水，水上漂著一角淡紫色的紙。",
+   "requires": [
+    "B29"
+   ],
+   "files": [
+    "images/passage.webp"
+   ]
+  },
+  {
+   "event": 3626,
+   "chapter": 30,
+   "kind": "h",
+   "anchor": "天暗以前",
+   "requires": [],
+   "files": [
+    "images/window.webp"
+   ]
+  },
+  {
+   "event": 3669,
+   "chapter": 30,
+   "kind": "h",
+   "anchor": "裝訂間｜傍晚",
+   "requires": [],
+   "files": [
+    "images/bindery.webp"
+   ]
+  },
+  {
+   "event": 3673,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "我把工作簿上幾張圖的頁次寫下來，附在現場副圖後面。師傅要我寫清楚是誰進去的，誰拿的東西。",
+   "requires": [
+    "A30"
+   ],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 3676,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "師傅替我拿了複寫紙。我趴在裁紙臺上，畫那張縫衣針、車床和剛剛抖開的床單。臨走分別塞進女舍的針線盒、工場的信袋和洗衣房還沒送出去的衣籃裡。",
+   "requires": [
+    "B30"
+   ],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 3678,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "師傅鎖好門，隔著鐵欄杆把一樣東西遞了出來。",
+   "requires": [],
+   "files": [
+    "images/bindery.webp"
+   ]
+  },
+  {
+   "event": 3679,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "是那雙軟木鞋。",
+   "requires": [],
+   "files": [
+    "images/cork.webp"
+   ]
+  },
+  {
+   "event": 3693,
+   "chapter": 30,
+   "kind": "s",
+   "anchor": "【車輪壓過一地濕葉。】",
+   "requires": [],
+   "files": [
+    "images/cycle.webp",
+    "sound/b30_cycle.ogg"
+   ]
+  },
+  {
+   "event": 3698,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "回到房間，我把那張大得不像話的餐桌攤在膝蓋上。",
+   "requires": [],
+   "files": [
+    "images/table.webp"
+   ]
+  },
+  {
+   "event": 3700,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "先寫了「妳知道嗎」，又在後面添上「師傅以前替他們送過飯」。我想她大概要問，那時候他多大呀？我也想知道。光顧著追那輛腳踏車，竟然忘了問。",
+   "requires": [],
+   "files": [
+    "sound/b30_pencil.ogg"
+   ]
+  },
+  {
+   "event": 3708,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "我把信摺好，收進抽屜。這次沒寫地址。",
+   "requires": [],
+   "files": [
+    "images/unsent.webp",
+    "sound/b30_drawer.ogg"
+   ]
+  },
+  {
+   "event": 3709,
+   "chapter": 30,
+   "kind": "p",
+   "anchor": "隔壁有人敲牆。",
+   "requires": [],
+   "files": [
+    "sound/b30_wall.ogg"
+   ]
+  },
+  {
+   "event": 3714,
+   "chapter": 30,
+   "kind": "s",
+   "anchor": "【門開。走廊燈光。】",
+   "requires": [],
+   "files": [
+    "images/open.webp",
+    "sound/b30_hinge.ogg"
+   ]
+  },
+  {
+   "event": 3715,
+   "chapter": 30,
+   "kind": "poem",
+   "anchor": "我把耳朵貼上牆，\n聽了半生的海。\n今夜，\n海的那頭傳來了敲門聲。",
+   "requires": [],
+   "files": [],
+   "poem": {
+    "id": "ch30_closing",
+    "slot": "closing",
+    "effect": "E2",
+    "film": "films/59.mp4",
+    "still": "frames/59.png"
+   }
+  }
+ ],
+ "sequences": [
+  {
+   "chapter": 15,
+   "start": 2124,
+   "end": 2130,
+   "shots": [
+    [
+     "images/desk.webp",
+     5
+    ],
+    [
+     "images/hand.webp",
+     2.5
+    ],
+    [
+     "images/closed.webp",
+     2
+    ],
+    [
+     "images/pin.webp",
+     2.5
+    ],
+    [
+     "images/turn.webp",
+     1.5
+    ],
+    [
+     "images/collar.webp",
+     1.5
+    ],
+    [
+     "images/exit.webp",
+     3.5
+    ],
+    [
+     "images/bolt.webp",
+     2
+    ],
+    [
+     "black",
+     2.5
+    ]
+   ],
+   "sounds": [
+    [
+     "sound/b15_steps.ogg",
+     0
+    ],
+    [
+     "sound/b15_wind.ogg",
+     0
+    ],
+    [
+     "sound/b15_wind.ogg",
+     5
+    ],
+    [
+     "sound/b15_wind.ogg",
+     10
+    ],
+    [
+     "sound/b15_lid.ogg",
+     7.37
+    ],
+    [
+     "sound/b15_wool.ogg",
+     15
+    ],
+    [
+     "sound/b15_wood.ogg",
+     17.08
+    ],
+    [
+     "sound/b15_bolt.ogg",
+     18.54
+    ]
+   ],
+   "subtitle": null
+  },
+  {
+   "chapter": 28,
+   "start": 3442,
+   "end": 3447,
+   "shots": [
+    [
+     "images/one.webp",
+     4
+    ],
+    [
+     "images/spill.webp",
+     3
+    ],
+    [
+     "images/blot.webp",
+     3
+    ],
+    [
+     "images/listen.webp",
+     6
+    ],
+    [
+     "images/sleeve.webp",
+     4
+    ],
+    [
+     "black",
+     2
+    ]
+   ],
+   "sounds": [
+    [
+     "sound/b30_pour.ogg",
+     4
+    ],
+    [
+     "sound/b15_wool.ogg",
+     7
+    ],
+    [
+     "sound/b15_steps.ogg",
+     9.65
+    ],
+    [
+     "sound/b15_key.ogg",
+     13
+    ],
+    [
+     "sound/b15_wood.ogg",
+     14.4
+    ],
+    [
+     "sound/b15_wool.ogg",
+     16.5
+    ]
+   ],
+   "subtitle": null
+  },
+  {
+   "chapter": 29,
+   "start": 3549,
+   "end": 3553,
+   "shots": [
+    [
+     "images/ajar.webp",
+     3
+    ],
+    [
+     "images/binder.webp",
+     4
+    ],
+    [
+     "images/stool.webp",
+     2
+    ],
+    [
+     "images/ajar.webp",
+     3
+    ],
+    [
+     "images/empty.webp",
+     5
+    ],
+    [
+     "black",
+     2
+    ]
+   ],
+   "sounds": [
+    [
+     "sound/b30_hinge.ogg",
+     0
+    ],
+    [
+     "sound/b30_stool.ogg",
+     7
+    ]
+   ],
+   "subtitle": {
+    "event": 3552,
+    "in": 9,
+    "out": 12
+   }
+  }
+ ]
+}
