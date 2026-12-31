@@ -2,7 +2,7 @@ name: DUO30 official release
 on:
   push:
     branches: [main]
-    paths: [release/DUO30.sha256]
+    paths: [.github/workflows/duo30-private.yml, release/DUO30.sha256]
 permissions:
   contents: write
 jobs:
