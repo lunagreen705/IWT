@@ -51,6 +51,8 @@ DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/
 
 ## 製作文件
 
+- [總監定案 Q1～Q67｜人物、留痕與後日談（劇透）](docs/creative-decisions-q01-q67.md)
+
 | 類別 | 入口 |
 | --- | --- |
 | 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
