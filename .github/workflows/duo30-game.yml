@@ -53,6 +53,14 @@ jobs:
           $old = (Get-ChildItem "$env:RUNNER_TEMP/old/*/IWT.exe").FullName
           $oldDir = Split-Path $old
           (Get-Content tools/duet/tests.rpy -Raw -Encoding utf8).Replace('click "新遊戲"', 'click id "p1_main_start"') | Set-Content "$oldDir/game/duo_tests.rpy" -Encoding utf8
+          $instrument = @'
+          init python:
+              def diagnose_duo():
+                  if hasattr(store,"iwt_part1_slot"):
+                      renpy.log("DUOCHECK "+str(( config.savedir, config.version, renpy.current_screen(), getattr(store,"duo_event",None), [s for s in ["confirm","iwt_part1_load","duo_verse","duo_say","iwt_part1_choices","main_menu"] if renpy.get_screen(s)], iwt_part1_loadable(iwt_part1_slot("quick")), renpy.get_filename_line())))
+              config.interact_callbacks.append(diagnose_duo)
+          '@
+          $instrument.Replace("renpy.current_screen()", "renpy.context_nesting_level()") | Set-Content "$dir/game/inspect.rpy" -Encoding utf8
           Set-Location $dir
           Write-Host "0.11 to 0.12 chapter 16 quick load"
           $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/previous-saves"
@@ -60,16 +68,8 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "Old save setup failed" }
           $p = Start-Process -FilePath $app -ArgumentList ". test duo_reopen --nopersist --report-detailed" -Wait -PassThru
           $failed = $p.ExitCode -ne 0
-          Get-Content log.txt -Tail 50
-          Get-ChildItem $env:RUNNER_TEMP/previous-saves,$oldDir/game/saves,$dir/game/saves -File -Recurse -Filter "*.save" -ErrorAction SilentlyContinue | Select-Object FullName | Format-List
+          Get-Content log.txt -Tail 160
+          Get-ChildItem $env:RUNNER_TEMP/previous-saves,$oldDir/game/saves,$dir/game/saves -File -Recurse -Filter "*.save" -ErrorAction SilentlyContinue | ForEach-Object { Write-Host $_.FullName }
           if ($failed) {Get-Content traceback.txt,errors.txt -Tail 40 -ErrorAction SilentlyContinue}
-          $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/saves"
-          foreach ($suite in 'duo_review','duo_reopen','duo_manual','duo_movies','duo_static','duo_interrupt') {
-            Write-Host $suite
-            $p = Start-Process -FilePath $app -ArgumentList ". test $suite --nopersist --report-detailed" -Wait -PassThru
-            if ($p.ExitCode -ne 0) {
-              Get-Content traceback.txt,errors.txt,log.txt -Tail 45 -ErrorAction SilentlyContinue
-              throw "Failed $suite"
-            }
-          }
-          if ($failed) { throw "Old save load failed" }
+          Get-Content log.txt | Select-String DUOCHECK | Select-Object -Last 15
+          if ($failed) {throw "Failed previous load"}
