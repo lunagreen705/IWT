@@ -14,22 +14,32 @@
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
+## 先選你要的版本
+
+| 入口 | 現況與用途 |
+| --- | --- |
+| [現行遊戲第一部](docs/part1-reading.md) | DOS 0.10 序章 72 頁＋第 1–13 章；私人正式候選，未發行。 |
+| [第一部 15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入遊戲。下載後離線開啟。 |
+| [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接第一部 15 章候選稿，第二部編號 16–30；未接入遊戲。 |
+| 0.11 原型／獨立試演 | 主選單「新遊戲」及「獨立試演」；不等於正篇。 |
+| [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
+
 ## 目前版本
 
 **0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已同步[五色留痕融合修訂版](docs/part1-reading.md)（序章＋13 章，六處選擇回應），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入全部十一種既有 B60／B63 程序 VFX（十種依正篇原文發動，雪保留獨立非正史試演），並接入埃斯特主動影響三位角色的五筆原文證據（末章兩選支互斥）。[逐場配置](docs/part1-vfx-director-map.md) · [補完與反向印記](docs/part1-vfx-completion.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
 | 已有內容 | 待完成 |
 | --- | --- |
-| 第一部 Narrow Islands：14 章、9 組 A/B 選項與旗標、切換視角、全篇文字及6次原稿明示基礎立繪排演 | 依總監核准逐場接入正式 CG、音效、VFX；獨立存讀及本機製作工具已實作，原生驗收見交接；[試讀說明](docs/part1-reading.md) |
+| 第一部 Narrow Islands：序章＋13 章、9 組 A/B 選擇、18 個旗標、6 處條件回應、全篇文字及核准立繪排演 | 依總監核准逐場接入正式 CG、音效、VFX；獨立存讀及本機製作工具已實作，原生驗收見交接；[試讀說明](docs/part1-reading.md) |
 | 正式第一部：0.10 版 04-B（72 頁），無色窗扉頁；0.11 原型序章另保留，勿混用 | 正式背景、音效聽審與混音、翻頁聲、配樂 |
-| 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 正式 V6 正篇事件、W-17 正式圖紙與劇本接入 |
+| 原型：校園查證、W-17 七格對照、五人留痕、翌晨筆記 | 原型不直接併入正篇；正式 W-17 已另有核准成對演出，後續真人驗收 |
 | B62：五人 A03/A04 同組立繪、六人灰階頭像；角色試看與原舊圖缺件保護 | A06 審稿、夜裝、獨立特寫、正式 CG |
-| B63：11 種技術模式，第一部依原作已使用 7 種（4 環境、3 精神單拍） | 雪、異常、留痕回響、無色觀測留待適合原稿；[正式配置](docs/part1-vfx-director-map.md) |
+| B63：11 種技術模式，10 種依正篇原文演出、雪保留獨立非正史試演 | 新演出真人與原生回歸驗收；[正式配置](docs/part1-vfx-director-map.md) |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
 素材清單現有 **575 項**：已完成 109、待審 462、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
-DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。加入新 VFX 的版本須獨立回歸，進度以 [HANDOFF](HANDOFF.md) 為準。
+DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。目前基準 b3d83da 的[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52957979764)通過；最新可核對 Chromium 與 Windows/Linux 原生 QA 為 77d8546，私人 Windows RC 為 67ad739，均非目前 SHA 的實機證據。進度與驗收界線以 [HANDOFF](HANDOFF.md) 為準。
 
 ## 快速開始
 
@@ -55,14 +65,14 @@ DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/
 
 | 類別 | 入口 |
 | --- | --- |
-| 作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
-| A 組創意內容 | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
+| A 組劇本／作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
+| B 組音畫（舊 A） | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
 | 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
-| B 組技術開發 | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX 技術庫](docs/b-vfx.md) · [第一部 VFX 逐場配置](docs/part1-vfx-director-map.md) · [完整 VFX 與反向印記](docs/part1-vfx-completion.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
-| 日常開發 | [交接](HANDOFF.md) · [雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
+| C 組技術（舊 B） | [開發路線](docs/b-engineering-roadmap.md) · [工程模組](docs/engineering.md) · [第二階段](docs/b-phase2.md) · [技術交付](docs/b-technical-handover.md) · [角色接入](docs/b-character-integration.md) · [VFX 技術庫](docs/b-vfx.md) · [第一部 VFX 逐場配置](docs/part1-vfx-director-map.md) · [完整 VFX 與反向印記](docs/part1-vfx-completion.md) · [48 項驗收矩陣](docs/b-acceptance-matrix.md) |
+| 日常開發 | [交接](HANDOFF.md) · [歷史雙組製作計畫](docs/production.md) · [開發規則](AGENTS.md) · [製作與回測](docs/development.md) · [倉庫導覽](docs/repository-guide.md) |
 | 獨立互動試演 | [網頁入口](web/index.html) · [六人彩窗](web/cast.html) · [顯色](web/06.html) · [VFX 實驗室](editor/vfx.html) |
 
-總監負責原作、編劇和最終審核。A 組製作內容、B 組維護引擎和工具。請勿把候選素材或技術試段當成正式敘事。
+總監負責原作與最終審核。現行三組：A 劇本、B 音畫、C 技術；舊 A 音畫＝現 B，舊 B 技術＝現 C。A06、A11、B60 等歷史批次 ID 不改。以 [HANDOFF](HANDOFF.md) 的當前進度、[素材清單](docs/assets.csv) 的審核／使用欄及 [倉庫導覽](docs/repository-guide.md) 的來源規則為準。候選素材、審稿與獨立試演均不等於正式敘事。
 
 提交前執行 `python3 tools/verify.py` 與 `python3 tools/verify.py --base HEAD`，每次提交更新 HANDOFF。原始三份 ZIP 留在檔案庫，倉庫保存選用素材、原件編輯庫與程式；歷史版本和未採用草稿見[保存規則](docs/repository-guide.md)。
