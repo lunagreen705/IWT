@@ -45,8 +45,11 @@ def preview_signature(project):
     actual = {p.relative_to(project).as_posix() for p in game.rglob("*") if p.is_file()}
     unexpected = {p for p in actual - expected - compiled
                   if (not p.startswith("game/cache/") or Path(p).suffix.lower() in (".rpy",".rpyc",".py",".pyc",".rpa")) and p != "game/script_version.txt"}
-    if unexpected or not (expected | compiled) <= actual:
-        raise ValueError("私人試玩檔案不完整或含有額外檔案；不執行")
+    missing = (expected | compiled) - actual
+    if unexpected or missing:
+        raise ValueError("私人試玩檔案不完整或含有額外檔案；不執行\n"
+                         + "缺少：" + ", ".join(sorted(missing)) + "\n"
+                         + "額外：" + ", ".join(sorted(unexpected)))
     sources = {}
     for rel in sorted(expected):
         source = hash_file(ROOT / rel)
