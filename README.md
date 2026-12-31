@@ -1,6 +1,6 @@
 # 我也想知道
 
-**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.11-study
+**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.11-DUO30
 
 > 我想當那個開頭的人。
 >
@@ -14,20 +14,26 @@
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
-## 先選你要的版本
+## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
+
+**下載 [IWT-0.11-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.11-DUO30/IWT-0.11-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「連續試讀」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
+
+本倉以 Releases 內的已驗收 ZIP 為遊戲發行基準。根目錄 `game/` 保留十三章製作底稿，由 `tools/duet/` 組合兩部劇本、B03、章詩及互動資料。GitHub 自動生成的 Source code 不含完整遊戲。
+
+## 製作與歷史版本
 
 | 入口 | 現況與用途 |
 | --- | --- |
-| [現行遊戲第一部](docs/part1-reading.md) | DOS 0.10 序章 72 頁＋第 1–13 章；私人正式候選，未發行。 |
-| [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入遊戲。下載後離線開啟。 |
-| [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入遊戲。 |
+| [十三章製作底稿](docs/part1-reading.md) | DOS 0.10 序章 72 頁＋第 1–13 章；私人正式候選，未發行。 |
+| [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入十三章底稿。下載後離線開啟。 |
+| [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入十三章底稿。 |
 | [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與現行 13 章的 VFX 分開。 |
-| [兩部 30 章隔離排演](tools/duet/README.md) | 0.11-DUO30 使用 [B03 候選聲畫](art/b03/README.md)，與現行遊戲及存檔分開。 |
+| [兩部 30 章生成工具](tools/duet/README.md) | 0.11-DUO30 使用 [B03 候選聲畫](art/b03/README.md)，與十三章底稿及存檔分開。 |
 | 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；保留現行 13 章與存檔。見 [交接](HANDOFF.md)。 |
 | 0.11 原型／獨立試演 | 主選單「新遊戲」及「獨立試演」；不等於正篇。 |
 | [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
 
-## 目前版本
+## 十三章製作基準與歷史紀錄
 
 **0.11-study 保留可玩原型，第一部私人正式候選整合核准背景、聲音、W-17 成對圖與程序化演出；未正式發行。** V6 三部曲路徑 `CD /Narrow Islands/Forgotten Ruins/Paradise`，第一部上下冊已同步[五色留痕融合修訂版](docs/part1-reading.md)（序章＋13 章，六處選擇回應），正式第一部依總監 12/30 指示回復 0.10 的 72 個原句、冷白 DOS 與五個明示文字 VFX；依原作投入全部十一種既有 B60／B63 程序 VFX（十種依正篇原文發動，雪保留獨立非正史試演），並接入埃斯特主動影響三位角色的五筆原文證據（末章兩選支互斥）。[逐場配置](docs/part1-vfx-director-map.md) · [補完與反向印記](docs/part1-vfx-completion.md)。有 29 條 v2 核准素材綁定及 W-17 兩條專用成對演出；其餘聲畫與真人審核待完成。見 [私人發行門檻](docs/part1-release.md)。
 
@@ -44,13 +50,12 @@
 
 DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。目前基準 b3d83da 的[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52957979764)通過；最新可核對 Chromium 與 Windows/Linux 原生 QA 為 77d8546，私人 Windows RC 為 67ad739，均非目前 SHA 的實機證據。進度與驗收界線以 [HANDOFF](HANDOFF.md) 為準。
 
-## 快速開始
+## 開發工具
 
 **零 AI 用量的首選入口：Windows 雙擊 [IWT-Start.cmd](IWT-Start.cmd)，Linux／macOS 執行 `sh IWT-Start.sh`。** [離線製作中心](editor/production.html) 與 [操作手冊](docs/offline-production.md) 集中第一部寫稿、候選素材接收、逐場演出對接、核准媒體、品質檢查、本機私人試玩及備份還原。工具不呼叫模型、不需 GitHub Actions；本機建置需自行備妥開發環境。
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
 - **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
-- **最新私人試玩包**：以當次完整 Windows RC 驗收及總監收到的實際封包為準。未完成新演出驗收前不引用已淘汰的下載包；開啟 `IWT.exe` 後選擇第一部 DOS 0.10。
 
 | 操作／入口 | 用途 |
 | --- | --- |
