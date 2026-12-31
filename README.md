@@ -22,6 +22,7 @@
 | [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入遊戲。下載後離線開啟。 |
 | [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入遊戲。 |
 | [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與現行 13 章的 VFX 分開。 |
+| [兩部 30 章隔離排演](tools/duet/README.md) | 0.11-DUO30 使用 [B03 候選聲畫](art/b03/README.md)，與現行遊戲及存檔分開。 |
 | 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；保留現行 13 章與存檔。見 [交接](HANDOFF.md)。 |
 | 0.11 原型／獨立試演 | 主選單「新遊戲」及「獨立試演」；不等於正篇。 |
 | [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
@@ -39,7 +40,7 @@
 | B63：11 種技術模式，10 種依正篇原文演出、雪保留獨立非正史試演 | 新演出真人與原生回歸驗收；[正式配置](docs/part1-vfx-director-map.md) |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單現有 **575 項**：已完成 109、待審 462、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
+素材清單現有 **750 項**：已完成 109、待審 637、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
 
 DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。目前基準 b3d83da 的[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52957979764)通過；最新可核對 Chromium 與 Windows/Linux 原生 QA 為 77d8546，私人 Windows RC 為 67ad739，均非目前 SHA 的實機證據。進度與驗收界線以 [HANDOFF](HANDOFF.md) 為準。
 

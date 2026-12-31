@@ -1,0 +1,78 @@
+"""Check compiled dialogue, predicates, export hashes and the clean distribution."""
+from pathlib import Path
+import re, json, sys, hashlib, zipfile, subprocess
+from build import load,generate,quote,ROOT,GOALS,resources
+from test_engine import MODULES
+from timing import packets
+
+story,meta,pairs=load()
+script=generate(story,meta,pairs)
+rows=story['events']
+parts=re.split(r'(?m)^ +\$ duo_event = (\d+)\n',script)
+blocks=dict(zip(map(int,parts[1::2]),parts[2::2]))
+assert len(blocks)==len(parts)//2
+speakers=dict(re.findall(r'^define (duo_actor_\d+) = Character\("([^"]+)"',script,re.M))
+seen=set()
+texts=0
+for i,(kind,t,req,*_) in enumerate(rows):
+    if i in GOALS:
+        assert t[2:] in blocks[6]
+        continue
+    if i in (3,4,5):
+        assert '> '+t in blocks[3]
+        continue
+    if i==3552:
+        assert t.split('　')[1] in blocks[3549]
+        assert t.split('　')[1] in (ROOT/'art/b03/cuts.py').read_text()
+        continue
+    if req:
+        assert all(x[1:] in seen for x in req)
+        assert "if "+' and '.join(f'{x!r} in duo_tags' for x in req)+f':\n        $ duo_event = {i}\n' in script
+    if kind=='q':
+        assert t not in seen
+        seen.add(t)
+        for j,option in enumerate(story['options'][t][1]):
+            assert quote(option)+':\n            $ duo_tags += ('+repr('ABC'[j]+t)+',)' in blocks[i]
+            if int(t)<=9: assert '$ '+pairs[int(t)-1][j]+' = True' in blocks[i]
+    elif kind in ('v','p','poem','d'):
+        actor,raw=re.search(r'^ +(duo_actor_\d+|duo_text|duo_doc|duo_poem) (".*")$',blocks[i],re.M).groups()
+        if kind=='v':
+            name,t=t.split('　',1)
+            assert speakers[actor]==name
+        assert quote(t)==raw,i
+        texts+=1
+assert len(seen)==22 and script.count('menu (screen=')==22
+assert script.count('duo_poem "')==60
+assert [int(n) for n in re.findall(r'\$ duo_event = (\d+)\n[^\n]*\n +\$ iwt_part1_stains \+=',script)]==[1144,1326,1423,1541,1663]
+print(texts,'individual speech/text/poem blocks + 3 merged prompt lines + 4 goals + single shot subtitle verified')
+print(len(seen),'choices,',sum(len(x[1]) for x in story['options'].values()),'options,',sum(bool(x[2]) for x in rows),'conditional events checked')
+if len(sys.argv)==1:sys.exit()
+stage=Path(sys.argv[1])
+archive=Path(sys.argv[2])
+duet=stage/'game/duet'
+files={p.relative_to(stage).as_posix() for p in duet.rglob('*') if p.is_file()}
+assert len(files)==314
+for filename,sha in meta['assets'].items():
+    assert hashlib.sha256((duet/filename.replace('@','reference/',1)).read_bytes()).hexdigest()==sha
+for p in duet.rglob('*.webm'):
+    seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(p)]))
+    expected=10 if p.parent.name=='verse' else {15:23,28:22,29:19}[int(p.stem)]
+    assert abs(expected-seconds)<0.1,(p,seconds)
+    if p.parent == duet:
+        for kind, stream in packets(p).items():
+            assert all(a[0] < b[0] for a,b in zip(stream,stream[1:])), (p,kind)
+print('63 webm durations, 3 audio/video timelines verified, 191 originals match B03')
+media=resources()|files
+required=media|{'game/'+n+'.rpyc' for n in MODULES}|{'IWT.exe','IWT.sh','renpy/LICENSE.txt'}
+with zipfile.ZipFile(archive) as z:
+    assert z.testzip() is None
+    names=set()
+    for member in z.namelist():
+        path=member.split('/',1)[-1]
+        names.add(path)
+        if path in media:assert z.read(member)==(stage/path).read_bytes()
+        if path.startswith('game/') and not path.endswith('/'):
+            assert path in required or path.startswith('game/cache/') or path=='game/script_version.txt',path
+        assert not path.startswith(('tools/','art/','docs/','writing/','local/','tests/'))
+    assert not required-names,required-names
+print(len(media),'assets identical to staging, clean archive',hashlib.sha256(archive.read_bytes()).hexdigest())
