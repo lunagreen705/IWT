@@ -10,6 +10,11 @@ env:
 jobs:
   package:
     if: github.event.repository.private
+    permissions:
+      contents: write
+    outputs:
+      asset: ${{ steps.keep.outputs.asset }}
+      digest: ${{ steps.keep.outputs.digest }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -53,15 +58,29 @@ jobs:
           /usr/bin/python3 tools/duet/check.py "$project" "$out"/*-pc.zip
           cd "$out"
           sha256sum *-pc.zip > SHA256.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: IWT-DUO30-PC
-          path: |
-            ${{ runner.temp }}/dist/*-pc.zip
-            ${{ runner.temp }}/dist/SHA256.txt
-          retention-days: 7
-          if-no-files-found: error
+      - name: Store private draft only
+        id: keep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist"
+          file=$(ls *-pc.zip)
+          tag="duo30-qa-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo" --jq .private)" = true
+          digest=$(cut -d' ' -f1 SHA256.txt)
+          rid=$(gh api -X POST "repos/$repo/releases" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -F draft=true -F prerelease=true -f name="IWT｜兩部連讀 DUO30 • Windows 私人試玩 $GITHUB_RUN_ID" -f body="解壓後開啟 IWT.exe，選「連續試讀」。本包使用獨立存檔。請勿覆蓋原安裝。內部排演，請勿發布。 SHA-256: $digest" --jq .id)
+          gh api "repos/$repo/releases/$rid" --jq '.html_url,.draft'
+          test "$(gh api "repos/$repo/releases/$rid" --jq .draft)" = true
+          gh api --method POST "https://uploads.github.com/repos/$repo/releases/$rid/assets?name=$file" -H 'Content-Type: application/zip' --input "$file" > "$RUNNER_TEMP/asset.json"
+          jq '{id,name,size,state,digest,browser_download_url}' "$RUNNER_TEMP/asset.json"
+          jq -e '.state=="uploaded" and .size>0' "$RUNNER_TEMP/asset.json"
+          echo "asset=$(jq -r .id "$RUNNER_TEMP/asset.json")" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
   windows:
+    permissions:
+      contents: write
     needs: package
     runs-on: windows-2025
     timeout-minutes: 45
@@ -73,10 +92,19 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: tools/duet
-      - uses: actions/download-artifact@v4
-        with:
-          name: IWT-DUO30-PC
-          path: ${{ runner.temp }}/dist
+      - name: Fetch private draft and check digest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ needs.package.outputs.asset }}
+          DIGEST: ${{ needs.package.outputs.digest }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > IWT-pc.zip
+          echo "$DIGEST  IWT-pc.zip" > SHA256.txt
+          sha256sum -c SHA256.txt
       - name: Windows unpacked game and reload
         shell: pwsh
         run: |
