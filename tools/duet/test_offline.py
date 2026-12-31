@@ -60,6 +60,8 @@ class OfflineTests(unittest.TestCase):
             def command(args, **kw):
                 if "lint" in args:
                     (out / "IWT/game/script.rpyc").write_bytes(b"same compiled statement id")
+                    (out / "IWT/game/cache").mkdir()
+                    (out / "IWT/game/cache/bytecode-312.rpyb").write_bytes(b"engine cache")
                     (out / "IWT/game/saves").mkdir()
                     (out / "IWT/game/saves/persistent").write_bytes(b"engine generated state")
                 elif args[-1] == str(out / "IWT"):

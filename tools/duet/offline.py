@@ -49,6 +49,8 @@ def preview_signature(project):
         # separate RENPY_PATH_TO_SAVES. Keep that private copy intact.
         if path.parent.as_posix() == "game/saves":
             return path.name == "persistent" or path.suffix == ".save"
+        if rel in {"game/cache/bytecode-312.rpyb", "game/cache/py3analysis.rpyb", "game/cache/screens.rpyb"}:
+            return True
         return (rel == "game/script_version.txt" or
                 (rel.startswith("game/cache/") and path.suffix.lower() not in
                  (".rpy", ".rpyc", ".rpym", ".rpymc", ".rpyb", ".py", ".pyc", ".rpa", ".ren.py")))
