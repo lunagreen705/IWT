@@ -1,21 +1,79 @@
-name: DUO30 release inventory
+name: DUO30 superseded builds cleanup
 on:
   push:
     branches: [qa/duo30-playtest-0fb267b]
 permissions:
-  contents: write
-  actions: read
+  contents: read
+  actions: write
 jobs:
   inventory:
     if: github.event.repository.private
     runs-on: ubuntu-24.04
     steps:
-      - name: Inspect release assets and Actions storage
+      - name: Remove only inventoried obsolete QA archives
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          gh api "$repo/releases" --paginate --jq '.[]|[.id,.tag_name,.draft,(.assets[]|[.id,.size,.digest])]|@json'
-          gh api "$repo/actions/artifacts?per_page=100" --paginate --jq '.artifacts[] | select(.expired==false) | [.id,.size_in_bytes,.name,.created_at,.workflow_run.id,.workflow_run.head_branch]|@tsv'
-          gh api "$repo/actions/cache/usage" --jq '[.active_caches_count,.active_caches_size_in_bytes]|@json'
+          gh api "$repo/actions/artifacts?per_page=100" --paginate --jq '.artifacts[] | select(.expired==false) | [.id,.size_in_bytes,.name,.workflow_run.id]|@tsv' > before.tsv
+          for keep in 18253471108 18251409878 18170316802; do grep -q "^$keep[[:space:]]" before.tsv; done
+          while read -r id size name run; do
+            grep -Fxq "$(printf '%s\t%s\t%s\t%s' "$id" "$size" "$name" "$run")" before.tsv || continue
+            gh api -X DELETE "$repo/actions/artifacts/$id"
+            echo "removed $id $size"
+          done <<'END'
+          18171250275 161846890 iwt-private-qa-linux 52578903340
+          18171161102 161849211 iwt-private-qa-windows 52578903340
+          18169711768 161817480 iwt-private-qa-linux 52576276274
+          18169525863 135769147 IWT-Part1-private-RC-windows 52576272157
+          18167878299 161819376 iwt-private-qa-windows 52576276274
+          18167318395 161794305 iwt-private-qa-linux 52572291703
+          18167172301 161793653 iwt-private-qa-windows 52572291703
+          18166584066 118138957 IWT-Part1-private-RC-windows 52572295327
+          18162445542 161757950 iwt-private-qa-windows 52557828874
+          18162374548 161758490 iwt-private-qa-linux 52564456869
+          18162024969 161760239 iwt-private-qa-windows 52564456869
+          18161231976 161757766 iwt-private-qa-linux 52559089988
+          18160761902 16738 IWT-Part1-private-RC-windows 52557850429
+          18160497700 112231672 IWT-Part1-private-RC-windows 52559096409
+          18159948567 161758689 iwt-private-qa-linux 52557828874
+          18157111689 147786674 iwt-private-qa-windows 52548327228
+          18156165659 147785554 iwt-private-qa-linux 52545674780
+          18155014284 147786772 iwt-private-qa-linux 52548327228
+          18154573927 147785123 iwt-private-qa-linux 52546633499
+          18151736664 147748647 iwt-private-qa-linux 52536763534
+          18151685649 147741825 iwt-private-qa-linux 52535195653
+          18151610952 147741753 iwt-private-qa-windows 52535195653
+          18150953838 147748992 iwt-private-qa-windows 52536763534
+          18145540082 147564792 iwt-private-qa-windows 52520379774
+          18144407720 147566375 iwt-private-qa-linux 52520379774
+          18140680443 147565291 iwt-private-qa-windows 52508122978
+          18138199254 147565596 iwt-private-qa-linux 52508122978
+          18127976405 147566326 iwt-private-qa-linux 52479456194
+          18127052911 147566894 iwt-private-qa-windows 52479456194
+          18126034743 133312551 iwt-private-qa-windows 52477586820
+          18125888655 133312561 iwt-private-qa-linux 52477586820
+          18111584316 133307223 iwt-private-qa-windows 52443717937
+          18111568580 133309277 iwt-private-qa-linux 52443717937
+          18110941730 133309510 iwt-private-qa-linux 52440037088
+          18110405708 133309729 iwt-private-qa-windows 52436731194
+          18110131009 133308207 iwt-private-qa-linux 52436731194
+          18109860282 133281587 iwt-private-qa-windows 52434846725
+          18108792008 133282730 iwt-private-qa-linux 52434846725
+          18108326535 133283040 iwt-private-qa-linux 52433271623
+          18107481273 133280892 iwt-private-qa-windows 52431048889
+          18107193068 133279544 iwt-private-qa-linux 52431048889
+          18106359731 133281905 iwt-private-qa-windows 52433271623
+          18096757003 133279790 iwt-private-qa-windows 52405739244
+          18096460625 133277348 iwt-private-qa-linux 52403493397
+          18096457076 133278697 iwt-private-qa-linux 52405739244
+          18094578452 133276739 iwt-private-qa-windows 52403493397
+          18092862588 133260436 iwt-private-qa-windows 52398574358
+          18092644338 133271027 iwt-private-qa-windows 52399975512
+          18092254882 133268510 iwt-private-qa-linux 52399975512
+          18092117764 133250251 iwt-private-qa-windows 52397048245
+          END
+          gh api "$repo/actions/artifacts?per_page=100" --paginate --jq '.artifacts[]|select(.expired==false)|[.id,.size_in_bytes,.name]|@tsv' > after.tsv
+          awk '{s+=$2} END {print "remaining",NR,s}' after.tsv
+          for keep in 18253471108 18251409878 18170316802; do grep "^$keep[[:space:]]" after.tsv; done
