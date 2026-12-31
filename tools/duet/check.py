@@ -1,12 +1,19 @@
 """Check compiled dialogue, predicates, export hashes and the clean distribution."""
 from pathlib import Path
 import re, json, sys, hashlib, zipfile, subprocess
-from build import load,generate,quote,ROOT,GOALS,resources
+from build import load,current_script,generate,quote,ROOT,GOALS,resources
 from test_engine import MODULES
 from timing import packets
 
 story,meta,pairs=load()
 script=generate(story,meta,pairs)
+assert (ROOT/'game/part1_reading.rpy').read_text(encoding='utf8')==current_script(), '劇本與來源不一致'
+media_root=ROOT/'game/duet'
+assert len([p for p in media_root.rglob('*') if p.is_file()])==314
+for path,sha in meta['assets'].items():
+    assert hashlib.sha256((media_root/path.replace('@','reference/',1)).read_bytes()).hexdigest()==sha,path
+for path in [f'verse/{i}.{ext}' for i in range(60) for ext in ['webm','png']]+['15.webm','28.webm','29.webm']:
+    assert (media_root/path).stat().st_size>0,path
 rows=story['events']
 parts=re.split(r'(?m)^ +\$ duo_event = (\d+)\n',script)
 blocks=dict(zip(map(int,parts[1::2]),parts[2::2]))
