@@ -1,0 +1,99 @@
+name: DUO30 private playtest
+on:
+  push:
+    branches: [qa/duo30-playtest-0fb267b]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  package:
+    if: github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Dependencies and SDK
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk python3-pil python3-numpy
+          curl -fsSL --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$RUNNER_TEMP/sdk.tar.bz2"
+          echo "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406  $RUNNER_TEMP/sdk.tar.bz2" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/sdk.tar.bz2" -C "$RUNNER_TEMP"
+      - name: Check handoff and narrative
+        run: |
+          python3 tools/verify.py
+          python3 tools/verify.py --base HEAD^
+          /usr/bin/python3 tools/duet/check.py
+      - name: Generate B03 and poems
+        run: |
+          set -euo pipefail
+          m="$RUNNER_TEMP/media"
+          /usr/bin/python3 art/b03/build.py --out "$m"
+          /usr/bin/python3 art/b03/cuts.py "$m"
+          /usr/bin/python3 tools/duet/media.py "$m"
+      - name: Package isolated PC build
+        run: |
+          set -euo pipefail
+          export RENPY_PATH_TO_SAVES="$RUNNER_TEMP/qa-saves"
+          sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
+          project="$RUNNER_TEMP/DUO"
+          out="$RUNNER_TEMP/dist"
+          /usr/bin/python3 tools/duet/build.py "$RUNNER_TEMP/media" "$project"
+          /usr/bin/python3 tools/duet/timing.py "$project"
+          grep -q 'define config.save_directory = "IWT-DUO-' "$project/game/script.rpy"
+          sed -i "s/IWT-DUO-/IWT-QA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-/" "$project/game/script.rpy"
+          "$sdk/renpy.sh" "$project" lint --error-code
+          "$sdk/renpy.sh" "$sdk/launcher" distribute "$project" --package pc --no-update --destination "$out"
+          /usr/bin/python3 tools/duet/check.py "$project" "$out"/*-pc.zip
+          cd "$out"
+          sha256sum *-pc.zip > SHA256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: IWT-DUO30-PC
+          path: |
+            ${{ runner.temp }}/dist/*-pc.zip
+            ${{ runner.temp }}/dist/SHA256.txt
+          retention-days: 7
+          if-no-files-found: error
+  windows:
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      RENPY_RENDERER: angle2
+      SDL_AUDIO_DRIVER: dummy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/duet
+      - uses: actions/download-artifact@v4
+        with:
+          name: IWT-DUO30-PC
+          path: ${{ runner.temp }}/dist
+      - name: Windows unpacked game and reload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/saves"
+          $zip = Get-ChildItem "$env:RUNNER_TEMP/dist/*-pc.zip"
+          if ((Get-FileHash $zip.FullName).Hash -ne ((Get-Content "$env:RUNNER_TEMP/dist/SHA256.txt") -split ' ')[0]) {throw "Hash mismatch"}
+          Expand-Archive $zip.FullName "$env:RUNNER_TEMP/play"
+          $app = (Get-ChildItem "$env:RUNNER_TEMP/play/*/IWT.exe").FullName
+          $dir = Split-Path $app
+          Copy-Item tools/duet/tests.rpy "$dir/game/duo_tests.rpy"
+          Set-Location $dir
+          foreach ($suite in 'duo_review','duo_reopen','duo_manual','duo_movies','duo_static','duo_interrupt') {
+            Write-Host $suite
+            $p = Start-Process -FilePath $app -ArgumentList ". test $suite --nopersist --report-detailed" -Wait -PassThru
+            if ($p.ExitCode -ne 0) {
+              Get-Content traceback.txt,errors.txt,log.txt -Tail 45 -ErrorAction SilentlyContinue
+              throw "Failed $suite"
+            }
+          }
