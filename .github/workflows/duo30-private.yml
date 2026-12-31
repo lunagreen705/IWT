@@ -1,0 +1,39 @@
+name: DUO30 official release
+on:
+  push:
+    branches: [main]
+    paths: [release/DUO30.sha256]
+permissions:
+  contents: write
+jobs:
+  promote:
+    if: github.event.repository.private && github.repository == 'lunagreen705/IWT'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: release
+          persist-credentials: false
+      - name: Publish tested ZIP without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag=v0.11-DUO30
+          file=IWT-0.11-DUO30-pc.zip
+          rid=505756040
+          aid=979826038
+          test "$(gh api "$repo" --jq .private)" = true
+          gh api "$repo/releases/$rid" > draft.json
+          jq -e '.draft and .tag_name=="duo30-qa-53024348650-1" and (.assets|length)==1 and .assets[0].id==979826038 and .assets[0].size==220333251' draft.json
+          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$aid" > "$file"
+          echo '435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757  IWT-0.11-DUO30-pc.zip' | sha256sum -c -
+          sha256sum -c release/DUO30.sha256
+          unzip -tq "$file"
+          jq -n --arg tag "$tag" --arg sha "$GITHUB_SHA" --rawfile body release/DUO30.md '{tag_name:$tag,target_commitish:$sha,name:"我也想知道｜Ⅰ 孤島・Ⅱ 廢墟 0.11-DUO30",body:$body,draft:false,prerelease:false,make_latest:"true"}' > publish.json
+          gh api -X PATCH "$repo/releases/$rid" --input publish.json --jq .html_url
+          gh api "$repo/releases/latest" | jq -e '.id==505756040 and .draft==false and .prerelease==false and .tag_name=="v0.11-DUO30" and .assets[0].id==979826038 and .assets[0].digest=="sha256:435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757"'
+          gh api "$repo/git/ref/tags/$tag" --jq .object.sha | grep -Fx "$GITHUB_SHA"
+          gh api "$repo/releases/$rid" --jq '.assets[0].browser_download_url'
