@@ -87,6 +87,8 @@ jobs:
           Expand-Archive $zip.FullName "$env:RUNNER_TEMP/play"
           $app = (Get-ChildItem "$env:RUNNER_TEMP/play/*/IWT.exe").FullName
           $dir = Split-Path $app
+          $lint = Start-Process -FilePath $app -WorkingDirectory $dir -ArgumentList ". lint --error-code" -Wait -PassThru
+          if ($lint.ExitCode -ne 0) { throw "Windows lint failed" }
           Copy-Item tools/duet/tests.rpy "$dir/game/duo_tests.rpy"
           Set-Location $dir
           foreach ($suite in 'duo_review','duo_reopen','duo_manual','duo_movies','duo_static','duo_interrupt') {

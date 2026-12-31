@@ -5,7 +5,7 @@
 ## 目前版本 0.11-study
 
 - 更新日期：2027-01-01
-- 本版變更：C 組單次私有試玩建置，使用 [DUO30 工作流](.github/workflows/duo30-private.yml) 產生獨立存檔的 Windows／Linux 排演包，保留現行十三章。
+- 本版變更：C 組單次私有試玩建置（含 Windows 解壓版 Lint），使用 [DUO30 工作流](.github/workflows/duo30-private.yml) 產生獨立存檔的 Windows／Linux 排演包，保留現行十三章。
 - 前次整合摘要：整合三組導航、交接與素材統計。C 組新增[同版重建工具](tools/duet/rebuild.py)，使用原包保留 Ren’Py 語句識別碼。修正第 28、29 章 WebM 音訊時間戳重複，逐包驗證內容不變。team/integration-duo 從 main 快轉整合 B03，再加入 C 組[兩部連讀生成與驗收](tools/duet/README.md)。依 A 組《孤島》《廢墟》30 章與 B03 建立獨立 0.11-DUO30。含 60 首動態章詩、22 組選擇、W-17 雙圖定位和三場無旁白試剪。既有遊戲、白名單、正式存檔及十五章排演保留。整合分支包含 [PR #6](https://github.com/lunagreen705/IWT/pull/6) 的 B03 提交，已隨 #6、#7 合併至 main。兩組內容均限隔離排演。
 - B 組交付：[兩部視聽連戲候選 B03](art/b03/README.md)。依 601e7176 三十章稿調整史坦因姊妹出場、剪髮與回校、閣樓動作、梨園和 W-17。補登 [175 個媒體檔](docs/assets.csv)，附逐句條件表與獨立匯出工具。未變更正式 13 章、04-B、遊戲版本與既有核准紀錄。
 - A 組上輪交付：同步Ⅰ Islands《孤島》、Ⅱ Ruins《廢墟》30 個章名、60 首章詩、七組色彩各三種 VFX，以及[章詩與製作交接](writing/drafts/chapter-poems/README.md)。更新 A 組兩部劇本與離線閱讀版，遊戲版本未變。
