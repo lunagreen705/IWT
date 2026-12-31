@@ -7,7 +7,7 @@
 | 狀態 | 查詢入口 | 不可混用 |
 | --- | --- | --- |
 | 現行製作線 | [第一部試讀](part1-reading.md)、[DOS 0.10](../writing/dos-010-opening.json)、[13 章原稿資料](../writing/part1-source.json) | `chapters[0]` 是 0.11 序章對照，不算第 14 章。 |
-| 候選審稿線 | [第一部 15 章](../writing/drafts/part1-15/)、[第二部 16–30 章及連讀](../writing/drafts/part2-16-30/) | 尚未接入遊戲，不覆寫現行章號、旗標、存檔或演出。 |
+| 候選審稿線 | [《孤島》15 章](../writing/drafts/part1-15/)、[《廢墟》16–30 章及連讀](../writing/drafts/part2-16-30/)、[章詩與演出](../writing/drafts/chapter-poems/README.md) | 尚未接入遊戲，不覆寫現行章號、旗標、存檔或演出。 |
 | 0.11 原型／獨立試演 | [開場原型](../writing/opening.md)、[網頁試演](../web/index.html) | 歷史及玩法試段不是正篇。 |
 | 現行任務及審核 | [HANDOFF](../HANDOFF.md)、[素材清單](assets.csv)、[演出對接](part1-cue-binding.md) | 現 A 劇本、B 音畫、C 技術；舊 A/B 批次 ID 照舊。 |
 

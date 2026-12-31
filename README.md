@@ -19,8 +19,9 @@
 | 入口 | 現況與用途 |
 | --- | --- |
 | [現行遊戲第一部](docs/part1-reading.md) | DOS 0.10 序章 72 頁＋第 1–13 章；私人正式候選，未發行。 |
-| [第一部 15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入遊戲。下載後離線開啟。 |
-| [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接第一部 15 章候選稿，第二部編號 16–30；未接入遊戲。 |
+| [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入遊戲。下載後離線開啟。 |
+| [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入遊戲。 |
+| [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與現行 13 章的 VFX 分開。 |
 | 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；保留現行 13 章與存檔。見 [交接](HANDOFF.md)。 |
 | 0.11 原型／獨立試演 | 主選單「新遊戲」及「獨立試演」；不等於正篇。 |
 | [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
