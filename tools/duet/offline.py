@@ -43,8 +43,16 @@ def preview_signature(project):
     expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "game/duet").rglob("*") if p.is_file())
     compiled = {"game/" + name + ".rpyc" for name in MODULES}
     actual = {p.relative_to(project).as_posix() for p in game.rglob("*") if p.is_file()}
-    unexpected = {p for p in actual - expected - compiled
-                  if (not p.startswith("game/cache/") or Path(p).suffix.lower() in (".rpy",".rpyc",".py",".pyc",".rpa")) and p != "game/script_version.txt"}
+    def engine_data(rel):
+        path = Path(rel)
+        # Ren'Py also maintains a game-local save location, even with a
+        # separate RENPY_PATH_TO_SAVES. Keep that private copy intact.
+        if path.parent.as_posix() == "game/saves":
+            return path.name == "persistent" or path.suffix == ".save"
+        return (rel == "game/script_version.txt" or
+                (rel.startswith("game/cache/") and path.suffix.lower() not in
+                 (".rpy", ".rpyc", ".rpym", ".rpymc", ".rpyb", ".py", ".pyc", ".rpa", ".ren.py")))
+    unexpected = {p for p in actual - expected - compiled if not engine_data(p)}
     missing = (expected | compiled) - actual
     if unexpected or missing:
         raise ValueError("私人試玩檔案不完整或含有額外檔案；不執行\n"

@@ -60,6 +60,8 @@ class OfflineTests(unittest.TestCase):
             def command(args, **kw):
                 if "lint" in args:
                     (out / "IWT/game/script.rpyc").write_bytes(b"same compiled statement id")
+                    (out / "IWT/game/saves").mkdir()
+                    (out / "IWT/game/saves/persistent").write_bytes(b"engine generated state")
                 elif args[-1] == str(out / "IWT"):
                     private = Path(kw["env"]["RENPY_PATH_TO_SAVES"])
                     self.assertEqual(private, out / "preview-saves")
@@ -69,6 +71,7 @@ class OfflineTests(unittest.TestCase):
                         seen.append("resume")
                     else:
                         slot.write_bytes(b"unchanged slot")
+                        (out / "IWT/game/saves/1-1-LT1.save").write_bytes(b"local duplicate")
                         seen.append("new")
             with patch("offline.ROOT", source), patch("offline.MODULES", ["script"]), patch("offline.resources", return_value=set()), patch("offline.discover_sdk", return_value=root), patch("offline.build", side_effect=stage) as build, patch("offline.subprocess.run", side_effect=command) as cmd:
                 run("play", out)
@@ -79,6 +82,13 @@ class OfflineTests(unittest.TestCase):
                 self.assertEqual(sum("lint" in c.args[0] for c in cmd.call_args_list), 1)
                 self.assertEqual((out / "IWT/game/script.rpyc").read_bytes(), original)
                 self.assertFalse((out / "preview.lock").exists())
+                # Local save files are legitimate; additional script files are not.
+                self.assertEqual((out / "IWT/game/saves/1-1-LT1.save").read_bytes(), b"local duplicate")
+                extra = out / "IWT/game/saves/extra.rpy"
+                extra.write_bytes(b"unapproved script")
+                with self.assertRaisesRegex(ValueError, "額外：game/saves/extra.rpy"):
+                    run("resume", out)
+                extra.unlink()
                 # A changed compiled script or source must not touch the save.
                 (out / "IWT/game/script.rpyc").write_bytes(b"mismatch")
                 before = cmd.call_count
