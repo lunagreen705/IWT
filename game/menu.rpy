@@ -55,8 +55,6 @@ screen iwt_back():
     text ("ESC    /    返回主選單" if main_menu else "ESC    /    繼續閱讀") style "iwt_note" pos (66, 662)
     textbutton "返回" style "iwt_small" pos (1041, 652) action Return()
 
-# First Part is the visible review-candidate entry. Existing prototype and
-# independent rehearsal tools remain explicit, separate routes.
 style iwt_rc_primary is iwt_option:
     xysize (498, 56)
     background Solid("#DCE4E8")
@@ -74,49 +72,19 @@ screen main_menu():
     use iwt_panel("中央教務終端", "E.WEISS    /    01")
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
-    text ("第一部｜NARROW ISLANDS  /  DOS 0.10") pos (84, 231) size 19 color "#aebcb8"
-    textbutton "第一部試讀    /    Narrow Islands" id "p1_main_start" style "iwt_rc_primary" pos (84, 260) action Start("iwt_part1_reading")
-    textbutton "第一部讀檔" id "p1_main_load" style "iwt_option" pos (84, 326) action ShowMenu("iwt_part1_load")
-    text ("原型與製作工具    /    DEVELOPMENT") style "iwt_note" pos (84, 397)
-    grid 2 3:
-        pos (84, 428)
-        spacing 14
-        textbutton "原型新遊戲" style "iwt_rc_secondary" action Start()
-        textbutton "原型讀取進度" style "iwt_rc_secondary" action ShowMenu("load")
-        textbutton "系統設定" style "iwt_rc_secondary" action ShowMenu("preferences")
-        textbutton "獨立試演" style "iwt_rc_secondary" action ShowMenu("iwt_studies")
-        textbutton "回顧" style "iwt_rc_secondary" action ShowMenu("iwt_memories")
-        textbutton "離開遊戲" style "iwt_rc_secondary" action Quit(confirm=True)
+    text "Ⅰ  孤島    /    Ⅱ  廢墟" pos (84, 229) size 20 color "#aebcb8"
+    textbutton "新遊戲" id "p1_main_start" style "iwt_rc_primary" pos (84, 288) action Start()
+    textbutton "讀取進度" id "p1_main_load" style "iwt_option" pos (84, 362) action ShowMenu("iwt_part1_load")
+    textbutton "系統設定" style "iwt_option" pos (84, 432) action ShowMenu("preferences")
+    textbutton "離開遊戲" style "iwt_option" pos (84, 502) action Quit(confirm=True)
     add Solid("#526065") pos (649, 115) xysize (1, 482)
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
     add iwt_card() pos (735, 105)
     add Solid("#10171aeF") pos (724, 563) xysize (485, 65)
-    text ("DOS 0.10｜私人驗收") pos (741, 571) size 23 color "#dde9e4"
-    text ("PRIVATE REVIEW  /  NOT YET RELEASED") pos (741, 599) size 16 color "#aeb9bb"
+    text "Ⅰ  ISLANDS      /      Ⅱ  RUINS" pos (741, 582) size 22 color "#dde9e4"
     text "國立高等工業預科學院    /    檔案檢索與系統編目科" style "iwt_note" pos (65, 662)
     text ("IWT    " + config.version) style "iwt_note" xanchor 1.0 pos (1215, 662)
-
-screen iwt_studies():
-    tag menu
-    use iwt_panel("獨立試演", "PREVIEW    /    04")
-    text "試演目錄" size 42 pos (84, 120)
-    text "可單獨試讀。試演不會寫入遊戲進度。" style "iwt_note" pos (86, 204)
-    vbox:
-        pos (84, 283)
-        spacing 15
-        textbutton "01     開場獨白    /    04-B" style "iwt_option" action Start("iwt_read_study")
-        textbutton "02     姊妹        /    八種表情" style "iwt_option" action Start("iwt_faces")
-        textbutton "03     檢索        /    圖紙對照" style "iwt_option" action Start("iwt_search_study")
-    if iwt_preview_available():
-        textbutton "04     八鏡試看    /    04-B" style "iwt_option" pos (84, 484) action Start("iwt_camera_study")
-    textbutton "學院與時段" style "iwt_small" xsize 214 pos (741,118) action ShowMenu("iwt_dispatch")
-    textbutton "04-B 排演台" style "iwt_small" xsize 214 pos (969,118) action ShowMenu("iwt_rehearse")
-    textbutton "留痕    /    借閱卡背面" style "iwt_option" xsize 442 pos (741,183) action Start("iwt_trace_study")
-    textbutton "程序 VFX 試演" id "p1_vfx_study" style "iwt_option" xsize 442 pos (741,249) action ShowMenu("iwt_part1_vfx_study")
-    textbutton "角色立繪試看" style "iwt_small" xsize 251 pos (880,493) action ShowMenu("iwt_character_art_study")
-    textbutton "六人主場與口氣" style "iwt_small" xsize 251 pos (880, 555) action ShowMenu("iwt_cast")
-    use iwt_back
 
 screen iwt_pause():
     tag menu
@@ -186,7 +154,7 @@ screen preferences():
         text "直接顯示全文，保留字色。" style "iwt_note" yalign 0.5
     add Solid("#536066") pos (84, 356) xysize (1112, 1)
     text "聲音" size 30 pos (84, 367)
-    text ("部分聲音素材尚未接入。" if iwt_has_audio() else "試作版尚未收錄音樂與音效。") style "iwt_note" pos (321, 377)
+    text "調整音量" style "iwt_note" pos (321, 377)
     for i, (title, pref) in enumerate((("配樂", "music volume"), ("環境", "mixer iwt_amb volume"), ("音效", "sound volume"))):
         text title pos (84, 416 + 47 * i)
         bar:

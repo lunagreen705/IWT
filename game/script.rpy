@@ -1,10 +1,10 @@
 # I Wonder, Too ｜ 我也想知道
 # 主線與獨立試演。0.1～0.4 舊試作已保留在 Git 歷史，現行存檔位置不變。
 define config.name = "我也想知道 ／ I Wonder, Too"
-define config.version = "0.11-study"
+define config.version = "0.12-DUO30"
 define config.screen_width = 1280
 define config.screen_height = 720
-define config.save_directory = "IWT-Archive-08"
+define config.save_directory = "IWT-QA-53024348650-1-4b45039a81fcdd4a"
 default preferences.text_cps = 14
 default lamp_step = 1
 default classmate_pose = 0
@@ -31,11 +31,7 @@ image lamp classroom = Transform(iwt_media("bg_classroom") or Solid("#080909"), 
 image iwt dark = Solid("#080909")
 
 label start:
-    $ iwt_begin("story")
-    $ iwt_host = 0
-    $ iwt_clues, iwt_traces = (), ()
-    scene iwt dark
-    jump iwt_opening
+    jump iwt_part1_reading
 
 label iwt_read_study:
     $ iwt_begin("demo")
@@ -114,7 +110,7 @@ screen iwt_chapter_one():
             xalign 0.5
             ypos 618
             spacing 16
-            textbutton "進入試玩" style "iwt_small" action Return("day")
+            textbutton "繼續" style "iwt_small" action Return("day")
             textbutton "回主選單" style "iwt_small" action Return("end")
     else:
         textbutton "回主選單" xalign 0.5 ypos 605 style "iwt_small" action Return("end")

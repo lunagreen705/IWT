@@ -31,7 +31,7 @@ screen iwt_read_controls():
 screen history():
     tag menu
     predict False
-    use iwt_panel("第一部閱讀紀錄" if iwt_mode == "part1" else "閱讀紀錄", "HISTORY    /    %03d" % len(_history_list))
+    use iwt_panel("閱讀紀錄" if iwt_mode == "part1" else "閱讀紀錄", "HISTORY    /    %03d" % len(_history_list))
     if not _history_list:
         text "還沒有閱讀紀錄。" align (0.5, 0.5)
     else:
@@ -76,9 +76,9 @@ screen iwt_help():
     # The prototype's controls remain unchanged. Part 1 uses its separate
     # DOS presentation, fast-skip to a choice, and independent save identity.
     if iwt_mode == "part1":
-        $ shortcuts = (("Space / 點擊", "逐字顯示中先補完，再點擊續讀。"), ("A / Tab", "一般閱讀：自動播放／快轉至下一選擇（包含未讀）。"), ("A/B / 1/2", "選擇時，A、B 或 1、2 均可作答；不會自動代選。"), ("H / L / M", "隱藏文字／最近 200 句紀錄／靜音切換。"), ("PageUp / Esc", "回退一步／開啟選單。"), ("F5 / F9", "第一部獨立快速存檔及讀取；不覆蓋原型。"))
+        $ shortcuts = (("Space / 點擊", "逐字顯示中先補完，再點擊續讀。"), ("A / Tab", "一般閱讀：自動播放／快轉至下一選擇（包含未讀）。"), ("A–C / 1–3", "按選項對應的字母或數字作答。"), ("H / L / M", "隱藏文字／最近 200 句紀錄／靜音切換。"), ("PageUp / Esc", "回退一步／開啟選單。"), ("F5 / F9", "快速存檔及讀取。"))
     else:
-        $ shortcuts = (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "第一部獨立快速存讀；原型快速與自動存檔各保留六份。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。"))
+        $ shortcuts = (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "快速存檔及讀取。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。"))
     vbox:
         pos (85, 205)
         spacing 21

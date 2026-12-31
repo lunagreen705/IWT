@@ -2,7 +2,7 @@ name: DUO30 official release
 on:
   push:
     branches: [main]
-    paths: [release/DUO30.sha256]
+    paths: [.github/workflows/duo30-private.yml, release/DUO30.sha256]
 permissions:
   contents: write
 jobs:
@@ -21,19 +21,20 @@ jobs:
         run: |
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
-          tag=v0.11-DUO30
-          file=IWT-0.11-DUO30-pc.zip
-          rid=505756040
-          aid=979826038
+          tag=v0.12-DUO30
+          file=IWT-0.12-DUO30-pc.zip
+          rid=$(gh api "$repo/releases" --jq '.[]|select(.draft and .tag_name=="duo30-candidate-53029120320-1")|.id')
+          [[ "$rid" =~ ^[0-9]+$ ]]
+          aid=979953273
           test "$(gh api "$repo" --jq .private)" = true
           gh api "$repo/releases/$rid" > draft.json
-          jq -e '.draft and .tag_name=="duo30-qa-53024348650-1" and (.assets|length)==1 and .assets[0].id==979826038 and .assets[0].size==220333251' draft.json
+          jq -e '.draft and .tag_name=="duo30-candidate-53029120320-1" and (.assets|length)==1 and .assets[0].id==979953273 and .assets[0].size==220325604' draft.json
           gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$aid" > "$file"
-          echo '435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757  IWT-0.11-DUO30-pc.zip' | sha256sum -c -
+          echo '5d54a53571346f0a4ed362eb521b453032862b90d0d2515649fb4f8bc87687ab  IWT-0.12-DUO30-pc.zip' | sha256sum -c -
           sha256sum -c release/DUO30.sha256
           unzip -tq "$file"
-          jq -n --arg tag "$tag" --arg sha "$GITHUB_SHA" --rawfile body release/DUO30.md '{tag_name:$tag,target_commitish:$sha,name:"我也想知道｜Ⅰ 孤島・Ⅱ 廢墟 0.11-DUO30",body:$body,draft:false,prerelease:false,make_latest:"true"}' > publish.json
+          jq -n --arg tag "$tag" --arg sha "$GITHUB_SHA" --rawfile body release/DUO30.md '{tag_name:$tag,target_commitish:$sha,name:"我也想知道｜Ⅰ 孤島・Ⅱ 廢墟 0.12-DUO30",body:$body,draft:false,prerelease:false,make_latest:"true"}' > publish.json
           gh api -X PATCH "$repo/releases/$rid" --input publish.json --jq .html_url
-          gh api "$repo/releases/latest" | jq -e '.id==505756040 and .draft==false and .prerelease==false and .tag_name=="v0.11-DUO30" and .assets[0].id==979826038 and .assets[0].digest=="sha256:435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757"'
+          gh api "$repo/releases/latest" | jq -e --argjson rid "$rid" '.id==$rid and .draft==false and .prerelease==false and .tag_name=="v0.12-DUO30" and .assets[0].id==979953273 and .assets[0].digest=="sha256:5d54a53571346f0a4ed362eb521b453032862b90d0d2515649fb4f8bc87687ab"'
           gh api "$repo/git/ref/tags/$tag" --jq .object.sha | grep -Fx "$GITHUB_SHA"
           gh api "$repo/releases/$rid" --jq '.assets[0].browser_download_url'

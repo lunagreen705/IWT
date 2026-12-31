@@ -35,7 +35,7 @@ def generate(story,meta,pairs):
     events=story['events']
     cues={c['event']:c for c in meta['events']}
     cuts={c['start']:c for c in meta['sequences']}
-    pre=(ROOT/'game/part1_reading.rpy').read_text(encoding='utf8')
+    pre=(HERE/'legacy/part1_reading.txt').read_text(encoding='utf8')
     pre,sep,_=pre.partition('    jump iwt_p1_prologue_terminal_04b')
     assert sep
     pre=re.sub(r'define iwt_part1_save_revision = ".*?"','define iwt_part1_save_revision = "DUO_HASH"',pre)
@@ -44,7 +44,7 @@ def generate(story,meta,pairs):
     out+=['define duo_text = Character(None, screen="duo_say")',
           'define duo_doc = Character("系統", screen="duo_say")',
           'define duo_poem = Character(None, screen="duo_verse")',
-          pre.replace('第一部試讀／Narrow Islands','雙部排演'), '    $ ni_order = ()',
+          pre.replace('第一部試讀／Narrow Islands','序章　04-B'), '    $ ni_order = ()',
           '    $ duo_tags = ()','    $ ni_registered = False']
     def emit(line,extra=0):
         out.append('    '*(1+depth+extra)+line)
@@ -151,39 +151,23 @@ def generate(story,meta,pairs):
     emit('return')
     return '\n'.join(out)+'\n'
 
-def build(media,project):
-    if project.exists() or project.resolve().is_relative_to(ROOT):
-        raise ValueError('請指定倉庫外的新目錄')
+def current_script():
     story,meta,pairs=load()
     script=generate(story,meta,pairs)
     for name in ('reader','interaction'):
         script+='\n'+(HERE/(name+'.rpy')).read_text(encoding='utf8')
-    digest=PIN(script.encode()+Path(__file__).read_bytes()+json.dumps(meta).encode())
-    for src in sorted((ROOT/'game').glob('*.rpy'))+[HERE/'media.py',ROOT/'art/b03/cuts.py',ROOT/'art/b03/poetry/render_b.py']:
-        digest.update(src.read_bytes())
-    key=digest.hexdigest()
+    revision=(HERE/'save_revision.txt').read_text().strip()
+    assert re.fullmatch('[a-f0-9]{64}',revision)
+    return script.replace('DUO_HASH',revision)
+
+def build(media,project):
+    if project.exists() or project.resolve().is_relative_to(ROOT):
+        raise ValueError('請指定倉庫外的新目錄')
+    if current_script()!=(ROOT/'game/part1_reading.rpy').read_text(encoding='utf8'):
+        raise ValueError('正篇與來源不一致，請先更新劇本並審查存檔相容性')
     stage(project,resources())
     game=project/'game'
-    (game/'part1_reading.rpy').write_text(script.replace('DUO_HASH',key),encoding='utf8')
-    def replace(file,items):
-        p=game/(file+'.rpy')
-        s=p.read_text(encoding='utf8')
-        for old,new in items:
-            assert old in s,old
-            s=s.replace(old,new)
-        p.write_text(s,encoding='utf8')
-    replace('script',[('IWT-Archive-08','IWT-DUO-'+key[:16]),('0.11-study','0.11-DUO30')])
-    replace('menu',[('第一部｜NARROW ISLANDS  /  DOS 0.10','Ⅰ ISLANDS     /     Ⅱ RUINS'),
-        ('第一部試讀    /    Narrow Islands','連續試讀    /    孤島・廢墟'),('第一部讀檔','兩部連讀存檔'),
-        ('DOS 0.10｜私人驗收','30 章排演｜B03')])
-    replace('part1_ui',[('controls(choosing=False):','controls(choosing=False, investigation=False):'),
-        ('text ("A/B 或1/2 選擇｜M 靜音｜F5/F9"','text ("M 靜音｜F5/F9" if investigation else "選擇回應｜M 靜音｜F5/F9"'),
-        ('text "▸ 如果','text "{size=13}▶{/size} 如果'),('第一部正式候選版','兩部排演版'),('第一部','連讀'),
-        ('NARROW ISLANDS','ISLANDS + RUINS'),('use iwt_part1_stage_layer(cast, choice_top)','use duo_plate'),
-        ('A、B、1、2 或方向鍵','字母、數字或方向鍵'),
-        ('    viewport:\n        id "p1_choice_view"','    if len(items) == 3:\n        key "K_3" action items[2].action\n        key "K_c" action items[2].action\n    viewport:\n        id "p1_choice_view"'),
-        ('("A  /  " if index == 0 else "B  /  ")','("ABC"[index] + "  /  ")'),
-        ('304 if iwt_part1_sheet_pair() else 330','213 if len(items)==3 else 330')])
+    meta=load()[1]
     paths={f.replace('@','reference/',1):sha for f,sha in meta['assets'].items()}
     for i in range(60):
         for suffix in ('png','webm'): paths[f'verse/{i}.{suffix}']=None
@@ -195,7 +179,7 @@ def build(media,project):
         dest=game/'duet'/name
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src,dest)
-    print('DUO30',key,len(paths),'media')
+    print('DUO30',len(paths),'media')
 
 SOURCE = '1f61820ce7733458508e112069818567d08ce79dca5f4585ff0cc1c071147ff6'
 if __name__=='__main__': build(Path(sys.argv[1]),Path(sys.argv[2]))

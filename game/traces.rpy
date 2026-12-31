@@ -1,4 +1,4 @@
-# W-17 借閱卡供試玩。正式初遇順序與本篇染色時機由作者決定。
+# W-17 借閱卡供遊戲。正式初遇順序與本篇染色時機由作者決定。
 init python:
     # 只記遇到的痕跡。多個痕跡並存時，由編劇為該句明確指定口氣。
     iwt_stay_lines = {
@@ -144,7 +144,7 @@ screen iwt_night():
     textbutton "翻看借閱卡" style "iwt_small" pos (86, 544) action Return("cards")
 
 screen iwt_trial_end(finished):
-    use iwt_trial_header("試玩結束", "END    /    W-17")
+    use iwt_trial_header("遊戲結束", "END    /    W-17")
     use iwt_trace_window
     textbutton "翌晨    /    翻開筆記" style "iwt_option" pos (91, 416) action Return("notes")
     text "W-17" size 48 pos (90, 192)
@@ -153,13 +153,13 @@ screen iwt_trial_end(finished):
         pos (91, 485)
         spacing 14
         textbutton "回主選單" style "iwt_option" action Return()
-        textbutton "試玩紀錄" style "iwt_small" action Show("iwt_timing")
+        textbutton "遊戲紀錄" style "iwt_small" action Show("iwt_timing")
 
 screen iwt_timing():
     modal True
     zorder 120
     add Solid("#06090bf5")
-    use iwt_panel("本次試玩紀錄", "LOCAL    /    09")
+    use iwt_panel("本次遊戲紀錄", "LOCAL    /    09")
     $ waited = iwt_day_waited if iwt_day_waited is not None else "vera" in iwt_traces
     text ("白天留下" if waited else "先去機房") pos (87, 124) size 34
     text ("找到窗格" if "window" in iwt_clues else "收起圖紙") pos (808, 134) color "#b7c9cb"
@@ -244,8 +244,8 @@ label iwt_resume_overlay:
     call screen iwt_overlay
     $ iwt_clues = iwt_record(iwt_clues, "window")
 label iwt_finish:
-    $ iwt_timepoint("試玩結束")
-    $ save_name = "試玩結束"
+    $ iwt_timepoint("遊戲結束")
+    $ save_name = "遊戲結束"
 label iwt_resume_end:
     call screen iwt_trial_end("window" in iwt_clues)
     if _return == "notes":

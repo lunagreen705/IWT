@@ -115,7 +115,7 @@ init python:
             "深夜 ／ 借閱卡背面": "iwt_recall",
             "深夜 ／ 回想": "iwt_resume_memory",
             "翌晨 ／ 隨身筆記": "iwt_morning",
-            "試玩結束": "iwt_resume_end",
+            "遊戲結束": "iwt_resume_end",
         }.get(title)
 
 label iwt_upgraded:

@@ -1,4 +1,4 @@
-# 依原稿生成的頁碼索引排演。試讀不寫主線進度。
+# 依原稿生成的頁碼索引分鏡。閱讀不寫主線進度。
 default iwt_cue_seed = (1, False)
 
 init python:
@@ -9,7 +9,7 @@ label iwt_cue_study:
     $ iwt_begin("demo")
     $ iwt_page, iwt_preview = iwt_cue_seed
     $ iwt_location, iwt_event, iwt_motif, _excerpt = iwt_page_index[iwt_page]
-    $ save_name = "排演 %02d ／ " % iwt_page + iwt_location
+    $ save_name = "分鏡 %02d ／ " % iwt_page + iwt_location
     scene iwt dark
     $ renpy.block_rollback()
     $ iwt_set_page(iwt_page, restore=True)
@@ -26,7 +26,7 @@ screen iwt_rehearse():
     $ trigger = page == 1 or iwt_page_index[page-1][1] != cue
     $ asset = shot[0] or "—"
     $ live = iwt_media(shot[0], preview=angles) if shot[0] else None
-    use iwt_panel("04-B 排演台", "CUES    /    72")
+    use iwt_panel("04-B 分鏡台", "CUES    /    72")
     text ("第 %02d 頁    ／    " % page + place) pos (86,109) size 33
     hbox:
         pos (82,181)
@@ -56,7 +56,7 @@ screen iwt_rehearse():
             textbutton caption style "iwt_small" xsize 112 sensitive (1 <= page+jump_size <= len(iwt_page_index)) action SetScreenVariable("page",page+jump_size)
     if iwt_preview_available():
         textbutton "試鏡底圖" pos (616,558) style "iwt_small" action ToggleScreenVariable("angles")
-    textbutton "從這頁試讀" id "start_cue" pos (936,558) style "iwt_small" xsize 249 action iwt_go_cue(page, angles)
+    textbutton "從這頁閱讀" id "start_cue" pos (936,558) style "iwt_small" xsize 249 action iwt_go_cue(page, angles)
     key "game_menu" action ShowMenu("iwt_studies")
     text "ID 表示需求。無檔時保留靜音或暗底。" style "iwt_note" pos (82,662)
     textbutton "回目錄" style "iwt_small" pos (1041,652) action ShowMenu("iwt_studies")

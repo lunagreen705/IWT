@@ -137,7 +137,7 @@ screen iwt_cast():
     if voices:
         text "01   E.WEISS    /    留下" size 21 pos (127,395)
         text iwt_stay_line(traces, voice) size 30 pos (129,452)
-        text "點選角色比較同一選項。僅試讀，不會改變進度。" style "iwt_note" pos (82,576)
+        text "點選角色比較同一選項。僅閱讀，不會改變進度。" style "iwt_note" pos (82,576)
     else:
         key "K_t" action turn
         text speaker[2] size 22 pos (126,396)

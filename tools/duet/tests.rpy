@@ -5,7 +5,7 @@ testcase duo_review:
     click "系統設定"
     click "即時"
     click "返回"
-    click id "p1_main_start"
+    click "新遊戲"
     advance until screen "ni_goals" timeout 15.0
     screenshot ("ni_goals_"+str(route))
     click id "ni_goal_2"

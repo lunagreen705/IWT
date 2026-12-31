@@ -1,6 +1,6 @@
 # 我也想知道
 
-**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.11-DUO30
+**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.12-DUO30
 
 > 我想當那個開頭的人。
 >
@@ -16,9 +16,9 @@
 
 ## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
 
-**下載 [IWT-0.11-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.11-DUO30/IWT-0.11-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「連續試讀」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
+**下載 [IWT-0.12-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12-DUO30/IWT-0.12-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
 
-本倉以 Releases 內的已驗收 ZIP 為遊戲發行基準。根目錄 `game/` 保留十三章製作底稿，由 `tools/duet/` 組合兩部劇本、B03、章詩及互動資料。GitHub 自動生成的 Source code 不含完整遊戲。
+根目錄 `game/` 已含 04-B 序章、三十章正篇與全套媒體。使用 Ren’Py 8.6.2 可直接開啟專案。下載 Windows 成品請選上方 ZIP。
 
 ## 製作與歷史版本
 
@@ -27,10 +27,10 @@
 | [十三章製作底稿](docs/part1-reading.md) | DOS 0.10 序章 72 頁＋第 1–13 章；私人正式候選，未發行。 |
 | [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入十三章底稿。下載後離線開啟。 |
 | [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入十三章底稿。 |
-| [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與現行 13 章的 VFX 分開。 |
-| [兩部 30 章生成工具](tools/duet/README.md) | 0.11-DUO30 使用 [B03 候選聲畫](art/b03/README.md)，與十三章底稿及存檔分開。 |
-| 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；保留現行 13 章與存檔。見 [交接](HANDOFF.md)。 |
-| 0.11 原型／獨立試演 | 主選單「新遊戲」及「獨立試演」；不等於正篇。 |
+| [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與舊 13 章的 VFX 分開。 |
+| [兩部 30 章生成工具](tools/duet/README.md) | 0.12-DUO30 使用 [B03 聲畫](art/b03/README.md)，與十三章底稿及存檔分開。 |
+| 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；歷史版本另存。見 [交接](HANDOFF.md)。 |
+| 0.11 原型／獨立試演 | 歷史開發工具，正式選單已移除。 |
 | [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
 
 ## 十三章製作基準與歷史紀錄
@@ -55,17 +55,18 @@ DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/
 **零 AI 用量的首選入口：Windows 雙擊 [IWT-Start.cmd](IWT-Start.cmd)，Linux／macOS 執行 `sh IWT-Start.sh`。** [離線製作中心](editor/production.html) 與 [操作手冊](docs/offline-production.md) 集中第一部寫稿、候選素材接收、逐場演出對接、核准媒體、品質檢查、本機私人試玩及備份還原。工具不呼叫模型、不需 GitHub Actions；本機建置需自行備妥開發環境。
 
 - **離線編輯器**：下載完整倉庫，Windows 雙擊 [IWT-Editor.cmd](IWT-Editor.cmd)，Linux／macOS 執行 `sh IWT-Editor.sh`。亦可直接開啟 [workspace.html](editor/workspace.html)，不需登入。操作與建置見[編輯器手冊](editor/README.md)。
-- **Ren’Py 原型**：用 Ren’Py 8.6.2 Launcher 開啟完整專案資料夾，啟動 IWT。原始碼可用八鏡候選圖；私人 QA 包僅包括核准引擎素材。
+- **Ren’Py 正篇**　以 8.6.2 Launcher 開啟完整專案，選「新遊戲」。舊版編輯工具請在獨立副本操作，不要覆寫正篇。
 
 | 操作／入口 | 用途 |
 | --- | --- |
-| 第一部試讀 / Narrow Islands | 正式第一部：DOS 0.10 開場 → 第 1–13 章 |
-| 新遊戲 | 保留既有 0.11 原型：04-B → 第一章扉頁 → 獨立玩法試段 |
-| 獨立試演 | 開場、八鏡、角色立繪、六人主場、留痕、圖紙等 |
-| 點擊／空白、L、A、Tab、H、M | 補完／前進、閱讀紀錄、自動、快轉、隱藏介面、靜音；選項 A/B 或 1/2 |
+| 新遊戲 | 04-B 序章 → Ⅰ 孤島 → Ⅱ 廢墟 |
+| 讀取進度 | 手動存檔與快存 |
+| 系統設定 | 字速、動態、聲音及顯示 |
+| 離開遊戲 | 確認退出 |
+| 點擊／空白、L、A、Tab、H、M | 補完／前進、閱讀紀錄、自動、快轉、隱藏介面、靜音；選項依畫面使用 A～C 或 1～3 |
 | PageUp、Esc、F5、F9 | 回退、暫停、快速存讀 |
 
-12/29 23:37 總監拍板：正式 W-17 以第一部第 5 章的舊圖多出一扇窗為準，現行圖沒有該格；舊試段同為原圖獨有窗，但正式圖紙、座標與演出須獨立審核，不直接套用原型互動。
+十三章版歷史紀錄（12/29 23:37）：正式 W-17 以第一部第 5 章的舊圖多出一扇窗為準，現行圖沒有該格；舊試段同為原圖獨有窗，但正式圖紙、座標與演出須獨立審核，不直接套用原型互動。
 
 ## 製作文件
 

@@ -9,7 +9,7 @@ from build import build
 from test_engine import MODULES
 from timing import prepare
 
-BASE_ZIP = "4b64572ba9beed90ca0fbfc42c6997cef93ba37a2cfcb12158dcd199f8438884"
+BASE_ZIP = "435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757"
 REVISION = "4b45039a81fcdd4ac9da79db90d749514b45f2daef37c77d619d25e0459fb311"
 
 
