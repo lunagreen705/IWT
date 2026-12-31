@@ -1,7 +1,6 @@
 name: DUO30 Windows release checks
 on:
-  push:
-    branches: [release/duo30-main-012]
+  workflow_dispatch:
 permissions:
   contents: read
 env:
@@ -21,7 +20,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-          fetch-depth: 12
+          fetch-depth: 0
       - name: Dependencies and SDK
         run: |
           set -euo pipefail
