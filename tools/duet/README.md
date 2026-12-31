@@ -20,3 +20,15 @@ check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。l
 ## Windows 驗收
 
 在解壓的測試副本中放入 tests.rpy，設置獨立 RENPY_PATH_TO_SAVES。先用 0.11 版生成存檔，再啟動 0.12 的 duo_reopen；另用空白存檔目錄依序跑 duo_review、duo_reopen、duo_manual、duo_movies、duo_static、duo_interrupt。測試腳本不入發行包。
+
+## DUO30 離線製作中心
+
+Windows 執行 `IWT-Start.cmd --open duo_offline`，Linux/macOS 執行 `sh IWT-Start.sh --open duo_offline`。GUI 提供靜態檢查、隔離 Lint 與私人試玩。缺 Tkinter 時可直接使用終端機：
+
+- `python tools/duet/offline.py check`：比對劇本、條件、60 首章詩及 314 份媒體，不需 SDK。
+- `python tools/duet/offline.py stage --output ../IWT-DUO30-preview`：只建立獨立工作副本。
+- `python tools/duet/offline.py lint --output ../IWT-DUO30-lint --sdk /path/to/renpy-8.6.2-sdk`：隔離檢查。
+- `python tools/duet/offline.py play --output ../IWT-DUO30-play --sdk /path/to/renpy-8.6.2-sdk`：Lint 後試玩。
+- `python tools/duet/offline.py build --output ../IWT-DUO30-private --sdk /path/to/renpy-8.6.2-sdk --baseline /path/to/IWT-0.11-DUO30-pc.zip`：使用已驗證的原發行包重建私人 PC ZIP；另需本機 FFmpeg/ffprobe。不是發行，尚須跨版存讀、真人及目標平台驗收。
+
+輸出必須在倉庫外、父資料夾存在且目標不存在。私人存檔固定在該輸出的 `preview-saves/`；不碰正式遊戲或正式存檔。報告在 `offline.log`，失敗也保留。舊十三章工作台及套用映射只可在獨立歷史副本使用。

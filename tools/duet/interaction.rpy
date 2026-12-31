@@ -15,11 +15,14 @@ screen ni_goals(goals):
         spacing 12
         for i, goal in enumerate(goals):
             if i not in ni_order:
+                key ("K_"+str(i+1)) action Return(i)
+                key ("K_"+ "abcd"[i]) action Return(i)
                 textbutton (">  " + goal):
                     id ("ni_goal_" + str(i))
                     action Return(i)
                     style "iwt_p1_choice"
                     text_size 30
+    text "鍵盤：1–4 或 A–D" pos (104,599) size 18 color "#A9B2B9" font lamp_font
     add Solid("#090f14") pos (0,640) xysize (1280,80)
     use iwt_part1_controls(choosing=True, investigation=True)
 

@@ -14,6 +14,10 @@
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
+## 目前離線工具
+
+正式 DUO30 的檢查、隔離 Lint 與私人試玩從 `IWT-Start.cmd --open duo_offline`（Linux/macOS：`sh IWT-Start.sh --open duo_offline`）開啟。詳見 [DUO30 操作手冊](tools/duet/README.md)；舊十三章工作台僅限獨立歷史副本，禁止覆寫現行主線。
+
 ## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
 
 **下載 [IWT-0.12-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12-DUO30/IWT-0.12-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)

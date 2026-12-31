@@ -16,6 +16,7 @@ def check_project(base=None):
     for p in game.glob("*.rpy"):
         assert not re.search('試玩|排演|試讀|PRIVATE REVIEW|NOT YET RELEASED',p.read_text(encoding='utf8')),p
     subprocess.run([sys.executable, "tools/duet/check.py"],cwd=ROOT,check=True)
+    subprocess.run([sys.executable, "tools/duet/test_offline.py"],cwd=ROOT,check=True)
     # The editor tests generate the old game. Never let them write into the live game.
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)/"legacy"

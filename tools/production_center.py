@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PAGES = {
     "home": "editor/production.html",
+    "duo_story": "writing/drafts/part2-16-30/IWT-A_Reading-01-30.html",
+    "duo_manual": "tools/duet/README.md",
     "author": "editor/part1-author.html",
     "cues": "editor/part1-cues.html",
     "advanced": "editor/workspace.html",
@@ -19,6 +21,7 @@ PAGES = {
     "manual": "docs/offline-production.md",
 }
 PROGRAMS = {
+    "duo_offline": ["tools/duet/offline.py"],
     "intake": ["tools/asset_intake_gui.py"],
     "adopt": ["tools/asset_adoption.py", "gui"],
     "build": ["tools/part1_offline.py"],
@@ -26,12 +29,15 @@ PROGRAMS = {
     "backup": ["tools/project_backup.py", "gui"],
 }
 LABELS = (
-    ("author", "01｜劇本工作台", "寫稿、修改、另存可編輯版本"),
-    ("intake", "02a｜A 組素材交件", "驗證新交件、建立候選匯入計畫"),
+    ("duo_story", "DUO30｜兩部互動審讀", "現行三十章內容的離線閱讀"),
+    ("duo_offline", "DUO30｜檢查及私人試玩", "靜態檢查、隔離 Lint、私人試玩"),
+    ("duo_manual", "DUO30｜操作手冊", "現行三十章技術與私人建置"),
+    ("author", "歷史｜十三章劇本工作台", "舊稿寫作、另存；非現行 DUO30"),
+    ("intake", "B 組｜素材交件", "驗證新交件、建立候選匯入計畫"),
     ("adopt", "02b｜總監核准媒體", "明確選定素材才能進入引擎"),
-    ("cues", "03｜逐場演出對接", "依原稿綁定核准的背景、CG 與聲音"),
-    ("build", "04｜私人試玩與打包", "本機建立、驗收與試玩；不發布"),
-    ("quality", "品質與缺件", "本機執行檢查並查看報告"),
+    ("cues", "歷史｜十三章演出對接", "僅在獨立歷史副本套用映射"),
+    ("build", "歷史｜十三章私人試玩", "只適用獨立歷史副本，不發布"),
+    ("quality", "歷史｜十三章品質與缺件", "舊版報告，不代表 DUO30"),
     ("backup", "備份與還原", "驗證快照；還原到全新目錄"),
     ("advanced", "進階編輯器", "角色、分鏡、劇情分支與條件"),
     ("vfx", "程式特效試看", "使用既有程式化效果"),
@@ -65,6 +71,8 @@ def launch(action: str, root: Path = ROOT):
 
 def apply_cues(mapping: Path, root: Path = ROOT) -> str:
     """Explicitly apply a user-selected data file, never execute its contents."""
+    from build_part1 import require_legacy
+    require_legacy(root)
     mapping = Path(mapping).resolve()
     if not mapping.is_file() or mapping.suffix.lower() != ".json":
         raise ValueError("請選擇從演出對接工作台匯出的 JSON。")
@@ -123,7 +131,7 @@ def main(argv=None) -> int:
         launch("home")
         return 0
     window.title("IWT｜離線製作中心")
-    window.geometry("780x650")
+    window.geometry("860x780")
     window.minsize(650, 500)
     panel = ttk.Frame(window, padding=16)
     panel.pack(fill="both", expand=True)
@@ -160,7 +168,7 @@ def main(argv=None) -> int:
         selected = filedialog.askopenfilename(title="選擇演出 JSON", filetypes=[("演出 JSON", "*.json")])
         if not selected:
             return
-        if not messagebox.askyesno("套用核准演出", "這會驗證並更新第一部演出映射及生成稿，不改作者原稿或美術。要繼續嗎？"):
+        if not messagebox.askyesno("套用核准演出", "這會更新獨立歷史十三章副本的演出映射及生成稿，不改作者原稿或美術。要繼續嗎？"):
             return
         try:
             result = apply_cues(Path(selected))
@@ -168,8 +176,12 @@ def main(argv=None) -> int:
             messagebox.showinfo("套用完成", result[-1200:] or "驗證通過。")
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             messagebox.showerror("無法套用", str(exc))
-    cue_button = ttk.Button(panel, text="套用演出 JSON（明確確認後更新）", command=choose_cues)
+    from build_part1 import is_duo30
+    cue_button = ttk.Button(panel, text="十三章歷史演出 JSON（只能獨立副本）", command=choose_cues)
     cue_button.pack(fill="x", pady=(6, 2))
+    if is_duo30(ROOT):
+        cue_button.state(["disabled"])
+        ttk.Label(panel, text="DUO30 正式工程：已封鎖舊十三章的覆寫操作。", wraplength=650).pack(anchor="w")
     ttk.Separator(panel).pack(fill="x", pady=6)
     ttk.Label(panel, textvariable=status).pack(anchor="w")
     ttk.Button(panel, text="瀏覽器版製作中心", command=lambda: start("home")).pack(anchor="e")

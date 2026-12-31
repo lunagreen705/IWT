@@ -8,14 +8,16 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.65 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:32px 22px}h1{font-size:clamp(32px,5vw,46px);line-height:1.2;margin:.35em 0}h2{margin-top:36px;font-size:1.2rem;letter-spacing:.06em}h3{font-size:1.1rem;margin:0 0 .3em;font-weight:700}p{margin:.35em 0 1em;color:var(--muted)}.eyebrow{color:var(--accent);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:19px;background:var(--panel);min-width:0}.card p{font-size:.95rem;min-height:3em}.card a{display:inline-block;margin:4px 5px 3px 0}.cta,a.secondary{padding:8px 14px;border-radius:5px;text-decoration:none;font-weight:700}.cta{background:var(--accent);color:#19241d}.secondary{color:var(--paper);border:1px solid var(--line)}.label{font-size:.8rem;color:var(--accent);letter-spacing:.1em}.banner{padding:14px 16px;border-left:3px solid #8fa6ae;background:#1b252b;margin:22px 0}code{color:var(--accent);overflow-wrap:anywhere}a:focus-visible{outline:3px solid #f8d08b;outline-offset:3px}.foot{font-size:.9rem;opacity:.85;margin-top:28px}a{color:var(--accent)}@media(max-width:630px){main{padding:24px 14px}.grid{grid-template-columns:1fr}.card p{min-height:0}}
 </style></head>
 <body><main>
-<div class="eyebrow">I Wonder, Too · B 組遊戲技術開發部</div>
+<div class="eyebrow">I Wonder, Too · C 組遊戲技術開發部</div>
 <h1>離線製作中心</h1>
 <p>寫稿、安排演出、試玩與保存。先完成你的工作，不必理解整套引擎。</p>
 <div class="banner"><strong>Windows 使用者：</strong>雙擊專案根目錄的 <code>IWT-Start.cmd</code>，桌面選單會替你開啟各工具。若只裝了瀏覽器，也可以從本頁開始寫稿及分鏡。原作、美術核准及正式發行，由總監決定。</div>
-<h2>第一部 Narrow Islands｜日常流程</h2>
+<h2>DUO30｜現行三十章</h2>
+<div class="banner"><strong>正式遊戲：</strong>目前採兩部三十章；不要把歷史十三章工作台的資料套入正式 Ren’Py 劇本。<a href="../writing/drafts/part2-16-30/IWT-A_Reading-01-30.html">離線連讀與審稿</a> · <a href="../tools/duet/README.md">正式來源與技術驗收</a>。在 Windows 執行 <code>IWT-Start.cmd --open duo_offline</code>，或 Linux 執行 <code>sh IWT-Start.sh --open duo_offline</code>，開啟獨立檢查與試玩。</div>
+<h2>歷史十三章｜僅獨立副本</h2>
 <div class="grid">
 <section class="card"><span class="label">01 · 劇本</span><h3>寫稿、校對、保存修改</h3><p>直接編輯序章＋13章文字，保留原有章節與選項結構；另存可編輯版本。</p><a class="cta" href="part1-author.html">開啟第一部工作台</a></section>
-<section class="card"><span class="label">02 · 素材</span><h3>A 組交件與審稿</h3><p>先讀取新的交件包、驗證與審閱，再建立候選素材匯入計畫。候選不等於正式核准；總監確認後才能採用。</p><a class="secondary" href="../docs/asset-intake.md">交件流程</a><a class="secondary" href="../docs/asset-adoption.md">正式核准</a><a class="secondary" href="../art/source-preview.html">既有素材審查</a></section>
+<section class="card"><span class="label">02 · 素材</span><h3>B 組交件與審稿</h3><p>先讀取新的交件包、驗證與審閱，再建立候選素材匯入計畫。候選不等於正式核准；總監確認後才能採用。</p><a class="secondary" href="../docs/asset-intake.md">交件流程</a><a class="secondary" href="../docs/asset-adoption.md">正式核准</a><a class="secondary" href="../art/source-preview.html">既有素材審查</a></section>
 <section class="card"><span class="label">03 · 演出</span><h3>逐場安排背景、CG、聲音</h3><p>按章節查找原文演出指示，選用已核准素材；未綁定的演出保留暗底或靜音。</p><a class="cta" href="part1-cues.html">開啟演出對接</a></section>
 <section class="card"><span class="label">04 · 驗收</span><h3>私人試玩與打包</h3><p>使用本機 Ren’Py SDK 檢查、試玩、打包；不需要 GitHub Actions，不會自動發布。</p><a class="secondary" href="../docs/part1-offline.md">本機驗收操作</a></section>
 </div>
@@ -26,5 +28,5 @@
 <section class="card"><h3>進階編輯器</h3><p>場景、角色、時間軸、分支、檢索與留痕，維持原有編輯器流程。</p><a class="secondary" href="workspace.html">進階工作區</a><a class="secondary" href="vfx.html">程式特效試看</a></section>
 <section class="card"><h3>完整操作手冊</h3><p>工具不需網路；一次備妥 Python、Node.js 與 Ren’Py SDK，保留安裝包。</p><a class="secondary" href="../docs/offline-production.md">離線操作手冊</a></section>
 </div>
-<p class="foot">B 組只維護工具、接入及測試；文字和 A 組原件不會因技術優化而被改寫。未核准素材與發行版本請勿公開。</p>
+<p class="foot">C 組只維護工具、接入及測試；文字和 B 組原件不會因技術優化而被改寫。未核准素材與發行版本請勿公開。</p>
 </main></body></html>

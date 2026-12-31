@@ -40,8 +40,8 @@ def generate(story,meta,pairs):
     assert sep
     pre=re.sub(r'define iwt_part1_save_revision = ".*?"','define iwt_part1_save_revision = "DUO_HASH"',pre)
     names=sorted({r[1].split('　',1)[0] for r in events if r[0]=='v'})
-    out=[f'define duo_actor_{i} = Character({quote(s)}, screen="duo_say")' for i,s in enumerate(names)]
-    out+=['define duo_text = Character(None, screen="duo_say")',
+    out=[f'define duo_actor_{i} = Character({quote(s)}, screen="duo_say", ctc=duo_dos_caret)' for i,s in enumerate(names)]
+    out+=['define duo_text = Character(None, screen="duo_say", ctc=duo_dos_caret, callback=duo_dos_callback)',
           'define duo_doc = Character("系統", screen="duo_say")',
           'define duo_poem = Character(None, screen="duo_verse")',
           pre.replace('第一部試讀／Narrow Islands','序章　04-B'), '    $ ni_order = ()',

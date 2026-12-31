@@ -4,6 +4,7 @@
 default iwt_part1_opening_page = 0
 default iwt_part1_text_fx_kind = None
 default iwt_part1_fx_settled = False
+default duo_fx_settled_event = None
 
 init python:
     iwt_part1_dos_colors = {
@@ -153,7 +154,50 @@ init python:
         if capsule:
             renpy.music.play(["<silence 0.46>", capsule], channel="iwt_detail", loop=False)
 
+    # DUO30 is a different event stream, not the old 72-page numbering.
+    # Only exact reviewed beats get color or geometry. No new story statements.
+    def duo_dos_text_kind(event=None):
+        number = getattr(store, "duo_event", -1) if event is None else event
+        return {64:"rise",94:"seek",95:"seek",337:"amber",338:"amber",1136:"amber",1819:"violet"}.get(number)
+
+    def duo_dos_line_color():
+        return iwt_part1_dos_colors.get(duo_dos_text_kind(), "#EDF1F3")
+
+    def duo_dos_geometry_enabled():
+        kind = duo_dos_text_kind()
+        return bool(getattr(store,"duo_event",-1) in (64,95) and persistent.iwt_geometry
+                    and not persistent.iwt_reduced and not persistent.iwt_part1_large
+                    and renpy.loadable(iwt_sheets[kind][0]))
+
+    def duo_dos_geometry_frame(st, at, motif):
+        if iwt_part1_motion_quiet() or duo_fx_settled_event == duo_event or not preferences.text_cps:
+            st = iwt_sheets[motif][-1] / 12.0
+        elif motif == "seek":
+            st += 0.4
+        return iwt_ink_frame(st, at, motif)
+
+    def duo_dos_callback(event, interact=True, **kwargs):
+        if interact and duo_dos_geometry_enabled():
+            if event == "begin" and not iwt_part1_motion_quiet():
+                store.duo_fx_settled_event = None
+            elif event == "slow_done":
+                store.duo_fx_settled_event = duo_event
+
+    def duo_dos_caret_frame(st, at):
+        quiet = iwt_part1_motion_quiet()
+        phase = st % 1.0
+        caret = Text("_", font=lamp_font, size=27, color=duo_dos_line_color(), outlines=[])
+        return Transform(caret, alpha=1.0 if quiet or phase < 0.55 else 0.0), (
+            None if quiet else (0.55-phase if phase < 0.55 else 1.0-phase))
+
+    def duo_reverse_badge(event):
+        return {675:("aurelia","aurelia_orange"),1282:("vera","vera"),
+                1693:("laurent","laurent"),2102:("aurelia","aurelia_orange"),
+                2105:("aurelia","aurelia_orange")}.get(event)
+
+
 define iwt_p1_dos_caret = DynamicDisplayable(iwt_part1_dos_caret_frame)
+define duo_dos_caret = DynamicDisplayable(duo_dos_caret_frame)
 
 screen iwt_part1_dos_chapter_card(title):
     modal True

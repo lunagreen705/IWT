@@ -57,6 +57,22 @@ class ProductionCenterTests(unittest.TestCase):
                 script_names = [Path(c.args[0][1]).name for c in run.call_args_list]
                 self.assertEqual(script_names, ["build_part1_bindings.py", "build_part1.py", "build_part1.py"])
 
+    def test_duo30_cannot_apply_legacy_cues(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            game = root / "game"
+            game.mkdir()
+            target = game / "part1_reading.rpy"
+            target.write_text("label duo_chapter_00:\n    return\n", encoding="utf-8")
+            before = target.read_bytes()
+            mapping = root / "user choice.json"
+            mapping.write_text("{}", encoding="utf-8")
+            with patch("production_center.subprocess.run") as run:
+                with self.assertRaisesRegex(ValueError, "DUO30"):
+                    apply_cues(mapping, root)
+                run.assert_not_called()
+            self.assertEqual(before, target.read_bytes())
+
     def test_routing_is_fixed_and_offline(self):
         with tempfile.TemporaryDirectory(prefix="IWT test root ") as folder:
             root = Path(folder)

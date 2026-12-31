@@ -27,6 +27,19 @@ HIDE_BASE = re.compile(r"^hide ([a-z]+)_default(?: with [a-z]+)?$")
 DIRECTION_LINE = re.compile(r"^(?:play |stop |show |hide |scene |with |#|pause\b)")
 
 
+def is_duo30(root):
+    game = Path(root) / "game"
+    entry = game / "script.rpy"
+    story = game / "part1_reading.rpy"
+    return ((entry.is_file() and re.search(r'^define config\.version = "[^"\n]*-DUO30"', entry.read_text(encoding="utf-8"), re.M) is not None)
+            or (story.is_file() and re.search(r'^label duo_chapter_00:', story.read_text(encoding="utf-8"), re.M) is not None))
+
+
+def require_legacy(root):
+    if is_duo30(root):
+        raise ValueError("目前是 DUO30 三十章正式工程；十三章工具只能在獨立歷史副本執行。請勿覆寫正篇。")
+
+
 def quote(text):
     # Escape Ren'Py interpolation and text tags before JSON quoting.
     return json.dumps(text.replace("[", "[[").replace("{", "{{"), ensure_ascii=False)
@@ -434,6 +447,10 @@ if __name__ == "__main__":
     parser.add_argument("--check",action="store_true")
     parser.add_argument("--apply-bindings",type=Path,help="Explicitly install a validated authored cue mapping and rebuild")
     args=parser.parse_args()
+    try:
+        require_legacy(ROOT)
+    except ValueError as exc:
+        parser.error(str(exc))
     data=json.loads(SOURCE.read_text(encoding="utf-8"))
     from part1_bindings import reference, read_mapping, validate, canonical
     installed = ROOT / "writing/part1-bindings.json"
