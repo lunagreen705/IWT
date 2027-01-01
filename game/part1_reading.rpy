@@ -362,6 +362,7 @@ label duo_chapter_00:
     duo_text "……"
     $ duo_event = 119
     $ duo_cue(119, ['sound/cue119.ogg', 'images/capsule.webp'])
+    $ duo_play_detail(119)
     if not renpy.is_skipping():
         call screen duo_slide('images/capsule.webp', "咚！頭頂的氣送筒猛地一響。\n一枚銅質膠囊掉在石磚上，滾到我的鞋尖前。")
     $ duo_event = 120
@@ -422,6 +423,7 @@ label duo_chapter_01:
     $ duo_event = 142
     duo_text "其實也沒怎麼考慮。"
     $ duo_event = 143
+    $ duo_play_detail(143)
     duo_text "走近了些，我才看清門上的牌子。"
     $ duo_event = 144
     duo_text "……"
@@ -432,6 +434,7 @@ label duo_chapter_01:
     $ duo_event = 147
     duo_text "我把膠囊塞進風衣外袋，在門前停下腳步。"
     $ duo_event = 148
+    $ duo_play_detail(148)
     duo_text "門後傳來翻動紙張的聲音。"
     $ duo_event = 149
     duo_text "有人在裡面。"
@@ -464,6 +467,7 @@ label duo_chapter_01:
     $ duo_event = 163
     duo_text "我還倚著門把。門猛地往裡一開，我整個人就跟著往前栽。"
     $ duo_event = 164
+    $ duo_play_detail(164)
     duo_text "靴跟一滑，口袋裡那枚銅質膠囊跟著掉了出去，沿著石磚骨碌碌地滾進房間。"
     $ duo_event = 165
     duo_text "至於我。"
@@ -472,6 +476,7 @@ label duo_chapter_01:
     $ duo_event = 167
     $ duo_cue(167, ['reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png'])
     $ duo_event = 168
+    $ duo_play_detail(168)
     duo_text "門裡的少女一把接住了我。一股微苦的橙花氣息撲了過來。"
     $ duo_event = 169
     duo_text "混著製圖墨水，還有削過的木頭鉛筆的味道。"
@@ -689,6 +694,7 @@ label duo_chapter_01:
     $ duo_event = 275
     duo_text "這個人。"
     $ duo_event = 276
+    $ duo_play_detail(276)
     duo_text "我拖了張椅子過來，坐到她旁邊。"
     $ duo_event = 277
     duo_actor_4 "「妳在找什麼？」"
@@ -937,10 +943,12 @@ label duo_chapter_01:
     $ duo_event = 379
     duo_text "檔案室暗了下來，只剩窗外透進來的一點天光。"
     $ duo_event = 380
+    $ duo_play_detail(380)
     duo_text "她抱著圖紙走出房間，騰出一隻手，把門帶上。"
     $ duo_event = 381
     duo_text "我跟在她後面。"
     $ duo_event = 382
+    $ duo_play_detail(382)
     duo_text "走廊上已經沒什麼人了。"
     $ duo_event = 383
     duo_text "剛才在終端機室裡，我還覺得今天晚上大概又得回宿舍，躺在床上把那本看過不知道多少遍的舊書翻到睡著。"
@@ -1002,6 +1010,7 @@ label duo_chapter_02:
     $ duo_event = 404
     $ duo_cue(404, ['reference/game/art/stage/bg_old_attic_night_lamp.png', 'sound/cue404.ogg'])
     $ duo_event = 405
+    $ duo_play_detail(405)
     duo_text "咔嗒。"
     $ duo_event = 406
     duo_text "……"
@@ -1030,6 +1039,7 @@ label duo_chapter_02:
     $ duo_event = 418
     duo_text "窗戶沒關好。"
     $ duo_event = 419
+    $ duo_play_detail(419)
     duo_text "風把其中一張圖紙吹得翻了過去。"
     $ duo_event = 420
     duo_text "奧蕾莉亞將東西擱在桌上，走過去把窗扣好，順道摘下那張圖。"
@@ -1055,6 +1065,7 @@ label duo_chapter_02:
     $ duo_event = 430
     duo_text "她從桌子底下搬出一盞酒精燈。"
     $ duo_event = 431
+    $ duo_play_detail(431)
     duo_text "劃亮火柴。"
     $ duo_event = 432
     duo_text "淡藍色的火苗在玻璃壺底下晃動。"
@@ -1189,6 +1200,7 @@ label duo_chapter_02:
     $ duo_event = 497
     duo_text "……"
     $ duo_event = 498
+    $ duo_play_detail(498)
     duo_text "我放下杯子。"
     $ duo_event = 499
     duo_actor_4 "「那我是不是該走了？」"
@@ -1844,6 +1856,7 @@ label duo_chapter_03:
     $ duo_scene = '週二・早晨'
     $ iwt_part1_view = '01 埃斯特・魏斯'
     $ duo_event = 797
+    $ duo_play_detail(797)
     duo_text "星期二早上七點五十三分，我穿過舊翼後門，抬頭看鐘。核心區三樓最靠窗的位子上，有人把一隻杯子朝我舉了舉。"
     $ duo_event = 798
     duo_text "我手裡只有一條沒吃完的冷麵包。嗯。就拿它回了個禮。"
@@ -1919,6 +1932,7 @@ label duo_chapter_03:
     $ duo_event = 833
     $ duo_cue(833, ['sound/cue833.ogg'])
     $ duo_event = 834
+    $ duo_play_detail(834)
     duo_actor_9 "「……他真的戴著手套撿的？」"
     $ duo_event = 835
     duo_actor_2 "「嗯。剛才在教務長辦公室外面，我看見的。」"
@@ -2081,6 +2095,7 @@ label duo_chapter_03:
     $ duo_cue(896, ['sound/b15_latch.ogg'])
     duo_text "我把門栓上，擰開水龍頭。圖筒靠著牆立不穩，一連倒了幾次。最後我就讓它躺著。"
     $ duo_event = 897
+    $ duo_play_detail(897)
     duo_text "冷水嘩地衝過手背。我盯著白瓷盆底急轉的水流，無聲地數到十五，關掉水龍頭。右肩那一小塊皮膚還在發涼。明明連衣料都沒碰到。"
     $ duo_event = 898
     duo_text "我低下頭。右腳又退到了身後。我把它收回來，跟左腳的鞋尖並齊。"
@@ -2120,6 +2135,7 @@ label duo_chapter_04:
     $ duo_event = 908
     $ duo_cue(908, ['images/library.webp'])
     $ duo_event = 909
+    $ duo_play_detail(909)
     duo_text "這本書從來沒有人借過。"
     $ duo_event = 910
     duo_text "書背的布卻已經磨穿了。"
@@ -2252,10 +2268,12 @@ label duo_chapter_04:
     $ duo_event = 972
     duo_text "拇指上有一小片灰，跟池塘裡的字一個顏色。"
     $ duo_event = 973
+    $ duo_play_detail(973)
     duo_text "他取出手帕擦了擦。外頭有人沿著過道走來，問他接下來的會談能不能挪到明早。"
     $ duo_event = 974
     duo_actor_15 "「明早不行。今天我會等到您有空。」"
     $ duo_event = 975
+    $ duo_play_detail(975)
     duo_text "來人又往外走。他看了眼懷錶，把書遞還給我。"
     $ duo_event = 976
     duo_actor_4 "「你剛才明明有空。借回去，慢慢看呀。」"
@@ -2535,6 +2553,7 @@ label duo_chapter_06:
     $ duo_event = 1090
     duo_text "她拿抹布擦了桌子。"
     $ duo_event = 1091
+    $ duo_play_detail(1091)
     duo_text "我把剛添滿的杯子挪遠了些，俯身替她按住舊施工圖。那張半透明的防火描圖紙翻過來時，我從背面瞧見兩行倒著的紅字。七點五十三分。昨天早晨我踩進舊翼後門，抬頭看的就是這個鐘點。"
     $ duo_event = 1092
     duo_text "第二行給她手裡的透鏡擋住了。"
@@ -2559,6 +2578,7 @@ label duo_chapter_06:
     if 'A4' in duo_tags:
         $ duo_event = 1098
         call ni_align
+        $ duo_play_detail(1098)
         duo_text "主梯的轉折線合上了。"
     if 'A4' in duo_tags:
         $ duo_event = 1099
@@ -2599,6 +2619,7 @@ label duo_chapter_06:
     if 'B4' in duo_tags:
         $ duo_event = 1111
         call ni_align
+        $ duo_play_detail(1111)
         duo_text "一層墨線緩緩滑進另一層。"
     if 'B4' in duo_tags:
         $ duo_event = 1112
@@ -2746,6 +2767,7 @@ label duo_chapter_07:
     $ duo_event = 1164
     $ duo_cue(1164, ['images/attic.webp'])
     $ duo_event = 1165
+    $ duo_play_detail(1165)
     duo_text "我從椅子上起來，準備回宿舍。"
     $ duo_event = 1166
     duo_text "奧蕾莉亞坐在地毯上，正在拆透鏡。"
@@ -2754,6 +2776,7 @@ label duo_chapter_07:
     $ duo_event = 1168
     duo_actor_7 "「裡面有根睫毛。」"
     $ duo_event = 1169
+    $ duo_play_detail(1169)
     duo_text "她把鏡片卸下來，迎著天窗找。窗上還掛著不少雨滴，亮的亮，黑的黑。"
     $ duo_event = 1170
     duo_actor_7 "「埃斯特，妳先別動。」"
@@ -2957,6 +2980,7 @@ label duo_chapter_08:
     $ duo_event = 1261
     $ duo_cue(1261, ['reference/art/a11/game/art/backgrounds/bg_archive_back_corridor_overcast.png'])
     $ duo_event = 1262
+    $ duo_play_detail(1262)
     duo_text "維拉抱著一疊《學院月報》，站在灰石窗臺前。對面兩個女生，胸前都別著核心區的銀色徽章。"
     $ duo_event = 1263
     duo_actor_10 "「……我們先替妳抽出來了，放在碎紙箱旁邊。趁教授還沒看見，妳拿回去換一下就好。」"
@@ -3180,6 +3204,7 @@ label duo_chapter_09:
     $ duo_event = 1363
     duo_text "我還沒弄清楚自己站在哪裡，臉就給一大片粗糙的帆布擋住了。"
     $ duo_event = 1364
+    $ duo_play_detail(1364)
     duo_text "熱氣貼著他的肩膀衝過去。"
     $ duo_event = 1365
     duo_actor_5 "「白痴！進來不會先看地上那條黃線嗎？」"
@@ -3323,6 +3348,7 @@ label duo_chapter_09:
     $ duo_scene = '章末場｜基甸・沃斯｜丙區'
     $ iwt_part1_view = '基甸・沃斯'
     $ duo_event = 1425
+    $ duo_play_detail(1425)
     duo_text "鐵門砰地闔上。門外那兩串笑聲沒多久就給水泵吞了。"
     $ duo_event = 1426
     duo_text "我把副管上鬆掉的閥門處理好，蹲下去看了眼黃漆線。兩道鞋印都在裡頭。再往外半個鞋底，蒸氣就要撲她一臉了。"
@@ -3380,10 +3406,12 @@ label duo_chapter_10:
     $ duo_event = 1442
     duo_text "……嘖。"
     $ duo_event = 1443
+    $ duo_play_detail(1443)
     duo_text "我拎起長嘴機油壺，把螺絲起子往腰帶上一插，蹬著爬梯上去。"
     $ duo_event = 1444
     duo_text "鎖眼鏽死了。我試著轉了一下，震得虎口發麻。就樓上那兩雙細胳膊，真讓她們弄來鑰匙，先斷的還不知道是哪一截。"
     $ duo_event = 1445
+    $ duo_play_detail(1445)
     duo_text "我往鎖縫裡點了三滴機油。用螺絲起子的木柄叩、叩，等了一拍。裡頭那根老彈簧總算回了我一聲。"
     $ duo_event = 1446
     $ duo_cue(1446, ['reference/game/art/backdrops/landing.png'])
@@ -3403,6 +3431,7 @@ label duo_chapter_10:
     $ duo_event = 1452
     duo_text "昨天敲牆，好歹還是為了找窗。今天這面牆既不姓 W，也不排行十七。"
     $ duo_event = 1453
+    $ duo_play_detail(1453)
     duo_text "前頭木板一響，奧蕾莉亞的鞋跟在翹起的地方打了滑。我伸手抄住她的手肘。"
     $ duo_event = 1454
     duo_actor_7 "「……謝謝。鞋底還是濕的。」"
@@ -3419,6 +3448,7 @@ label duo_chapter_10:
     $ duo_event = 1460
     duo_text "我早上抄的那張表明明——"
     $ duo_event = 1461
+    $ duo_play_detail(1461)
     duo_text "手電筒的光從樓梯縫裡掃了上來。"
     $ duo_event = 1462
     duo_text "我一把扣住她的手腕，側身擠進廢書櫃和石牆之間。她抱著捲好的圖紙，勉強也擠了進來。"
@@ -3614,6 +3644,7 @@ label duo_chapter_10:
     $ duo_scene = '章末場｜米拉・史坦因｜主樓餐廳'
     $ iwt_part1_view = '米拉・史坦因'
     $ duo_event = 1543
+    $ duo_play_detail(1543)
     duo_text "餐廳裡熱得很。維拉把圍巾摘下來，摺好，壓在膝頭。"
     $ duo_event = 1544
     duo_text "我把盤裡煎得最嫩的那半塊雞胸肉撥進她碗裡，拿熱大麥茶換掉她手邊那杯清水。杯柄朝右。"
@@ -3709,6 +3740,7 @@ label duo_chapter_11:
     $ duo_event = 1579
     duo_text "《學院月報》已經黏好，維拉拿一本厚字典壓著，說明天才准我翻。"
     $ duo_event = 1580
+    $ duo_play_detail(1580)
     duo_text "她去幫閱覽室盤點期刊了。學姊今天得交實作模型。我獨自晃到中庭北角那座半廢棄的玻璃溫室曬太陽。"
     $ duo_event = 1581
     duo_text "一群高年級生抱著模擬試卷從草坪邊走過去，正忙著算這次分流加權誰又多了零點五分。"
@@ -3829,6 +3861,7 @@ label duo_chapter_11:
     $ duo_event = 1639
     duo_text "那一整個下午呢？"
     $ duo_event = 1640
+    $ duo_play_detail(1640)
     duo_text "右手食指跟拇指突然收緊。硬卡紙抵著小指外側，筆尖走得很急，在一道小小的凹口上絆了一下。"
     $ duo_event = 1641
     duo_text "奇怪奇怪奇怪。我低頭看著那兩根手指。我手上明明只有玻璃。"
@@ -3849,6 +3882,7 @@ label duo_chapter_11:
     $ duo_event = 1649
     duo_actor_15 "「哎呀。把時間算窄了。教務室還有場交換評量會談，我得先告辭。」"
     $ duo_event = 1650
+    $ duo_play_detail(1650)
     duo_text "他把錶拿在手裡，卻沒有走。"
     $ duo_event = 1651
     duo_text "我有好多事情想問。"
@@ -4676,6 +4710,7 @@ label duo_chapter_15:
     $ duo_event = 2004
     duo_text "今天醒來，已經過了早餐時間。"
     $ duo_event = 2005
+    $ duo_play_detail(2005)
     duo_text "我躺在床上聽隔壁開門、關門，拖鞋從走廊這頭趿到那頭，又慢吞吞趿回來。"
     $ duo_event = 2006
     duo_text "床頭擱著昨晚脫下來的風衣。"
@@ -5847,6 +5882,7 @@ label duo_chapter_18:
     $ duo_scene = '入夜'
     $ iwt_part1_view = '01 埃斯特・魏斯'
     $ duo_event = 2495
+    $ duo_play_detail(2495)
     duo_text "我抓著一把頭髮梳了老半天才發現都乾了。她也沒告訴我。"
     $ duo_event = 2496
     duo_text "桌上那個水圈早就不見了。"
@@ -6078,6 +6114,7 @@ label duo_chapter_19:
     $ duo_event = 2584
     duo_actor_16 "「姊姊，老師找妳，說妳把人家的東西帶回來了。」"
     $ duo_event = 2585
+    $ duo_play_detail(2585)
     duo_text "維拉摸了摸書包，轉身就往回跑。"
     $ duo_common = (duo_scape, duo_layer)
     if 'A7' in duo_tags:
@@ -6233,6 +6270,7 @@ label duo_chapter_20:
     $ duo_event = 2638
     duo_text "至少從我這裡看來是這樣。他穿著一身很適合去別人的訂婚宴上致詞的衣服，右手套著白手套，握住一根低垂的樹枝，上上下下地搖。"
     $ duo_event = 2639
+    $ duo_play_detail(2639)
     duo_text "一場局部的秋天落到了他腳邊。"
     $ duo_common = (duo_scape, duo_layer)
     if 'A8' in duo_tags:
@@ -7328,6 +7366,7 @@ label duo_chapter_25:
     $ duo_event = 3061
     duo_text "那份測繪所的工作要附一張課業證明。檔案科的實作成績還沒登進終端，教務處不肯發。老師說他早就交了，叫我去問教務處。"
     $ duo_event = 3062
+    $ duo_play_detail(3062)
     duo_text "我往兩邊各跑了一趟，第三回經過北廊，學姊從烘焙房裡伸長了手，把我勾了進去。"
     $ duo_event = 3063
     duo_actor_7 "「嘴巴張開。」"
@@ -7826,6 +7865,7 @@ label duo_chapter_27:
     duo_text "這麼早就下霜了啊。"
     $ duo_event = 3256
     $ duo_cue(3256, ['images/hall.webp'])
+    $ duo_play_detail(3256)
     duo_text "我把過夜的小包往背後挪，伸手摸著口袋裡那張已經軟掉的回條，跟著幾個背著行李來見習的人進去。"
     $ duo_event = 3257
     duo_text "領隊正在收紙袋。桌角堆著熱氣騰騰的早餐，車伕隔著窗戶問他能不能趁熱吃。他說快好了，還有個檔案科的。"
@@ -9053,6 +9093,155 @@ default duo_tint = None
 default duo_verse_id = 0
 
 init python:
+    duo_stage_shots = (
+        (55, 78, 'room', 'duet/reference/game/art/backdrops/landing.png'),
+        (80, 104, 'room', 'art/stage/bg_arch.png'),
+        (122, 123, 'room', 'duet/stage/room/threshold.png'),
+        (130, 131, 'prop', 'duet/stage/prop/prop_copper_capsule.png'),
+        (194, 200, 'actor', 'duet/stage/actor/aurelia_evening.png'),
+        (229, 231, 'cg', 'duet/stage/cg/cg_capsule.webp'),
+        (239, 239, 'room', 'duet/stage/room/clear.png'),
+        (476, 477, 'cg', 'duet/stage/cg/cg_attic_tea.webp'),
+        (545, 547, 'prop', 'duet/stage/prop/prop_w17_contents.png'),
+        (600, 600, 'cg', 'duet/stage/cg/cg_lens.webp'),
+        (797, 800, 'room', 'duet/stage/room/campus.png'),
+        (834, 844, 'room', 'duet/stage/room/classroom.png'),
+        (864, 872, 'room', 'duet/stage/room/bg_main_stair_landing_light.png'),
+        (895, 903, 'room', 'duet/stage/room/bg_core_washroom_cold.png'),
+        (909, 914, 'room', 'duet/stage/room/library.png'),
+        (1051, 1051, 'actor', 'duet/stage/actor/esther_normal.png'),
+        (1165, 1187, 'room', 'duet/stage/room/bg_old_attic_dusk_sun.png'),
+        (1281, 1281, 'cg', 'duet/stage/cg/cg_vera.webp'),
+        (1344, 1346, 'cg', 'duet/stage/cg/cg_gideon.webp'),
+        (1508, 1509, 'cg', 'duet/stage/cg/cg_stein.webp'),
+        (1532, 1540, 'room', 'duet/stage/room/bg_old_wing_corner_sunset.png'),
+        (1580, 1588, 'room', 'duet/stage/room/bg_courtyard_greenhouse_afternoon.png'),
+        (1633, 1633, 'cg', 'duet/stage/cg/cg_window.webp'),
+        (1650, 1650, 'cg', 'duet/stage/cg/cg_laurent.webp'),
+        (1700, 1703, 'room', 'duet/stage/room/bg_main_stair_landing_light.png'),
+        (1808, 1813, 'room', 'duet/stage/room/bg_optics_room_outside_morning.png'),
+        (1814, 1814, 'cg', 'duet/stage/cg/cg_mila.webp'),
+        (1815, 1831, 'room', 'duet/stage/room/bg_optics_room_outside_morning.png'),
+        (1832, 1836, 'room', 'duet/stage/room/bg_core_corridor_window.png'),
+        (2073, 2074, 'prop', 'duet/stage/prop/prop_early_review_notice.png'),
+        (2106, 2113, 'room', 'duet/stage/room/bg_old_attic_dark_alone.png'),
+        (2483, 2483, 'room', 'duet/stage/room/workshop.png'),
+        (2626, 2626, 'room', 'duet/stage/room/evening.png'),
+        (3162, 3166, 'room', 'duet/stage/room/bg_core_washroom_cold.png'),
+    )
+    duo_stage_faces = (
+        (806, 807, 'vera', 'duet/stage/faces/vera/a01-01.png', None, ()),
+        (808, 810, 'vera', 'duet/stage/faces/vera/a01-01.png', 'duet/stage/faces/vera/a01-03.png', (425, 115, 178, 168)),
+        (811, 813, 'vera', 'duet/stage/faces/vera/a01-01.png', None, ()),
+        (814, 815, 'vera', 'duet/stage/faces/vera/a01-01.png', 'duet/stage/faces/vera/a01-04.png', (425, 115, 178, 169)),
+        (816, 819, 'vera', 'duet/stage/faces/vera/a01-01.png', None, ()),
+        (947, 949, 'laurent', 'duet/stage/faces/laurent/a01-01.png', 'duet/stage/faces/laurent/a01-08.png', (404, 106, 168, 142)),
+        (950, 951, 'laurent', 'duet/stage/faces/laurent/a01-01.png', 'duet/stage/faces/laurent/a01-02.png', (404, 106, 168, 143)),
+        (952, 953, 'laurent', 'duet/stage/faces/laurent/a01-01.png', 'duet/stage/faces/laurent/a01-06.png', (404, 106, 168, 142)),
+        (954, 956, 'laurent', 'duet/stage/faces/laurent/a01-01.png', None, ()),
+        (1014, 1016, 'mila', 'duet/stage/faces/mila/a01-01.png', None, ()),
+        (1017, 1019, 'mila', 'duet/stage/faces/mila/a01-01.png', 'duet/stage/faces/mila/a01-03.png', (412, 131, 195, 180)),
+        (1020, 1022, 'mila', 'duet/stage/faces/mila/a01-01.png', 'duet/stage/faces/mila/a01-04.png', (412, 133, 195, 178)),
+        (1023, 1024, 'mila', 'duet/stage/faces/mila/a01-01.png', None, ()),
+        (1025, 1026, 'mila', 'duet/stage/faces/mila/a01-01.png', 'duet/stage/faces/mila/a01-03.png', (412, 131, 195, 180)),
+        (2348, 2349, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-04.png', (428, 137, 155, 132)),
+        (2350, 2354, 'gideon', 'duet/stage/faces/gideon/a01-01.png', None, ()),
+        (2355, 2356, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-04.png', (428, 137, 155, 132)),
+        (2357, 2360, 'gideon', 'duet/stage/faces/gideon/a01-01.png', None, ()),
+        (2361, 2362, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-03.png', (428, 137, 155, 129)),
+        (2363, 2364, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-02.png', (428, 137, 155, 132)),
+        (2365, 2366, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-04.png', (428, 137, 155, 132)),
+        (2367, 2367, 'gideon', 'duet/stage/faces/gideon/a01-01.png', None, ()),
+        (2394, 2396, 'gideon', 'duet/stage/faces/gideon/a01-01.png', None, ()),
+        (2397, 2400, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-02.png', (428, 137, 155, 132)),
+        (2401, 2403, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-04.png', (428, 137, 155, 132)),
+        (2404, 2412, 'gideon', 'duet/stage/faces/gideon/a01-01.png', None, ()),
+        (2413, 2414, 'gideon', 'duet/stage/faces/gideon/a01-01.png', 'duet/stage/faces/gideon/a01-03.png', (428, 137, 155, 129)),
+        (2986, 2987, 'laurent', 'duet/stage/faces/laurent/a01-01.png', None, ()),
+        (2988, 2990, 'laurent', 'duet/stage/faces/laurent/a01-01.png', 'duet/stage/faces/laurent/a01-03.png', (404, 107, 168, 141)),
+        (2991, 2992, 'laurent', 'duet/stage/faces/laurent/a01-01.png', None, ()),
+        (2993, 2995, 'laurent', 'duet/stage/faces/laurent/a01-01.png', 'duet/stage/faces/laurent/a01-02.png', (404, 106, 168, 143)),
+        (3062, 3066, 'aurelia', 'duet/stage/faces/aurelia/a01-01.png', None, ()),
+        (3067, 3070, 'aurelia', 'duet/stage/faces/aurelia/a01-01.png', 'duet/stage/faces/aurelia/a01-08.png', (394, 125, 177, 157)),
+        (3071, 3073, 'aurelia', 'duet/stage/faces/aurelia/a01-01.png', None, ()),
+        (3074, 3075, 'aurelia', 'duet/stage/faces/aurelia/a01-01.png', 'duet/stage/faces/aurelia/a01-02.png', (394, 125, 177, 157)),
+    )
+    duo_stage_sounds = {
+        119: ('iwt_detail', 'duet/stage/sound/sfx_tube.ogg'),
+        143: ('iwt_detail', 'duet/stage/sound/footsteps_casual.ogg'),
+        148: ('iwt_detail', 'duet/stage/sound/paper_shuffle_desk.ogg'),
+        164: ('iwt_detail', 'audio/sfx/sfx_capsule.ogg'),
+        168: ('iwt_detail', 'duet/stage/sound/glove_catch_soft.ogg'),
+        276: ('iwt_detail', 'duet/stage/sound/chair_scrape_subtle.ogg'),
+        380: ('iwt_detail', 'duet/stage/sound/wood_door_open_close.ogg'),
+        382: ('duo_room_detail', 'audio/amb/amb_boiler_and_rain.ogg'),
+        405: ('iwt_detail', 'duet/stage/sound/attic_bolt_lock.ogg'),
+        419: ('duo_room_detail', 'duet/stage/sound/cold_wind_attic_alone.ogg'),
+        431: ('iwt_detail', 'audio/sfx/sfx_alcohol_lamp_ignite.ogg'),
+        498: ('iwt_detail', 'duet/stage/sound/sfx_cup.ogg'),
+        797: ('iwt_detail', 'duet/stage/sound/morning_wind_bell.ogg'),
+        834: ('duo_room_detail', 'duet/stage/sound/classroom_chatter.ogg'),
+        897: ('duo_room_detail', 'duet/stage/sound/faucet_cold_water.ogg'),
+        909: ('duo_room_detail', 'duet/stage/sound/amb_archive.ogg'),
+        973: ('iwt_detail', 'duet/stage/sound/hallway_steps_approach.ogg'),
+        975: ('iwt_detail', 'duet/stage/sound/sfx_watch.ogg'),
+        1091: ('iwt_detail', 'duet/stage/sound/sfx_paper_align.ogg'),
+        1098: ('iwt_detail', 'duet/stage/sound/blueprint_align_chime.ogg'),
+        1111: ('iwt_detail', 'duet/stage/sound/blueprint_align_chime.ogg'),
+        1165: ('duo_room_detail', 'duet/stage/sound/amb_attic.ogg'),
+        1169: ('iwt_detail', 'duet/stage/sound/brass_lens_click.ogg'),
+        1262: ('duo_room_detail', 'duet/stage/sound/overcast_corridor_hum.ogg'),
+        1364: ('duo_room_detail', 'duet/stage/sound/steam_hiss_and_pump.ogg'),
+        1425: ('iwt_detail', 'duet/stage/sound/iron_door_shut_and_steps.ogg'),
+        1443: ('iwt_detail', 'duet/stage/sound/metal_ladder_climb.ogg'),
+        1445: ('iwt_detail', 'duet/stage/sound/sfx_rivet.ogg'),
+        1453: ('iwt_detail', 'duet/stage/sound/sunset_corridor_creak.ogg'),
+        1461: ('iwt_detail', 'duet/stage/sound/patrol_boots_approaching.ogg'),
+        1543: ('duo_room_detail', 'duet/stage/sound/dining_hall_murmur.ogg'),
+        1580: ('iwt_detail', 'duet/stage/sound/wind_chime_single.ogg'),
+        1640: ('iwt_detail', 'duet/stage/sound/muffled_glass_pen_scratch.ogg'),
+        1650: ('iwt_detail', 'duet/stage/sound/pocket_watch_steady_loop.ogg'),
+        2005: ('iwt_detail', 'duet/stage/sound/distant_hall_footsteps.ogg'),
+        2495: ('duo_room_detail', 'duet/stage/sound/night_wind_and_lamp.ogg'),
+        2585: ('iwt_detail', 'duet/stage/sound/fast_footsteps_vera.ogg'),
+        2639: ('duo_room_detail', 'duet/stage/sound/wind_chime_leaves_autumn.ogg'),
+        3062: ('iwt_detail', 'duet/stage/sound/hurried_footsteps.ogg'),
+        3256: ('duo_room_detail', 'duet/stage/sound/core_hall_clock_tick.ogg'),
+        'confirm': ('iwt_detail', 'duet/stage/sound/sfx_ui_confirm.ogg'),
+        'back': ('iwt_detail', 'duet/stage/sound/sfx_ui_back.ogg'),
+    }
+    renpy.music.register_channel("duo_room_detail", mixer="iwt_amb", loop=False)
+
+    def duo_play_detail(event):
+        if duo_audio_quiet():
+            return
+        channel, path = duo_stage_sounds[event]
+        if renpy.loadable(path):
+            renpy.music.play(path, channel=channel, loop=False, fadeout=0.05)
+        else:
+            renpy.log("IWT | missing detail | " + path)
+
+    def duo_shot(event):
+        for start, end, kind, path in duo_stage_shots:
+            if start <= event <= end and renpy.loadable(path):
+                return kind, path
+        return None, None
+
+    def duo_face(actor, event):
+        for start, end, name, base, patch, rect in duo_stage_faces:
+            if actor != name or not start <= event <= end:
+                continue
+            if not renpy.loadable(base) or (patch and not renpy.loadable(patch)):
+                return None
+            if not patch:
+                return base
+            layers = []
+            for x,y,w,h in iwt_character_patch_parts(rect):
+                layers.extend(((x,y), Transform(base, crop=(x,y,w,h))))
+            layers.extend(((rect[0],rect[1]),patch))
+            return LiveComposite((1024,1536), *layers)
+        return None
+
     # Keep effects (including isolated drips) out of the continuous sound beds.
     # Exclusive ends are scene cuts or explicitly authored room stops.
     duo_room_windows = ((2,54,"cue2"), (120,126,"cue120"), (129,336,"cue129"),
@@ -9080,7 +9269,7 @@ init python:
         return bool(renpy.is_skipping() or renpy.in_rollback() or iwt_part1_restore_pending)
 
     def duo_audio_stop(fade=0.0):
-        for channel in ("iwt_room", "sound", "iwt_detail"):
+        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail"):
             renpy.music.stop(channel=channel, fadeout=fade)
 
     def duo_audio_interact():
@@ -9127,6 +9316,8 @@ init python:
         return {1629: "clock_shift", 1639: "anomaly"}.get(event)
 
     def duo_clear():
+        renpy.music.stop(channel="duo_room_detail", fadeout=0.15)
+        renpy.music.stop(channel="iwt_detail", fadeout=0.08)
         store.duo_scape = None
         store.duo_layer = None
         store.duo_tint = None
@@ -9134,6 +9325,8 @@ init python:
         renpy.music.stop(channel="iwt_room", fadeout=0.0)
 
     def duo_cue(event, files):
+        if event == 1662:
+            renpy.music.stop(channel="iwt_detail", fadeout=0.04)
         if event in (220, 1662, 1941):
             store.duo_scape = duo_visible_scape(event, store.duo_scape)
         if event in (54, 105):
@@ -9185,8 +9378,12 @@ screen duo_plate(reading_top=457, art_only=False, who=None):
     # on older saves whose cleared background is already None.
     if plate is None and 177 <= duo_event < 400:
         $ plate = "duet/reference/game/art/stage/bg_old_wing_archive_hall.png"
+    $ shot_kind, shot_path = duo_shot(duo_event)
+    if shot_kind in ("room", "cg", "prop"):
+        $ plate = shot_path
+    $ layer = shot_path if shot_kind == "actor" else (None if shot_kind in ("cg", "prop") else duo_layer)
     $ missing_plate = bool(plate and not renpy.loadable(plate))
-    $ missing_layer = bool(duo_layer and not renpy.loadable(duo_layer))
+    $ missing_layer = bool(layer and not renpy.loadable(layer))
     add Solid("#0a0e13")
     if plate and not missing_plate and "/plans/" in plate:
         add Solid("#eae4d6")
@@ -9198,14 +9395,15 @@ screen duo_plate(reading_top=457, art_only=False, who=None):
     else:
         add Solid("#111a20") pos (80,91) xysize (1120,1)
         add Solid("#111a20") pos (80,101) xysize (1,295)
-    if duo_layer and not missing_layer:
+    if layer and not missing_layer:
         $ foreground_height = 720 if art_only else max(240, reading_top - 64)
-        if not art_only and duo_layer.endswith(("/aurelia_attic.webp", "/aurelia_loose.webp", "/vera_short.webp")):
-            $ half_body = Transform(duo_layer, crop=(0,0,1024,815))
+        if not art_only and (shot_kind == "actor" or layer.endswith(("/aurelia_attic.webp", "/aurelia_loose.webp", "/vera_short.webp"))):
+            $ half_body = Transform(layer, crop=(0,0,1024,815))
             add Transform(half_body, xysize=(570,foreground_height), fit="contain", xalign=0.84, ypos=64)
         else:
-            add Transform(duo_layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
-    use iwt_duo_cast(reading_top, art_only, who)
+            add Transform(layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
+    if shot_kind in (None, "room"):
+        use iwt_duo_cast(reading_top, art_only, who)
     if missing_plate or missing_layer:
         text "媒體缺失｜請完整解壓遊戲包" pos (80,104) size 18 color "#B5C1C8"
 
@@ -9226,7 +9424,7 @@ screen duo_say(who, what):
     # Keep the camera locked when a long line expands the dialogue box.
     use duo_plate(494, hide_panel, who)
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
-    if mode != "off" and not hide_panel and not renpy.is_skipping():
+    if mode != "off" and not duo_shot(duo_event)[0] and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
     $ memory_fx = duo_memory_fx(duo_event, renpy.is_skipping(), hide_panel)
     if memory_fx == "clock_shift":
@@ -9532,9 +9730,11 @@ init python:
                 return "aurelia_attic"
             if 201 <= event <= 205 or 1146 <= event <= 1148 and "A5" in tags or 3151 <= event <= 3157:
                 return "soft"
+            if 1817 <= event <= 1818:
+                return "pause"
             if 1819 <= event <= 1823 or 3318 <= event <= 3325:
                 return "answer"
-            if 1838 <= event <= 1845:
+            if 1810 <= event <= 1816 or 1838 <= event <= 1845:
                 return "write"
         elif actor == "vera":
             if 851 <= event <= 862 and "B3" in tags or 1510 <= event <= 1528:
@@ -9551,12 +9751,19 @@ init python:
             if 1812 <= event <= 1818 or 2586 <= event <= 2589 and "B7" in tags:
                 return "courtesy"
         elif actor == "gideon":
+            if 1353 <= event <= 1354:
+                return "probe"
             if 1359 <= event <= 1368:
                 return "alert"
             if 1380 <= event <= 1389 or 1406 <= event <= 1408 and "A6" in tags or 3508 <= event <= 3513 and "B22" in tags:
                 return "grin"
-        elif actor == "laurent" and (1631 <= event <= 1647 or 1885 <= event <= 1893):
-            return "memory"
+        elif actor == "laurent":
+            if event == 975:
+                return "glance"
+            if 976 <= event <= 977:
+                return "close"
+            if 1631 <= event <= 1647 or 1885 <= event <= 1893:
+                return "memory"
         return "base"
 
     def iwt_duo_staging(event, tags, view, who, layer):
@@ -9581,7 +9788,9 @@ init python:
                 frame = iwt_character_resolve(actor, pose)
                 if frame is None or iwt_character_frames(actor)[frame]["only_head"]:
                     continue
-                body = iwt_character_raw(actor, frame)
+                body = duo_face(actor, event) if pose == "base" else None
+                if body is None:
+                    body = iwt_character_raw(actor, frame)
             result.append((body, center, speaking is not None and actor != speaking))
         return tuple(result)
 
@@ -9611,10 +9820,10 @@ screen ni_goals(goals):
         spacing 12
         for i, goal in enumerate(goals):
             if i not in ni_order:
-                key ("K_"+str(i+1)) action Return(i)
+                key ("K_"+str(i+1)) action [Function(duo_play_detail, "confirm", _update_screens=False), Return(i)]
                 textbutton (">  %d  %s" % (i+1, goal)):
                     id ("ni_goal_" + str(i))
-                    action Return(i)
+                    action [Function(duo_play_detail, "confirm", _update_screens=False), Return(i)]
                     style "iwt_p1_choice"
                     text_size 30
     text "按編號 1–4 或點選志願" pos (104,599) size 18 color "#A9B2B9" font lamp_font
@@ -9688,7 +9897,7 @@ screen ni_register():
             key hot action Return(delta)
             textbutton label_ id ("ni_"+hot) style "iwt_p1_tool" action Return(delta)
         textbutton ("操作舊圖" if ni_old else "操作現行圖") id "ni_swap" style "iwt_p1_tool" action Return("swap")
-        textbutton "重置" style "iwt_p1_tool" action Return((60,-30,12))
+        textbutton "重置" style "iwt_p1_tool" action [Function(duo_play_detail, "back", _update_screens=False), Return((60,-30,12))]
         textbutton "定位" id "ni_lock" style "iwt_p1_tool" action Return("lock") sensitive aligned
     add Solid("#090f14") pos (0,640) xysize (1280,80)
     use iwt_part1_controls(choosing=True, investigation=True)

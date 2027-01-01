@@ -1,4 +1,4 @@
-"""Generate an isolated two-part Ren'Py project. Never write to the checkout."""
+"""Generate an isolated two-part Ren'Py project. Explicit --refresh-stage updates staged media and script."""
 import hashlib, json, re, shutil, sys
 from pathlib import Path
 
@@ -40,7 +40,41 @@ def load():
     assert meta['source_sha256']==SOURCE
     return story, meta, SAVE_FLAGS
 
+def staging():
+    return json.loads((HERE/'staging.json').read_text(encoding='utf8'))
+
+def stage_files():
+    # Keep existing catalog and reference entries in place. Only copy new media.
+    result = {}
+    for src, dest in staging()['paths'].items():
+        assert not Path(src).is_absolute() and not Path(dest).is_absolute()
+        assert dest.startswith(('duet/stage/', 'duet/reference/', 'art/', 'audio/'))
+        assert '..' not in Path(dest).parts and (ROOT/src).resolve().is_relative_to(ROOT)
+        if dest.startswith('duet/stage/'):
+            assert dest not in result
+            result[dest] = src
+    return result
+
+def stage_code():
+    data = staging()
+    path = data['paths']
+    shots = [(a,b,kind,path[src]) for a,b,kind,src,_ in data['shots']]
+    sounds = {i:(channel,path[src]) for i,channel,src,_ in data['sounds']}
+    faces = [(a,b,actor,path[base],path.get(patch),tuple(rect))
+             for a,b,actor,base,patch,rect,_ in data['faces']]
+    assert len(sounds)==len(data['sounds'])
+    lines=[]
+    for name,rows in [('shots',shots),('faces',faces)]:
+        lines.append('duo_stage_'+name+' = (')
+        lines.extend('    '+repr(row)+',' for row in rows)
+        lines.append(')')
+    lines.append('duo_stage_sounds = {')
+    lines.extend(f'    {key!r}: {value!r},' for key,value in sounds.items())
+    lines.append('}')
+    return '\n    '.join(lines)
+
 def generate(story,meta,pairs):
+    sound_events={i for i,_,_,_ in staging()['sounds'] if isinstance(i,int)}
     events=story['events']
     cues={c['event']:c for c in meta['events']}
     cuts={c['start']:c for c in meta['sequences']}
@@ -114,11 +148,15 @@ def generate(story,meta,pairs):
             emit(f'$ duo_cue({i}, {files!r})')
             if 'trace' in c:
                 emit(f'$ iwt_part1_stains += ({STAINS[c["trace"]]!r},)')
+        if i==119:emit('$ duo_play_detail(119)')
         if i in (119,3714):
             emit('if not renpy.is_skipping():')
             caption = c['caption'] if i == 119 else ""
             emit('call screen duo_slide('+repr(files[-1] if i==119 else files[0])+', '+quote(caption)+')',1)
         if i in (1098,1111): emit('call ni_align')
+        if i in sound_events and i!=119:
+            assert kind in ('d','v','p'),i
+            emit(f'$ duo_play_detail({i})')
         if kind=='h':
             setvar('duo_scene',text)
             fields=text.split('｜')
@@ -166,7 +204,7 @@ def complete_script(script):
         script+='\n'+(HERE/(name+'.rpy')).read_text(encoding='utf8')
     revision=(HERE/'save_revision.txt').read_text().strip()
     assert re.fullmatch('[a-f0-9]{64}',revision)
-    return script.replace('DUO_HASH',revision)
+    return script.replace('DUO_HASH',revision).replace('# STAGING_TABLES',stage_code())
 
 def build(media,project):
     if project.exists() or project.resolve().is_relative_to(ROOT):
@@ -187,7 +225,26 @@ def build(media,project):
         dest=game/'duet'/name
         dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src,dest)
-    print('DUO30',len(paths),'media')
+    for dest,source in stage_files().items():
+        target=game/dest
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/source,target)
+    print('DUO30',len(paths)+len(stage_files()),'media')
 
 SOURCE = 'b082d6b5f5ea9f65e5574c2d95413478db8baba4e2885420af71eb19aecd2f3f'
-if __name__=='__main__': build(Path(sys.argv[1]),Path(sys.argv[2]))
+def refresh_stage():
+    story,meta,pairs=load()
+    script=complete_script(generate(story,meta,pairs))
+    for dest,src in stage_files().items():
+        target=ROOT/'game'/dest
+        assert target.resolve().is_relative_to((ROOT/'game/duet/stage').resolve())
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if not target.is_file() or target.read_bytes()!=(ROOT/src).read_bytes():
+            shutil.copyfile(ROOT/src,target)
+    (ROOT/'game/part1_reading.rpy').write_text(script,encoding='utf8',newline='\n')
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--refresh-stage']:
+        refresh_stage()
+    else:
+        build(Path(sys.argv[1]),Path(sys.argv[2]))

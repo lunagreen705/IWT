@@ -9,6 +9,39 @@ default duo_tint = None
 default duo_verse_id = 0
 
 init python:
+    # STAGING_TABLES
+    renpy.music.register_channel("duo_room_detail", mixer="iwt_amb", loop=False)
+
+    def duo_play_detail(event):
+        if duo_audio_quiet():
+            return
+        channel, path = duo_stage_sounds[event]
+        if renpy.loadable(path):
+            renpy.music.play(path, channel=channel, loop=False, fadeout=0.05)
+        else:
+            renpy.log("IWT | missing detail | " + path)
+
+    def duo_shot(event):
+        for start, end, kind, path in duo_stage_shots:
+            if start <= event <= end and renpy.loadable(path):
+                return kind, path
+        return None, None
+
+    def duo_face(actor, event):
+        for start, end, name, base, patch, rect in duo_stage_faces:
+            if actor != name or not start <= event <= end:
+                continue
+            if not renpy.loadable(base) or (patch and not renpy.loadable(patch)):
+                return None
+            if not patch:
+                return base
+            layers = []
+            for x,y,w,h in iwt_character_patch_parts(rect):
+                layers.extend(((x,y), Transform(base, crop=(x,y,w,h))))
+            layers.extend(((rect[0],rect[1]),patch))
+            return LiveComposite((1024,1536), *layers)
+        return None
+
     # Keep effects (including isolated drips) out of the continuous sound beds.
     # Exclusive ends are scene cuts or explicitly authored room stops.
     duo_room_windows = ((2,54,"cue2"), (120,126,"cue120"), (129,336,"cue129"),
@@ -36,7 +69,7 @@ init python:
         return bool(renpy.is_skipping() or renpy.in_rollback() or iwt_part1_restore_pending)
 
     def duo_audio_stop(fade=0.0):
-        for channel in ("iwt_room", "sound", "iwt_detail"):
+        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail"):
             renpy.music.stop(channel=channel, fadeout=fade)
 
     def duo_audio_interact():
@@ -83,6 +116,8 @@ init python:
         return {1629: "clock_shift", 1639: "anomaly"}.get(event)
 
     def duo_clear():
+        renpy.music.stop(channel="duo_room_detail", fadeout=0.15)
+        renpy.music.stop(channel="iwt_detail", fadeout=0.08)
         store.duo_scape = None
         store.duo_layer = None
         store.duo_tint = None
@@ -90,6 +125,8 @@ init python:
         renpy.music.stop(channel="iwt_room", fadeout=0.0)
 
     def duo_cue(event, files):
+        if event == 1662:
+            renpy.music.stop(channel="iwt_detail", fadeout=0.04)
         if event in (220, 1662, 1941):
             store.duo_scape = duo_visible_scape(event, store.duo_scape)
         if event in (54, 105):
@@ -141,8 +178,12 @@ screen duo_plate(reading_top=457, art_only=False, who=None):
     # on older saves whose cleared background is already None.
     if plate is None and 177 <= duo_event < 400:
         $ plate = "duet/reference/game/art/stage/bg_old_wing_archive_hall.png"
+    $ shot_kind, shot_path = duo_shot(duo_event)
+    if shot_kind in ("room", "cg", "prop"):
+        $ plate = shot_path
+    $ layer = shot_path if shot_kind == "actor" else (None if shot_kind in ("cg", "prop") else duo_layer)
     $ missing_plate = bool(plate and not renpy.loadable(plate))
-    $ missing_layer = bool(duo_layer and not renpy.loadable(duo_layer))
+    $ missing_layer = bool(layer and not renpy.loadable(layer))
     add Solid("#0a0e13")
     if plate and not missing_plate and "/plans/" in plate:
         add Solid("#eae4d6")
@@ -154,14 +195,15 @@ screen duo_plate(reading_top=457, art_only=False, who=None):
     else:
         add Solid("#111a20") pos (80,91) xysize (1120,1)
         add Solid("#111a20") pos (80,101) xysize (1,295)
-    if duo_layer and not missing_layer:
+    if layer and not missing_layer:
         $ foreground_height = 720 if art_only else max(240, reading_top - 64)
-        if not art_only and duo_layer.endswith(("/aurelia_attic.webp", "/aurelia_loose.webp", "/vera_short.webp")):
-            $ half_body = Transform(duo_layer, crop=(0,0,1024,815))
+        if not art_only and (shot_kind == "actor" or layer.endswith(("/aurelia_attic.webp", "/aurelia_loose.webp", "/vera_short.webp"))):
+            $ half_body = Transform(layer, crop=(0,0,1024,815))
             add Transform(half_body, xysize=(570,foreground_height), fit="contain", xalign=0.84, ypos=64)
         else:
-            add Transform(duo_layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
-    use iwt_duo_cast(reading_top, art_only, who)
+            add Transform(layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
+    if shot_kind in (None, "room"):
+        use iwt_duo_cast(reading_top, art_only, who)
     if missing_plate or missing_layer:
         text "媒體缺失｜請完整解壓遊戲包" pos (80,104) size 18 color "#B5C1C8"
 
@@ -182,7 +224,7 @@ screen duo_say(who, what):
     # Keep the camera locked when a long line expands the dialogue box.
     use duo_plate(494, hide_panel, who)
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
-    if mode != "off" and not hide_panel and not renpy.is_skipping():
+    if mode != "off" and not duo_shot(duo_event)[0] and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
     $ memory_fx = duo_memory_fx(duo_event, renpy.is_skipping(), hide_panel)
     if memory_fx == "clock_shift":
@@ -488,9 +530,11 @@ init python:
                 return "aurelia_attic"
             if 201 <= event <= 205 or 1146 <= event <= 1148 and "A5" in tags or 3151 <= event <= 3157:
                 return "soft"
+            if 1817 <= event <= 1818:
+                return "pause"
             if 1819 <= event <= 1823 or 3318 <= event <= 3325:
                 return "answer"
-            if 1838 <= event <= 1845:
+            if 1810 <= event <= 1816 or 1838 <= event <= 1845:
                 return "write"
         elif actor == "vera":
             if 851 <= event <= 862 and "B3" in tags or 1510 <= event <= 1528:
@@ -507,12 +551,19 @@ init python:
             if 1812 <= event <= 1818 or 2586 <= event <= 2589 and "B7" in tags:
                 return "courtesy"
         elif actor == "gideon":
+            if 1353 <= event <= 1354:
+                return "probe"
             if 1359 <= event <= 1368:
                 return "alert"
             if 1380 <= event <= 1389 or 1406 <= event <= 1408 and "A6" in tags or 3508 <= event <= 3513 and "B22" in tags:
                 return "grin"
-        elif actor == "laurent" and (1631 <= event <= 1647 or 1885 <= event <= 1893):
-            return "memory"
+        elif actor == "laurent":
+            if event == 975:
+                return "glance"
+            if 976 <= event <= 977:
+                return "close"
+            if 1631 <= event <= 1647 or 1885 <= event <= 1893:
+                return "memory"
         return "base"
 
     def iwt_duo_staging(event, tags, view, who, layer):
@@ -537,7 +588,9 @@ init python:
                 frame = iwt_character_resolve(actor, pose)
                 if frame is None or iwt_character_frames(actor)[frame]["only_head"]:
                     continue
-                body = iwt_character_raw(actor, frame)
+                body = duo_face(actor, event) if pose == "base" else None
+                if body is None:
+                    body = iwt_character_raw(actor, frame)
             result.append((body, center, speaking is not None and actor != speaking))
         return tuple(result)
 

@@ -15,10 +15,10 @@ screen ni_goals(goals):
         spacing 12
         for i, goal in enumerate(goals):
             if i not in ni_order:
-                key ("K_"+str(i+1)) action Return(i)
+                key ("K_"+str(i+1)) action [Function(duo_play_detail, "confirm", _update_screens=False), Return(i)]
                 textbutton (">  %d  %s" % (i+1, goal)):
                     id ("ni_goal_" + str(i))
-                    action Return(i)
+                    action [Function(duo_play_detail, "confirm", _update_screens=False), Return(i)]
                     style "iwt_p1_choice"
                     text_size 30
     text "按編號 1–4 或點選志願" pos (104,599) size 18 color "#A9B2B9" font lamp_font
@@ -92,7 +92,7 @@ screen ni_register():
             key hot action Return(delta)
             textbutton label_ id ("ni_"+hot) style "iwt_p1_tool" action Return(delta)
         textbutton ("操作舊圖" if ni_old else "操作現行圖") id "ni_swap" style "iwt_p1_tool" action Return("swap")
-        textbutton "重置" style "iwt_p1_tool" action Return((60,-30,12))
+        textbutton "重置" style "iwt_p1_tool" action [Function(duo_play_detail, "back", _update_screens=False), Return((60,-30,12))]
         textbutton "定位" id "ni_lock" style "iwt_p1_tool" action Return("lock") sensitive aligned
     add Solid("#090f14") pos (0,640) xysize (1280,80)
     use iwt_part1_controls(choosing=True, investigation=True)

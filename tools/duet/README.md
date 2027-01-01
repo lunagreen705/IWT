@@ -17,7 +17,7 @@ python3 tools/duet/rebuild.py game/duet ../DUO "$PREVIOUS"
 python3 tools/duet/check.py ../DUO ../dist/IWT-0.12-DUO30-pc.zip
 ```
 
-`check.py` 會核對事件、過場與 B03 素材清單，並逐一檢查主線及指定打包目錄中的 314 個媒體路徑。多出或缺少檔案時會列出差異。清單以外的 14 張 `game/art/backdrops/` 背景保留作接入來源，不隨 DUO30 打包。
+`check.py` 會核對事件、過場與 B03 素材清單，並逐一檢查主線及指定打包目錄中的 399 個媒體路徑（314 個原有路徑及 85 個演出檔）。多出或缺少檔案時會列出差異。清單以外的 14 張 `game/art/backdrops/` 背景保留作接入來源，不隨 DUO30 打包。
 
 check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。legacy/ 只保存舊編輯器測試所需的差異檔及生成器使用的初始狀態。舊十三章回歸測試在暫存副本執行。劇本變更後需重新評估 save_revision.txt 和遷移測試，不能直接沿用既有識別碼。
 
@@ -29,7 +29,7 @@ check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。l
 
 Windows 執行 `IWT-Start.cmd --open duo_offline`，Linux/macOS 執行 `sh IWT-Start.sh --open duo_offline`。GUI 提供靜態檢查、隔離 Lint、私人試玩與繼續私人試玩。缺 Tkinter 時可直接使用終端機：
 
-- `python tools/duet/offline.py check`：比對劇本、條件、60 首章詩及 314 份媒體，不需 SDK。
+- `python tools/duet/offline.py check`：比對劇本、條件、60 首章詩及 399 份媒體，不需 SDK。
 - `python tools/duet/offline.py stage --output ../IWT-DUO30-preview`：只建立獨立工作副本。
 - `python tools/duet/offline.py lint --output ../IWT-DUO30-lint --sdk /path/to/renpy-8.6.2-sdk`：隔離檢查。
 - `python tools/duet/offline.py play --output ../IWT-DUO30-play --sdk /path/to/renpy-8.6.2-sdk`：Lint 後試玩。
@@ -37,3 +37,15 @@ Windows 執行 `IWT-Start.cmd --open duo_offline`，Linux/macOS 執行 `sh IWT-S
 - `python tools/duet/offline.py build --output ../IWT-DUO30-private --sdk /path/to/renpy-8.6.2-sdk --baseline /path/to/IWT-0.11-DUO30-pc.zip`：使用已驗證的原發行包重建私人 PC ZIP；另需本機 FFmpeg/ffprobe。不是發行，尚須跨版存讀、真人及目標平台驗收。
 
 新建輸出必須在倉庫外、父資料夾存在且目標不存在；續讀只選既有、含 `preview.json` 的同版輸出。來源或已編譯語句不符時停止，保留原存檔；不嘗試遷移私人舊檔。若前次中斷留有 `preview.lock`，先確認沒有私人遊戲在執行，再由使用者處理該鎖檔。私人存檔固定在該輸出的 `preview-saves/`；不碰正式遊戲或正式存檔。報告在 `offline.log`，失敗也保留。舊十三章工作台及套用映射只可在獨立歷史副本使用。
+
+## 內部驗收用音畫索引
+
+以 [staging.json](staging.json) 維護新增演出，事件從 0 起算，區間含首尾。審核與權利狀態仍以 [素材表](../../docs/assets.csv) 為準。原始來源、母帶與審稿圖留在各批次目錄。私人試玩與重建使用同一份清單，未完成待審檔的公開發行核可。
+
+- `paths` 對應原件與遊戲相對路徑。新增檔集中在 `game/duet/stage/`，依 room、actor、prop、cg、faces/角色、sound 歸類。已有的 5 個路徑直接共用。修改原件後須同步更新此處的遊戲副本，check.py 逐檔比對。
+- `shots` 每列為開始、結束、類別、原圖、敘事理由。背景保留角色，特寫取代角色，獨立人物圖只替換前景。依目前事件還原，不寫存檔。埃斯特只在學姊視角出現半身。
+- `faces` 每列為開始、結束、角色、同版底圖、差分、替換區域、理由。僅在既有站位的基礎表情套用。A04 的看錶、準備合錶、測壓與收筆由 reader.rpy 的 iwt_duo_pose 優先處理。未選的差分留作替換素材。
+- `sounds` 每列為事件或操作、聲道、檔案、觸發動作。環境細節使用 iwt_amb 混音器，其餘使用 sfx。119 疊加管道悶響，164 為第二次掉落，168 為接住。1098 與 1111 在各自分支完成圖紙定位後才響。確認音用在志願輸入，返回音用在重置圖紙。
+- 保留 terminal、gallery 待修，dorm 的雙人房與埃斯特單人房不符。B03 的 thread、books 與 b30_shear 仍作備選。既有 [B03 事件](../../art/b03/cues.json) 與[聲音來源](../../art/b03/sources.csv)維持原順序。
+
+從倉庫根目錄執行 `python tools/duet/build.py --refresh-stage` 可重新整理索引所列遊戲副本和生成腳本。先確認原件與本機修改已保存，再執行 `python tools/duet/check.py`。

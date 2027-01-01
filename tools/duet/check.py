@@ -1,7 +1,7 @@
 """Check compiled dialogue, predicates, export hashes and the clean distribution."""
 from pathlib import Path
 import re, sys, hashlib, zipfile, subprocess
-from build import load,complete_script,generate,quote,ROOT,GOALS,resources
+from build import staging, stage_files, load,complete_script,generate,quote,ROOT,GOALS,resources
 from test_engine import MODULES
 from timing import packets
 
@@ -27,9 +27,12 @@ def check_media(root):
     originals = {path.replace('@', 'reference/', 1): sha for path, sha in meta['assets'].items()}
     generated = {f'verse/{i}.{ext}' for i in range(60) for ext in ('webm', 'png')}
     generated.update(('15.webm', '28.webm', '29.webm'))
-    expected = set(originals) | generated
+    staged = {dest[5:]: ROOT/src for dest,src in stage_files().items()}
+    expected = set(originals) | generated | set(staged)
+    for path,source in staged.items():
+        assert source.stat().st_size and (root/path).read_bytes()==source.read_bytes(), path
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
-    assert len(expected) == 314, len(expected)
+    assert len(expected) == 314 + len(staged), len(expected)
     assert actual == expected, (root, 'missing', sorted(expected - actual), 'extra', sorted(actual - expected))
     for path, sha in originals.items():
         assert hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, path
@@ -38,6 +41,50 @@ def check_media(root):
     return actual
 
 check_media(media_root)
+
+def check_staging():
+    index = staging()
+    paths = index['paths']
+    assert len(set(paths.values()))==len(paths)
+    for src, dest in paths.items():
+        assert (ROOT/src).read_bytes()==(ROOT/'game'/dest).read_bytes(), dest
+    linked=set()
+    occupied=set()
+    for a,b,kind,src,_ in index['shots']:
+        assert kind in ('room','actor','cg','prop')
+        assert 0<=a<=b<len(story['events'])
+        assert any(row[0] in ('p','v','d') for row in story['events'][a:b+1])
+        assert not occupied.intersection(range(a,b+1)), src
+        occupied.update(range(a,b+1))
+        linked.add(src)
+    faces=set()
+    for a,b,actor,base,patch,rect,_ in index['faces']:
+        assert 0<=a<=b<len(story['events']) and '/'+actor+'/' in base
+        for event in range(a,b+1):
+            assert (actor,event) not in faces
+            faces.add((actor,event))
+        linked.add(base)
+        if patch:
+            assert Path(base).parent==Path(patch).parent
+            x,y,w,h=rect
+            assert 0<=x<x+w<=1024 and 0<=y<y+h<=1536
+            linked.add(patch)
+    for event,channel,src,_ in index['sounds']:
+        linked.add(src)
+        assert channel in ('iwt_detail','duo_room_detail') and src.endswith('.ogg')
+        if isinstance(event,int):
+            assert script.count(f'$ duo_play_detail({event})')==1,event
+        else:
+            assert f'Function(duo_play_detail, "{event}"' in complete_script(script)
+    assert linked==set(paths)
+    for event in (1098,1111):
+        assert f'call ni_align\n        $ duo_play_detail({event})' in script
+    reader=complete_script(script)
+    for key in ('glance','close','probe','pause'):
+        assert f'return "{key}"' in reader
+    for src,dest in paths.items():
+        assert repr(dest) in reader, src
+check_staging()
 rows=story['events']
 # Check full option IDs and conflicting conditions, including cross-part calls.
 available = set()
