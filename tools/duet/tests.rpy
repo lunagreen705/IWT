@@ -294,3 +294,169 @@ testcase duo_manual:
     assert eval (duo_event==2237 and "C16" in duo_tags and len(duo_tags)==10 and ni_registered)
     assert eval (not renpy.music.is_playing(channel="sound"))
     run MainMenu(confirm=False,save=False)
+
+
+# Isolated regression suites; never run these new checks in the old release.
+testcase duo_dos_a11y:
+    parameter reduced = [False,True]
+    assert screen "main_menu" timeout 10.0
+    run SetField(persistent,"iwt_reduced",reduced)
+    run SetField(persistent,"iwt_geometry",True)
+    run SetField(persistent,"iwt_part1_large",False)
+    click "系統設定"
+    click "即時"
+    click "返回"
+    click "新遊戲"
+    assert screen "duo_say" timeout 10.0
+    assert eval (duo_event==3 and renpy.get_screen_variable("terminal",screen="duo_say"))
+    assert eval (renpy.get_widget("duo_say","duo_dos_prompt") is None)
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_0"
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_1"
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_2"
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_3"
+    advance until eval (duo_event==34) timeout 40.0
+    assert eval (renpy.get_screen_variable("what",screen="duo_say")=="錯誤代碼 09")
+    advance until eval (duo_event==55) timeout 30.0
+    assert eval (renpy.get_widget("duo_say","duo_dos_frame") is not None and renpy.get_widget("duo_say","duo_dos_inner_frame") is not None and renpy.get_widget("duo_say","duo_dos_prompt") is not None)
+    advance until eval (duo_event==64) timeout 15.0
+    assert eval (duo_dos_text_kind()=="rise" and renpy.get_screen_variable("line_ink",screen="duo_say")=="#FFE383")
+    assert eval (renpy.get_screen_variable("geometry",screen="duo_say")== (not reduced))
+    keysym "K_F5"
+    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    advance until eval (duo_event==65) timeout 10.0
+    assert eval (duo_dos_text_kind() is None and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3")
+    click id "p1_rollback"
+    assert eval (duo_event==64 and duo_dos_text_kind()=="rise") timeout 5.0
+    # Move dismissal off the still-focused rollback button.
+    click pos (600,300)
+    advance until eval (duo_event==65) timeout 10.0
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (duo_event==64 and duo_dos_text_kind()=="rise") timeout 5.0
+    advance until eval (duo_event==95) timeout 50.0
+    assert eval (duo_dos_text_kind()=="seek" and renpy.get_screen_variable("line_ink",screen="duo_say")=="#A3E5C1")
+    advance until eval (duo_event==96) timeout 10.0
+    assert eval (duo_dos_text_kind() is None and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3")
+    advance until eval (duo_event==106) timeout 20.0
+    keysym "K_h"
+    assert eval (renpy.get_widget("duo_say","duo_art_return") is not None and not preferences.afm_enable and duo_event==106)
+    click id "duo_art_return"
+    assert eval (duo_event==106 and renpy.get_widget("duo_say","duo_dos_frame") is not None)
+    click id "p1_skip"
+    assert screen "iwt_part1_choices" timeout 90.0
+    assert eval (not renpy.is_skipping() and "iwt_part1_fast_skip_previous" not in renpy.session and duo_dos_text_kind() is None)
+    run MainMenu(confirm=False,save=False)
+
+init python:
+    def duo_qa_audio_trace():
+        calls = []
+        old_play, old_stop = renpy.music.play, renpy.music.stop
+        old_quiet = store.duo_audio_quiet
+        old_scape, old_layer, old_tint = duo_scape, duo_layer, duo_tint
+        try:
+            renpy.music.play = lambda path, **kw: calls.append(("play", path, kw))
+            renpy.music.stop = lambda **kw: calls.append(("stop", None, kw))
+            store.duo_audio_quiet = lambda: False
+            duo_cue(2, ["sound/cue2.ogg"])
+            duo_cue(33, ["sound/cue33.ogg"])
+            assert any(op=="play" and p=="duet/sound/cue2.ogg" and k.get("channel")=="iwt_room" and k.get("loop") is False for op,p,k in calls), calls
+            assert any(op=="play" and p=="duet/sound/cue33.ogg" and k.get("channel")=="sound" and k.get("loop") is False for op,p,k in calls), calls
+            calls[:] = []
+            duo_cue(54,["sound/cue54.ogg"])
+            assert any(op=="stop" and k.get("channel")=="iwt_room" for op,p,k in calls), calls
+            assert any(op=="play" and p=="duet/sound/cue54.ogg" and k.get("channel")=="sound" for op,p,k in calls), calls
+            calls[:] = []
+            duo_cue(129,["sound/cue129.ogg"])
+            duo_cue(161,["sound/cue161.ogg"])
+            assert any(op=="play" and k.get("channel")=="iwt_room" for op,p,k in calls), calls
+            assert any(op=="play" and k.get("channel")=="sound" for op,p,k in calls), calls
+            calls[:] = []
+            duo_clear()
+            assert any(op=="stop" and k.get("channel")=="iwt_room" for op,p,k in calls), calls
+            assert not any(op=="stop" and k.get("channel")=="sound" for op,p,k in calls), calls
+            store.duo_audio_quiet = lambda: True
+            calls[:] = []
+            duo_cue(129,["sound/cue129.ogg"])
+            duo_cue(161,["sound/cue161.ogg"])
+            assert not any(op=="play" for op,p,k in calls), calls
+            calls[:] = []
+            duo_audio_stop()
+            assert {k.get("channel") for op,p,k in calls if op=="stop"} >= {"iwt_room","sound","iwt_detail"}, calls
+            return True
+        finally:
+            renpy.music.play, renpy.music.stop = old_play, old_stop
+            store.duo_audio_quiet = old_quiet
+            store.duo_scape, store.duo_layer, store.duo_tint = old_scape, old_layer, old_tint
+
+testcase duo_audio_contract:
+    assert screen "main_menu" timeout 10.0
+    assert eval duo_qa_audio_trace()
+    assert eval (duo_visible_scape(176,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png").endswith("cg_ch01_aurelia_catch.png"))
+    assert eval (duo_visible_scape(177,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
+    assert eval (duo_visible_scape(220,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
+    assert eval (duo_visible_scape(1662,"duet/reference/art/a11/game/art/cg/cg_ch11_laurent_hat_brim.png")=="duet/images/greenhouse.webp")
+    assert eval (duo_visible_scape(1934,"duet/images/nape.webp")=="duet/images/nape.webp")
+    assert eval (duo_visible_scape(1936,"duet/images/nape.webp")=="duet/images/barber.webp")
+    assert eval (duo_visible_scape(1941,"duet/images/nape.webp") is None and duo_visible_scape(1941,"duet/images/barber.webp") is None)
+    assert eval (duo_visible_scape(1943,"duet/images/gate.webp")=="duet/images/gate.webp")
+    assert eval (duo_stage_fx(106,"duet/reference/game/art/stage/bg_gothic_clear_window.webp")[0]=="window_light")
+    assert eval (duo_stage_fx(405,"duet/reference/game/art/stage/bg_old_attic_night_lamp.png")[0]=="rain")
+    assert eval (duo_stage_fx(119,"duet/reference/game/art/stage/bg_gothic_clear_window.webp")[0]=="off")
+
+# Check the exact authored chapter 11 beats without altering story/flags.
+testcase duo_memory_vfx:
+    parameter reduced = [False,True]
+    assert screen "main_menu" timeout 10.0
+    run SetField(persistent,"iwt_reduced",reduced)
+    run SetField(persistent,"iwt_part1_large",False)
+    assert eval (duo_memory_fx(1628) is None and duo_memory_fx(1629)=="clock_shift" and duo_memory_fx(1630) is None)
+    assert eval (duo_memory_fx(1638) is None and duo_memory_fx(1639)=="anomaly" and duo_memory_fx(1640) is None)
+    assert eval (duo_memory_fx(1648) is None and duo_memory_fx(1662) is None)
+    assert eval (duo_memory_fx(1629,True) is None and duo_memory_fx(1639,True) is None and duo_memory_fx(1639,False,True) is None)
+    click "系統設定"
+    click "即時"
+    click "返回"
+    click "新遊戲"
+    assert screen "duo_say" timeout 10.0
+    run Jump("duo_chapter_11")
+    assert screen "duo_verse" timeout 10.0
+    advance until eval (duo_event==1629) timeout 60.0
+    assert eval (renpy.get_widget("duo_say","duo_clock_shift") is not None and renpy.get_widget("duo_say","duo_memory_anomaly") is None)
+    assert eval (renpy.get_screen_variable("what",screen="duo_say").startswith("［記憶檢索異常］區段") and not duo_tags)
+    keysym "K_F5"
+    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    advance until eval (duo_event==1630) timeout 10.0
+    assert eval (renpy.get_widget("duo_say","duo_clock_shift") is None)
+    click id "p1_rollback"
+    assert eval (duo_event==1629 and renpy.get_widget("duo_say","duo_clock_shift") is not None) timeout 5.0
+    click pos (600,300)
+    advance until eval (duo_event==1630) timeout 10.0
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (duo_event==1629 and renpy.get_widget("duo_say","duo_clock_shift") is not None) timeout 5.0
+    advance until eval (duo_event==1639) timeout 20.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is not None and renpy.get_widget("duo_say","duo_clock_shift") is None)
+    assert eval (renpy.get_screen_variable("what",screen="duo_say")=="那一整個下午呢？" and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3" and not duo_tags)
+    keysym "K_h"
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None and renpy.get_widget("duo_say","duo_art_return") is not None)
+    click id "duo_art_return"
+    assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None)
+    keysym "K_F5"
+    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    # Dismiss at the plate, not the previously focused art-return button.
+    click pos (600,300)
+    advance until eval (duo_event==1640) timeout 10.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None)
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None) timeout 5.0
+    advance until eval (duo_event==1649) timeout 20.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None and renpy.get_widget("duo_say","duo_clock_shift") is None and "silver_watch_" in duo_layer)
+    run MainMenu(confirm=False,save=False)

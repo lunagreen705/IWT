@@ -15,6 +15,18 @@ for path,sha in meta['assets'].items():
 for path in [f'verse/{i}.{ext}' for i in range(60) for ext in ['webm','png']]+['15.webm','28.webm','29.webm']:
     assert (media_root/path).stat().st_size>0,path
 rows=story['events']
+# Check full option IDs and conflicting conditions, including cross-part calls.
+available = set()
+for index, (kind, key, requirements, *_) in enumerate(rows):
+    assert set(requirements) <= available, (index, requirements)
+    assert len({tag[1:] for tag in requirements}) == len(requirements), (index, requirements)
+    if kind == 'q':
+        options = story['options'][key][1]
+        assert 2 <= len(options) <= 3
+        available.update(prefix + key for prefix in 'ABC'[:len(options)])
+assert len(available) == 45
+assert len(rows) == 3718 and sum(bool(row[2]) for row in rows) == 483
+assert len({flag for pair in pairs for flag in pair}) == 18
 parts=re.split(r'(?m)^ +\$ duo_event = (\d+)\n',script)
 blocks=dict(zip(map(int,parts[1::2]),parts[2::2]))
 assert len(blocks)==len(parts)//2
@@ -51,6 +63,16 @@ for i,(kind,t,req,*_) in enumerate(rows):
 assert len(seen)==22 and script.count('menu (screen=')==22
 assert script.count('duo_poem "')==60
 assert [int(n) for n in re.findall(r'\$ duo_event = (\d+)\n[^\n]*\n +\$ iwt_part1_stains \+=',script)]==[1144,1326,1423,1541,1663]
+# Preserve the director-approved event mapping when the author edits a source.
+for i, t in {34:'錯誤代碼 09',64:'但我卻如此欣喜。',94:'好奇。',95:'好奇好奇好奇。',337:'「怎麼樣，檔案科的小姐？」',338:'「要不要上樓陪我喝杯違禁紅茶，順便看看那個罐子裡裝了什麼？」',1136:'「所以有時候，我甚至會偷偷希望這扇 W-17 不要太早被我們找到呢。」',1819:'「勞史坦因學妹費心了。我那裡隨時煮著熱茶，一點也不冷。」',177:'她鬆開了手。',1936:'等她剪好，我還在跟那條魚過不去。',1941:'回去的車上，她拿手摸了好幾次露在外面的後頸。'}.items():
+    assert quote(t) in blocks[i], (i, 'presentation anchor changed; re-review')
+for i,f in {2:'sound/cue2.ogg',33:'sound/cue33.ogg',54:'sound/cue54.ogg',105:'sound/cue105.ogg',129:'sound/cue129.ogg',161:'sound/cue161.ogg',167:'reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png',220:'images/aurelia_loose.webp',1934:'images/nape.webp',1941:'images/vera_short.webp',1942:'images/gate.webp'}.items():
+    assert repr(f) in blocks[i] and (media_root/f).is_file(), (i,f)
+for f in ('images/barber.webp','images/greenhouse.webp'):
+    assert (media_root/f).is_file(),f
+reader=(ROOT/'tools/duet/reader.rpy').read_text(encoding='utf8')
+for widget in ('duo_dos_frame','duo_dos_inner_frame','duo_dos_prompt','duo_art_return'):
+    assert f'id "{widget}"' in reader, widget
 print(texts,'individual speech/text/poem blocks + 3 merged prompt lines + 4 goals + single shot subtitle verified')
 print(len(seen),'choices,',sum(len(x[1]) for x in story['options'].values()),'options,',sum(bool(x[2]) for x in rows),'conditional events checked')
 if len(sys.argv)==1:sys.exit()

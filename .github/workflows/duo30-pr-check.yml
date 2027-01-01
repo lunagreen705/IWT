@@ -1,0 +1,49 @@
+name: DUO30 PR regression
+on:
+  pull_request:
+    branches: [main]
+    paths: ['game/**','tools/**','editor/production.html','art/b03/**','writing/**','.github/workflows/duo30-pr-check.yml']
+permissions:
+  contents: read
+jobs:
+  native-regression:
+    if: github.event.repository.private && github.repository == 'lunagreen705/IWT'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      SDL_AUDIO_DRIVER: dummy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify narrative and assets
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk python3-pil python3-numpy xvfb xauth
+          /usr/bin/python3 tools/duet/check.py
+          /usr/bin/python3 tools/duet/test_offline.py
+      - name: Download verified SDK and stage isolated game
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$RUNNER_TEMP/sdk.tar.bz2"
+          echo "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406  $RUNNER_TEMP/sdk.tar.bz2" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/sdk.tar.bz2" -C "$RUNNER_TEMP"
+          /usr/bin/python3 tools/duet/offline.py lint --output "$RUNNER_TEMP/DUO-preview" --sdk "$RUNNER_TEMP/renpy-8.6.2-sdk" || { cat "$RUNNER_TEMP/DUO-preview/offline.log" || true; exit 1; }
+          cat "$RUNNER_TEMP/DUO-preview/offline.log"
+          /usr/bin/python3 -c 'import sys;sys.path.insert(0,"tools/duet");from offline import resume_path; print("Verified same preview:",resume_path(sys.argv[1]))' "$RUNNER_TEMP/DUO-preview"
+      - name: Targeted native tests without release or artifact
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/DUO-preview/IWT"
+          sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
+          cp tools/duet/tests.rpy "$project/game/duo_tests.rpy"
+          for suite in duo_audio_contract duo_dos_a11y duo_memory_vfx; do
+            export RENPY_PATH_TO_SAVES="$RUNNER_TEMP/saves-$suite"
+            mkdir -p "$RENPY_PATH_TO_SAVES"
+            rm -f "$project/log.txt"
+            xvfb-run -a "$sdk/renpy.sh" "$project" test "$suite" --nopersist --report-detailed || { tail -100 "$project/log.txt" || true; exit 1; }
+            grep -F '[rpytest] Status: PASSED' "$project/log.txt"
+            grep -F '[rpytest] Assertions' "$project/log.txt" || true
+          done
