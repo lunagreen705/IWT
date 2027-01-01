@@ -363,13 +363,13 @@ label duo_chapter_00:
     $ duo_event = 119
     $ duo_cue(119, ['sound/cue119.ogg', 'images/capsule.webp'])
     if not renpy.is_skipping():
-        call screen duo_slide('images/capsule.webp', "")
+        call screen duo_slide('images/capsule.webp', "咚！頭頂的氣送筒猛地一響。\n一枚銅質膠囊掉在石磚上，滾到我的鞋尖前。")
     $ duo_event = 120
     $ duo_cue(120, ['reference/game/art/stage/bg_old_archive_door_night.png', 'sound/cue120.ogg'])
     $ duo_event = 121
-    duo_text "我把背包往肩上提了提，沒有轉回宿舍，而是朝著那道燈光迎了過去。"
+    duo_text "我彎腰撿起膠囊。直起身時，才發現走廊盡頭有扇木門，門縫底下漏出一線暖光。"
     $ duo_event = 122
-    duo_text "距離鎖門還有十分鐘。"
+    duo_text "距離鎖門還有十分鐘。我把背包往肩上一提，朝那道光走去。"
     $ duo_event = 123
     duo_text "今天晚上，不知道會先踩到哪位親愛的。"
     $ duo_event = 124
@@ -396,7 +396,7 @@ label duo_chapter_01:
     $ duo_event = 129
     $ duo_cue(129, ['reference/game/art/stage/bg_old_wing_archive_hall.png', 'sound/cue129.ogg'])
     $ duo_event = 130
-    duo_text "那枚從頭頂掉下來的銅質膠囊比我預想中沉得多。"
+    duo_text "掌心裡那枚銅質膠囊比我預想中沉得多。"
     $ duo_event = 131
     duo_text "接縫處卡著一圈乾硬的棕褐色火漆，有些地方已經剝落了。"
     $ duo_event = 132
@@ -422,7 +422,7 @@ label duo_chapter_01:
     $ duo_event = 142
     duo_text "其實也沒怎麼考慮。"
     $ duo_event = 143
-    duo_text "前面那扇門底下有光。"
+    duo_text "走近了些，我才看清門上的牌子。"
     $ duo_event = 144
     duo_text "……"
     $ duo_event = 145
@@ -430,7 +430,7 @@ label duo_chapter_01:
     $ duo_event = 146
     duo_text "這個時間？"
     $ duo_event = 147
-    duo_text "我把膠囊塞進風衣外袋，走了過去。"
+    duo_text "我把膠囊塞進風衣外袋，在門前停下腳步。"
     $ duo_event = 148
     duo_text "門後傳來翻動紙張的聲音。"
     $ duo_event = 149
@@ -456,13 +456,13 @@ label duo_chapter_01:
     $ duo_event = 159
     duo_text "我原本以為，裡面的人至少會先問問我是誰。"
     $ duo_event = 160
-    duo_text "結果門開了。"
+    duo_text "結果，門把突然在我手裡轉了半圈。"
     $ duo_event = 161
     $ duo_cue(161, ['sound/cue161.ogg'])
     $ duo_event = 162
     duo_text "啊。"
     $ duo_event = 163
-    duo_text "我的重心還壓在門把上。"
+    duo_text "我還倚著門把。門猛地往裡一開，我整個人就跟著往前栽。"
     $ duo_event = 164
     duo_text "靴跟一滑，口袋裡那枚銅質膠囊跟著掉了出去，沿著石磚骨碌碌地滾進房間。"
     $ duo_event = 165
@@ -472,11 +472,11 @@ label duo_chapter_01:
     $ duo_event = 167
     $ duo_cue(167, ['reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png'])
     $ duo_event = 168
-    duo_text "一股微苦的橙花氣息撲了過來。"
+    duo_text "門裡的少女一把接住了我。一股微苦的橙花氣息撲了過來。"
     $ duo_event = 169
     duo_text "混著製圖墨水，還有削過的木頭鉛筆的味道。"
     $ duo_event = 170
-    duo_text "額頭隨即磕上了什麼東西。"
+    duo_text "我的額頭隨即磕上了她胸前口袋裡的什麼東西。"
     $ duo_event = 171
     duo_text "好硬。"
     $ duo_event = 172
@@ -500,7 +500,7 @@ label duo_chapter_01:
     $ duo_event = 181
     duo_actor_4 "「妳胸口為什麼縫了一塊磚頭？」"
     $ duo_event = 182
-    duo_text "她低下頭，從襯衫口袋裡抽出一把黃銅測角尺。"
+    duo_text "她低頭看了看我剛才撞到的地方，從胸前的襯衫口袋裡抽出一把黃銅測角尺。"
     $ duo_event = 183
     duo_actor_26 "「……抱歉，忘了拿出來。」"
     $ duo_event = 184

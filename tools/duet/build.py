@@ -116,7 +116,8 @@ def generate(story,meta,pairs):
                 emit(f'$ iwt_part1_stains += ({STAINS[c["trace"]]!r},)')
         if i in (119,3714):
             emit('if not renpy.is_skipping():')
-            emit('call screen duo_slide('+repr(files[-1] if i==119 else files[0])+', "")',1)
+            caption = c['caption'] if i == 119 else ""
+            emit('call screen duo_slide('+repr(files[-1] if i==119 else files[0])+', '+quote(caption)+')',1)
         if i in (1098,1111): emit('call ni_align')
         if kind=='h':
             setvar('duo_scene',text)
@@ -188,5 +189,5 @@ def build(media,project):
         shutil.copyfile(src,dest)
     print('DUO30',len(paths),'media')
 
-SOURCE = '1f61820ce7733458508e112069818567d08ce79dca5f4585ff0cc1c071147ff6'
+SOURCE = 'b082d6b5f5ea9f65e5574c2d95413478db8baba4e2885420af71eb19aecd2f3f'
 if __name__=='__main__': build(Path(sys.argv[1]),Path(sys.argv[2]))

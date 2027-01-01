@@ -2,7 +2,7 @@
  "revision": "B03",
  "status": "candidate",
  "source": "601e717645717a01e91b38e3cc1e3602ec2ab4d5",
- "source_sha256": "1f61820ce7733458508e112069818567d08ce79dca5f4585ff0cc1c071147ff6",
+ "source_sha256": "b082d6b5f5ea9f65e5574c2d95413478db8baba4e2885420af71eb19aecd2f3f",
  "assets": {
   "@art/a11/game/art/backgrounds/bg_archive_back_corridor_overcast.png": "728d2155f60994118ec18d3abada72e91181278e0ffc6fa26f809de1c493c41d",
   "@art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png": "3b0b2fd379a444b7c2d076d2194d0115ac03a52b4c333d9cb089b66d48a82d1e",
@@ -266,6 +266,7 @@
   },
   {
    "event": 119,
+   "caption": "咚！頭頂的氣送筒猛地一響。\n一枚銅質膠囊掉在石磚上，滾到我的鞋尖前。",
    "chapter": 0,
    "kind": "s",
    "anchor": "【預備鐘響。頭頂的氣送筒咚地一聲，一枚銅質膠囊滾到舊皮鞋前。一隻手將它拾起。】",
