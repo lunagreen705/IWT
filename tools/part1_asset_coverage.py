@@ -1,6 +1,5 @@
 """Read-only first-part candidate audit. No media adoption, release or authored changes."""
 import argparse
-import collections
 import csv
 import hashlib
 import io

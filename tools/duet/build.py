@@ -164,9 +164,7 @@ def generate(story,meta,pairs):
     emit('return')
     return '\n'.join(out)+'\n'
 
-def current_script():
-    story,meta,pairs=load()
-    script=generate(story,meta,pairs)
+def complete_script(script):
     for name in ('reader','interaction'):
         script+='\n'+(HERE/(name+'.rpy')).read_text(encoding='utf8')
     revision=(HERE/'save_revision.txt').read_text().strip()
@@ -176,11 +174,11 @@ def current_script():
 def build(media,project):
     if project.exists() or project.resolve().is_relative_to(ROOT):
         raise ValueError('請指定倉庫外的新目錄')
-    if current_script()!=(ROOT/'game/part1_reading.rpy').read_text(encoding='utf8'):
+    story,meta,pairs=load()
+    if complete_script(generate(story,meta,pairs))!=(ROOT/'game/part1_reading.rpy').read_text(encoding='utf8'):
         raise ValueError('正篇與來源不一致，請先更新劇本並審查存檔相容性')
     stage(project,resources())
     game=project/'game'
-    meta=load()[1]
     paths={f.replace('@','reference/',1):sha for f,sha in meta['assets'].items()}
     for i in range(60):
         for suffix in ('png','webm'): paths[f'verse/{i}.{suffix}']=None

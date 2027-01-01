@@ -1,6 +1,5 @@
 """Check the shared emotional cues and transparent animation atlases without Ren'Py."""
 import ast
-import re
 import struct
 import textwrap
 

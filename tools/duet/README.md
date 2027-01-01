@@ -15,6 +15,8 @@ python3 tools/duet/rebuild.py game/duet ../DUO "$PREVIOUS"
 python3 tools/duet/check.py ../DUO ../dist/IWT-0.12-DUO30-pc.zip
 ```
 
+`check.py` 會核對事件、過場與 B03 素材清單，並逐一檢查主線及指定打包目錄中的 314 個媒體路徑。多出或缺少檔案時會列出差異。清單以外的 14 張 `game/art/backdrops/` 背景保留作接入來源，不隨 DUO30 打包。
+
 check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。legacy/ 只保存舊編輯器測試所需的差異檔及生成器使用的初始狀態。舊十三章回歸測試在暫存副本執行。劇本變更後需重新評估 save_revision.txt 和遷移測試，不能直接沿用既有識別碼。
 
 ## Windows 驗收

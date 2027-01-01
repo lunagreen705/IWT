@@ -118,7 +118,6 @@ class Performance:
 
 def script_op(op):
     """Turn only the internal fixed operation vocabulary into data calls."""
-    import json
     name,*args=op
     if name not in {"scene","transition","frame","effect","silence","blueprints"}:
         raise ValueError("unknown typed first-part performance operation")

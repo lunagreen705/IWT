@@ -9,7 +9,6 @@ import shutil
 import sys
 import subprocess
 import textwrap
-from check_handoff import verify_handoff
 from check_ink import check_ink
 from check_stein import check_stein
 from check_runtime import check_runtime

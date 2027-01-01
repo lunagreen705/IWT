@@ -1,5 +1,5 @@
 """One offline audit -> fresh isolated build -> native Lint -> optional PRIVATE QA ZIP."""
-import argparse,hashlib,json,os,shutil,subprocess,sys
+import argparse,hashlib,json,os,subprocess,sys
 from pathlib import Path,PurePosixPath
 from zipfile import ZipFile
 from build_rehearsal import ROOT,build,confined

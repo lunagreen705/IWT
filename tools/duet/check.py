@@ -1,19 +1,34 @@
 """Check compiled dialogue, predicates, export hashes and the clean distribution."""
 from pathlib import Path
-import re, json, sys, hashlib, zipfile, subprocess
-from build import load,current_script,generate,quote,ROOT,GOALS,resources
+import re, sys, hashlib, zipfile, subprocess
+from build import load,complete_script,generate,quote,ROOT,GOALS,resources
 from test_engine import MODULES
 from timing import packets
 
 story,meta,pairs=load()
 script=generate(story,meta,pairs)
-assert (ROOT/'game/part1_reading.rpy').read_text(encoding='utf8')==current_script(), '劇本與來源不一致'
+assert (ROOT/'game/part1_reading.rpy').read_text(encoding='utf8')==complete_script(script), '劇本與來源不一致'
 media_root=ROOT/'game/duet'
-assert len([p for p in media_root.rglob('*') if p.is_file()])==314
-for path,sha in meta['assets'].items():
-    assert hashlib.sha256((media_root/path.replace('@','reference/',1)).read_bytes()).hexdigest()==sha,path
-for path in [f'verse/{i}.{ext}' for i in range(60) for ext in ['webm','png']]+['15.webm','28.webm','29.webm']:
-    assert (media_root/path).stat().st_size>0,path
+used = {path for event in meta['events'] for path in event['files']}
+for sequence in meta['sequences']:
+    used.update(path for path, _ in sequence['shots'] + sequence['sounds'] if path != 'black')
+assert used == set(meta['assets']), ('unused', set(meta['assets']) - used, 'missing', used - set(meta['assets']))
+
+def check_media(root):
+    originals = {path.replace('@', 'reference/', 1): sha for path, sha in meta['assets'].items()}
+    generated = {f'verse/{i}.{ext}' for i in range(60) for ext in ('webm', 'png')}
+    generated.update(('15.webm', '28.webm', '29.webm'))
+    expected = set(originals) | generated
+    actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+    assert len(expected) == 314, len(expected)
+    assert actual == expected, (root, 'missing', sorted(expected - actual), 'extra', sorted(actual - expected))
+    for path, sha in originals.items():
+        assert hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, path
+    for path in generated:
+        assert (root / path).stat().st_size > 0, path
+    return actual
+
+check_media(media_root)
 rows=story['events']
 # Check full option IDs and conflicting conditions, including cross-part calls.
 available = set()
@@ -79,10 +94,7 @@ if len(sys.argv)==1:sys.exit()
 stage=Path(sys.argv[1])
 archive=Path(sys.argv[2])
 duet=stage/'game/duet'
-files={p.relative_to(stage).as_posix() for p in duet.rglob('*') if p.is_file()}
-assert len(files)==314
-for filename,sha in meta['assets'].items():
-    assert hashlib.sha256((duet/filename.replace('@','reference/',1)).read_bytes()).hexdigest()==sha
+files = {'game/duet/' + path for path in check_media(duet)}
 for p in duet.rglob('*.webm'):
     seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(p)]))
     expected=10 if p.parent.name=='verse' else {15:23,28:22,29:19}[int(p.stem)]
