@@ -448,6 +448,9 @@ testcase duo_memory_vfx:
     click id "duo_art_return"
     assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None)
     keysym "K_F5"
+    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    # Dismiss at the plate, not the previously focused art-return button.
+    click pos (600,300)
     advance until eval (duo_event==1640) timeout 10.0
     assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None)
     keysym "K_F9"
