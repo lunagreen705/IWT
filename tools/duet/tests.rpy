@@ -584,6 +584,7 @@ testcase duo_score_route:
     assert screen "confirm" timeout 5.0
     click "確認"
     assert eval (len(ni_order) == 1 and renpy.music.get_loop("music") == ["duet/ost/02.ogg"]) timeout 30.0
+    assert eval (renpy.music.get_loop("iwt_room") == ["duet/sound/cue2.ogg"]) timeout 5.0
     run MainMenu(confirm=False,save=False)
     assert screen "main_menu" timeout 30.0
 
