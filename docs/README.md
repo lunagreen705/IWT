@@ -26,7 +26,9 @@
 - **工程紀錄**　[工程模組](engineering.md) · [開發路線](b-engineering-roadmap.md) · [第二階段](b-phase2.md) · [技術交接](b-technical-handover.md) · [驗收矩陣](b-acceptance-matrix.md)
 - **演出技術**　[角色整合](b-character-integration.md) · [視覺特效](b-vfx.md)
 
-## 十三章歷史副本
+## 十三章劇本已棄用
+
+舊稿不再編修、審稿或發行。下列文件保留供查核及測試。
 
 以下流程只在獨立歷史副本操作。三十章主線請使用頁首的 DUO30 手冊。
 

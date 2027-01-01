@@ -18,6 +18,8 @@ def main():
                 page.goto((ROOT / "editor/production.html").as_uri(), wait_until="load")
                 assert page.get_by_role("heading", name="離線製作中心", exact=True).is_visible()
                 assert page.locator(".card").count() == 8
+                assert page.locator('a[href="part1-author.html"]').count() == 0
+                assert page.get_by_role("link", name="審讀三十章", exact=True).is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert all(not url.startswith(("http:", "https:")) for url in requests)
                 page.close()

@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
-from build_part1 import quote, menu_parts
+from build_part1 import quote
 from test_engine import stage, resources
 from importlib.util import spec_from_file_location, module_from_spec
 
@@ -38,10 +38,6 @@ def load():
     meta=b.check()
     story=json.loads(re.search(r'id="story".*?>(.*)</script>',READ.read_text(encoding='utf8'))[1])
     assert meta['source_sha256']==SOURCE
-    base=json.loads((ROOT/'writing/part1-source.json').read_text(encoding='utf8'))
-    pairs=[[p[2] for p in menu_parts(t['text'])] for c in base['chapters']
-           for t in c['blocks'] if t['kind']=='menu']
-    assert pairs == SAVE_FLAGS, '歷史旗標變更，需先提供存檔遷移對照'
     return story, meta, SAVE_FLAGS
 
 def generate(story,meta,pairs):

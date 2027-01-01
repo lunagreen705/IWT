@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Windows 正式版 | [下載與版本資訊](https://github.com/lunagreen705/IWT/releases/tag/v0.12.1-DUO30) · [存檔說明](../release/DUO30.md) · [校驗碼](../release/DUO30.sha256) | 解壓後執行 IWT.exe。發行後的閱讀與存檔操作修正尚未重新打包。 |
 | 主線開發 | [遊戲](../game/) · [DUO30 操作手冊](../tools/duet/README.md) | 版本號與正式版相同。核對操作時請看 [README](../README.md) 的主線說明。 |
-| 歷史製作線 | [十三章試讀](part1-reading.md) · [十三章底稿](../writing/part1-source.json) | 舊工作台只在獨立副本執行，避免覆寫三十章主線。 |
+| 已棄用，僅供回歸測試 | [十三章試讀](part1-reading.md) · [十三章底稿](../writing/part1-source.json) | 舊工作台只在獨立副本執行，避免覆寫三十章主線。 |
 | 候選審稿線 | [《孤島》15 章](../writing/drafts/part1-15/)、[《廢墟》16–30 章及連讀](../writing/drafts/part2-16-30/)、[章詩與演出](../writing/drafts/chapter-poems/README.md) | 供逐章比對與審稿。實際演出以對應版本的遊戲為準。 |
 | 0.11 原型／獨立試演 | [開場原型](../writing/opening.md)、[網頁試演](../web/index.html) | 歷史及玩法試段不是正篇。 |
 | 現行任務及審核 | [HANDOFF](../HANDOFF.md)、[素材清單](assets.csv)、[演出對接](part1-cue-binding.md) | 現 A 劇本、B 音畫、C 技術；舊 A/B 批次 ID 照舊。 |

@@ -5,7 +5,16 @@ from build import load,complete_script,generate,quote,ROOT,GOALS,resources
 from test_engine import MODULES
 from timing import packets
 
+# The archived script is a compatibility fixture only, never a build input.
+import json
+from build_part1 import menu_parts
+
 story,meta,pairs=load()
+legacy = json.loads((ROOT / 'writing/part1-source.json').read_text(encoding='utf8'))
+legacy_flags = [[option[2] for option in menu_parts(block['text'])]
+                for chapter in legacy['chapters'] for block in chapter['blocks']
+                if block['kind'] == 'menu']
+assert legacy_flags == pairs, '歷史旗標變更，需先提供存檔遷移對照'
 script=generate(story,meta,pairs)
 assert (ROOT/'game/part1_reading.rpy').read_text(encoding='utf8')==complete_script(script), '劇本與來源不一致'
 media_root=ROOT/'game/duet'

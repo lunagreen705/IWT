@@ -93,9 +93,11 @@ class ProductionCenterTests(unittest.TestCase):
                         browser.assert_not_called()
             with self.assertRaises(ValueError):
                 launch("../../arbitrary", root)
-            (root/PAGES["author"]).unlink()
-            with self.assertRaises(FileNotFoundError):
+            with self.assertRaises(ValueError):
                 launch("author", root)
+            (root/PAGES["duo_story"]).unlink()
+            with self.assertRaises(FileNotFoundError):
+                launch("duo_story", root)
 
 if __name__ == "__main__":
     unittest.main()
