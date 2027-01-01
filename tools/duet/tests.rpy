@@ -13,7 +13,7 @@ testcase duo_review:
     advance until screen "ni_goals" timeout 15.0
     assert eval (ni_order == (2,) and renpy.get_widget("ni_goals","ni_goal_2") is None)
     keysym "K_F5"
-    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    assert eval (iwt_duo_latest("quick") is not None) timeout 5.0
     click id "ni_goal_3"
     assert screen "duo_say" timeout 6.0
     keysym "K_F9"
@@ -36,6 +36,8 @@ testcase duo_review:
     pause 2.7
     screenshot ("verse_"+str(route))
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==0 and duo_ch==1)
     click id ("p1_choice_"+str(route))
@@ -43,18 +45,24 @@ testcase duo_review:
     assert eval (duo_tags[-1]=="AB"[route]+"1")
     screenshot ("tea_"+str(route))
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==1 and duo_ch==2)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"2")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==2 and duo_ch==3)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"3")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==3 and duo_ch==6)
     click id ("p1_choice_"+str(route))
@@ -88,43 +96,55 @@ testcase duo_review:
     assert screen "duo_say" timeout 5.0
     assert eval (ni_registered and flag_w17_align_retry == bool(route))
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==4 and duo_ch==6)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"5")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==5 and duo_ch==9)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"6")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==6 and duo_ch==10)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"7")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==7 and duo_ch==11)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"8")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==8 and duo_ch==15)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"9")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==9 and duo_ch==16)
     assert eval (len(renpy.get_screen_variable("items",screen="iwt_part1_choices"))==3 and len(iwt_part1_stains)==5 and len(iwt_part1_reverse_marks)==4)
     screenshot ("three_"+str(route))
     keysym "K_F5"
     pause 0.6
-    keysym "K_c"
+    keysym "K_3"
     assert eval ("C16" in duo_tags) timeout 5.0
     keysym "K_F9"
     assert screen "confirm" timeout 5.0
@@ -135,60 +155,80 @@ testcase duo_review:
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"16")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==10 and duo_ch==17)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"17")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==11 and duo_ch==18)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"18")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==12 and duo_ch==19)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"19")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==13 and duo_ch==20)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"20")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==14 and duo_ch==22)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"22")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==15 and duo_ch==23)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"23")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==16 and duo_ch==25)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"25")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==17 and duo_ch==26)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"26")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==18 and duo_ch==27)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"27")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==19 and duo_ch==28)
     click id ("p1_choice_"+str(route))
@@ -202,12 +242,16 @@ testcase duo_review:
     advance until eval (duo_event==3412) timeout 20.0
     assert eval ((duo_scape,duo_layer)==duo_common)
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==20 and duo_ch==29)
     click id ("p1_choice_"+str(route))
     assert screen "duo_say" timeout 6.0
     assert eval (duo_tags[-1]=="AB"[route]+"29")
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 85.0
     assert eval (len(duo_tags)==21 and duo_ch==30)
     click id ("p1_choice_"+str(route))
@@ -326,7 +370,7 @@ testcase duo_dos_a11y:
     assert eval (duo_dos_text_kind()=="rise" and renpy.get_screen_variable("line_ink",screen="duo_say")=="#FFE383")
     assert eval (renpy.get_screen_variable("geometry",screen="duo_say")== (not reduced))
     keysym "K_F5"
-    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    assert eval (iwt_duo_latest("quick") is not None) timeout 5.0
     advance until eval (duo_event==65) timeout 10.0
     assert eval (duo_dos_text_kind() is None and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3")
     click id "p1_rollback"
@@ -348,7 +392,12 @@ testcase duo_dos_a11y:
     click id "duo_art_return"
     assert eval (duo_event==106 and renpy.get_widget("duo_say","duo_dos_frame") is not None)
     click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "確認"
     assert screen "iwt_part1_choices" timeout 90.0
+    assert eval iwt_part1_loadable(iwt_part1_slot("choice",1)) timeout 5.0
+    keysym "K_a"
+    assert screen "iwt_part1_choices"
     assert eval (not renpy.is_skipping() and "iwt_part1_fast_skip_previous" not in renpy.session and duo_dos_text_kind() is None)
     run MainMenu(confirm=False,save=False)
 
@@ -364,7 +413,7 @@ init python:
             store.duo_audio_quiet = lambda: False
             duo_cue(2, ["sound/cue2.ogg"])
             duo_cue(33, ["sound/cue33.ogg"])
-            assert any(op=="play" and p=="duet/sound/cue2.ogg" and k.get("channel")=="iwt_room" and k.get("loop") is False for op,p,k in calls), calls
+            assert any(op=="play" and p=="duet/sound/cue2.ogg" and k.get("channel")=="iwt_room" and k.get("loop") is True for op,p,k in calls), calls
             assert any(op=="play" and p=="duet/sound/cue33.ogg" and k.get("channel")=="sound" and k.get("loop") is False for op,p,k in calls), calls
             calls[:] = []
             duo_cue(54,["sound/cue54.ogg"])
@@ -396,6 +445,10 @@ init python:
 testcase duo_audio_contract:
     assert screen "main_menu" timeout 10.0
     assert eval duo_qa_audio_trace()
+    assert eval (duo_room_at(53) and not duo_room_at(54) and not duo_room_at(1125))
+    assert eval (duo_room_at(335) and not duo_room_at(336) and not duo_room_at(720))
+    assert eval (duo_room_at(2923).endswith("b30_river.ogg") and not duo_room_at(2941))
+    assert eval (iwt_part1_layout("短句",False,True)[0] == 494 and iwt_part1_layout("長句"*200,True,True)[4])
     assert eval (duo_visible_scape(176,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png").endswith("cg_ch01_aurelia_catch.png"))
     assert eval (duo_visible_scape(177,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
     assert eval (duo_visible_scape(220,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
@@ -429,7 +482,7 @@ testcase duo_memory_vfx:
     assert eval (renpy.get_widget("duo_say","duo_clock_shift") is not None and renpy.get_widget("duo_say","duo_memory_anomaly") is None)
     assert eval (renpy.get_screen_variable("what",screen="duo_say").startswith("［記憶檢索異常］區段") and not duo_tags)
     keysym "K_F5"
-    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    assert eval (iwt_duo_latest("quick") is not None) timeout 5.0
     advance until eval (duo_event==1630) timeout 10.0
     assert eval (renpy.get_widget("duo_say","duo_clock_shift") is None)
     click id "p1_rollback"
@@ -448,7 +501,7 @@ testcase duo_memory_vfx:
     click id "duo_art_return"
     assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None)
     keysym "K_F5"
-    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    assert eval (iwt_duo_latest("quick") is not None) timeout 5.0
     # Dismiss at the plate, not the previously focused art-return button.
     click pos (600,300)
     advance until eval (duo_event==1640) timeout 10.0

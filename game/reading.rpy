@@ -75,8 +75,8 @@ screen iwt_help():
             textbutton caption style "iwt_small" action Preference("auto-forward time", seconds)
     # The prototype's controls remain unchanged. Part 1 uses its separate
     # DOS presentation, fast-skip to a choice, and independent save identity.
-    if iwt_mode == "part1":
-        $ shortcuts = (("Space / 點擊", "逐字顯示中先補完，再點擊續讀。"), ("A / Tab", "一般閱讀：自動播放／快轉至下一選擇（包含未讀）。"), ("A–C / 1–3", "按選項對應的字母或數字作答。"), ("H / L / M", "隱藏文字／最近 200 句紀錄／靜音切換。"), ("PageUp / Esc", "回退一步／開啟選單。"), ("F5 / F9", "快速存檔及讀取。"))
+    if iwt_mode == "part1" or main_menu:
+        $ shortcuts = (("Space / 點擊", "逐字顯示中先補完，再點擊續讀。"), ("A / Tab", "自動閱讀／快轉已讀。跳段會略過未讀，需確認。"), ("1–4 / 方向鍵", "按數字選擇，或以方向鍵移動後按 Enter。"), ("H / L / M", "隱藏文字／最近 200 句紀錄／靜音切換。"), ("PageUp / Esc / F", "回退一步／選單／切換無邊框全螢幕。"), ("F5 / F9", "快速存檔／讀取最近快存。章節與選項另有自動存檔。"))
     else:
         $ shortcuts = (("Space  /  點擊", "補完本句或繼續閱讀。自動播放遇到選擇時停下。"), ("A  /  Tab", "自動翻頁或快轉已讀文字。未讀頁無法快轉。"), ("H  /  L", "隱藏介面或查看最近 200 句。按 H 或點擊可恢復。"), ("PageUp  /  Esc", "回退一步或打開選單。"), ("F5  /  F9", "快速存檔及讀取。"), ("W-17", "檢索時可手動輸入或帶入索引。疊圖時以方向鍵或滑鼠選窗。"))
     vbox:
@@ -84,8 +84,8 @@ screen iwt_help():
         spacing 21
         for shortcut, note in shortcuts:
             hbox:
-                spacing (18 if iwt_mode == "part1" else 0)
-                if iwt_mode == "part1":
+                spacing (18 if iwt_mode == "part1" or main_menu else 0)
+                if iwt_mode == "part1" or main_menu:
                     fixed:
                         xysize (250, 32)
                         text shortcut size 23 color "#aac0c4"

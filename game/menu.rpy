@@ -73,10 +73,14 @@ screen main_menu():
     text "我也想知道" size 57 pos (78, 108)
     text "I WONDER, TOO" size 24 color "#c1cbcd" pos (84, 190)
     text "Ⅰ  孤島    /    Ⅱ  廢墟" pos (84, 229) size 20 color "#aebcb8"
-    textbutton "新遊戲" id "p1_main_start" style "iwt_rc_primary" pos (84, 288) action Start()
-    textbutton "讀取進度" id "p1_main_load" style "iwt_option" pos (84, 362) action ShowMenu("iwt_part1_load")
-    textbutton "系統設定" style "iwt_option" pos (84, 432) action ShowMenu("preferences")
-    textbutton "離開遊戲" style "iwt_option" pos (84, 502) action Quit(confirm=True)
+    $ latest = iwt_duo_latest()
+    if latest:
+        textbutton "繼續遊戲" id "p1_continue" style "iwt_rc_primary" pos (84, 272) action FileLoad(latest, slot=True)
+        text FileSaveName(latest, slot=True) style "iwt_note" pos (85, 334) xmaximum 490 substitute False
+    textbutton "新遊戲" id "p1_main_start" style ("iwt_option" if latest else "iwt_rc_primary") pos (84, 374 if latest else 288) action Start()
+    textbutton "讀取進度" id "p1_main_load" style "iwt_option" pos (84, 436 if latest else 362) action ShowMenu("iwt_part1_load")
+    textbutton "系統設定" style "iwt_option" pos (84, 498 if latest else 432) action ShowMenu("preferences")
+    textbutton "離開遊戲" style "iwt_option" pos (84, 560 if latest else 502) action Quit(confirm=True)
     add Solid("#526065") pos (649, 115) xysize (1, 482)
     for i in range(33):
         add Solid("#758184") pos (649, 115 + i * 15) xysize (12 if i % 4 == 0 else 4, 1)
@@ -133,6 +137,12 @@ screen preferences():
     tag menu
     use iwt_panel("系統設定", "PREFERENCES    /    04-B")
     text "閱讀" size 30 pos (84, 100)
+    hbox:
+        pos (321, 101)
+        spacing 10
+        for large, caption in ((False, "標準文字"), (True, "放大文字")):
+            textbutton caption style "iwt_small" selected (persistent.iwt_part1_large == large) action SetField(persistent, "iwt_part1_large", large)
+        text "＞我也想知道。" size (31 if persistent.iwt_part1_large else 26) yalign 0.5 color "#E6EDEF"
     text "字速" pos (84, 166)
     hbox:
         pos (321, 161)
@@ -171,7 +181,7 @@ screen preferences():
         pos (321, 568)
         spacing 10
         textbutton "視窗" style "iwt_small" action Preference("display", "window")
-        textbutton "全螢幕" style "iwt_small" action Preference("display", "fullscreen")
+        textbutton "無邊框全螢幕" style "iwt_small" action Preference("display", "fullscreen")
         textbutton "閱讀設定" style "iwt_small" action ShowMenu("iwt_help")
     use iwt_back
 

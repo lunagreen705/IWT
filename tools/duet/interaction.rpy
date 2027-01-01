@@ -16,13 +16,12 @@ screen ni_goals(goals):
         for i, goal in enumerate(goals):
             if i not in ni_order:
                 key ("K_"+str(i+1)) action Return(i)
-                key ("K_"+ "abcd"[i]) action Return(i)
-                textbutton (">  " + goal):
+                textbutton (">  %d  %s" % (i+1, goal)):
                     id ("ni_goal_" + str(i))
                     action Return(i)
                     style "iwt_p1_choice"
                     text_size 30
-    text "鍵盤：1–4 或 A–D" pos (104,599) size 18 color "#A9B2B9" font lamp_font
+    text "按編號 1–4 或點選志願" pos (104,599) size 18 color "#A9B2B9" font lamp_font
     add Solid("#090f14") pos (0,640) xysize (1280,80)
     use iwt_part1_controls(choosing=True, investigation=True)
 
@@ -83,6 +82,7 @@ screen ni_register():
                 xysize (760,360)
                 at Transform(rotate=angle,rotate_pad=True,align=(0.5,0.5),alpha=0.79)
                 use ni_plan("#a4431d" if ni_old else "#144b64",not ni_old)
+    text ("已對齊，可定位" if aligned else "請對齊兩處地標") pos (570,38) size 19 color "#182932"
     text "拖曳或方向鍵平移    ·    Q / E 旋轉    ·    煙囪與主樓梯重合後定位" color "#182932" pos (66,535) size 20
     hbox:
         pos (64,575)

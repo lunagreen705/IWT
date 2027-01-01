@@ -22,6 +22,8 @@ define config.autosave_on_input = False
 define config.autosave_on_quit = False
 define config.history_length = 200
 define config.load_failed_label = "iwt_recover"
+# Desktop fullscreen follows the monitor. Do not force it on every launch.
+default preferences.fullscreen = True
 default preferences.skip_unseen = False
 default preferences.afm_time = 14
 default iwt_page = 0

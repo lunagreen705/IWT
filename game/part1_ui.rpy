@@ -2,6 +2,8 @@
 default iwt_part1_ambient = None
 default iwt_part1_restore_pending = False
 default persistent.iwt_part1_large = False
+default iwt_duo_auto_chapter = 0
+default iwt_duo_auto_choice = 0
 init python:
     def iwt_part1_audio(kind, asset, fade):
         # Only approved catalog assets are looked up at runtime, not user paths.
@@ -70,10 +72,9 @@ init python:
     config.start_interact_callbacks.append(iwt_part1_fast_skip_interact)
 
     def iwt_part1_slot(kind, number=1):
-        if kind == "manual" and 1 <= number <= 6:
-            suffix = "manual-%d" % number
-        elif kind == "quick" and number == 1:
-            suffix = "quick-1"
+        limits = {"manual": 60, "quick": 6, "chapter": 30, "choice": 22}
+        if 1 <= number <= limits.get(kind, 0):
+            suffix = "%s-%d" % (kind, number)
         else:
             raise ValueError("Invalid Part 1 file slot")
         # Raw native slot names keep prototype 1-N and quick-N/auto-N intact.
@@ -92,17 +93,77 @@ init python:
         info = FileJson(slot, slot=True)
         return (not info and not FileLoadable(slot, slot=True)) or iwt_part1_compatible(info)
 
+    def iwt_duo_save_time(slot):
+        return (FileJson(slot, slot=True) or {}).get("_ctime") or renpy.slot_mtime(slot) or 0
+
+    def iwt_duo_latest(kind=None):
+        # Only consider active DUO slots. Ignore renamed / invalid revisions.
+        if kind == "quick":
+            slots = [iwt_part1_slot("quick", n) for n in range(1, 7)]
+        else:
+            prefix = "iwt-part1-" + iwt_part1_save_revision + "-"
+            slots = [s for s in renpy.list_slots() if s.startswith(prefix)
+                     and s[len(prefix):].split("-", 1)[0] in ("manual", "quick", "chapter", "choice")]
+        return next((s for s in sorted(slots, key=iwt_duo_save_time, reverse=True)
+                     if iwt_part1_loadable(s)), None)
+
+    def iwt_duo_quick_save():
+        # Resolve only on key-down, not on every redraw or during prediction.
+        if iwt_mode != "part1" or main_menu:
+            return
+        slots = [iwt_part1_slot("quick", n) for n in range(1, 7)]
+        writable = [s for s in slots if iwt_part1_writeable(s)]
+        if not writable:
+            renpy.notify("快速槽無法寫入，原有存檔已保留。")
+            return
+        slot = min(writable, key=iwt_duo_save_time)
+        renpy.run(FileSave(slot, slot=True, confirm=False, action=Notify("已快速存檔")))
+
+    def iwt_duo_quick_load():
+        slot = iwt_duo_latest("quick")
+        if slot:
+            renpy.run(FileLoad(slot, slot=True))
+        else:
+            renpy.notify("目前沒有可讀取的快速存檔。")
+
     def iwt_part1_quicksave_action():
-        slot = iwt_part1_slot("quick")
-        if iwt_mode == "part1" and not main_menu and iwt_part1_writeable(slot):
-            return FileSave(slot, slot=True, confirm=False, action=Notify("連讀已快速存檔"))
-        return Notify("連讀快速槽無法寫入；原有存檔保留。")
+        return Function(iwt_duo_quick_save)
 
     def iwt_part1_quickload_action():
-        slot = iwt_part1_slot("quick")
-        if iwt_part1_loadable(slot):
-            return FileLoad(slot, slot=True)
-        return Notify("本修訂版沒有可讀取的快速存檔。")
+        return Function(iwt_duo_quick_load)
+
+    def iwt_duo_checkpoint(kind, number):
+        # Keep automatic snapshots entirely outside the prototype auto-N queue.
+        if main_menu or iwt_mode != "part1" or renpy.is_skipping() or renpy.in_rollback() or not config.save:
+            return
+        if kind == "chapter":
+            if number != duo_ch or iwt_duo_auto_chapter == number:
+                return
+            store.iwt_duo_auto_chapter = number
+        else:
+            if number != len(duo_tags) + 1 or iwt_duo_auto_choice == number:
+                return
+            store.iwt_duo_auto_choice = number
+        slot = iwt_part1_slot(kind, number)
+        if not iwt_part1_writeable(slot):
+            renpy.notify("自動存檔位置不相容，已保留原檔。")
+            return
+        try:
+            renpy.take_screenshot()
+            renpy.save(slot, extra_info=save_name)
+        except Exception as exc:
+            renpy.log("IWT | checkpoint | " + str(exc))
+            renpy.notify("自動存檔失敗，請手動儲存。")
+
+    def iwt_duo_choice_context():
+        # Keep a nearby spoken line when the intervening beat is a pause.
+        recent = _history_list[-6:]
+        if not recent:
+            return ""
+        entry = next((row for row in reversed(recent) if row.who), recent[-1])
+        line = renpy.filter_text_tags(entry.what, allow=[]).replace("\n", " ")
+        label = ((entry.who + "　") if entry.who else "") + line
+        return label if len(label) <= 46 else label[:45] + "…"
 
     def iwt_part1_place(stage, actor, position):
         return tuple((a, p) for a, p in stage if a != actor and p != position) + ((actor, position),)
@@ -125,6 +186,18 @@ init python:
 # clipped, even if the actual font could fit more characters on one line.
 init python:
     def iwt_part1_layout(what, large=False, portrait=False):
+        size, top = (31,458) if large else (26,494)
+        width = 944 if portrait else 1036
+        plain = renpy.filter_text_tags(str(what), allow=[])
+        chars = max(1, width // size - 2)
+        rows = sum(max(1,(len(row)+chars-1)//chars) for row in plain.split("\n"))
+        # Expand by lines before resorting to scrolling. Leave room for faces.
+        step = (size*3+1)//2 + 3
+        top = max(340, min(top,580-rows*step))
+        height = 580-top
+        return top, size, width, height, rows*step > height
+
+    def iwt_legacy_layout(what, large=False, portrait=False):
         size = 33 if large else 27
         top = 304 if large else 356
         width = 892 if portrait else 1036
@@ -192,15 +265,16 @@ init python:
         return Transform(tile, xysize=(int(round(w * height / float(h))), height))
 
 style iwt_p1_tool is iwt_small:
-    xysize (90, 42)
+    xysize (88, 42)
     background Solid("#020304")
     hover_background Solid("#DCE4E8")
+    selected_background Solid("#A5B4BD")
 style iwt_p1_tool_text is iwt_small_text:
     size 18
 style iwt_p1_choice is button:
     xsize 1048
-    yminimum 84
-    padding (26, 18)
+    yminimum 56
+    padding (22, 6)
     background Solid("#080A0B")
     hover_background Solid("#DCE4E8")
     insensitive_background Solid("#020304")
@@ -211,6 +285,7 @@ style iwt_p1_choice_text is button_text:
     hover_color "#040507"
     insensitive_color "#788188"
     xmaximum 996
+    yalign 0.5
     line_spacing 5
 
 screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False, art_only=False):
@@ -238,13 +313,13 @@ screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False, art_only=F
         use iwt_part1_performance_layer
 
 screen iwt_part1_header():
-    add Solid("#020304F4") pos (0, 0) xysize (1280, 101)
-    add Solid("#758381") pos (72, 100) xysize (1136, 1)
-    add Solid("#c7d1ce") pos (72, 96) xysize (1, 9)
-    add Solid("#c7d1ce") pos (1207, 96) xysize (1, 9)
-    text "IWT    /    ISLANDS + RUINS" pos (72, 21) size 17 color "#b8c4c1"
-    text iwt_part1_title pos (72, 51) size 25 color "#f2f3ef" xmaximum 1085
-    text ("敘事視角｜" + iwt_part1_view) xanchor 1.0 pos (1208, 20) size 18 color "#dce5e1"
+    # One line. Reserve independent columns even on long chapter titles.
+    add Solid("#020304EE") pos (0,0) xysize (1280,54)
+    add Solid("#758381") pos (72,53) xysize (1136,1)
+    text iwt_part1_title pos (72,12) size 20 color "#D5DDE0" xmaximum 520
+    $ place = duo_scene.split("｜")[-1]
+    text (place[:16] + "…" if len(place)>17 else place) xcenter 760 ypos 14 size 17 color "#A9B2B9" substitute False
+    text iwt_part1_view xanchor 1.0 pos (1208,14) size 17 color "#C6CFD5" xmaximum 277 substitute False
 
 # Stains persist in this playthrough only. No actor colour, prototype
 # collection or affection score changes. Fixed offsets stay clear of text.
@@ -266,7 +341,7 @@ screen iwt_part1_say(who, what):
     $ terminal = opening and iwt_part1_opening_page in (1, 8)
     $ can_hide = not opening or iwt_part1_opening_page >= 20
     $ portrait = iwt_part1_portrait(who) if not opening and not iwt_part1_sheet_pair() else None
-    $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, persistent.iwt_part1_large, bool(portrait))
+    $ top, reading_size, reading_width, body_height, overflowing = iwt_legacy_layout(what, persistent.iwt_part1_large, bool(portrait))
     $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
     use iwt_part1_stage_layer(() if opening else cast, top, opening=opening, art_only=art_only)
     if can_hide:
@@ -431,9 +506,11 @@ screen iwt_part1_say(who, what):
 screen iwt_part1_choices(items):
     modal True
     on "show" action Function(iwt_part1_stop_fast_skip, _update_screens=False)
-    $ cast = iwt_part1_visible_cast(iwt_part1_scene_symbol, iwt_part1_view, iwt_part1_stage, iwt_part1_scene_speakers, iwt_part1_special_actor)
-    $ choice_top = 213 if len(items)==3 else 330
-    use duo_plate
+    $ choice_top = 326 if len(items) == 3 else 392
+    $ choice_context = iwt_duo_choice_context()
+    if len(duo_tags) < 22 and iwt_duo_auto_choice != len(duo_tags) + 1:
+        timer 0.05 action Function(iwt_duo_checkpoint, "choice", len(duo_tags) + 1, _update_screens=False)
+    use duo_plate(choice_top)
     use iwt_part1_header
     # Choice plate always returns to cold mono; a preceding text VFX
     # cannot affect a branch's labels, borders or focus states.
@@ -443,35 +520,27 @@ screen iwt_part1_choices(items):
         add Solid("#B5C1C8") pos (72+x, choice_top+y) xysize (w,h)
     for x,y,w,h in ((4,4,1128,1),(4,choice_height-5,1128,1),(4,4,1,choice_height-8),(1131,4,1,choice_height-8)):
         add Solid("#515B62") pos (72+x, choice_top+y) xysize (w,h)
-    text "請選擇回應    /    字母、數字或方向鍵" pos (100, choice_top + 14) size 20 color "#EDF1F3"
-    text "滾輪捲動" xanchor 1.0 pos (1180, choice_top + 15) size 17 color "#A9B2B9"
-    if len(items) >= 1:
-        key "K_1" action items[0].action
-        key "K_a" action items[0].action
-    if len(items) >= 2:
-        key "K_2" action items[1].action
-        key "K_b" action items[1].action
-    if len(items) == 3:
-        key "K_3" action items[2].action
-        key "K_c" action items[2].action
+    text (choice_context or "請選擇回應") pos (104, choice_top + 12) size 21 color "#B9C6CE" substitute False xmaximum 1080
+    for index, item in enumerate(items):
+        key ("K_" + str(index + 1)) action item.action
     viewport:
         id "p1_choice_view"
         pos (100, choice_top + 48)
-        xysize (1056, 604 - choice_top - 48)
+        xysize (1056, 600 - choice_top - 48)
         mousewheel True
+        draggable True
         vbox:
-            spacing 18
+            spacing 7
             for index, item in enumerate(items):
-                if index:
-                    add Solid("#444F55") xysize (1048, 1)
-                textbutton (("ABC"[index] + "  /  ") + item.caption):
+                textbutton (("%02d  /  " % (index + 1)) + item.caption):
                     id ("p1_choice_" + str(index))
                     action item.action
                     style "iwt_p1_choice"
                     text_size (31 if persistent.iwt_part1_large else 27)
     vbar:
         pos (1174, choice_top + 48)
-        xysize (8, 604 - choice_top - 48)
+        xysize (8, 600 - choice_top - 48)
+        unscrollable "hide"
         value YScrollValue("p1_choice_view")
         top_bar Solid("#334441")
         bottom_bar Solid("#334441")
@@ -493,18 +562,30 @@ screen iwt_part1_controls(choosing=False, investigation=False):
     key "K_l" action ShowMenu("history")
     if not choosing:
         key "K_a" action Preference("auto-forward", "toggle")
-        key "K_TAB" action Function(iwt_part1_start_fast_skip)
+        key "K_TAB" action Skip()
+        if 1 <= duo_ch <= 30 and iwt_duo_auto_chapter != duo_ch and not renpy.is_skipping():
+            timer 0.10 action Function(iwt_duo_checkpoint, "chapter", duo_ch, _update_screens=False)
     else:
         key "K_TAB" action NullAction()
     key "game_menu" action ShowMenu("iwt_pause")
-    text ("M 靜音｜F5/F9" if investigation else "選擇回應｜M 靜音｜F5/F9" if choosing else "點擊補完／續讀") pos (72, 664) size 17 color "#A9B2B9"
+    if choosing:
+        text ("F5 快存  /  F9 快讀" if investigation else "數字鍵選擇  /  方向鍵 + Enter") pos (72, 660) size 17 color "#A9B2B9"
+    elif renpy.is_skipping():
+        text "快轉中  /  點擊停止" pos (72, 660) size 17 color "#EDF1F3"
+    elif preferences.afm_enable:
+        text "自動閱讀  /  A 停止" pos (72, 660) size 17 color "#EDF1F3"
+    else:
+        text "點擊或空白鍵續讀" pos (72, 660) size 17 color "#A9B2B9"
     hbox:
-        pos (424, 650)
-        spacing 8
+        pos (1208, 650)
+        xanchor 1.0
+        spacing 5
         textbutton "回退" id "p1_rollback" style "iwt_p1_tool" action Rollback()
         textbutton "紀錄" id "p1_history" style "iwt_p1_tool" action ShowMenu("history")
-        textbutton "自動" id "p1_auto" style "iwt_p1_tool" action Preference("auto-forward", "toggle") sensitive (not choosing)
-        textbutton "快轉/TAB" id "p1_skip" style "iwt_p1_tool" action Function(iwt_part1_start_fast_skip) sensitive (not choosing)
+        if not choosing:
+            textbutton "自動" id "p1_auto" style "iwt_p1_tool" action Preference("auto-forward", "toggle")
+            textbutton "已讀快轉" id "p1_read_skip" style "iwt_p1_tool" action Skip()
+            textbutton "跳段" id "p1_skip" style "iwt_p1_tool" action Confirm("跳到下一個選項或互動？途中未讀的內容也會略過。", Function(iwt_part1_start_fast_skip))
         textbutton "大字" id "p1_size" style "iwt_p1_tool" action SetField(persistent, "iwt_part1_large", not persistent.iwt_part1_large) selected persistent.iwt_part1_large
         textbutton "存檔" id "p1_save" style "iwt_p1_tool" action ShowMenu("iwt_part1_save")
         textbutton "讀檔" id "p1_load" style "iwt_p1_tool" action ShowMenu("iwt_part1_load")
@@ -544,41 +625,62 @@ screen iwt_part1_load():
 
 screen iwt_part1_file_contents(saving):
     use iwt_panel("連讀儲存進度" if saving else "連讀讀取進度", "ISLANDS + RUINS  /  " + ("SAVE" if saving else "LOAD"))
-    text "六個手動槽位｜請選擇存檔位置" pos (78, 108) size 23
-    $ quick = iwt_part1_slot("quick")
+    default slot_kind = "manual"
+    default slot_page = 0
+    $ max_pages = {"manual": 10, "quick": 1, "chapter": 5, "choice": 4}[slot_kind]
+    $ slot_limit = {"manual": 60, "quick": 6, "chapter": 30, "choice": 22}[slot_kind]
+    if saving:
+        text "手動儲存    /    選擇位置" pos (78, 104) size 22
+    else:
+        hbox:
+            pos (78, 96)
+            spacing 8
+            for kind, caption in (("manual", "手動"), ("quick", "快速"), ("chapter", "章節自動"), ("choice", "選項自動")):
+                textbutton caption id ("p1_tab_" + kind) style "iwt_small" selected (slot_kind == kind) action [SetLocalVariable("slot_kind", kind), SetLocalVariable("slot_page", 0)]
+    $ quick = iwt_duo_latest("quick")
     if saving:
         textbutton "快速存檔" id "p1_quick_save" style "iwt_small" pos (1028, 96) action iwt_part1_quicksave_action()
     else:
-        textbutton "快速讀取" id "p1_quick_load" style "iwt_small" pos (1028, 96) sensitive iwt_part1_loadable(quick) action iwt_part1_quickload_action()
+        textbutton "快速讀取" id "p1_quick_load" style "iwt_small" pos (1028, 96) sensitive (quick is not None) action iwt_part1_quickload_action()
     grid 2 3:
         pos (78, 159)
-        spacing 16
-        for n in range(1, 7):
-            $ slot = iwt_part1_slot("manual", n)
-            $ info = FileJson(slot, slot=True)
-            $ occupied = FileLoadable(slot, slot=True) or bool(info)
-            $ compatible = iwt_part1_loadable(slot)
-            $ task = FileSave(slot, slot=True, action=Notify("連讀已儲存至 %02d" % n)) if saving else FileLoad(slot, slot=True)
-            fixed:
-                xysize (554, 136)
-                button:
-                    id ("p1_slot_%d" % n)
-                    action task
-                    sensitive ((saving and iwt_mode == "part1" and not main_menu and iwt_part1_writeable(slot)) or (not saving and compatible))
-                    padding (0, 0)
+        spacing 8
+        for n in range(1 + slot_page * 6, 7 + slot_page * 6):
+            if n > slot_limit:
+                null width 554 height 136
+            else:
+                $ slot = iwt_part1_slot(slot_kind, n)
+                $ info = FileJson(slot, slot=True)
+                $ occupied = FileLoadable(slot, slot=True) or bool(info)
+                $ compatible = iwt_part1_loadable(slot)
+                $ task = FileSave(slot, slot=True, action=Notify("連讀已儲存至 %02d" % n)) if saving else FileLoad(slot, slot=True)
+                fixed:
                     xysize (554, 136)
-                    background Solid("#151b1f")
-                    hover_background Solid("#324047")
-                    insensitive_background Solid("#111619")
-                    add Solid("#070a0c") pos (14, 14) xysize (192, 108)
-                    if compatible:
-                        add FileScreenshot(slot, slot=True) pos (14, 14) xysize (192, 108)
-                    else:
-                        text "—" color "#758186" pos (98, 50)
-                    text ("%02d" % n) size 20 pos (227, 12) color "#bcc9cb"
-                    text (FileSaveName(slot, empty="空白", slot=True) if compatible or not occupied else "版本不相容（保留原檔）") size 19 pos (227, 42) xmaximum 310 substitute False
-                    text FileTime(slot, format="%Y-%m-%d %H:%M", slot=True) style "iwt_note" pos (227, 105)
-    # Chapter title remains in manual slot metadata. Old text revisions are
-    # retained in storage, but not offered by a changed script.
-    text ("修訂識別：" + iwt_part1_save_revision[:12]) style "iwt_note" pos (78, 614)
+                    button:
+                        id ("p1_slot_%d" % n)
+                        action task
+                        sensitive ((saving and iwt_mode == "part1" and not main_menu and iwt_part1_writeable(slot)) or (not saving and compatible))
+                        padding (0, 0)
+                        xysize (554, 136)
+                        background Solid("#151b1f")
+                        hover_background Solid("#324047")
+                        insensitive_background Solid("#111619")
+                        add Solid("#070a0c") pos (14, 14) xysize (192, 108)
+                        if compatible:
+                            add FileScreenshot(slot, slot=True) pos (14, 14) xysize (192, 108)
+                        else:
+                            text "—" color "#758186" pos (98, 50)
+                        text ("%02d" % n) size 20 pos (227, 12) color "#bcc9cb"
+                        text (FileSaveName(slot, empty="空白", slot=True) if compatible or not occupied else "版本不相容（保留原檔）") size 19 pos (227, 42) xmaximum 310 substitute False
+                        text FileTime(slot, format="%Y-%m-%d %H:%M", slot=True) style "iwt_note" pos (227, 105)
+    if max_pages > 1:
+        hbox:
+            pos (78, 587)
+            spacing 8
+            textbutton "‹" id "p1_prev" style "iwt_p1_tool" sensitive (slot_page > 0) action SetLocalVariable("slot_page", slot_page - 1)
+            for page_index in range(max_pages):
+                textbutton ("%02d" % (page_index + 1)) id ("p1_page_%d" % (page_index + 1)) style "iwt_p1_tool" selected (slot_page == page_index) action SetLocalVariable("slot_page", page_index)
+            textbutton "›" id "p1_next" style "iwt_p1_tool" sensitive (slot_page + 1 < max_pages) action SetLocalVariable("slot_page", slot_page + 1)
+    else:
+        text "快速存檔保留最近六次紀錄。F9 讀取最新一份。" style "iwt_note" pos (78, 598)
     use iwt_back

@@ -9053,8 +9053,19 @@ default duo_tint = None
 default duo_verse_id = 0
 
 init python:
-    # B03 sound sources are reviewed by event and file; all existing clips are
-    # one-shots, not a new loop or a score. Door+pump pre-mix stays on SFX.
+    # Keep effects (including isolated drips) out of the continuous sound beds.
+    # Exclusive ends are scene cuts or explicitly authored room stops.
+    duo_room_windows = ((2,54,"cue2"), (120,126,"cue120"), (129,336,"cue129"),
+                        (404,558,"cue404"), (558,720,"cue558"),
+                        (2031,2124,"b15_wind"), (2391,2422,"b30_river"),
+                        (2869,2897,"b30_river"), (2920,2941,"b30_river"))
+
+    def duo_room_at(event):
+        for start, end, name in duo_room_windows:
+            if start <= event < end:
+                return "duet/sound/" + name + ".ogg"
+        return None
+
     duo_room_cues = frozenset((
         (2, "sound/cue2.ogg"), (120, "sound/cue120.ogg"),
         (129, "sound/cue129.ogg"), (404, "sound/cue404.ogg"),
@@ -9073,8 +9084,16 @@ init python:
             renpy.music.stop(channel=channel, fadeout=fade)
 
     def duo_audio_interact():
-        if iwt_mode == "part1" and duo_audio_quiet():
+        if iwt_mode != "part1" or main_menu:
+            return
+        if duo_audio_quiet():
             duo_audio_stop()
+            return
+        # Reconstruct from the saved event even on saves predating looping beds.
+        # Do not restart short effects, or disturb the track while reading.
+        bed = duo_room_at(duo_event)
+        if bed and renpy.music.get_playing(channel="iwt_room") != bed and renpy.loadable(bed):
+            renpy.music.play(bed, channel="iwt_room", loop=True, fadein=0.22, if_changed=True)
 
     config.start_interact_callbacks.append(duo_audio_interact)
 
@@ -9137,7 +9156,10 @@ init python:
                         channel = "sound" if shots == 0 else "iwt_detail"
                         shots += 1
                     if renpy.loadable(p):
-                        renpy.music.play(p, channel=channel, loop=False, fadeout=0.0)
+                        if channel == "iwt_room" and duo_room_at(event) == p:
+                            renpy.music.play(p, channel=channel, loop=True, fadein=0.22, fadeout=0.22, if_changed=True)
+                        else:
+                            renpy.music.play(p, channel=channel, loop=False, fadeout=0.0)
                     else:
                         renpy.log("IWT | missing B03 cue | " + p)
             elif f in ("images/aurelia_attic.webp","images/aurelia_loose.webp","images/vera_short.webp") or "silver_watch_" in f:
@@ -9157,8 +9179,12 @@ init python:
             renpy.music.stop(channel="movie",fadeout=0)
             duo_audio_stop()
 
-screen duo_plate(reading_top=457, art_only=False):
-    $ plate = duo_visible_scape(duo_event, duo_scape)
+screen duo_plate(reading_top=457, art_only=False, who=None):
+    $ plate = iwt_duo_return_plate(duo_event, duo_visible_scape(duo_event, duo_scape))
+    # Restore the room under the actors after the catch CG, including
+    # on older saves whose cleared background is already None.
+    if plate is None and 177 <= duo_event < 400:
+        $ plate = "duet/reference/game/art/stage/bg_old_wing_archive_hall.png"
     $ missing_plate = bool(plate and not renpy.loadable(plate))
     $ missing_layer = bool(duo_layer and not renpy.loadable(duo_layer))
     add Solid("#0a0e13")
@@ -9174,7 +9200,12 @@ screen duo_plate(reading_top=457, art_only=False):
         add Solid("#111a20") pos (80,101) xysize (1,295)
     if duo_layer and not missing_layer:
         $ foreground_height = 720 if art_only else max(240, reading_top - 64)
-        add Transform(duo_layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
+        if not art_only and duo_layer.endswith(("/aurelia_attic.webp", "/aurelia_loose.webp", "/vera_short.webp")):
+            $ half_body = Transform(duo_layer, crop=(0,0,1024,815))
+            add Transform(half_body, xysize=(570,foreground_height), fit="contain", xalign=0.84, ypos=64)
+        else:
+            add Transform(duo_layer,xysize=(570,foreground_height),fit="contain",xalign=0.84,ypos=(0 if art_only else 64))
+    use iwt_duo_cast(reading_top, art_only, who)
     if missing_plate or missing_layer:
         text "媒體缺失｜請完整解壓遊戲包" pos (80,104) size 18 color "#B5C1C8"
 
@@ -9191,8 +9222,8 @@ screen duo_say(who, what):
     $ portrait = iwt_part1_portrait(who or ("埃斯特" if iwt_part1_view.startswith("01") else "")) if not terminal and not geometry and iwt_part1_view != "無旁白鏡頭" else None
     $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, big, bool(portrait))
     $ panel_height = 636 - top
-    $ reading_left = 208 if portrait else 64
-    use duo_plate(top, hide_panel)
+    $ reading_left = 158 if portrait else 64
+    use duo_plate(top, hide_panel, who)
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
     if mode != "off" and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
@@ -9221,7 +9252,6 @@ screen duo_say(who, what):
         add Solid("#000000AE")
     if not terminal and not hide_panel:
         use iwt_part1_header
-        text duo_scene pos (1208,56) xanchor 1.0 size 18 font lamp_font color "#A9B2B9" xmaximum 668
     if terminal or geometry:
         $ left, text_top = (84,65) if terminal else (132,375) if kind == "rise" else (137,274)
         if geometry and not hide_panel:
@@ -9249,7 +9279,7 @@ screen duo_say(who, what):
         window:
             id "window"
             at Transform(alpha=(0.0 if hide_panel else 1.0))
-            background Solid("#020304")
+            background Solid("#020304F2")
             pos (72,top)
             xysize (1136,panel_height)
             padding (0,0)
@@ -9263,29 +9293,26 @@ screen duo_say(who, what):
                     add Solid(inner) pos (x,y) xysize (w,h)
                 frame:
                     id "duo_dos_nameplate"
-                    pos (34,13)
+                    pos (34,10)
                     background Solid(ink if tinted else "#DBE2E6")
-                    padding (10,2)
+                    padding (10,1)
                     if who:
-                        text who id "who" font lamp_font size 24 color "#000000" substitute False
+                        text who id "who" font lamp_font size 20 color "#000000" substitute False
                     else:
-                        text ("鏡頭" if iwt_part1_view == "無旁白鏡頭" else "旁白") font lamp_font size 24 color "#000000"
-                $ speaker_code = iwt_part1_speaker_code(who or ("埃斯特" if iwt_part1_view.startswith("01") else ""))
-                if speaker_code:
-                    text speaker_code pos (270,16) font lamp_font size 18 color "#C6CFD5"
+                        text ("鏡頭" if iwt_part1_view == "無旁白鏡頭" else "旁白") font lamp_font size 20 color "#000000"
                 $ reverse_badge = duo_reverse_badge(duo_event)
                 if reverse_badge:
-                    add Transform(IwtPart1ReverseBadge(reverse_badge[0],reverse_badge[1]),xysize=(72,34),fit="contain") id "duo_reverse_badge" pos (475,10)
+                    add Transform(IwtPart1ReverseBadge(reverse_badge[0],reverse_badge[1]),xysize=(72,34),fit="contain") id "duo_reverse_badge" pos (475,8)
                 if portrait:
-                    add Solid("#76828A") pos (35,72) xysize (143,143)
-                    add Transform(portrait,fit="contain",xysize=(139,139),matrixcolor=SaturationMatrix(0.0)) id "duo_dos_portrait" pos (37,74)
-                text ">" id "duo_dos_prompt" pos (reading_left-(24 if portrait else 35),59) font lamp_font size 25 color (ink if tinted else "#ADB7BC")
-                if overflowing:
-                    text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100,17) size 17 color "#C6CFD5"
-                    $ scroll_id = "duo_text_scroll_" + str(hash(str(what)))
+                    add Solid("#76828A") pos (34,45) xysize (82,82)
+                    add Transform(portrait,fit="contain",xysize=(80,80),matrixcolor=SaturationMatrix(0.0)) id "duo_dos_portrait" pos (35,46)
+                text ">" id "duo_dos_prompt" pos (reading_left-29,46) font lamp_font size reading_size color (ink if tinted else "#ADB7BC")
+                if overflowing and not hide_panel:
+                    text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100,13) size 17 color "#C6CFD5"
+                    $ scroll_id = "duo_text_scroll_%d_%d" % (duo_event, reading_size)
                     viewport:
                         id scroll_id
-                        pos (reading_left,59)
+                        pos (reading_left,46)
                         xysize (reading_width,body_height)
                         mousewheel True
                         draggable True
@@ -9296,13 +9323,13 @@ screen duo_say(who, what):
                             size reading_size
                             color line_ink
                             xmaximum reading_width
-                            line_spacing 5
+                            line_spacing 3
                             slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
                             language "unicode"
                             outlines []
                     vbar:
-                        pos (1100,59)
-                        xysize (8,body_height)
+                        pos (1108,46)
+                        xysize (12,body_height)
                         value YScrollValue(scroll_id)
                         top_bar Solid("#343A3E")
                         bottom_bar Solid("#343A3E")
@@ -9310,12 +9337,12 @@ screen duo_say(who, what):
                 else:
                     text what:
                         id "what"
-                        pos (reading_left,59)
+                        pos (reading_left,46)
                         font lamp_font
                         size reading_size
                         color line_ink
                         xmaximum reading_width
-                        line_spacing 5
+                        line_spacing 3
                         slow_cps (0 if persistent.iwt_reduced else preferences.text_cps)
                         language "unicode"
                         outlines []
@@ -9356,15 +9383,16 @@ screen duo_verse(who, what):
         text what id "what" font lamp_font size (38 if persistent.iwt_part1_large else 30) color "#EDF1F3" xmaximum 850 text_align 0.5 slow_cps 0
     use iwt_part1_storage_keys
     key "game_menu" action ShowMenu("iwt_pause")
-    key "K_TAB" action Function(iwt_part1_start_fast_skip)
+    key "K_TAB" action Skip()
     key "K_m" action Preference("all mute", "toggle")
     key "K_t" action ToggleScreenVariable("text_only")
     vbox:
-        pos (1070,534)
+        pos (1070,448)
         spacing 6
         textbutton "原文 / T" style "iwt_p1_tool" action ToggleScreenVariable("text_only")
         textbutton "回退" style "iwt_p1_tool" action Rollback()
-        textbutton "快轉 / TAB" id "p1_skip" style "iwt_p1_tool" action Function(iwt_part1_start_fast_skip)
+        textbutton "快轉 / Tab" style "iwt_p1_tool" action Skip()
+        textbutton "跳段" id "p1_skip" style "iwt_p1_tool" action Confirm("跳到下一個選項或互動？途中未讀的內容也會略過。", Function(iwt_part1_start_fast_skip))
         textbutton "選單" style "iwt_p1_tool" action ShowMenu("iwt_pause")
 
 screen duo_slide(path, line):
@@ -9377,6 +9405,193 @@ screen duo_slide(path, line):
     key "K_TAB" action Return(True)
     if preferences.afm_enable:
         timer 4.0 action Return(True)
+
+
+# DUO30 blocking. This is a pure view over the current authored event.
+# Never advance a cast cursor: loading, rollback, alternate branches and
+# skipping therefore reconstruct the same shot without new save variables.
+init python:
+    # Inclusive intervals, bounded by cuts and entrances. Only return from
+    # the specific insert listed here, not from unrelated replacement art.
+    iwt_duo_cutbacks = (
+        (569, 736, "capsule.webp", "reference/game/art/stage/bg_old_attic_night_lamp.png"),
+        (825, 862, "vera.webp", "reference/game/art/backdrops/lecture.png"),
+        (947, 956, "goose.webp", "images/library.webp"),
+        (967, 986, "handler.png", "images/library.webp"),
+        (1127, 1159, "w17_section.png", "images/attic.webp"),
+        (1199, 1252, "lens.webp", "images/attic.webp"),
+        (1374, 1421, "oil.webp", "reference/art/a11/game/art/backgrounds/bg_basement_zone_c_dim.png"),
+        (1510, 1541, "pencil.webp", "reference/art/a11/game/art/backgrounds/bg_old_wing_corridor_dusk.png"),
+        (2092, 2113, "cuff.webp", "reference/game/art/stage/bg_old_attic_night_lamp.png"),
+        (2556, 2580, "letter.webp", "images/library.webp"),
+        (3020, 3045, "tank.webp", "images/cottage.webp"),
+        (3146, 3160, "letter.webp", "reference/game/art/stage/bg_old_attic_night_lamp.png"),
+        (3317, 3328, "phone.webp", "images/optics.webp"),
+    )
+
+    def iwt_duo_return_plate(event, scape):
+        if scape:
+            for first, last, insert, room in iwt_duo_cutbacks:
+                if first <= event <= last and scape.endswith("/" + insert):
+                    path = "duet/" + room
+                    if renpy.loadable(path):
+                        return path
+        return scape
+
+    # Entry order is left to right. Omitted spans are deliberately empty:
+    # e.g. anonymous speakers, room inserts, mirror, terminal, letters, CGs,
+    # W-17, verses and the three endings. Existing duo_layer takes priority.
+    iwt_duo_blocking = (
+        (194, 219, "aurelia"),
+        (409, 428, "aurelia"),
+        (569, 731, "aurelia"),
+        (740, 752, "aurelia"),
+        (806, 819, "vera"),
+        (825, 862, "vera"),
+        (878, 882, "vera"),
+        (917, 936, "laurent"),
+        (947, 956, "laurent"),
+        (967, 979, "laurent"),
+        (993, 1013, "vera"),
+        (1014, 1026, "vera mila"),
+        (1027, 1040, "vera"),
+        (1064, 1094, "aurelia"),
+        (1127, 1155, "aurelia"),
+        (1167, 1187, "aurelia"),
+        (1199, 1249, "aurelia"),
+        (1262, 1324, "vera"),
+        (1338, 1352, "aurelia"),
+        (1353, 1368, "aurelia gideon"),
+        (1374, 1414, "aurelia gideon"),
+        (1415, 1420, "aurelia"),
+        (1453, 1494, "aurelia"),
+        (1510, 1528, "vera mila aurelia"),
+        (1529, 1536, "aurelia"),
+        (1547, 1567, "vera"),
+        (1595, 1627, "laurent"),
+        (1631, 1638, "laurent"),
+        (1640, 1647, "laurent"),
+        (1709, 1726, "vera"),
+        (1727, 1764, "vera gideon"),
+        (1765, 1791, "vera"),
+        (1810, 1811, "aurelia"),
+        (1812, 1823, "mila aurelia"),
+        (1830, 1831, "mila"),
+        (1838, 1845, "aurelia"),
+        (1868, 1908, "laurent"),
+        (1911, 1928, "vera"),
+        (1939, 1940, "vera"),
+        (1943, 1953, "vera mila"),
+        (1954, 1969, "mila"),
+        (1977, 1985, "aurelia"),
+        (2034, 2067, "aurelia"),
+        (2092, 2113, "aurelia"),
+        (2145, 2190, "vera"),
+        (2278, 2316, "aurelia"),
+        (2348, 2367, "gideon"),
+        (2394, 2414, "gideon"),
+        (2495, 2523, "aurelia"),
+        (2542, 2550, "vera"),
+        (2556, 2579, "vera"),
+        (2583, 2585, "vera mila"),
+        (2586, 2610, "mila"),
+        (2612, 2619, "vera"),
+        (2637, 2686, "laurent"),
+        (2693, 2712, "laurent"),
+        (2739, 2745, "vera"),
+        (2751, 2783, "vera mila"),
+        (2789, 2792, "vera"),
+        (2814, 2846, "gideon"),
+        (2872, 2892, "gideon"),
+        (2986, 2995, "laurent"),
+        (3020, 3043, "laurent"),
+        (3062, 3075, "aurelia"),
+        (3084, 3107, "aurelia"),
+        (3125, 3143, "aurelia"),
+        (3146, 3157, "aurelia"),
+        (3231, 3240, "vera"),
+        (3317, 3328, "aurelia"),
+        (3345, 3401, "aurelia"),
+        (3406, 3407, "aurelia"),
+        (3409, 3429, "aurelia"),
+        (3472, 3473, "mila"),
+        (3486, 3495, "mila"),
+        (3500, 3513, "gideon"),
+    )
+
+    def iwt_duo_pose(actor, event, tags):
+        # No replacement heads on B03 costume art. Expressions only swap
+        # registered A04 patches onto their own A03 parent.
+        if actor == "vera" and event >= 1939:
+            return "vera_short"
+        if actor == "aurelia":
+            if 409 <= event <= 428 or 740 <= event <= 752 or 2495 <= event <= 2523 or 3409 <= event <= 3429 and "B28" in tags:
+                return "aurelia_loose"
+            if 569 <= event <= 731 or 2034 <= event <= 2113 or 3345 <= event <= 3401:
+                return "aurelia_attic"
+            if 201 <= event <= 205 or 1146 <= event <= 1148 and "A5" in tags or 3151 <= event <= 3157:
+                return "soft"
+            if 1819 <= event <= 1823 or 3318 <= event <= 3325:
+                return "answer"
+            if 1838 <= event <= 1845:
+                return "write"
+        elif actor == "vera":
+            if 851 <= event <= 862 and "B3" in tags or 1510 <= event <= 1528:
+                return "scarf"
+            if 1278 <= event <= 1285 or 1559 <= event <= 1564:
+                return "resolve"
+            if 1788 <= event <= 1791:
+                return "relief"
+        elif actor == "mila":
+            if 1510 <= event <= 1517:
+                return "book"
+            if 1518 <= event <= 1528 or 2596 <= event <= 2600 and "A19" in tags:
+                return "edge"
+            if 1812 <= event <= 1818 or 2586 <= event <= 2589 and "B7" in tags:
+                return "courtesy"
+        elif actor == "gideon":
+            if 1359 <= event <= 1368:
+                return "alert"
+            if 1380 <= event <= 1389 or 1406 <= event <= 1408 and "A6" in tags or 3508 <= event <= 3513 and "B22" in tags:
+                return "grin"
+        elif actor == "laurent" and (1631 <= event <= 1647 or 1885 <= event <= 1893):
+            return "memory"
+        return "base"
+
+    def iwt_duo_staging(event, tags, view, who, layer):
+        if layer or view == "無旁白鏡頭" or who in ("系統", "？？？"):
+            return ()
+        names = next((actors for first, last, actors in iwt_duo_blocking if first <= event <= last), "")
+        if not names:
+            return ()
+        actors = [a for a in names.split() if iwt_character_registry[a]["name"] not in view]
+        if not actors:
+            return ()
+        positions = {1: (640,), 2: (364, 916), 3: (238, 640, 1042)}
+        speaking = next((a for a in actors if iwt_character_registry[a]["name"] == who), None)
+        result = []
+        for actor, center in zip(actors, positions[len(actors)]):
+            pose = iwt_duo_pose(actor, event, tags)
+            if pose in ("vera_short", "aurelia_loose", "aurelia_attic"):
+                body = "duet/images/" + pose + ".webp"
+                if not renpy.loadable(body):
+                    continue
+            else:
+                frame = iwt_character_resolve(actor, pose)
+                if frame is None or iwt_character_frames(actor)[frame]["only_head"]:
+                    continue
+                body = iwt_character_raw(actor, frame)
+            result.append((body, center, speaking is not None and actor != speaking))
+        return tuple(result)
+
+screen iwt_duo_cast(reading_top, art_only, who=None):
+    $ blocking = iwt_duo_staging(duo_event, duo_tags, iwt_part1_view, who, duo_layer)
+    $ cast_height = 720 if art_only else max(120, reading_top - 64)
+    $ cast_crop = 1536 if art_only else 815
+    for body, cast_center, listening in blocking:
+        $ cast_image = Transform(body, crop=(0, 0, 1024, cast_crop))
+        $ cast_light = BrightnessMatrix(-0.10) * SaturationMatrix(0.85) if listening and not art_only else None
+        add Transform(cast_image, zoom=float(cast_height)/cast_crop, matrixcolor=cast_light) xcenter cast_center ypos (0 if art_only else 64)
 
 default ni_old = False
 default ni_order = ()
@@ -9396,13 +9611,12 @@ screen ni_goals(goals):
         for i, goal in enumerate(goals):
             if i not in ni_order:
                 key ("K_"+str(i+1)) action Return(i)
-                key ("K_"+ "abcd"[i]) action Return(i)
-                textbutton (">  " + goal):
+                textbutton (">  %d  %s" % (i+1, goal)):
                     id ("ni_goal_" + str(i))
                     action Return(i)
                     style "iwt_p1_choice"
                     text_size 30
-    text "鍵盤：1–4 或 A–D" pos (104,599) size 18 color "#A9B2B9" font lamp_font
+    text "按編號 1–4 或點選志願" pos (104,599) size 18 color "#A9B2B9" font lamp_font
     add Solid("#090f14") pos (0,640) xysize (1280,80)
     use iwt_part1_controls(choosing=True, investigation=True)
 
@@ -9463,6 +9677,7 @@ screen ni_register():
                 xysize (760,360)
                 at Transform(rotate=angle,rotate_pad=True,align=(0.5,0.5),alpha=0.79)
                 use ni_plan("#a4431d" if ni_old else "#144b64",not ni_old)
+    text ("已對齊，可定位" if aligned else "請對齊兩處地標") pos (570,38) size 19 color "#182932"
     text "拖曳或方向鍵平移    ·    Q / E 旋轉    ·    煙囪與主樓梯重合後定位" color "#182932" pos (66,535) size 20
     hbox:
         pos (64,575)
