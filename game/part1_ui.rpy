@@ -190,15 +190,15 @@ init python:
 # clipped, even if the actual font could fit more characters on one line.
 init python:
     def iwt_part1_layout(what, large=False, portrait=False):
-        size, top = (31,458) if large else (26,494)
-        width = 944 if portrait else 1036
+        size, top = (34,422) if large else (30,446)
+        width = 1000 if portrait else 1112
         plain = renpy.filter_text_tags(str(what), allow=[])
         chars = max(1, width // size - 2)
         rows = sum(max(1,(len(row)+chars-1)//chars) for row in plain.split("\n"))
         # Expand by lines before resorting to scrolling. Leave room for faces.
         step = (size*3+1)//2 + 3
-        top = max(340, min(top,580-rows*step))
-        height = 580-top
+        top = max(340, min(top,586-rows*step))
+        height = 586-top
         return top, size, width, height, rows*step > height
 
     def iwt_legacy_layout(what, large=False, portrait=False):
@@ -327,12 +327,12 @@ screen iwt_part1_header():
 
 # Stains persist in this playthrough only. No actor colour, prototype
 # collection or affection score changes. Fixed offsets stay clear of text.
-screen iwt_part1_stain_edges(edge_top, edge_height):
+screen iwt_part1_stain_edges(edge_top, edge_height, origin=72, span=1136):
     if iwt_part1_view.startswith("01"):
-        for hue, left, depth, pigment in (("orange", 0, 0, "#B08060"), ("green", 0, edge_height-6, "#829682"), ("amber", 1108, edge_height-6, "#A88B4E"), ("red", 1108, 0, "#9D6059"), ("blue", 554, 0, "#65829B")):
+        for hue, left, depth, pigment in (("orange", 0, 0, "#B08060"), ("green", 0, edge_height-6, "#829682"), ("amber", span-28, edge_height-6, "#A88B4E"), ("red", span-28, 0, "#9D6059"), ("blue", (span-28)//2, 0, "#65829B")):
             if hue in iwt_part1_stains:
-                add Solid(pigment) id ("p1_stain_" + hue) pos (72+left, edge_top+depth) xysize (28, 6)
-                add Solid(pigment) pos (78+left, edge_top+depth-2) xysize (12, 10)
+                add Solid(pigment) id ("p1_stain_" + hue) pos (origin+left, edge_top+depth) xysize (28, 6)
+                add Solid(pigment) pos (origin+6+left, edge_top+depth-2) xysize (12, 10)
 
 transform iwt_part1_phantom_fade:
     alpha 0.78
@@ -514,7 +514,7 @@ screen iwt_part1_choices(items):
     $ choice_context = iwt_duo_choice_context()
     if len(duo_tags) < 22 and iwt_duo_auto_choice != len(duo_tags) + 1:
         timer 0.05 action Function(iwt_duo_checkpoint, "choice", len(duo_tags) + 1, _update_screens=False)
-    use duo_plate(494)
+    use duo_plate(446)
     use iwt_part1_header
     # Choice plate always returns to cold mono; a preceding text VFX
     # cannot affect a branch's labels, borders or focus states.

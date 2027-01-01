@@ -9419,10 +9419,10 @@ screen duo_say(who, what):
     $ tinted = kind in ("amber", "violet") or duo_tint is not None
     $ portrait = iwt_part1_portrait(who or ("埃斯特" if iwt_part1_view.startswith("01") else "")) if not terminal and not geometry and iwt_part1_view != "無旁白鏡頭" else None
     $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, big, bool(portrait))
-    $ panel_height = 636 - top
-    $ reading_left = 158 if portrait else 64
+    $ panel_height = 710 - top
+    $ reading_left = 174 if portrait else 64
     # Keep the camera locked when a long line expands the dialogue box.
-    use duo_plate(494, hide_panel, who)
+    use duo_plate(446, hide_panel, who)
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
     if mode != "off" and not duo_shot(duo_event)[0] and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
@@ -9479,35 +9479,36 @@ screen duo_say(who, what):
             id "window"
             at Transform(alpha=(0.0 if hide_panel else 1.0))
             background Solid(iwt_dos_panel_colour())
-            pos (72,top)
-            xysize (1136,panel_height)
+            pos (32,top)
+            xysize (1216,panel_height)
             padding (0,0)
             margin (0,0)
             fixed:
-                add Solid(ink) id "duo_dos_frame" pos (0,0) xysize (1136,1)
-                for x,y,w,h in ((0,panel_height-1,1136,1),(0,0,1,panel_height),(1135,0,1,panel_height)):
+                add Solid(ink) id "duo_dos_frame" pos (0,0) xysize (1216,1)
+                for x,y,w,h in ((0,panel_height-1,1216,1),(0,0,1,panel_height),(1215,0,1,panel_height)):
                     add Solid(ink) pos (x,y) xysize (w,h)
-                add Solid(inner) id "duo_dos_inner_frame" pos (4,4) xysize (1128,1)
-                for x,y,w,h in ((4,panel_height-5,1128,1),(4,4,1,panel_height-8),(1131,4,1,panel_height-8)):
+                add Solid(inner) id "duo_dos_inner_frame" pos (4,4) xysize (1208,1)
+                for x,y,w,h in ((4,panel_height-5,1208,1),(4,4,1,panel_height-8),(1211,4,1,panel_height-8)):
                     add Solid(inner) pos (x,y) xysize (w,h)
+                add Solid(inner) pos (16,644-top) xysize (1184,1)
                 frame:
                     id "duo_dos_nameplate"
                     pos (34,10)
                     background Solid(ink if tinted else "#DBE2E6")
                     padding (10,1)
                     if who:
-                        text who id "who" font lamp_font size 20 color "#000000" substitute False
+                        text who id "who" font lamp_font size 22 color "#000000" substitute False
                     else:
-                        text ("鏡頭" if iwt_part1_view == "無旁白鏡頭" else "旁白") font lamp_font size 20 color "#000000"
+                        text ("鏡頭" if iwt_part1_view == "無旁白鏡頭" else "旁白") font lamp_font size 22 color "#000000"
                 $ reverse_badge = duo_reverse_badge(duo_event)
                 if reverse_badge:
                     add Transform(IwtPart1ReverseBadge(reverse_badge[0],reverse_badge[1]),xysize=(72,34),fit="contain") id "duo_reverse_badge" pos (475,8)
                 if portrait:
-                    add Solid("#76828A") pos (34,45) xysize (82,82)
-                    add Transform(portrait,fit="contain",xysize=(80,80),matrixcolor=SaturationMatrix(0.0)) id "duo_dos_portrait" pos (35,46)
+                    add Solid("#76828A") pos (24,45) xysize (112,112)
+                    add Transform(portrait,fit="contain",xysize=(110,110),matrixcolor=SaturationMatrix(0.0)) id "duo_dos_portrait" pos (25,46)
                 text ">" id "duo_dos_prompt" pos (reading_left-29,46) font lamp_font size reading_size color (ink if tinted else "#ADB7BC")
                 if overflowing and not hide_panel:
-                    text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1100,13) size 17 color "#C6CFD5"
+                    text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1180,13) size 17 color "#C6CFD5"
                     $ scroll_id = "duo_text_scroll_%d_%d" % (duo_event, reading_size)
                     viewport:
                         id scroll_id
@@ -9527,7 +9528,7 @@ screen duo_say(who, what):
                             language "unicode"
                             outlines []
                     vbar:
-                        pos (1108,46)
+                        pos (1188,46)
                         xysize (12,body_height)
                         value YScrollValue(scroll_id)
                         top_bar Solid("#343A3E")
@@ -9546,7 +9547,7 @@ screen duo_say(who, what):
                         language "unicode"
                         outlines []
         if not hide_panel:
-            use iwt_part1_stain_edges(top,panel_height)
+            use iwt_part1_stain_edges(top,panel_height,32,1216)
     if not terminal:
         key "K_h" action [Preference("auto-forward","disable"), ToggleScreenVariable("hide_panel")]
     if not hide_panel:
