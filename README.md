@@ -1,6 +1,6 @@
 # 我也想知道
 
-**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.12-DUO30
+**I Wonder, Too · IWT**　／　繁體中文純寫實心理群像視覺小說　／　Ren’Py 8.6.2　／　0.12.1-DUO30
 
 > 我想當那個開頭的人。
 >
@@ -20,7 +20,7 @@
 
 ## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
 
-**下載 [IWT-0.12-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12-DUO30/IWT-0.12-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
+**下載 [IWT-0.12.1-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
 
 根目錄 `game/` 已含 04-B 序章、三十章正篇與全套媒體。使用 Ren’Py 8.6.2 可直接開啟專案。下載 Windows 成品請選上方 ZIP。
 
@@ -32,7 +32,7 @@
 | [《孤島》15 章候選稿](writing/drafts/part1-15/IWT-A_Narrow-Islands.html) | 作者與三組審稿，未接入十三章底稿。下載後離線開啟。 |
 | [兩部 30 章連讀審稿](writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) | 承接Ⅰ Islands《孤島》，Ⅱ Ruins《廢墟》為第 16–30 章；未接入十三章底稿。 |
 | [30 章章詩與演出](writing/drafts/chapter-poems/README.md) | 審稿線的 60 首章詩、七組色彩各三種 VFX；與舊 13 章的 VFX 分開。 |
-| [兩部 30 章生成工具](tools/duet/README.md) | 0.12-DUO30 使用 [B03 聲畫](art/b03/README.md)，與十三章底稿及存檔分開。 |
+| [兩部 30 章生成工具](tools/duet/README.md) | 0.12.1-DUO30 使用 [B03 聲畫](art/b03/README.md)，與十三章底稿及存檔分開。 |
 | 15 章隔離工程另案 | C01–C04 已同意獨立排演，尚未核實合併或封包交付；歷史版本另存。見 [交接](HANDOFF.md)。 |
 | 0.11 原型／獨立試演 | 歷史開發工具，正式選單已移除。 |
 | [製作中心](editor/production.html) | 離線編輯、素材審核及排演，不是正式遊戲。 |
