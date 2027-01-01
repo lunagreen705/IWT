@@ -43,8 +43,15 @@ jobs:
           python3 tools/duet/check.py "$tmp/DUO" "$tmp/$ZIP"
           cd "$tmp"
           unzip -q "$ZIP" -d extracted
-          test "$(head -c2 extracted/*/IWT.exe)" = MZ
-          test -s extracted/*/lib/py3-windows-x86_64/IWT.exe
+          python3 - <<'PY'
+          from pathlib import Path
+          exe, = Path("extracted").glob("*/IWT.exe")
+          assert exe.read_bytes()[:2]==b'MZ'
+          libs=list((exe.parent/'lib').rglob('*.dll'))
+          print(exe, 'Windows DLLs:',len(libs), sorted(set(str(f.parent) for f in libs)))
+          assert any('python' in f.name.lower() and f.stat().st_size>0 for f in libs)
+          assert (exe.parent/'game/part1_reading.rpyc').stat().st_size>0
+          PY
           sha256sum "$ZIP" | tee "$ZIP.sha256"
       - name: Publish and verify download
         env:
