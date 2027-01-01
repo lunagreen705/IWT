@@ -1,7 +1,7 @@
 # I Wonder, Too ｜ 我也想知道
 # 主線與獨立試演。0.1～0.4 舊試作已保留在 Git 歷史，現行存檔位置不變。
 define config.name = "我也想知道 ／ I Wonder, Too"
-define config.version = "0.12.1-DUO30"
+define config.version = "0.12.2-DUO30"
 define config.screen_width = 1280
 define config.screen_height = 720
 define config.save_directory = "IWT-QA-53024348650-1-4b45039a81fcdd4a"

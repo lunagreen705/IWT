@@ -17,7 +17,7 @@ python3 tools/duet/rebuild.py game/duet ../DUO "$PREVIOUS"
 python3 tools/duet/check.py ../DUO ../dist/IWT-0.12-DUO30-pc.zip
 ```
 
-`check.py` 會核對事件、過場與 B03 素材清單，並逐一檢查主線及指定打包目錄中的 399 個媒體路徑（314 個原有路徑及 85 個演出檔）。多出或缺少檔案時會列出差異。清單以外的 14 張 `game/art/backdrops/` 背景保留作接入來源，不隨 DUO30 打包。
+`check.py` 會核對事件、過場與 B03 素材清單，並逐一檢查主線及指定打包目錄中的 421 個媒體路徑（314 個原有路徑、85 個演出檔及 22 首循環配樂）。多出或缺少檔案時會列出差異。清單以外的 14 張 `game/art/backdrops/` 背景保留作接入來源，不隨 DUO30 打包。
 
 check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。legacy/ 只保存舊編輯器測試所需的差異檔及生成器使用的初始狀態。舊十三章回歸測試在暫存副本執行。劇本變更後需重新評估 save_revision.txt 和遷移測試，不能直接沿用既有識別碼。
 
@@ -49,3 +49,15 @@ Windows 執行 `IWT-Start.cmd --open duo_offline`，Linux/macOS 執行 `sh IWT-S
 - 保留 terminal、gallery 待修，dorm 的雙人房與埃斯特單人房不符。B03 的 thread、books 與 b30_shear 仍作備選。既有 [B03 事件](../../art/b03/cues.json) 與[聲音來源](../../art/b03/sources.csv)維持原順序。
 
 從倉庫根目錄執行 `python tools/duet/build.py --refresh-stage` 可重新整理索引所列遊戲副本和生成腳本。先確認原件與本機修改已保存，再執行 `python tools/duet/check.py`。
+
+## OST 01 聲音整合候選
+
+已整合至 0.12.2-DUO30，保留原存檔版號。C 組使用上方重建流程，依 [事件對照表](ost_cues.csv) 驗收。音樂源於 Sound 生成的 22 首器樂，每段 48 秒，首尾 3 秒等功率疊接後為 45 秒。遊戲讀取 game/duet/ost/01.ogg 至 22.ogg。MP3 僅供試聽。
+
+- score.rpy 管理配樂與環境區間，reader.rpy 在互動時依 duo_event 復原。音樂雙軌共用配樂滑桿，環境雙軌共用環境滑桿，主音效、細節、介面和過場共用音效滑桿。存讀檔還原曲目，不保證同一個取樣位置。
+- 04-B 隨刪除次數削弱整體配樂。第 24 句抽掉音樂，54 關機，55 走廊，119 氣送筒，164 至 181 碰撞留白，182 黃銅尺，188 看清臉，312 邀茶。170、182、312 借用庫內金屬、黃銅與杯聲。重要事件的壓低維持到下一句。
+- 01 我也想知道、02 標準答案、03 星期一的學院、04 鎖門前九分鐘、05 舊翼的呼吸、06 違禁紅茶、07 雨落玻璃、08 沒有人經過的走廊。
+- 09 埃斯特、10 奧蕾莉亞、11 維拉、12 米拉、13 洛朗、14 基甸。
+- 15 多出來的窗戶、16 無法證明的事情、17 皮膚的國境、18 沉默的重量、19 孤島、20 廢墟、21 如果那天晚一點、22 餘燼之光。
+
+測試副本加入 tests.rpy 後執行 Ren’Py test duo_score_map duo_score_route duo_audio_contract --nopersist。另須實機慢讀，特別聽每曲第 42 至 46 秒、快速切換、三段過場與回選單的音量。

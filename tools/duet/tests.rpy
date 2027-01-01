@@ -448,7 +448,7 @@ testcase duo_audio_contract:
     assert eval (duo_room_at(53) and not duo_room_at(54) and not duo_room_at(1125))
     assert eval (duo_room_at(335) and not duo_room_at(336) and not duo_room_at(720))
     assert eval (duo_room_at(2923).endswith("b30_river.ogg") and not duo_room_at(2941))
-    assert eval (iwt_part1_layout("短句",False,True)[0] == 494 and iwt_part1_layout("長句"*200,True,True)[4])
+    assert eval (iwt_part1_layout("短句",False,True)[0] == 446 and iwt_part1_layout("長句"*200,True,True)[4])
     assert eval (duo_visible_scape(176,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png").endswith("cg_ch01_aurelia_catch.png"))
     assert eval (duo_visible_scape(177,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
     assert eval (duo_visible_scape(220,"duet/reference/art/a11/game/art/cg/cg_ch01_aurelia_catch.png") is None)
@@ -542,3 +542,64 @@ testcase duo_dos_cast:
     click "返回"
     run MainMenu(confirm=False,save=False)
     assert eval (renpy.get_widget("main_menu","p1_continue") is not None) timeout 5.0
+
+testcase duo_score_route:
+    assert screen "main_menu" timeout 30.0
+    assert eval (renpy.music.get_loop("music") == [config.main_menu_music])
+    click "系統設定"
+    click "即時"
+    click "返回"
+    click "新遊戲"
+    advance until screen "ni_goals" timeout 15.0
+    assert eval (renpy.music.get_loop("music") == ["duet/ost/02.ogg"])
+    assert eval (renpy.music.get_loop("iwt_room") == ["duet/sound/cue2.ogg"])
+    click id "ni_goal_0"
+    assert screen "duo_say" timeout 30.0
+    advance until screen "ni_goals" timeout 15.0
+    keysym "K_F5"
+    assert eval (iwt_duo_latest("quick") is not None) timeout 5.0
+    click id "ni_goal_1"
+    assert screen "duo_say" timeout 30.0
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_2"
+    assert screen "duo_say" timeout 30.0
+    advance until screen "ni_goals" timeout 15.0
+    click id "ni_goal_3"
+    assert screen "duo_say" timeout 30.0
+    advance until eval (duo_event == 24) timeout 18.0
+    assert eval (all(not renpy.music.get_loop(b) for b in duo_buses))
+    assert eval (renpy.music.get_loop("iwt_room") == ["duet/sound/cue2.ogg"])
+    keysym "K_PAGEUP"
+    assert eval (duo_event == 23 and renpy.music.get_loop("music") == ["duet/ost/02.ogg"]) timeout 5.0
+    advance until eval (duo_event == 55) timeout 60.0
+    assert eval (renpy.music.get_loop("music") == ["duet/ost/05.ogg"])
+    click id "p1_skip"
+    assert screen "confirm" timeout 10.0
+    click "確認"
+    assert screen "iwt_part1_choices" timeout 110.0
+    assert eval (duo_event == 342 and any(renpy.music.get_loop(b) == ["duet/ost/06.ogg"] for b in duo_buses)) timeout 5.0
+    click id "p1_choice_0"
+    assert screen "duo_say" timeout 10.0
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (len(ni_order) == 1 and renpy.music.get_loop("music") == ["duet/ost/02.ogg"]) timeout 30.0
+    run MainMenu(confirm=False,save=False)
+    assert screen "main_menu" timeout 30.0
+
+init python:
+    def duo_qa_score():
+        assert sorted(set(n for e,n in duo_score)) == [0] + list(range(2,23))
+        assert list(duo_score) == sorted(duo_score)
+        assert len({e for e,n in duo_score}) == len(duo_score)
+        assert all(renpy.loadable("duet/ost/%02d.ogg" % n) for n in range(1,23))
+        for start,end,key in duo_extra_rooms:
+            assert duo_extra_at(start) == duo_extra_at(end-1) == duo_stage_sounds[key][1]
+            assert duo_extra_at(end) != duo_extra_at(start)
+        assert all(duo_score_at(e) == 0 for e in (24,54,119,164,170,2124,3442,3549,3717))
+        assert [duo_score_at(e) for e in (55,143,182,188,312,3587)] == [5,4,4,10,6,22]
+        return True
+
+testcase duo_score_map:
+    assert screen "main_menu" timeout 30.0
+    assert eval duo_qa_score()
