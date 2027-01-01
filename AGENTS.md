@@ -2,6 +2,10 @@
 
 開始前讀 [HANDOFF.md](HANDOFF.md) 和 [README.md](README.md)，核對分支、最新提交與未合併的工作。若交接與實際檔案有出入，先說明差異。
 
+## 遊戲版本交付
+
+往後每次交付新版遊戲，統一放在 [GitHub Releases](https://github.com/lunagreen705/IWT/releases)。附上完整 Windows ZIP，解壓即可執行 IWT.exe，無須下載舊版或原版 ZIP。記錄版本、對應提交、更新內容及驗證狀態。驗收版標為 Pre-release，正式版設為 Latest。確認附件可下載後提供該版連結。僅合併程式碼不算已發行。
+
 ## 有更動，就要交接
 
 - 每次升版、同版修正、增刪檔案、修改設定或美術、更新測試結果與任務狀態，都在同一次提交更新根目錄的 [HANDOFF.md](HANDOFF.md)。Git 歷史保存每一份交接。

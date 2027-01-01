@@ -14,6 +14,8 @@
 
 ![雨後的寄宿學院](art/concept/campus.png)
 
+[最新正式版](https://github.com/lunagreen705/IWT/releases/latest) · [所有版本與驗收版](https://github.com/lunagreen705/IWT/releases)
+
 ## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
 
 **下載 [IWT-0.12.1-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
