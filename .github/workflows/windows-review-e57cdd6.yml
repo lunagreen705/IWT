@@ -1,0 +1,119 @@
+name: IWT Windows private review package
+on:
+  push:
+    branches: [qa/windows-e57cdd6]
+    paths: ['.github/workflows/windows-review-e57cdd6.yml']
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  package:
+    if: github.event.repository.private && github.repository == 'lunagreen705/IWT'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      asset: ${{ steps.keep.outputs.asset }}
+      digest: ${{ steps.keep.outputs.digest }}
+      release: ${{ steps.keep.outputs.release }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: e57cdd6aba8da06348f33b8246a1055636f0b89a
+          fetch-depth: 0
+      - name: Dependencies and verified SDK
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-noto-cjk python3-pil python3-numpy
+          curl -fsSL --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$RUNNER_TEMP/sdk.tar.bz2"
+          echo "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406  $RUNNER_TEMP/sdk.tar.bz2" | sha256sum -c -
+          tar -xf "$RUNNER_TEMP/sdk.tar.bz2" -C "$RUNNER_TEMP"
+      - name: Rebuild full independent PC package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SDL_AUDIO_DRIVER: dummy
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "e57cdd6aba8da06348f33b8246a1055636f0b89a"
+          /usr/bin/python3 tools/duet/check.py
+          export RENPY_PATH_TO_SAVES="$RUNNER_TEMP/qa-saves"
+          sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
+          project="$RUNNER_TEMP/DUO"
+          out="$RUNNER_TEMP/dist"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/979826038" > "$RUNNER_TEMP/prev.zip"
+          /usr/bin/python3 tools/duet/rebuild.py game/duet "$project" "$RUNNER_TEMP/prev.zip"
+          "$sdk/renpy.sh" "$project" lint --error-code
+          "$sdk/renpy.sh" "$sdk/launcher" distribute "$project" --package pc --no-update --destination "$out"
+          /usr/bin/python3 tools/duet/check.py "$project" "$out"/*-pc.zip
+          unzip -tq "$out"/*-pc.zip
+          unzip -Z1 "$out"/*-pc.zip | grep -E '/IWT.exe$'
+          mv "$out"/*-pc.zip "$out/IWT-Windows-Review-e57cdd6.zip"
+          cd "$out"
+          sha256sum IWT-Windows-Review-e57cdd6.zip > SHA256.txt
+      - name: Store standalone ZIP as private draft only
+        id: keep
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dist"
+          file=IWT-Windows-Review-e57cdd6.zip
+          repo="$GITHUB_REPOSITORY"
+          test "$(gh api "repos/$repo" --jq .private)" = true
+          digest=$(cut -d' ' -f1 SHA256.txt)
+          rid=$(gh api -X POST "repos/$repo/releases" -f tag_name="iwt-review-e57cdd6-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -f target_commitish="e57cdd6aba8da06348f33b8246a1055636f0b89a" -F draft=true -F prerelease=true -f name="IWT Windows 私人驗收 e57cdd6" -f body="完整 Windows ZIP，解壓後直接開 IWT.exe。不需 SDK 或舊包。尚未正式發行；SHA-256: $digest" --jq .id)
+          gh api "repos/$repo/releases/$rid" --jq '.html_url,.draft'
+          test "$(gh api "repos/$repo/releases/$rid" --jq .draft)" = true
+          gh api --method POST "https://uploads.github.com/repos/$repo/releases/$rid/assets?name=$file" -H 'Content-Type: application/zip' --input "$file" > "$RUNNER_TEMP/asset.json"
+          jq '{id,name,size,state,digest,browser_download_url}' "$RUNNER_TEMP/asset.json"
+          jq -e --arg digest "sha256:$digest" '.state=="uploaded" and .size>0 and .digest==$digest' "$RUNNER_TEMP/asset.json"
+          echo "asset=$(jq -r .id "$RUNNER_TEMP/asset.json")" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "release=$rid" >> "$GITHUB_OUTPUT"
+  windows:
+    if: github.event.repository.private && github.repository == 'lunagreen705/IWT'
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      RENPY_RENDERER: angle2
+      SDL_AUDIO_DRIVER: dummy
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: e57cdd6aba8da06348f33b8246a1055636f0b89a
+          persist-credentials: false
+          sparse-checkout: tools/duet
+      - name: Download and verify exact private package
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ needs.package.outputs.asset }}
+          DIGEST: ${{ needs.package.outputs.digest }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > review.zip
+          echo "$DIGEST  review.zip" | sha256sum -c -
+      - name: Windows unpack and execute
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/review-saves"
+          Expand-Archive "$env:RUNNER_TEMP/review.zip" "$env:RUNNER_TEMP/play"
+          $app = (Get-ChildItem "$env:RUNNER_TEMP/play/*/IWT.exe").FullName
+          if (-not $app) { throw "IWT.exe missing" }
+          $dir = Split-Path $app
+          $p = Start-Process -FilePath $app -WorkingDirectory $dir -ArgumentList ". lint --error-code" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Windows lint failed" }
+          Copy-Item tools/duet/tests.rpy "$dir/game/duo_tests.rpy"
+          Remove-Item "$dir/log.txt" -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $app -WorkingDirectory $dir -ArgumentList ". test duo_dos_cast --nopersist --report-detailed" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content "$dir/log.txt" -Tail 120; throw "Windows cast test failed" }
+          if (-not (Select-String -Path "$dir/log.txt" -SimpleMatch "[rpytest] Status: PASSED")) { throw "No fresh pass evidence" }
+          Select-String -Path "$dir/log.txt" -Pattern 'Assertions|Status: PASSED'
