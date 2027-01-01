@@ -217,7 +217,8 @@ screen duo_say(who, what):
     $ inner = {"amber": "#976239", "violet": "#6B4E8D"}.get(kind, "#515B62")
     $ line_ink = duo_dos_line_color()
     $ tinted = kind in ("amber", "violet") or duo_tint is not None
-    $ portrait = iwt_part1_portrait(who or ("埃斯特" if iwt_part1_view.startswith("01") else "")) if not terminal and not geometry and iwt_part1_view != "無旁白鏡頭" else None
+    $ named_speaker = bool(who) and who not in ("系統", "旁白", "鏡頭")
+    $ portrait = iwt_part1_portrait(who) if named_speaker and not terminal and not geometry and iwt_part1_view != "無旁白鏡頭" else None
     $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, big, bool(portrait))
     $ panel_height = 710 - top
     $ reading_left = 174 if portrait else 64
@@ -291,28 +292,27 @@ screen duo_say(who, what):
                 for x,y,w,h in ((4,panel_height-5,1208,1),(4,4,1,panel_height-8),(1211,4,1,panel_height-8)):
                     add Solid(inner) pos (x,y) xysize (w,h)
                 add Solid(inner) pos (16,644-top) xysize (1184,1)
-                frame:
-                    id "duo_dos_nameplate"
-                    pos (34,10)
-                    background Solid(ink if tinted else "#DBE2E6")
-                    padding (10,1)
-                    if who:
+                if named_speaker:
+                    frame:
+                        id "duo_dos_nameplate"
+                        pos (34,10)
+                        background Solid(ink if tinted else "#DBE2E6")
+                        padding (10,1)
                         text who id "who" font lamp_font size 22 color "#000000" substitute False
-                    else:
-                        text ("鏡頭" if iwt_part1_view == "無旁白鏡頭" else "旁白") font lamp_font size 22 color "#000000"
                 $ reverse_badge = duo_reverse_badge(duo_event)
+                $ body_y = 46 if named_speaker or overflowing or reverse_badge else 22
                 if reverse_badge:
                     add Transform(IwtPart1ReverseBadge(reverse_badge[0],reverse_badge[1]),xysize=(72,34),fit="contain") id "duo_reverse_badge" pos (475,8)
                 if portrait:
                     add Solid("#76828A") pos (24,45) xysize (112,112)
                     add Transform(portrait,fit="contain",xysize=(110,110),matrixcolor=SaturationMatrix(0.0)) id "duo_dos_portrait" pos (25,46)
-                text ">" id "duo_dos_prompt" pos (reading_left-29,46) font lamp_font size reading_size color (ink if tinted else "#ADB7BC")
+                text ">" id "duo_dos_prompt" pos (reading_left-29,body_y) font lamp_font size reading_size color (ink if tinted else "#ADB7BC")
                 if overflowing and not hide_panel:
                     text "長文｜滾輪或 ↑ ↓ 捲動" xanchor 1.0 pos (1180,13) size 17 color "#C6CFD5"
                     $ scroll_id = "duo_text_scroll_%d_%d" % (duo_event, reading_size)
                     viewport:
                         id scroll_id
-                        pos (reading_left,46)
+                        pos (reading_left,body_y)
                         xysize (reading_width,body_height)
                         mousewheel True
                         draggable True
@@ -328,7 +328,7 @@ screen duo_say(who, what):
                             language "unicode"
                             outlines []
                     vbar:
-                        pos (1188,46)
+                        pos (1188,body_y)
                         xysize (12,body_height)
                         value YScrollValue(scroll_id)
                         top_bar Solid("#343A3E")
@@ -337,7 +337,7 @@ screen duo_say(who, what):
                 else:
                     text what:
                         id "what"
-                        pos (reading_left,46)
+                        pos (reading_left,body_y)
                         font lamp_font
                         size reading_size
                         color line_ink
