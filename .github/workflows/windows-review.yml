@@ -1,0 +1,59 @@
+name: Windows review 4d82266
+on:
+  push:
+    branches: [release/windows-review-4d82266]
+permissions:
+  contents: write
+env:
+  SOURCE: 4d822665387607d35d441216266a54cd509eb0eb
+  TAG: v0.12.1-DUO30-review-4d82266
+  GH_REPO: lunagreen705/IWT
+  ZIP: IWT-Windows-Review-4d82266.zip
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 4d822665387607d35d441216266a54cd509eb0eb
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python3 tools/verify.py
+          python3 tools/verify.py --base HEAD^
+      - name: Get compatible baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.11-DUO30 -p IWT-0.11-DUO30-pc.zip -D "$RUNNER_TEMP"
+      - name: Build and check Windows game
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$tmp/sdk.tar.bz2"
+          tar -xjf "$tmp/sdk.tar.bz2" -C "$tmp"
+          sdk="$tmp/renpy-8.6.2-sdk"
+          python3 tools/duet/rebuild.py game/duet "$tmp/DUO" "$tmp/IWT-0.11-DUO30-pc.zip"
+          "$sdk/renpy.sh" "$tmp/DUO" lint --error-code
+          "$sdk/renpy.sh" "$sdk/launcher" distribute "$tmp/DUO" --package pc --no-update --destination "$tmp/dist"
+          cp "$tmp"/dist/*-pc.zip "$tmp/$ZIP"
+          python3 tools/duet/check.py "$tmp/DUO" "$tmp/$ZIP"
+          cd "$tmp"
+          unzip -q "$ZIP" -d extracted
+          test "$(head -c2 extracted/*/IWT.exe)" = MZ
+          test -s extracted/*/lib/py3-windows-x86_64/IWT.exe
+          sha256sum "$ZIP" | tee "$ZIP.sha256"
+      - name: Publish and verify download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release create "$TAG" "$ZIP" "$ZIP.sha256" --target "$SOURCE" --prerelease --latest=false --title "IWT 0.12.1 DUO30 · Windows 驗收版 4d82266" --notes "完整解壓 $ZIP 至新資料夾，直接執行 IWT.exe。含序章及三十章、開場銜接、場景與表情音效、加大 DOS 對話框、旁白與系統隱藏名牌和頭像。BGM 未變。來源 $SOURCE。已通過腳本、Lint 與封裝檢查，待 Windows 實機驗收。"
+          gh release download "$TAG" -p "$ZIP" -p "$ZIP.sha256" -D verify
+          cd verify
+          sha256sum -c "$ZIP.sha256"
+          gh release view "$TAG" --json url,isPrerelease,assets
