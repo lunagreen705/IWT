@@ -59,9 +59,9 @@ screen ni_register():
         add Solid("#ddd9ce") pos (x,95) xysize (1,438)
     for y in range(95,534,30):
         add Solid("#ddd9ce") pos (40,y) xysize (1200,1)
-    text "W-17    /    圖紙定位     ·     雙圖對照" color "#182932" pos (62,35) size 26
-    text "舊圖" color "#a4431d" pos (824,36) size 22
-    text "現行圖" color "#144b64" pos (915,36) size 22
+    text "W-17    /    圖紙定位     ·     雙圖對照" color "#182932" pos (62,35) size 22
+    text "舊圖" color "#a4431d" pos (856,36) size 22
+    text "現行圖" color "#144b64" pos (943,36) size 22
     text ("Δ  %+d°" % angle) color "#182932" pos (1086,36) size 22
     fixed:
         pos (260,135)
@@ -82,7 +82,7 @@ screen ni_register():
                 xysize (760,360)
                 at Transform(rotate=angle,rotate_pad=True,align=(0.5,0.5),alpha=0.79)
                 use ni_plan("#a4431d" if ni_old else "#144b64",not ni_old)
-    text ("已對齊，可定位" if aligned else "請對齊兩處地標") pos (570,38) size 19 color "#182932"
+    text ("已對齊，可定位" if aligned else "請對齊兩處地標") pos (621,38) size 19 color "#182932"
     text "拖曳或方向鍵平移    ·    Q / E 旋轉    ·    煙囪與主樓梯重合後定位" color "#182932" pos (66,535) size 20
     hbox:
         pos (64,575)
@@ -91,7 +91,7 @@ screen ni_register():
             $ delta = (dx+shift[0],dy+shift[1],angle+shift[2])
             key hot action Return(delta)
             textbutton label_ id ("ni_"+hot) style "iwt_p1_tool" action Return(delta)
-        textbutton ("操作舊圖" if ni_old else "操作現行圖") id "ni_swap" style "iwt_p1_tool" action Return("swap")
+        textbutton ("操作舊圖" if ni_old else "操作現行圖") id "ni_swap" style "iwt_p1_tool" xsize 148 action Return("swap")
         textbutton "重置" style "iwt_p1_tool" action [Function(duo_play_detail, "back", _update_screens=False), Return((60,-30,12))]
         textbutton "定位" id "ni_lock" style "iwt_p1_tool" action Return("lock") sensitive aligned
     add Solid("#090f14") pos (0,640) xysize (1280,80)

@@ -120,7 +120,7 @@ def run(mode, output=None, sdk_path=None, baseline=None):
         exe = sdk / ("renpy.exe" if os.name == "nt" else "renpy.sh")
     if mode == "build":
         if not baseline or not Path(baseline).is_file():
-            raise ValueError("建包須提供 0.11-DUO30 原版 ZIP（--baseline），以維持語句 ID")
+            raise ValueError("建包須提供 0.11-DUO30 或 0.12.1-DUO30 原版 ZIP（--baseline），以維持語句 ID")
         baseline = Path(baseline).resolve()
     if mode != "resume":
         out.mkdir()

@@ -35,7 +35,7 @@ init python:
             store.iwt_part1_restore_pending = False
             renpy.music.stop(channel="sound")
             renpy.music.stop(channel="iwt_detail")
-            iwt_part1_audio("ambient", iwt_part1_ambient, 0.0)
+            # duo_audio_interact owns the saved room loop, including pre-OST saves.
 
     config.start_interact_callbacks.append(iwt_part1_resume_audio)
 
