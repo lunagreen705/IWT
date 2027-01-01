@@ -2,6 +2,7 @@
 default iwt_part1_ambient = None
 default iwt_part1_restore_pending = False
 default persistent.iwt_part1_large = False
+default persistent.iwt_dos_panel = 1
 default iwt_duo_auto_chapter = 0
 default iwt_duo_auto_choice = 0
 init python:
@@ -92,6 +93,9 @@ init python:
         # resemble one of the current slots.
         info = FileJson(slot, slot=True)
         return (not info and not FileLoadable(slot, slot=True)) or iwt_part1_compatible(info)
+
+    def iwt_dos_panel_colour():
+        return {0:"#020304", 1:"#020304F2", 2:"#020304D9"}.get(persistent.iwt_dos_panel, "#020304F2")
 
     def iwt_duo_save_time(slot):
         return (FileJson(slot, slot=True) or {}).get("_ctime") or renpy.slot_mtime(slot) or 0
@@ -510,7 +514,7 @@ screen iwt_part1_choices(items):
     $ choice_context = iwt_duo_choice_context()
     if len(duo_tags) < 22 and iwt_duo_auto_choice != len(duo_tags) + 1:
         timer 0.05 action Function(iwt_duo_checkpoint, "choice", len(duo_tags) + 1, _update_screens=False)
-    use duo_plate(choice_top)
+    use duo_plate(494)
     use iwt_part1_header
     # Choice plate always returns to cold mono; a preceding text VFX
     # cannot affect a branch's labels, borders or focus states.
@@ -586,9 +590,7 @@ screen iwt_part1_controls(choosing=False, investigation=False):
             textbutton "自動" id "p1_auto" style "iwt_p1_tool" action Preference("auto-forward", "toggle")
             textbutton "已讀快轉" id "p1_read_skip" style "iwt_p1_tool" action Skip()
             textbutton "跳段" id "p1_skip" style "iwt_p1_tool" action Confirm("跳到下一個選項或互動？途中未讀的內容也會略過。", Function(iwt_part1_start_fast_skip))
-        textbutton "大字" id "p1_size" style "iwt_p1_tool" action SetField(persistent, "iwt_part1_large", not persistent.iwt_part1_large) selected persistent.iwt_part1_large
         textbutton "存檔" id "p1_save" style "iwt_p1_tool" action ShowMenu("iwt_part1_save")
-        textbutton "讀檔" id "p1_load" style "iwt_p1_tool" action ShowMenu("iwt_part1_load")
         textbutton "選單" id "p1_pause" style "iwt_p1_tool" action ShowMenu("iwt_pause")
 
 screen iwt_part1_pause_contents():

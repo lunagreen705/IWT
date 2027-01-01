@@ -38,7 +38,7 @@ jobs:
           project="$RUNNER_TEMP/DUO-preview/IWT"
           sdk="$RUNNER_TEMP/renpy-8.6.2-sdk"
           cp tools/duet/tests.rpy "$project/game/duo_tests.rpy"
-          for suite in duo_audio_contract duo_dos_a11y duo_memory_vfx; do
+          for suite in duo_audio_contract duo_dos_cast duo_dos_a11y duo_memory_vfx; do
             export RENPY_PATH_TO_SAVES="$RUNNER_TEMP/saves-$suite"
             mkdir -p "$RENPY_PATH_TO_SAVES"
             rm -f "$project/log.txt"

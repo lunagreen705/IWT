@@ -513,3 +513,32 @@ testcase duo_memory_vfx:
     advance until eval (duo_event==1649) timeout 20.0
     assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None and renpy.get_widget("duo_say","duo_clock_shift") is None and "silver_watch_" in duo_layer)
     run MainMenu(confirm=False,save=False)
+
+testcase duo_dos_cast:
+    assert screen "main_menu" timeout 10.0
+    assert eval (len(iwt_duo_staging(1510, (), "01 埃斯特・魏斯", "維拉", None)) == 3)
+    assert eval (sum(1 for body,x,dim in iwt_duo_staging(1510, (), "01 埃斯特・魏斯", "維拉", None) if dim)==2)
+    assert eval (not iwt_duo_staging(167, (), "01 埃斯特・魏斯", None, None))
+    assert eval (not iwt_duo_staging(194, (), "奧蕾莉亞・韋伯", None, None))
+    assert eval (not iwt_duo_staging(194, (), "01 埃斯特・魏斯", None, "special"))
+    run SetField(persistent,"iwt_reduced",True)
+    click "新遊戲"
+    assert screen "duo_say" timeout 10.0
+    run Jump("duo_chapter_01")
+    advance until eval (duo_event==130) timeout 35.0
+    assert eval iwt_part1_loadable(iwt_part1_slot("chapter",1)) timeout 5.0
+    advance until eval (duo_event==194) timeout 75.0
+    assert eval (len(iwt_duo_staging(duo_event, duo_tags, iwt_part1_view, None, duo_layer))==1)
+    assert eval (renpy.get_widget("duo_say", "duo_dos_frame") is not None)
+    assert eval iwt_part1_loadable(iwt_part1_slot("chapter",1)) timeout 5.0
+    click id "p1_skip"
+    assert screen "confirm" timeout 5.0
+    click "取消"
+    assert eval (duo_event==194 and not renpy.is_skipping())
+    click id "p1_save"
+    assert screen "iwt_part1_save" timeout 5.0
+    click id "p1_page_10"
+    assert eval (renpy.get_widget("iwt_part1_save","p1_slot_60") is not None)
+    click "返回"
+    run MainMenu(confirm=False,save=False)
+    assert eval (renpy.get_widget("main_menu","p1_continue") is not None) timeout 5.0

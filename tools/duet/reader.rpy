@@ -179,7 +179,8 @@ screen duo_say(who, what):
     $ top, reading_size, reading_width, body_height, overflowing = iwt_part1_layout(what, big, bool(portrait))
     $ panel_height = 636 - top
     $ reading_left = 158 if portrait else 64
-    use duo_plate(top, hide_panel, who)
+    # Keep the camera locked when a long line expands the dialogue box.
+    use duo_plate(494, hide_panel, who)
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
     if mode != "off" and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
@@ -235,7 +236,7 @@ screen duo_say(who, what):
         window:
             id "window"
             at Transform(alpha=(0.0 if hide_panel else 1.0))
-            background Solid("#020304F2")
+            background Solid(iwt_dos_panel_colour())
             pos (72,top)
             xysize (1136,panel_height)
             padding (0,0)
@@ -347,7 +348,7 @@ screen duo_verse(who, what):
         spacing 6
         textbutton "原文 / T" style "iwt_p1_tool" action ToggleScreenVariable("text_only")
         textbutton "回退" style "iwt_p1_tool" action Rollback()
-        textbutton "快轉 / Tab" style "iwt_p1_tool" action Skip()
+        textbutton "已讀快轉" style "iwt_p1_tool" action Skip()
         textbutton "跳段" id "p1_skip" style "iwt_p1_tool" action Confirm("跳到下一個選項或互動？途中未讀的內容也會略過。", Function(iwt_part1_start_fast_skip))
         textbutton "選單" style "iwt_p1_tool" action ShowMenu("iwt_pause")
 

@@ -183,6 +183,7 @@ screen preferences():
         textbutton "視窗" style "iwt_small" action Preference("display", "window")
         textbutton "無邊框全螢幕" style "iwt_small" action Preference("display", "fullscreen")
         textbutton "閱讀設定" style "iwt_small" action ShowMenu("iwt_help")
+        textbutton (("對話框  實色", "對話框  微透", "對話框  半透")[persistent.iwt_dos_panel]) style "iwt_small" action SetField(persistent, "iwt_dos_panel", (persistent.iwt_dos_panel + 1) % 3)
     use iwt_back
 
 screen confirm(message, yes_action, no_action):
