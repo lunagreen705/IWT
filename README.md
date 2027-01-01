@@ -10,9 +10,15 @@
 
 埃斯特・魏斯在國立高等工業預科學院的 04-B 終端敲進三個禁用字元。距離鎖門還有十分鐘，她朝舊校舍的燈光迎了過去。
 
-[V6 故事設定（含劇透）](docs/narrative-v6.md) · [正式第一部 DOS 0.10 序章](writing/dos-010-opening.json) · [保留的 0.11 序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
+[V6 故事設定（含劇透）](docs/narrative-v6.md) · [04-B 序章原稿](writing/dos-010-opening.json) · [保留的 0.11 序章](writing/opening.md) · [六位人物](docs/world-and-cast.md) · [製作交接](HANDOFF.md) · [倉庫導覽與原始附件保存](docs/repository-guide.md)
 
 ![雨後的寄宿學院](art/concept/campus.png)
+
+## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
+
+**下載 [IWT-0.12.1-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
+
+根目錄 `game/` 已含 04-B 序章、三十章正篇與全套媒體。使用 Ren’Py 8.6.2 可直接開啟專案。下載 Windows 成品請選上方 ZIP。
 
 ## 目前離線工具
 
@@ -20,13 +26,7 @@
 
 ## 主線原始碼的閱讀操作
 
-下列修正已合併至 `main`，既有 Windows 發行包仍使用下方舊版操作。初次預設無邊框全螢幕，F 切換視窗。A 自動閱讀、Tab 已讀快轉，「跳段」確認後才會略過未讀。序章以數字 1～4 作答，後續選項以數字或點擊選擇。F5 輪替六格、F9 讀取最新相容快存。主選單可繼續最近相容的紀錄。讀檔頁分手動、快速、章節自動、選項自動。自動記錄在正常停留於章內正文及選項時觸發，快轉、回退及迅速略過可能不留紀錄。
-
-## 正式發行｜Ⅰ 孤島・Ⅱ 廢墟
-
-**下載 [IWT-0.12.1-DUO30-pc.zip](https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip)**。Windows 解壓後啟動 `IWT.exe`，選擇「新遊戲」從序章玩到第 30 章。[版本與存檔說明](release/DUO30.md) · [SHA-256](release/DUO30.sha256)
-
-根目錄 `game/` 已含 04-B 序章、三十章正篇與全套媒體。使用 Ren’Py 8.6.2 可直接開啟專案。下載 Windows 成品請選上方 ZIP。
+下列修正已合併至 `main`，既有 Windows 發行包仍使用發行時的操作。初次預設無邊框全螢幕，F 切換視窗。A 自動閱讀、Tab 已讀快轉，「跳段」確認後才會略過未讀。序章以數字 1～4 作答，後續選項以數字或點擊選擇。F5 輪替六格、F9 讀取最新相容快存。主選單可繼續最近相容的紀錄。讀檔頁分手動、快速、章節自動、選項自動。自動記錄在正常停留於章內正文及選項時觸發，快轉、回退及迅速略過可能不留紀錄。
 
 ## 製作與歷史版本
 
