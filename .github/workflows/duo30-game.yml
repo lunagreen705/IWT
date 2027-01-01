@@ -122,7 +122,7 @@ jobs:
           $oldDir = Split-Path $old
           (Get-Content tools/duet/tests.rpy -Raw -Encoding utf8).Replace('click "新遊戲"', 'click id "p1_main_start"') | Set-Content "$oldDir/game/duo_tests.rpy" -Encoding utf8
           Set-Location $dir
-          Write-Host "0.11 to 0.12 chapter 16 quick load"
+          Write-Host "0.11 to 0.12.1 chapter 16 quick load"
           $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/previous-saves"
           $p = Start-Process -FilePath $old -WorkingDirectory $oldDir -ArgumentList ". test duo_review --nopersist --report-detailed" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Old save setup failed" }
@@ -130,8 +130,9 @@ jobs:
           if ($p.ExitCode -ne 0) { Get-Content log.txt -Tail 110; throw "Old save load failed" }
           Expand-Archive "$env:RUNNER_TEMP/stable.zip" "$env:RUNNER_TEMP/stable"
           $stable = (Get-ChildItem "$env:RUNNER_TEMP/stable/*/IWT.exe").FullName
+          Write-Host "0.12 to 0.12.1 chapter 16 quick load"
           $baseDir = Split-Path $stable
-          Copy-Item tools/duet/tests.rpy "$baseDir/game/duo_tests.rpy"
+          Copy-Item "$env:GITHUB_WORKSPACE/tools/duet/tests.rpy" "$baseDir/game/duo_tests.rpy"
           $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/stable-saves"
           $p = Start-Process -FilePath $stable -WorkingDirectory $baseDir -ArgumentList ". test duo_review --nopersist --report-detailed" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "0.12 setup failed" }

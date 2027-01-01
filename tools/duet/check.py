@@ -25,6 +25,8 @@ for index, (kind, key, requirements, *_) in enumerate(rows):
         assert 2 <= len(options) <= 3
         available.update(prefix + key for prefix in 'ABC'[:len(options)])
 assert len(available) == 45
+assert len(rows) == 3718 and sum(bool(row[2]) for row in rows) == 483
+assert len({flag for pair in pairs for flag in pair}) == 18
 parts=re.split(r'(?m)^ +\$ duo_event = (\d+)\n',script)
 blocks=dict(zip(map(int,parts[1::2]),parts[2::2]))
 assert len(blocks)==len(parts)//2
