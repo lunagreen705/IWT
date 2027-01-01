@@ -1,6 +1,8 @@
 # IWT-B　兩部視聽連戲 B03　／　交給 C 組
 
-依 [A 組連讀稿](../../writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) 與 [章詩譜](../../writing/drafts/chapter-poems/README.md) 製作。基準 601e7176。限三十章候選試接。現行 0.11-study 十三章、04-B、歷史 ID、核准母圖與工作台不變。
+依 [A 組連讀稿](../../writing/drafts/part2-16-30/IWT-A_Reading-01-30.html) 與 [章詩譜](../../writing/drafts/chapter-poems/README.md) 製作。基準 601e7176。交件時為三十章候選試接，當時的 0.11-study 十三章流程保留作歷史參考。
+
+**DUO30 主線**　173 組 B03 檔案在 `game/duet/` 有相同內容的副本。[建置工具](../../tools/duet/build.py) 使用本目錄的匯出程式。以下為原交件操作，主線重建請依 [DUO30 手冊](../../tools/duet/README.md)。
 
 ## 匯出
 

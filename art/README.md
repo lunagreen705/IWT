@@ -2,6 +2,10 @@
 
 [美術規格與審圖狀態](../docs/art-direction.md) · [事件 CG 詳細規範](../docs/cg-art-standard.md) · [A05 六人試鏡](a05/README.md) · [A06 美術統一](a06/README.md) · [視聽清單](../docs/assets.csv) · [原始 ZIP 保存](../docs/repository-guide.md#原始附件) · [在本機試看](../web/art.html)
 
+## 三十章主線
+
+[兩部聲畫 B03](b03/README.md) 與 [A11](a11/) 保存交件來源。請依[重複檔案盤點](../docs/repository-guide.md#重複檔案盤點)區分原件、收件與遊戲副本，避免刪除建置需要的檔案。
+
 ## 原件合併　／　A01、A02、Sprites
 
 [總索引](source-import.md) · [A01 原畫與音效](a01/README.md) · [A02 PSD、特效與音效](a02/README.md) · [立繪組合工具](sprites/index.html) · [視聽審查](source-preview.html)

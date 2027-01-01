@@ -54,7 +54,7 @@
 | B63：11 種技術模式，10 種依正篇原文演出、雪保留獨立非正史試演 | 新演出真人與原生回歸驗收；[正式配置](docs/part1-vfx-director-map.md) |
 | IWT Editor 0.31：離線劇本、角色、分鏡、素材、條件與排演工作台 | 作者核定正式章節、真人試讀及發行審核 |
 
-素材清單現有 **750 項**：已完成 109、待審 637、需修正 2、尚未製作 2。實際引擎使用 81 項。已完成不代表核准進入正式遊戲；以 [assets.csv](docs/assets.csv) 的使用欄為準。
+素材清單現有 **750 項**：已完成 109、待審 637、需修正 2、尚未製作 2。[素材登記表](docs/assets.csv) 中有 81 項標為「引擎」。此欄保留十三章工作台的分類。三十章主線另有 [B03 與 A11 運行副本](docs/repository-guide.md#重複檔案盤點)，核對時請區分審核狀態與實際檔案。
 
 DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/IWT/actions/runs/52572280312)、[瀏覽器](https://github.com/lunagreen705/IWT/actions/runs/52572301351)、[Windows/Linux 原生與解壓](https://github.com/lunagreen705/IWT/actions/runs/52572291703)及[Windows RC](https://github.com/lunagreen705/IWT/actions/runs/52572295327)均通過。目前基準 b3d83da 的[交接 CI](https://github.com/lunagreen705/IWT/actions/runs/52957979764)通過；最新可核對 Chromium 與 Windows/Linux 原生 QA 為 77d8546，私人 Windows RC 為 67ad739，均非目前 SHA 的實機證據。進度與驗收界線以 [HANDOFF](HANDOFF.md) 為準。
 
