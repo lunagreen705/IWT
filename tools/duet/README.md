@@ -6,7 +6,7 @@
 
 ## 驗證與建置
 
-在倉庫根目錄執行下列命令。SDK 指向 Ren’Py 8.6.2，PREVIOUS 指向 [0.11 正式 ZIP](https://github.com/lunagreen705/IWT/releases/download/v0.11-DUO30/IWT-0.11-DUO30-pc.zip)，使用全新輸出目錄。需要 Python 3.11+、Node、FFmpeg 與 ffprobe。
+在倉庫根目錄執行下列命令。SDK 指向 Ren’Py 8.6.2，PREVIOUS 指向 [0.12.1 正式 ZIP](https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip)，使用全新輸出目錄。需要 Python 3.11+、Node、FFmpeg 與 ffprobe。
 
 ```sh
 python3 tools/verify.py
@@ -23,7 +23,7 @@ check.py 比對 A 組連讀資料、B03 條件、生成腳本與實際 game/。l
 
 ## Windows 驗收
 
-在解壓的測試副本中放入 tests.rpy，設置獨立 RENPY_PATH_TO_SAVES。先用 0.11 版生成存檔，再啟動 0.12 的 duo_reopen；另用空白存檔目錄依序跑 duo_review、duo_reopen、duo_manual、duo_movies、duo_static、duo_interrupt。測試腳本不入發行包。
+在解壓的測試副本中放入 tests.rpy，設置獨立 RENPY_PATH_TO_SAVES。先用 0.12.1 版生成存檔，再啟動 0.12 的 duo_reopen；另用空白存檔目錄依序跑 duo_review、duo_reopen、duo_manual、duo_movies、duo_static、duo_interrupt。測試腳本不入發行包。
 
 ## DUO30 離線製作中心
 
@@ -34,7 +34,7 @@ Windows 執行 `IWT-Start.cmd --open duo_offline`，Linux/macOS 執行 `sh IWT-S
 - `python tools/duet/offline.py lint --output ../IWT-DUO30-lint --sdk /path/to/renpy-8.6.2-sdk`：隔離檢查。
 - `python tools/duet/offline.py play --output ../IWT-DUO30-play --sdk /path/to/renpy-8.6.2-sdk`：Lint 後試玩。
 - `python tools/duet/offline.py resume --output ../IWT-DUO30-play --sdk /path/to/renpy-8.6.2-sdk`：選先前完成 Lint 的原輸出；核對本版來源、原編譯語句與識別後，開啟同一私人遊戲並從原存檔讀取。
-- `python tools/duet/offline.py build --output ../IWT-DUO30-private --sdk /path/to/renpy-8.6.2-sdk --baseline /path/to/IWT-0.11-DUO30-pc.zip`：使用已驗證的原發行包重建私人 PC ZIP；另需本機 FFmpeg/ffprobe。不是發行，尚須跨版存讀、真人及目標平台驗收。
+- `python tools/duet/offline.py build --output ../IWT-DUO30-private --sdk /path/to/renpy-8.6.2-sdk --baseline /path/to/IWT-0.12.1-DUO30-pc.zip`：使用已驗證的原發行包重建私人 PC ZIP；另需本機 FFmpeg/ffprobe。不是發行，尚須跨版存讀、真人及目標平台驗收。
 
 新建輸出必須在倉庫外、父資料夾存在且目標不存在；續讀只選既有、含 `preview.json` 的同版輸出。來源或已編譯語句不符時停止，保留原存檔；不嘗試遷移私人舊檔。若前次中斷留有 `preview.lock`，先確認沒有私人遊戲在執行，再由使用者處理該鎖檔。私人存檔固定在該輸出的 `preview-saves/`；不碰正式遊戲或正式存檔。報告在 `offline.log`，失敗也保留。舊十三章工作台及套用映射只可在獨立歷史副本使用。
 
