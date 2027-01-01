@@ -71,18 +71,20 @@ DOS 0.10 核心同步提交 c1620f5 的[整庫](https://github.com/lunagreen705/
 | 讀取進度 | 手動存檔與快存 |
 | 系統設定 | 字速、動態、聲音及顯示 |
 | 離開遊戲 | 確認退出 |
-| 點擊／空白、L、A、Tab、H、M | 補完／前進、閱讀紀錄、自動、快轉、隱藏介面、靜音；選項依畫面使用 A～C 或 1～3 |
+| 點擊／空白、L、A、Tab、H、M | 補完／前進、閱讀紀錄、自動、快轉、隱藏介面、靜音；主線序章按 1～4，後續選項依畫面點擊或按數字鍵 |
 | PageUp、Esc、F5、F9 | 回退、暫停、快速存讀 |
 
 十三章版歷史紀錄（12/29 23:37）：正式 W-17 以第一部第 5 章的舊圖多出一扇窗為準，現行圖沒有該格；舊試段同為原圖獨有窗，但正式圖紙、座標與演出須獨立審核，不直接套用原型互動。
 
 ## 製作文件
 
+[依分工查找文件、資料表與歷史流程](docs/README.md)
+
 - [總監定案 Q1～Q67｜人物、留痕與後日談（劇透）](docs/creative-decisions-q01-q67.md)
 
 | 類別 | 入口 |
 | --- | --- |
-| A 組劇本／作者與故事 | [原稿](writing/opening-04-b.txt) · [分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
+| A 組劇本／作者與故事 | [正式序章](writing/dos-010-opening.json) · [0.11 原型](writing/opening-04-b.txt) · [舊版分場閱讀](writing/opening.md) · [V6 設定](docs/narrative-v6.md) · [世界與角色](docs/world-and-cast.md) · [埃斯特](docs/protagonist.md) · [人物關係](docs/relationships.md) |
 | B 組音畫（舊 A） | [美術規範](docs/art-direction.md) · [角色美術](docs/character-art-standard.md) · [角色差分](docs/character-performance-standard.md) · [事件 CG](docs/cg-art-standard.md) · [背景](docs/backgrounds.md) · [聲音](docs/sound-direction.md) · [音樂](docs/music-direction.md) |
 | 原始交件 | [A01/A02/Sprites 總索引](art/source-import.md) · [視聽審查](art/source-preview.html) · [立繪組合工具](art/sprites/index.html) · [PSD 原檔](art/a02/source/) |
 | 美術檢視及素材 | [美術圖錄](art/README.md) · [A05 試鏡](art/a05/README.md) · [A06 校色](art/a06/README.md) · [六人對照](art/design/approved/cast-lineup.png) · [素材清單](docs/assets.csv) |
