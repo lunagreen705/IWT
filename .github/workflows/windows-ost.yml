@@ -1,0 +1,138 @@
+name: IWT 0.12.2 Windows OST
+on:
+  push:
+    branches: [release/windows-ost-0122-r2]
+permissions:
+  contents: read
+env:
+  SOURCE: c4c89732f26a469e9bee08ef31bed0cdd6e9711d
+  TAG: v0.12.2-DUO30
+  GH_REPO: lunagreen705/IWT
+  ZIP: IWT-0.12.2-DUO30-pc.zip
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c4c89732f26a469e9bee08ef31bed0cdd6e9711d
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil python3-numpy fonts-noto-cjk
+          python3 tools/verify.py
+          python3 tools/verify.py --base HEAD^
+      - name: Get compatible baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.12.1-DUO30 -p IWT-0.12.1-DUO30-pc.zip -D "$RUNNER_TEMP"
+      - name: Build and check Windows game
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP"
+          curl --fail --location --retry 3 https://www.renpy.org/dl/8.6.2/renpy-8.6.2-sdk.tar.bz2 -o "$tmp/sdk.tar.bz2"
+          echo "7a687929dc1db3672c92f2f2d950629ea0651dd72677d2e2fd1b59bfdbec7406  $tmp/sdk.tar.bz2" | sha256sum -c -
+          tar -xjf "$tmp/sdk.tar.bz2" -C "$tmp"
+          sdk="$tmp/renpy-8.6.2-sdk"
+          python3 tools/duet/rebuild.py game/duet "$tmp/DUO" "$tmp/IWT-0.12.1-DUO30-pc.zip"
+          "$sdk/renpy.sh" "$tmp/DUO" lint --error-code
+          "$sdk/renpy.sh" "$sdk/launcher" distribute "$tmp/DUO" --package pc --no-update --destination "$tmp/dist"
+          cp "$tmp"/dist/*-pc.zip "$tmp/$ZIP"
+          python3 tools/duet/check.py "$tmp/DUO" "$tmp/$ZIP"
+          cd "$tmp"
+          unzip -q "$ZIP" -d extracted
+          python3 - <<'PY'
+          from pathlib import Path
+          exe, = Path("extracted").glob("*/IWT.exe")
+          assert exe.read_bytes()[:2]==b'MZ'
+          libs=list((exe.parent/'lib').rglob('*.dll'))
+          print(exe, 'Windows DLLs:',len(libs), sorted(set(str(f.parent) for f in libs)))
+          assert any('python' in f.name.lower() and f.stat().st_size>0 for f in libs)
+          assert (exe.parent/'game/part1_reading.rpyc').stat().st_size>0
+          PY
+          mkdir -p deliver
+          mv "$ZIP" deliver/
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PYTHON'
+          import os,zipfile
+          from pathlib import Path
+          tracks=sorted(Path("game/duet/ost").glob("*.ogg"))
+          assert len(tracks)==22
+          with zipfile.ZipFile(Path(os.environ["RUNNER_TEMP"])/"deliver/IWT-OST-22-OGG.zip","w") as z:
+              for p in tracks:
+                  z.write(p,p.name)
+              z.write("tools/duet/ost_cues.csv","IWT-Cues.csv")
+          PYTHON
+          cd "$tmp/deliver"
+          sha256sum *.zip > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-pc
+          path: ${{ runner.temp }}/deliver/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+  windows:
+    needs: package
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      SDL_AUDIO_DRIVER: dummy
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: c4c89732f26a469e9bee08ef31bed0cdd6e9711d
+          persist-credentials: false
+          sparse-checkout: tools/duet
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-pc
+          path: deliver
+      - name: Check packaged Windows audio and saves
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/saves"
+          Expand-Archive "deliver/$env:ZIP" "$env:RUNNER_TEMP/play"
+          $dir = (Get-ChildItem "$env:RUNNER_TEMP/play" -Directory | Select-Object -First 1).FullName
+          $stable = "$env:RUNNER_TEMP/stable.zip"
+          Invoke-WebRequest -Uri "https://github.com/lunagreen705/IWT/releases/download/v0.12.1-DUO30/IWT-0.12.1-DUO30-pc.zip" -OutFile $stable
+          if ((Get-FileHash $stable).Hash -ne "d74f3d7d20ffb42e440a8b9cec8d66ffaf508d2f5741cffe17a3e39d49ae7086") { throw "Unexpected stable ZIP" }
+          Expand-Archive $stable "$env:RUNNER_TEMP/old"
+          $old = "$env:RUNNER_TEMP/old/IWT-0.12.1-DUO30-pc"
+          Copy-Item tools/duet/migration.rpy "$old/game/migration.rpy"
+          Copy-Item tools/duet/migration.rpy "$dir/game/migration.rpy"
+          $p = Start-Process -FilePath "$old/IWT.exe" -WorkingDirectory $old -ArgumentList ". test save_from_stable --nopersist --report-detailed" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content "$old/log.txt" -Tail 60; throw "Stable save failed" }
+          Copy-Item tools/duet/tests.rpy "$dir/game/duo_tests.rpy"
+          foreach ($suite in @("load_in_ost","duo_audio_contract","duo_score_map","duo_score_route","duo_movies","duo_static","duo_interrupt")) {
+            $p = Start-Process -FilePath "$dir/IWT.exe" -WorkingDirectory $dir -ArgumentList ". test $suite --nopersist --report-detailed" -Wait -PassThru
+            if (Test-Path "$dir/log.txt") { Get-Content "$dir/log.txt" -Tail 55 }
+            if ($p.ExitCode -ne 0) { throw "Failed $suite ($($p.ExitCode))" }
+          }
+  publish:
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-pc
+          path: deliver
+      - name: Release and verify downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd deliver
+          sha256sum -c SHA256.txt
+          gh release create "$TAG" "$ZIP" IWT-OST-22-OGG.zip SHA256.txt --target "$SOURCE" --latest --title "IWT 0.12.2 DUO30 · 孤島與廢墟原聲配樂" --notes "下載 $ZIP，完整解壓至新資料夾，執行 IWT.exe。含 04-B 和兩部三十章，無須舊版。新增 22 首配樂、環境循環、交叉淡化、關鍵留白與選項聲，保留存檔位置及隱藏章節頁首，修正 W-17 圖紙切換、跨版讀檔電流聲。OST 壓縮檔可選，內含劇情提示。來源 $SOURCE。已通過整倉驗證、Ren’Py Lint、封裝及 Windows 音訊、回退、存讀檔、跳段與過場自動測試。"
+          gh release download "$TAG" -D verify
+          cd verify
+          sha256sum -c SHA256.txt
+          gh release view "$TAG" --json url,isPrerelease,assets
