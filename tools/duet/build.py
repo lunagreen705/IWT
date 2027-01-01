@@ -17,6 +17,19 @@ MARKS = {675:('aurelia','attic_tea_response'),1282:('vera','safe_to_speak'),
 GOALS = [7,11,14,18]
 STAINS = dict(orange='orange',sage='green',ochre='amber',brick='red',steel='blue')
 
+# Released save keys, indexed by the original choice number, never by chapter.
+SAVE_FLAGS = [
+    ["flag_ch01_tea_bold","flag_ch01_hair_tease"],
+    ["flag_ch01_toast_w17","flag_ch01_doubt_w17"],
+    ["flag_ch02_bun_vera","flag_ch02_herb_vera"],
+    ["flag_w17_align_correct","flag_w17_align_retry"],
+    ["flag_ch03_promise_tea","flag_ch03_slow_pace"],
+    ["flag_ch04_coffee_gideon","flag_ch04_thanks_gideon"],
+    ["flag_ch04_tease_mira","flag_ch04_shield_vera"],
+    ["flag_ch05_call_laurent","flag_ch05_keep_bookmark"],
+    ["flag_ch06_button_vow","flag_ch06_w17_vow"],
+]
+
 def load():
     if not __debug__:raise RuntimeError('請啟用 Python 斷言')
     spec=spec_from_file_location('b03',ROOT/'art/b03/build.py')
@@ -28,8 +41,8 @@ def load():
     base=json.loads((ROOT/'writing/part1-source.json').read_text(encoding='utf8'))
     pairs=[[p[2] for p in menu_parts(t['text'])] for c in base['chapters']
            for t in c['blocks'] if t['kind']=='menu']
-    assert len(pairs)==9
-    return story, meta, pairs
+    assert pairs == SAVE_FLAGS, '歷史旗標變更，需先提供存檔遷移對照'
+    return story, meta, SAVE_FLAGS
 
 def generate(story,meta,pairs):
     events=story['events']

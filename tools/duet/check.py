@@ -15,6 +15,16 @@ for path,sha in meta['assets'].items():
 for path in [f'verse/{i}.{ext}' for i in range(60) for ext in ['webm','png']]+['15.webm','28.webm','29.webm']:
     assert (media_root/path).stat().st_size>0,path
 rows=story['events']
+# Check full option IDs and conflicting conditions, including cross-part calls.
+available = set()
+for index, (kind, key, requirements, *_) in enumerate(rows):
+    assert set(requirements) <= available, (index, requirements)
+    assert len({tag[1:] for tag in requirements}) == len(requirements), (index, requirements)
+    if kind == 'q':
+        options = story['options'][key][1]
+        assert 2 <= len(options) <= 3
+        available.update(prefix + key for prefix in 'ABC'[:len(options)])
+assert len(available) == 45
 parts=re.split(r'(?m)^ +\$ duo_event = (\d+)\n',script)
 blocks=dict(zip(map(int,parts[1::2]),parts[2::2]))
 assert len(blocks)==len(parts)//2

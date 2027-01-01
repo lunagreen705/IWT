@@ -1,6 +1,9 @@
 name: DUO30 Windows release checks
 on:
   workflow_dispatch:
+  push:
+    branches: [release/duo30-0121-c]
+    paths: ['game/**','tools/**','.github/workflows/duo30-game.yml']
 permissions:
   contents: read
 env:
@@ -32,7 +35,7 @@ jobs:
       - name: Check handoff and narrative
         run: |
           python3 tools/verify.py
-          python3 tools/verify.py --base 6d51483f358482c1e0b25d223e90b14190a50b71
+          python3 tools/verify.py --base 5020655bb386389c6a824fbb60231d3a55aba90c
           /usr/bin/python3 tools/duet/check.py
       - name: Build with original Ren'Py statement identifiers
         env:
@@ -62,7 +65,7 @@ jobs:
           repo="$GITHUB_REPOSITORY"
           test "$(gh api "repos/$repo" --jq .private)" = true
           digest=$(cut -d' ' -f1 SHA256.txt)
-          rid=$(gh api -X POST "repos/$repo/releases" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -F draft=true -F prerelease=true -f name="IWT 0.12-DUO30 • Windows $GITHUB_RUN_ID" -f body="解壓後開啟 IWT.exe，選「新遊戲」。沿用 0.11-DUO30 正式版存檔。 SHA-256: $digest" --jq .id)
+          rid=$(gh api -X POST "repos/$repo/releases" -f tag_name="$tag" -f target_commitish="$GITHUB_SHA" -F draft=true -F prerelease=true -f name="IWT 0.12.1-DUO30 • Windows $GITHUB_RUN_ID" -f body="解壓後開啟 IWT.exe，選「新遊戲」。沿用 0.11-DUO30 正式版存檔。 SHA-256: $digest" --jq .id)
           gh api "repos/$repo/releases/$rid" --jq '.html_url,.draft'
           test "$(gh api "repos/$repo/releases/$rid" --jq .draft)" = true
           gh api --method POST "https://uploads.github.com/repos/$repo/releases/$rid/assets?name=$file" -H 'Content-Type: application/zip' --input "$file" > "$RUNNER_TEMP/asset.json"
@@ -97,6 +100,8 @@ jobs:
           gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$ASSET" > IWT-pc.zip
           echo "$DIGEST  IWT-pc.zip" > SHA256.txt
           sha256sum -c SHA256.txt
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/979953273" > ../stable.zip
+          echo "5d54a53571346f0a4ed362eb521b453032862b90d0d2515649fb4f8bc87687ab  ../stable.zip" | sha256sum -c -
           gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/979826038" > ../prev.zip
           echo "435d62532d71c9f8af724855afa61aa1a92515b6329b5665c76bb8ba89ad4757  ../prev.zip" | sha256sum -c -
       - name: Windows unpacked game and reload
@@ -123,6 +128,15 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "Old save setup failed" }
           $p = Start-Process -FilePath $app -ArgumentList ". test duo_reopen --nopersist --report-detailed" -Wait -PassThru
           if ($p.ExitCode -ne 0) { Get-Content log.txt -Tail 110; throw "Old save load failed" }
+          Expand-Archive "$env:RUNNER_TEMP/stable.zip" "$env:RUNNER_TEMP/stable"
+          $stable = (Get-ChildItem "$env:RUNNER_TEMP/stable/*/IWT.exe").FullName
+          $baseDir = Split-Path $stable
+          Copy-Item tools/duet/tests.rpy "$baseDir/game/duo_tests.rpy"
+          $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/stable-saves"
+          $p = Start-Process -FilePath $stable -WorkingDirectory $baseDir -ArgumentList ". test duo_review --nopersist --report-detailed" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "0.12 setup failed" }
+          $p = Start-Process -FilePath $app -WorkingDirectory $dir -ArgumentList ". test duo_reopen --nopersist --report-detailed" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "0.12 reload failed" }
           $env:RENPY_PATH_TO_SAVES = "$env:RUNNER_TEMP/saves"
           foreach ($suite in 'duo_review','duo_reopen','duo_manual','duo_movies','duo_static','duo_interrupt') {
             Write-Host $suite
