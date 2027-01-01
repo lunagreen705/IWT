@@ -250,8 +250,6 @@ screen duo_say(who, what):
         add Solid("#000000")
     if geometry and not hide_panel:
         add Solid("#000000AE")
-    if not terminal and not hide_panel:
-        use iwt_part1_header
     if terminal or geometry:
         $ left, text_top = (84,65) if terminal else (132,375) if kind == "rise" else (137,274)
         if geometry and not hide_panel:
@@ -374,7 +372,6 @@ screen duo_verse(who, what):
             timer 8.8 action SetScreenVariable("still",True)
     else:
         $ poem_text = True
-    text iwt_part1_title pos (42,34) size 20 color "#c4cacf" xmaximum 220
     window:
         id "window"
         background None

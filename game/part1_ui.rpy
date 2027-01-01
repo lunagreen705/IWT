@@ -316,15 +316,6 @@ screen iwt_part1_stage_layer(cast=(), reading_top=356, opening=False, art_only=F
     if not opening:
         use iwt_part1_performance_layer
 
-screen iwt_part1_header():
-    # One line. Reserve independent columns even on long chapter titles.
-    add Solid("#020304EE") pos (0,0) xysize (1280,54)
-    add Solid("#758381") pos (72,53) xysize (1136,1)
-    text iwt_part1_title pos (72,12) size 20 color "#D5DDE0" xmaximum 520
-    $ place = duo_scene.split("｜")[-1]
-    text (place[:16] + "…" if len(place)>17 else place) xcenter 760 ypos 14 size 17 color "#A9B2B9" substitute False
-    text iwt_part1_view xanchor 1.0 pos (1208,14) size 17 color "#C6CFD5" xmaximum 277 substitute False
-
 # Stains persist in this playthrough only. No actor colour, prototype
 # collection or affection score changes. Fixed offsets stay clear of text.
 screen iwt_part1_stain_edges(edge_top, edge_height, origin=72, span=1136):
@@ -415,8 +406,6 @@ screen iwt_part1_say(who, what):
                 color "#D9DFE4"
                 slow_cps 0
     else:
-        if not art_only:
-            use iwt_part1_header
         $ border = {"amber": "#F1AC67", "violet": "#A175CF"}.get(iwt_part1_text_fx_kind, "#B5C1C8")
         $ inner = {"amber": "#976239", "violet": "#6B4E8D"}.get(iwt_part1_text_fx_kind, "#515B62")
         $ panel_height = 636 - top
@@ -515,7 +504,6 @@ screen iwt_part1_choices(items):
     if len(duo_tags) < 22 and iwt_duo_auto_choice != len(duo_tags) + 1:
         timer 0.05 action Function(iwt_duo_checkpoint, "choice", len(duo_tags) + 1, _update_screens=False)
     use duo_plate(446)
-    use iwt_part1_header
     # Choice plate always returns to cold mono; a preceding text VFX
     # cannot affect a branch's labels, borders or focus states.
     add Solid("#020304") pos (72, choice_top) xysize (1136, 626 - choice_top)
@@ -595,8 +583,7 @@ screen iwt_part1_controls(choosing=False, investigation=False):
 
 screen iwt_part1_pause_contents():
     use iwt_panel("連讀暫停", "ISLANDS + RUINS  /  SYSTEM")
-    text iwt_part1_title pos (86, 120) size 30
-    text "從目前段落繼續。" pos (87, 165) style "iwt_note"
+    text "從目前段落繼續。" pos (87, 135) style "iwt_note"
     vbox:
         pos (85, 215)
         spacing 10
