@@ -121,7 +121,7 @@ init python:
             renpy.notify("快速槽無法寫入，原有存檔已保留。")
             return
         slot = min(writable, key=iwt_duo_save_time)
-        renpy.run(FileSave(slot, slot=True, confirm=False, action=Notify("已快速存檔")))
+        renpy.run(FileSave(slot, slot=True, confirm=False, action=[Function(duo_play_detail, "confirm", _update_screens=False), Notify("已快速存檔")]))
 
     def iwt_duo_quick_load():
         slot = iwt_duo_latest("quick")
@@ -514,7 +514,7 @@ screen iwt_part1_choices(items):
         add Solid("#515B62") pos (72+x, choice_top+y) xysize (w,h)
     text (choice_context or "請選擇回應") pos (104, choice_top + 12) size 21 color "#B9C6CE" substitute False xmaximum 1080
     for index, item in enumerate(items):
-        key ("K_" + str(index + 1)) action item.action
+        key ("K_" + str(index + 1)) action [Function(duo_play_detail, "confirm", _update_screens=False), item.action]
     viewport:
         id "p1_choice_view"
         pos (100, choice_top + 48)
@@ -526,7 +526,7 @@ screen iwt_part1_choices(items):
             for index, item in enumerate(items):
                 textbutton (("%02d  /  " % (index + 1)) + item.caption):
                     id ("p1_choice_" + str(index))
-                    action item.action
+                    action [Function(duo_play_detail, "confirm", _update_screens=False), item.action]
                     style "iwt_p1_choice"
                     text_size (31 if persistent.iwt_part1_large else 27)
     vbar:
@@ -642,7 +642,7 @@ screen iwt_part1_file_contents(saving):
                 $ info = FileJson(slot, slot=True)
                 $ occupied = FileLoadable(slot, slot=True) or bool(info)
                 $ compatible = iwt_part1_loadable(slot)
-                $ task = FileSave(slot, slot=True, action=Notify("連讀已儲存至 %02d" % n)) if saving else FileLoad(slot, slot=True)
+                $ task = FileSave(slot, slot=True, action=[Function(duo_play_detail, "confirm", _update_screens=False), Notify("連讀已儲存至 %02d" % n)]) if saving else FileLoad(slot, slot=True)
                 fixed:
                     xysize (554, 136)
                     button:

@@ -28,11 +28,15 @@ def check_media(root):
     generated = {f'verse/{i}.{ext}' for i in range(60) for ext in ('webm', 'png')}
     generated.update(('15.webm', '28.webm', '29.webm'))
     staged = {dest[5:]: ROOT/src for dest,src in stage_files().items()}
-    expected = set(originals) | generated | set(staged)
+    ost = {f'ost/{i:02}.ogg' for i in range(1,23)}
+    for name in ost:
+        assert (root/name).read_bytes().startswith(b'OggS'),name
+        assert (root/name).read_bytes() == (media_root/name).read_bytes(), name
+    expected = set(originals) | generated | set(staged) | ost
     for path,source in staged.items():
         assert source.stat().st_size and (root/path).read_bytes()==source.read_bytes(), path
     actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
-    assert len(expected) == 314 + len(staged), len(expected)
+    assert len(expected) == 314 + len(staged) + 22, len(expected)
     assert actual == expected, (root, 'missing', sorted(expected - actual), 'extra', sorted(actual - expected))
     for path, sha in originals.items():
         assert hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, path

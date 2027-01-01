@@ -12,10 +12,17 @@ init python:
     # STAGING_TABLES
     renpy.music.register_channel("duo_room_detail", mixer="iwt_amb", loop=False)
 
+    def duo_accent(event):
+        duo_play_detail({55:143,170:1445,182:1169,312:498}[event])
+
     def duo_play_detail(event):
         if duo_audio_quiet():
             return
         channel, path = duo_stage_sounds[event]
+        if event in ("confirm","back"):
+            channel = "duo_ui"
+        elif channel == "duo_room_detail" and duo_extra_at(event):
+            return  # start_interact owns the loop
         if renpy.loadable(path):
             renpy.music.play(path, channel=channel, loop=False, fadeout=0.05)
         else:
@@ -50,6 +57,8 @@ init python:
                         (2869,2897,"b30_river"), (2920,2941,"b30_river"))
 
     def duo_room_at(event):
+        if 55 <= event < 105:
+            return "audio/amb/amb_boiler.ogg"
         for start, end, name in duo_room_windows:
             if start <= event < end:
                 return "duet/sound/" + name + ".ogg"
@@ -69,20 +78,26 @@ init python:
         return bool(renpy.is_skipping() or renpy.in_rollback() or iwt_part1_restore_pending)
 
     def duo_audio_stop(fade=0.0):
-        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail"):
+        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail", "duo_ui"):
             renpy.music.stop(channel=channel, fadeout=fade)
 
     def duo_audio_interact():
         if iwt_mode != "part1" or main_menu:
             return
-        if duo_audio_quiet():
+        if renpy.is_skipping():
             duo_audio_stop()
+            duo_score_stop()
             return
-        # Reconstruct from the saved event even on saves predating looping beds.
-        # Do not restart short effects, or disturb the track while reading.
-        bed = duo_room_at(duo_event)
-        if bed and renpy.music.get_playing(channel="iwt_room") != bed and renpy.loadable(bed):
-            renpy.music.play(bed, channel="iwt_room", loop=True, fadein=0.22, if_changed=True)
+        if renpy.in_rollback() or iwt_part1_restore_pending:
+            for ch in ("sound", "duo_ui", "iwt_detail"):
+                renpy.music.stop(channel=ch, fadeout=0.0)
+        duo_score_sync(duo_event)
+        # cue1125 is a single drip, 897 is a tap. Do not cut their tails.
+        if not 1125 <= duo_event < 1135:
+            duo_loop_sync("iwt_room", duo_room_at(duo_event),
+                          0.36 if 164 <= duo_event < 224 else 0.72)
+        if not 897 <= duo_event < 905:
+            duo_loop_sync("duo_room_detail", duo_extra_at(duo_event), 0.55)
 
     config.start_interact_callbacks.append(duo_audio_interact)
 
@@ -164,6 +179,7 @@ init python:
             store.duo_tint = "#a175cf" if event==1818 else "#ff943e"
 
     def duo_cut(ch):
+        duo_score_stop()
         duo_audio_stop()
         try:
             if not duo_audio_quiet():

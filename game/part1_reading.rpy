@@ -87,7 +87,7 @@ label iwt_part1_reading:
     $ iwt_event = None
     $ save_name = "序章　04-B"
     $ iwt_audio_pending = False
-    $ renpy.music.stop(channel="music")
+    $ duo_score_stop(0.35)
     $ renpy.music.stop(channel="sound")
     $ renpy.music.stop(channel="iwt_room")
     $ renpy.music.stop(channel="iwt_detail")
@@ -233,6 +233,7 @@ label duo_chapter_00:
     $ duo_event = 54
     $ duo_cue(54, ['sound/cue54.ogg'])
     $ duo_event = 55
+    $ duo_accent(55)
     duo_text "關掉終端機，我把宿舍的鑰匙塞回口袋，推門走進長廊。"
     $ duo_event = 56
     duo_text "地下室的鍋爐正好開始晚間降壓，低沉的震動順著石磚一路傳到鞋底。"
@@ -481,6 +482,7 @@ label duo_chapter_01:
     $ duo_event = 169
     duo_text "混著製圖墨水，還有削過的木頭鉛筆的味道。"
     $ duo_event = 170
+    $ duo_accent(170)
     duo_text "我的額頭隨即磕上了她胸前口袋裡的什麼東西。"
     $ duo_event = 171
     duo_text "好硬。"
@@ -505,6 +507,7 @@ label duo_chapter_01:
     $ duo_event = 181
     duo_actor_4 "「妳胸口為什麼縫了一塊磚頭？」"
     $ duo_event = 182
+    $ duo_accent(182)
     duo_text "她低頭看了看我剛才撞到的地方，從胸前的襯衫口袋裡抽出一把黃銅測角尺。"
     $ duo_event = 183
     duo_actor_26 "「……抱歉，忘了拿出來。」"
@@ -767,6 +770,7 @@ label duo_chapter_01:
     $ duo_event = 311
     duo_text "原本還以為遇見了一個挺有意思的人。"
     $ duo_event = 312
+    $ duo_accent(312)
     duo_actor_7 "「妳喝紅茶嗎？」"
     $ duo_event = 313
     duo_actor_4 "「……啊？」"
@@ -9080,6 +9084,7 @@ label duo_chapter_30:
     $ duo_event = 3717
     duo_doc "NEXT DIRECTORY　/Paradise"
     $ renpy.music.stop(channel="sound")
+    $ duo_score_stop(0.4)
     return
 
 default duo_event = 0
@@ -9212,10 +9217,17 @@ init python:
     }
     renpy.music.register_channel("duo_room_detail", mixer="iwt_amb", loop=False)
 
+    def duo_accent(event):
+        duo_play_detail({55:143,170:1445,182:1169,312:498}[event])
+
     def duo_play_detail(event):
         if duo_audio_quiet():
             return
         channel, path = duo_stage_sounds[event]
+        if event in ("confirm","back"):
+            channel = "duo_ui"
+        elif channel == "duo_room_detail" and duo_extra_at(event):
+            return  # start_interact owns the loop
         if renpy.loadable(path):
             renpy.music.play(path, channel=channel, loop=False, fadeout=0.05)
         else:
@@ -9250,6 +9262,8 @@ init python:
                         (2869,2897,"b30_river"), (2920,2941,"b30_river"))
 
     def duo_room_at(event):
+        if 55 <= event < 105:
+            return "audio/amb/amb_boiler.ogg"
         for start, end, name in duo_room_windows:
             if start <= event < end:
                 return "duet/sound/" + name + ".ogg"
@@ -9269,20 +9283,26 @@ init python:
         return bool(renpy.is_skipping() or renpy.in_rollback() or iwt_part1_restore_pending)
 
     def duo_audio_stop(fade=0.0):
-        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail"):
+        for channel in ("iwt_room", "sound", "iwt_detail", "duo_room_detail", "duo_ui"):
             renpy.music.stop(channel=channel, fadeout=fade)
 
     def duo_audio_interact():
         if iwt_mode != "part1" or main_menu:
             return
-        if duo_audio_quiet():
+        if renpy.is_skipping():
             duo_audio_stop()
+            duo_score_stop()
             return
-        # Reconstruct from the saved event even on saves predating looping beds.
-        # Do not restart short effects, or disturb the track while reading.
-        bed = duo_room_at(duo_event)
-        if bed and renpy.music.get_playing(channel="iwt_room") != bed and renpy.loadable(bed):
-            renpy.music.play(bed, channel="iwt_room", loop=True, fadein=0.22, if_changed=True)
+        if renpy.in_rollback() or iwt_part1_restore_pending:
+            for ch in ("sound", "duo_ui", "iwt_detail"):
+                renpy.music.stop(channel=ch, fadeout=0.0)
+        duo_score_sync(duo_event)
+        # cue1125 is a single drip, 897 is a tap. Do not cut their tails.
+        if not 1125 <= duo_event < 1135:
+            duo_loop_sync("iwt_room", duo_room_at(duo_event),
+                          0.36 if 164 <= duo_event < 224 else 0.72)
+        if not 897 <= duo_event < 905:
+            duo_loop_sync("duo_room_detail", duo_extra_at(duo_event), 0.55)
 
     config.start_interact_callbacks.append(duo_audio_interact)
 
@@ -9364,6 +9384,7 @@ init python:
             store.duo_tint = "#a175cf" if event==1818 else "#ff943e"
 
     def duo_cut(ch):
+        duo_score_stop()
         duo_audio_stop()
         try:
             if not duo_audio_quiet():
@@ -9915,3 +9936,100 @@ label ni_align:
         else:
             $ ni_pose = ni_bound(_return)
     return
+
+# The event is saved by the reader. Recompute the mix on interaction, including
+# after a jump/load. Never keep an independent cursor in persistent data.
+define config.main_menu_music = "<volume 0.45>duet/ost/01.ogg"
+
+init python:
+    renpy.music.register_channel("duo_music_b", mixer="music", loop=True)
+    renpy.music.register_channel("duo_ui", mixer="sfx", loop=False)
+    duo_buses = ("music", "duo_music_b")
+    # Inclusive starts. Zero is an intentional rest, including all three cuts.
+    duo_score = (
+        (0,2), (24,0), (55,5), (105,15), (119,0), (120,5), (125,0),
+        (126,19), (129,5), (143,4), (164,0), (182,4), (188,10),
+        (224,16), (312,6), (380,8),
+        (401,7), (431,6), (558,15), (675,17), (720,19),
+        (794,3), (834,11), (883,10), (905,16), (973,14), (990,12),
+        (1050,10), (1061,7), (1091,16), (1135,15), (1161,8), (1254,11),
+        (1329,5), (1424,14), (1449,8), (1542,12), (1577,16), (1680,13),
+        (1704,21), (1805,10), (1818,18), (1857,17), (2000,19),
+        (2124,0), (2135,20), (2141,3), (2199,2), (2274,16), (2319,10),
+        (2337,14), (2391,21), (2422,14), (2429,17), (2494,7), (2524,9),
+        (2532,16), (2581,11), (2628,13), (2636,21), (2689,18), (2717,9),
+        (2724,12), (2787,18), (2796,12), (2805,14), (2869,20),
+        (2904,9), (2920,3), (2941,4), (2962,6), (2979,13), (3012,21),
+        (3047,13), (3052,10), (3110,18), (3120,17), (3168,16), (3213,21),
+        (3230,8), (3247,2), (3286,16), (3329,10), (3336,9), (3343,18),
+        (3433,21), (3442,0), (3449,20), (3518,18), (3549,0),
+        (3555,19), (3587,22), (3697,21), (3712,22), (3716,0),
+    )
+
+    def duo_score_at(event):
+        for start, number in reversed(duo_score):
+            if start <= event:
+                return number
+        return 0
+
+    def duo_score_stop(fade=0.0):
+        for bus in duo_buses:
+            renpy.music.stop(channel=bus, fadeout=fade)
+
+    def duo_gain(bus, target, delay):
+        renpy.music.set_volume(target, delay=delay, channel=bus)
+
+    def duo_score_sync(event):
+        number = duo_score_at(event)
+        if not number:
+            duo_score_stop(0.0 if event in (24,119,164,2124,3442,3549) else 0.25)
+            return
+        path = "duet/ost/%02d.ogg" % number
+        playing = [(renpy.music.get_loop(channel=b) or [None])[0] for b in duo_buses]
+        if number == 2 and event < 24:
+            gain = max(0.055, 0.23 - 0.043 * len(ni_order))
+        else:
+            gain = 0.38
+        # Hold the recess for the important line even during slow reading.
+        duck = event in (105,161,182,312,975,1098,1111,1425,1461,1662,1941,3062)
+        if duck:
+            gain *= 0.46
+        if path in playing:
+            bus = duo_buses[playing.index(path)]
+            duo_gain(bus, gain, 0.08 if duck else 0.75)
+            return
+        if not renpy.loadable(path):
+            duo_score_stop()
+            renpy.log("IWT | missing OST | " + path)
+            return
+        # Incoming and outgoing tracks overlap on separate music channels.
+        incoming = int(bool(playing[0]))
+        bus = duo_buses[incoming]
+        renpy.music.stop(channel=duo_buses[1-incoming], fadeout=1.15)
+        renpy.music.set_volume(gain, delay=0, channel=bus)
+        renpy.music.play(path, channel=bus, loop=True, if_changed=True,
+                         fadeout=0.0, fadein=0.38 if event in (120,182,188) else 1.15)
+
+    # Only sustained room textures loop. Keep drips, taps and isolated bells dry.
+    duo_extra_rooms = (
+        (382,400,382), (419,431,419), (834,883,834), (909,973,909),
+        (1165,1253,1165), (1262,1328,1262), (1364,1424,1364),
+        (1543,1569,1543), (2495,2524,2495), (2639,2689,2639),
+        (3256,3286,3256),
+    )
+
+    def duo_extra_at(event):
+        for start, end, key in duo_extra_rooms:
+            if start <= event < end:
+                return duo_stage_sounds[key][1]
+        return None
+
+    def duo_loop_sync(bus, path, gain):
+        current = (renpy.music.get_loop(channel=bus) or [None])[0]
+        if path:
+            duo_gain(bus, gain, 0.2)
+            if current != path and renpy.loadable(path):
+                renpy.music.play(path, channel=bus, loop=True, if_changed=True,
+                                 fadein=0.3, fadeout=0.3)
+        elif current:
+            renpy.music.stop(channel=bus, fadeout=0.25)

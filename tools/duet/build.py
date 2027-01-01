@@ -82,6 +82,7 @@ def generate(story,meta,pairs):
     pre,sep,_=pre.partition('    jump iwt_p1_prologue_terminal_04b')
     assert sep
     pre=re.sub(r'define iwt_part1_save_revision = ".*?"','define iwt_part1_save_revision = "DUO_HASH"',pre)
+    pre=pre.replace('renpy.music.stop(channel="music")','duo_score_stop(0.35)')
     names=sorted({r[1].split('　',1)[0] for r in events if r[0]=='v'})
     out=[f'define duo_actor_{i} = Character({quote(s)}, screen="duo_say", ctc=duo_dos_caret)' for i,s in enumerate(names)]
     out+=['define duo_text = Character(None, screen="duo_say", ctc=duo_dos_caret, callback=duo_dos_callback)',
@@ -148,6 +149,9 @@ def generate(story,meta,pairs):
             emit(f'$ duo_cue({i}, {files!r})')
             if 'trace' in c:
                 emit(f'$ iwt_part1_stains += ({STAINS[c["trace"]]!r},)')
+        if i in (55,170,182,312):
+            # Reuse staged shoe, brass and cup details.
+            emit(f'$ duo_accent({i})')
         if i==119:emit('$ duo_play_detail(119)')
         if i in (119,3714):
             emit('if not renpy.is_skipping():')
@@ -196,11 +200,12 @@ def generate(story,meta,pairs):
         else:assert kind in ('c','s')
     assert verse==60 and ch==30
     emit('$ renpy.music.stop(channel="sound")')
+    emit('$ duo_score_stop(0.4)')
     emit('return')
     return '\n'.join(out)+'\n'
 
 def complete_script(script):
-    for name in ('reader','interaction'):
+    for name in ('reader','interaction','score'):
         script+='\n'+(HERE/(name+'.rpy')).read_text(encoding='utf8')
     revision=(HERE/'save_revision.txt').read_text().strip()
     assert re.fullmatch('[a-f0-9]{64}',revision)
@@ -215,6 +220,7 @@ def build(media,project):
     stage(project,resources())
     game=project/'game'
     paths={f.replace('@','reference/',1):sha for f,sha in meta['assets'].items()}
+    for i in range(1,23): paths[f"ost/{i:02}.ogg"]=None
     for i in range(60):
         for suffix in ('png','webm'): paths[f'verse/{i}.{suffix}']=None
     for n in (15,28,29): paths[f'{n}.webm']=None
