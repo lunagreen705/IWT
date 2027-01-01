@@ -9099,6 +9099,14 @@ init python:
             return ("rain", 0.22)
         return ("off", 0.0)
 
+    def duo_memory_fx(event, skipping=False, hidden=False):
+        # 1628 is a non-interactive stage direction; 1629 is its first
+        # visible diagnostic. The next ordinary beat clears the effect.
+        # 1639 is separate. Neither belongs to the later watch insert.
+        if skipping or hidden:
+            return None
+        return {1629: "clock_shift", 1639: "anomaly"}.get(event)
+
     def duo_clear():
         store.duo_scape = None
         store.duo_layer = None
@@ -9188,6 +9196,20 @@ screen duo_say(who, what):
     $ mode, strength = duo_stage_fx(duo_event, duo_visible_scape(duo_event, duo_scape))
     if mode != "off" and not hide_panel and not renpy.is_skipping():
         add Transform(IwtPart1StageFx(mode, strength, top, phase=renpy.get_game_runtime()), alpha=iwt_part1_stage_fx_alpha(mode,strength)) id "duo_stage_fx" pos (0,101)
+    $ memory_fx = duo_memory_fx(duo_event, renpy.is_skipping(), hide_panel)
+    if memory_fx == "clock_shift":
+        # The approved original static blue offset geometry, not a timer
+        # or new clock image; reduced motion keeps the same static marks.
+        fixed:
+            id "duo_clock_shift"
+            for x,y,w,h in ((24,108,70,2),(30,113,70,2),(1180,108,70,2),(1174,113,70,2),
+                           (24,647,70,2),(30,642,70,2),(1180,647,70,2),(1174,642,70,2)):
+                add Solid("#80bbff99") pos (x,y) xysize (w,h)
+    elif memory_fx == "anomaly":
+        # Keep the new B03 plate; only dim its upper DOS strip. The old
+        # anomaly renderer clips its cold marks to y104..127.
+        add Solid("#0a0e13B0") pos (24,101) xysize (1232,28)
+        add Transform(IwtPart1StageFx("anomaly",0.15,top,phase=0.0), alpha=iwt_part1_stage_fx_alpha("anomaly",0.15)) id "duo_memory_anomaly" pos (0,101)
     if duo_event == 1502 and not persistent.iwt_reduced:
         default first = True
         if first:

@@ -407,3 +407,53 @@ testcase duo_audio_contract:
     assert eval (duo_stage_fx(106,"duet/reference/game/art/stage/bg_gothic_clear_window.webp")[0]=="window_light")
     assert eval (duo_stage_fx(405,"duet/reference/game/art/stage/bg_old_attic_night_lamp.png")[0]=="rain")
     assert eval (duo_stage_fx(119,"duet/reference/game/art/stage/bg_gothic_clear_window.webp")[0]=="off")
+
+# Check the exact authored chapter 11 beats without altering story/flags.
+testcase duo_memory_vfx:
+    parameter reduced = [False,True]
+    assert screen "main_menu" timeout 10.0
+    run SetField(persistent,"iwt_reduced",reduced)
+    run SetField(persistent,"iwt_part1_large",False)
+    assert eval (duo_memory_fx(1628) is None and duo_memory_fx(1629)=="clock_shift" and duo_memory_fx(1630) is None)
+    assert eval (duo_memory_fx(1638) is None and duo_memory_fx(1639)=="anomaly" and duo_memory_fx(1640) is None)
+    assert eval (duo_memory_fx(1648) is None and duo_memory_fx(1662) is None)
+    assert eval (duo_memory_fx(1629,True) is None and duo_memory_fx(1639,True) is None and duo_memory_fx(1639,False,True) is None)
+    click "系統設定"
+    click "即時"
+    click "返回"
+    click "新遊戲"
+    assert screen "duo_say" timeout 10.0
+    run Jump("duo_chapter_11")
+    assert screen "duo_verse" timeout 10.0
+    advance until eval (duo_event==1629) timeout 60.0
+    assert eval (renpy.get_widget("duo_say","duo_clock_shift") is not None and renpy.get_widget("duo_say","duo_memory_anomaly") is None)
+    assert eval (renpy.get_screen_variable("what",screen="duo_say").startswith("［記憶檢索異常］區段") and not duo_tags)
+    keysym "K_F5"
+    assert eval iwt_part1_loadable(iwt_part1_slot("quick")) timeout 5.0
+    advance until eval (duo_event==1630) timeout 10.0
+    assert eval (renpy.get_widget("duo_say","duo_clock_shift") is None)
+    click id "p1_rollback"
+    assert eval (duo_event==1629 and renpy.get_widget("duo_say","duo_clock_shift") is not None) timeout 5.0
+    click pos (600,300)
+    advance until eval (duo_event==1630) timeout 10.0
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (duo_event==1629 and renpy.get_widget("duo_say","duo_clock_shift") is not None) timeout 5.0
+    advance until eval (duo_event==1639) timeout 20.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is not None and renpy.get_widget("duo_say","duo_clock_shift") is None)
+    assert eval (renpy.get_screen_variable("what",screen="duo_say")=="那一整個下午呢？" and renpy.get_screen_variable("line_ink",screen="duo_say")=="#EDF1F3" and not duo_tags)
+    keysym "K_h"
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None and renpy.get_widget("duo_say","duo_art_return") is not None)
+    click id "duo_art_return"
+    assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None)
+    keysym "K_F5"
+    advance until eval (duo_event==1640) timeout 10.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None)
+    keysym "K_F9"
+    assert screen "confirm" timeout 5.0
+    click "確認"
+    assert eval (duo_event==1639 and renpy.get_widget("duo_say","duo_memory_anomaly") is not None) timeout 5.0
+    advance until eval (duo_event==1649) timeout 20.0
+    assert eval (renpy.get_widget("duo_say","duo_memory_anomaly") is None and renpy.get_widget("duo_say","duo_clock_shift") is None and "silver_watch_" in duo_layer)
+    run MainMenu(confirm=False,save=False)
